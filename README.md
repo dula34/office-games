@@ -9,7 +9,7 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 
 ## Features
 
-- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 8 game types
+- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 9 game types
   (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus), each with 30
   questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
@@ -79,6 +79,20 @@ In production the server refuses to start with the default or a short `HOST_PASS
 
 Backups: copy the SQLite file (and its `-wal`/`-shm` siblings, or stop the server first).
 
+## Game setup (host)
+
+When creating a game the host chooses:
+
+- **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
+  elapsed time up, and the time cannot be extended).
+- **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
+- **Topics**: questions are drawn only from the ticked topics. A game with no question in them is left out.
+- **Questions per game**: 20 by default, or all. Each game can have its own number (a game can never get
+  more than it offers in the chosen topics; the form shows the maximum).
+
+When the game starts, the questions of every game are fixed: all teams play exactly the same questions,
+each team in its own random order.
+
 ## Teams
 
 The host never has to create teams. A session has a maximum team size and one of two modes:
@@ -122,7 +136,9 @@ is always safe.
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 8 games with 30 questions each (240 in total).
+- `content/games/*.json`: 9 games with 625 questions in total (emoji, logos, general knowledge, true or
+  false, pictures, music, estimation, riddles and "Neuveriteľné fakty"). Every question has a topic:
+  film, games, programming, sport, facts or Slovensko (`"category"` in the JSON).
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
   geometric approximations, not official brand assets.
 - `content/media/melodies`: public-domain or traditional melodies in RTTTL format (`m01.rtttl`), played by
