@@ -1,0 +1,36 @@
+import type { Game } from './question.js';
+import type { GameProgress } from './gameProgress.js';
+import type { Session } from './session.js';
+
+export interface Clock {
+  now(): number;
+}
+
+export interface IdGenerator {
+  newId(): string;
+  newPin(): string;
+}
+
+export interface SessionRepository {
+  findById(id: string): Promise<Session | null>;
+  findByPin(pin: string): Promise<Session | null>;
+  save(session: Session): Promise<void>;
+  findProgress(sessionId: string, teamId: string, gameId: string): Promise<GameProgress | null>;
+  listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]>;
+  saveProgress(sessionId: string, progress: GameProgress): Promise<void>;
+}
+
+export interface ContentRepository {
+  listGames(): Promise<Game[]>;
+  findGame(gameId: string): Promise<Game | null>;
+}
+
+export interface DomainEvent {
+  type: string;
+  sessionId: string;
+  payload: unknown;
+}
+
+export interface EventBus {
+  publish(event: DomainEvent): void;
+}

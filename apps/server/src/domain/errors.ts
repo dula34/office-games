@@ -1,0 +1,24 @@
+export type DomainErrorCode =
+  | 'INVALID_ARGUMENT'
+  | 'INVALID_SESSION_STATE'
+  | 'SESSION_NOT_ACCEPTING_ANSWERS'
+  | 'SESSION_NOT_FOUND'
+  | 'GAME_NOT_FOUND'
+  | 'QUESTION_NOT_FOUND'
+  | 'PLAYER_NOT_IN_TEAM'
+  | 'TEAM_NOT_FOUND'
+  | 'PLAYER_NOT_FOUND'
+  | 'GAME_COMPLETED'
+  | 'QUESTION_NOT_OPEN'
+  | 'QUESTION_MISMATCH'
+  | 'ANSWER_TYPE_MISMATCH';
+
+export class DomainError extends Error {
+  constructor(
+    readonly code: DomainErrorCode,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'DomainError';
+  }
+}
