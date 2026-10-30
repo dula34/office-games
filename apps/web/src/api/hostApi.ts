@@ -25,6 +25,8 @@ export const hostApi = {
       gameLimits: Record<string, number>;
       /** Omitted means all topics. */
       categories?: QuestionCategory[];
+      /** Omitted means all games. */
+      gameIds?: string[];
     },
   ) => request<SessionDto>('POST', '/api/sessions', body, token),
 

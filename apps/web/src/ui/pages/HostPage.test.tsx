@@ -104,7 +104,9 @@ describe('HostPage', () => {
     fireEvent.change(screen.getByLabelText('Dĺžka hry (minúty)'), { target: { value: '45' } });
     fireEvent.change(screen.getByLabelText('Najviac hráčov v tíme'), { target: { value: '3' } });
     fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
-    fireEvent.change(screen.getByLabelText('Hudba'), { target: { value: '10' } });
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Hudba' }), {
+      target: { value: '10' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
@@ -129,7 +131,9 @@ describe('HostPage', () => {
     fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
       target: { value: '20' },
     });
-    fireEvent.change(screen.getByLabelText('Hudba'), { target: { value: '31' } });
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Hudba' }), {
+      target: { value: '31' },
+    });
     expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
   });
 
@@ -176,6 +180,37 @@ describe('HostPage', () => {
 
     fireEvent.click(screen.getByLabelText('Film'));
     expect(screen.getByText('bez otázok')).toBeInTheDocument();
-    expect(screen.getByLabelText('Hudba')).toBeDisabled();
+    expect(screen.getByRole('spinbutton', { name: 'Hudba' })).toBeDisabled();
+  });
+
+  it('lets the host leave games out of the competition', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
+    expect(screen.getByRole('spinbutton', { name: 'Hudba' })).toBeDisabled();
+    expect(screen.getByText('vypnutá')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(hostApi.create).toHaveBeenCalledWith(
+      'tok',
+      expect.objectContaining({ gameIds: ['emoji'] }),
+    );
+  });
+
+  it('requires at least one game and sends no selection when all games are used', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Emoji' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
+    expect(screen.getByText('Vyber aspoň jednu hru.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Emoji' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(vi.mocked(hostApi.create).mock.calls[0]?.[1]).not.toHaveProperty('gameIds');
   });
 });

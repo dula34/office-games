@@ -35,6 +35,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const [teamSize, setTeamSize] = useState('4');
   const [noTeamLimit, setNoTeamLimit] = useState(false);
   const [mode, setMode] = useState<TeamSelection>('PLAYERS');
+  const [enabled, setEnabled] = useState<string[] | null>(null);
   const [topics, setTopics] = useState<QuestionCategory[]>([...QUESTION_CATEGORIES]);
   const [allQuestions, setAllQuestions] = useState(false);
   const [questions, setQuestions] = useState(String(DEFAULT_QUESTIONS_PER_GAME));
@@ -48,9 +49,10 @@ export function HostCreateSession({ token }: { token: string }) {
     });
   }, [token, setToken]);
 
-  // What each game offers once the chosen topics are applied.
+  const isEnabled = (game: GameInfoView) => enabled === null || enabled.includes(game.id);
+  // What each game offers once the chosen games and topics are applied.
   const available = (game: GameInfoView) =>
-    topics.reduce((sum, topic) => sum + (game.categoryCounts[topic] ?? 0), 0);
+    isEnabled(game) ? topics.reduce((sum, topic) => sum + (game.categoryCounts[topic] ?? 0), 0) : 0;
   const largest = Math.max(1, ...games.map(available));
   const teamsLimited = mode === 'AUTO' || !noTeamLimit;
 
@@ -62,7 +64,8 @@ export function HostCreateSession({ token }: { token: string }) {
     return text === '' || validCount(text, available(game));
   });
   const topicsOk = topics.length > 0;
-  const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk;
+  const gamesOk = games.some(isEnabled);
+  const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk && gamesOk;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -83,6 +86,7 @@ export function HostCreateSession({ token }: { token: string }) {
         questionLimit: allQuestions ? null : Number(questions),
         gameLimits,
         ...(topics.length < QUESTION_CATEGORIES.length && { categories: topics }),
+        ...(enabled !== null && enabled.length < games.length && { gameIds: enabled }),
       });
       setSessionId(session.id);
     } catch (failure) {
@@ -155,6 +159,37 @@ export function HostCreateSession({ token }: { token: string }) {
         </fieldset>
 
         <fieldset className={styles.teams}>
+          <legend>{sk.host.gamesTitle}</legend>
+          <div className={styles.topics}>
+            {games.map((game) => (
+              <label key={game.id} className={styles.topic}>
+                <input
+                  type="checkbox"
+                  checked={isEnabled(game)}
+                  onChange={(event) => {
+                    const current = enabled ?? games.map((g) => g.id);
+                    setEnabled(
+                      event.target.checked
+                        ? games
+                            .map((g) => g.id)
+                            .filter((id) => id === game.id || current.includes(id))
+                        : current.filter((id) => id !== game.id),
+                    );
+                  }}
+                />
+                <span>{game.title}</span>
+              </label>
+            ))}
+          </div>
+          {!gamesOk && (
+            <p role="alert" className={styles.error}>
+              {sk.host.noGame}
+            </p>
+          )}
+          <p className={styles.muted}>{sk.host.gamesHint}</p>
+        </fieldset>
+
+        <fieldset className={styles.teams}>
           <legend>{sk.host.topics}</legend>
           <div className={styles.topics}>
             {QUESTION_CATEGORIES.map((topic) => (
@@ -224,7 +259,11 @@ export function HostCreateSession({ token }: { token: string }) {
                   <span className={styles.gameName}>
                     {game.title}{' '}
                     <span className={styles.muted}>
-                      {offered === 0 ? sk.host.noQuestionsInTopics : sk.host.available(offered)}
+                      {!isEnabled(game)
+                        ? sk.host.gameOff
+                        : offered === 0
+                          ? sk.host.noQuestionsInTopics
+                          : sk.host.available(offered)}
                     </span>
                   </span>
                   <input
