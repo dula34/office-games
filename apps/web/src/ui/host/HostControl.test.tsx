@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HostSessionView } from '@office-games/shared';
 import { hostApi } from '../../api/hostApi';
@@ -6,7 +6,7 @@ import { useHostStore } from '../../host/hostStore';
 import { HostPage } from '../pages/HostPage';
 
 vi.mock('../../api/hostApi', () => ({
-  hostApi: { view: vi.fn(), setJoinQrVisible: vi.fn(), games: vi.fn() },
+  hostApi: { view: vi.fn(), setJoinQrVisible: vi.fn(), games: vi.fn(), action: vi.fn() },
 }));
 vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 
@@ -67,5 +67,37 @@ describe('HostControl join QR switch', () => {
     expect(
       screen.queryByRole('button', { name: /QR kód na veľkej obrazovke/ }),
     ).not.toBeInTheDocument();
+  });
+
+  it('asks before ending the game and ends it only after confirming', async () => {
+    vi.mocked(hostApi.view).mockResolvedValue(view);
+    vi.mocked(hostApi.action).mockResolvedValue({} as never);
+    render(<HostPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Ukončiť hru' }));
+    expect(hostApi.action).not.toHaveBeenCalled();
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Zrušiť' }),
+    );
+    expect(hostApi.action).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ukončiť hru' }));
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Ukončiť hru' }),
+    );
+    await waitFor(() => expect(hostApi.action).toHaveBeenCalledWith('tok', 's1', 'end'));
+  });
+
+  it('asks before logging out', async () => {
+    vi.mocked(hostApi.view).mockResolvedValue(view);
+    render(<HostPage />);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Odhlásiť' }));
+    expect(useHostStore.getState().token).toBe('tok');
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Odhlásiť' }),
+    );
+
+    expect(useHostStore.getState().token).toBeNull();
   });
 });

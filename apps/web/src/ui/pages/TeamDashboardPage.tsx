@@ -9,6 +9,8 @@ import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerSto
 import { WaitingForTeam } from './WaitingForTeam';
 import { useRealtime } from '../../realtime/useRealtime';
 import { Button, ButtonLink } from '../components/Button';
+import { useConfirm } from '../components/ConfirmDialog';
+import { leaveRequest } from '../components/confirmRequests';
 import { Card } from '../components/Card';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { GameIcon } from '../components/GameIcon';
@@ -65,6 +67,7 @@ export function TeamDashboardPage() {
 
 function Dashboard({ identity }: { identity: TeamMember }) {
   const leave = usePlayerStore((state) => state.leave);
+  const confirm = useConfirm();
   const leaveGame = () => {
     // Tell the server first so teammates see the correct member count; leave locally either way.
     playerApi
@@ -225,10 +228,15 @@ function Dashboard({ identity }: { identity: TeamMember }) {
 
       <footer className={styles.footer}>
         <ThemeSwitcher />
-        <Button variant="ghost" className={styles.leave} onClick={leaveGame}>
+        <Button
+          variant="ghost"
+          className={styles.leave}
+          onClick={() => confirm.ask(leaveRequest, leaveGame)}
+        >
           {sk.dashboard.leave}
         </Button>
       </footer>
+      {confirm.dialog}
     </Screen>
   );
 }

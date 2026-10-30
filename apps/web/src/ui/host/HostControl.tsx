@@ -9,6 +9,7 @@ import { useRealtime } from '../../realtime/useRealtime';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
+import { useConfirm } from '../components/ConfirmDialog';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { QrCode } from '../components/QrCode';
 import styles from './Host.module.css';
@@ -24,6 +25,7 @@ export function HostControl({ token, sessionId }: HostControlProps) {
   const connection = useRealtime(sessionId, null, resource.reload);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const confirm = useConfirm();
 
   const view = resource.data;
   const running = view?.status === 'RUNNING';
@@ -148,7 +150,17 @@ export function HostControl({ token, sessionId }: HostControlProps) {
           <Button
             className={`${styles.action} ${styles.danger}`}
             disabled={busy}
-            onClick={() => act(() => hostApi.action(token, sessionId, 'end'))}
+            onClick={() =>
+              confirm.ask(
+                {
+                  title: sk.confirm.end.title,
+                  message: sk.confirm.end.message,
+                  confirmLabel: sk.confirm.end.confirm,
+                  danger: true,
+                },
+                () => void act(() => hostApi.action(token, sessionId, 'end')),
+              )
+            }
           >
             {sk.host.end}
           </Button>
@@ -247,7 +259,17 @@ export function HostControl({ token, sessionId }: HostControlProps) {
                     className={styles.remove}
                     aria-label={`${sk.host.removePlayer} ${player.name}`}
                     disabled={busy}
-                    onClick={() => act(() => hostApi.removePlayer(token, sessionId, player.id))}
+                    onClick={() =>
+                      confirm.ask(
+                        {
+                          title: sk.confirm.removePlayer.title(player.name),
+                          message: sk.confirm.removePlayer.message,
+                          confirmLabel: sk.confirm.removePlayer.confirm,
+                          danger: true,
+                        },
+                        () => void act(() => hostApi.removePlayer(token, sessionId, player.id)),
+                      )
+                    }
                   >
                     ×
                   </button>
@@ -273,13 +295,40 @@ export function HostControl({ token, sessionId }: HostControlProps) {
       </Card>
 
       <div className={styles.footer}>
-        <Button variant="ghost" className={styles.footerButton} onClick={() => setSessionId(null)}>
+        <Button
+          variant="ghost"
+          className={styles.footerButton}
+          onClick={() =>
+            confirm.ask(
+              {
+                title: sk.confirm.newSession.title,
+                message: sk.confirm.newSession.message,
+                confirmLabel: sk.confirm.newSession.confirm,
+              },
+              () => setSessionId(null),
+            )
+          }
+        >
           {sk.host.newSession}
         </Button>
-        <Button variant="ghost" className={styles.footerButton} onClick={() => setToken(null)}>
+        <Button
+          variant="ghost"
+          className={styles.footerButton}
+          onClick={() =>
+            confirm.ask(
+              {
+                title: sk.confirm.logout.title,
+                message: sk.confirm.logout.message,
+                confirmLabel: sk.confirm.logout.confirm,
+              },
+              () => setToken(null),
+            )
+          }
+        >
           {sk.host.logout}
         </Button>
       </div>
+      {confirm.dialog}
     </div>
   );
 }

@@ -8,12 +8,15 @@ import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
 import { useRealtime } from '../../realtime/useRealtime';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
+import { useConfirm } from '../components/ConfirmDialog';
+import { leaveRequest } from '../components/confirmRequests';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { Screen } from '../components/Screen';
 import styles from './WaitingForTeam.module.css';
 
 /** Shown to a player who joined without a team: pick or create one, or wait for the automatic placement. */
 export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
+  const confirm = useConfirm();
   const { setIdentity, leave } = usePlayerStore();
   const me = useResource(
     () => playerApi.me(identity.sessionId, identity.playerId),
@@ -127,16 +130,19 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
       <footer className={styles.footer}>
         <Button
           variant="ghost"
-          onClick={() => {
-            playerApi
-              .leave(identity.sessionId, identity.playerId)
-              .catch(() => undefined)
-              .finally(leave);
-          }}
+          onClick={() =>
+            confirm.ask(leaveRequest, () => {
+              playerApi
+                .leave(identity.sessionId, identity.playerId)
+                .catch(() => undefined)
+                .finally(leave);
+            })
+          }
         >
           {sk.dashboard.leave}
         </Button>
       </footer>
+      {confirm.dialog}
     </Screen>
   );
 }

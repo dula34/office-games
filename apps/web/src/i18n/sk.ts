@@ -68,6 +68,35 @@ export const sk = {
     summary: (answered: number, total: number, points: number) =>
       `${answered}/${total} otázok · ${points} b`,
   },
+  confirm: {
+    cancel: 'Zrušiť',
+    leave: {
+      title: 'Odísť z hry?',
+      message:
+        'Z tímu odídeš. Aby si sa do hry vrátil, budeš sa musieť znova pripojiť cez PIN alebo QR kód.',
+      confirm: 'Odísť z hry',
+    },
+    end: {
+      title: 'Ukončiť hru?',
+      message: 'Hra skončí pre všetky tímy a nedá sa znova spustiť.',
+      confirm: 'Ukončiť hru',
+    },
+    removePlayer: {
+      title: (name: string) => `Odstrániť hráča ${name}?`,
+      message: 'Hráč bude z hry odpojený a musí sa pripojiť znova.',
+      confirm: 'Odstrániť',
+    },
+    newSession: {
+      title: 'Opustiť túto hru?',
+      message: 'Tento ovládací panel sa zavrie a k rozbehnutej hre sa už nevrátiš.',
+      confirm: 'Pokračovať',
+    },
+    logout: {
+      title: 'Odhlásiť sa?',
+      message: 'Na ďalšie ovládanie sa budeš musieť znova prihlásiť heslom.',
+      confirm: 'Odhlásiť',
+    },
+  },
   dashboard: {
     yourTeam: 'Tvoj tím',
     rank: 'Poradie',

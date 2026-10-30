@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerStateView } from '@office-games/shared';
@@ -108,6 +108,10 @@ describe('player without a team', () => {
     renderPage();
 
     fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
+    expect(playerApi.leave).not.toHaveBeenCalled();
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Odísť z hry' }),
+    );
 
     await waitFor(() => expect(screen.getByText('join')).toBeInTheDocument());
     expect(playerApi.leave).toHaveBeenCalledWith('s1', 'p1');

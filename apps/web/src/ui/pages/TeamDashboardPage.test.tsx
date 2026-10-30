@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { playerApi } from '../../api/playerApi';
@@ -62,10 +62,27 @@ describe('TeamDashboardPage', () => {
     renderDashboard();
 
     fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
+    expect(playerApi.leave).not.toHaveBeenCalled();
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Odísť z hry' }),
+    );
 
     await waitFor(() => expect(screen.getByText('join')).toBeInTheDocument());
     expect(playerApi.leave).toHaveBeenCalledWith('s1', 'p1');
     expect(usePlayerStore.getState().identity).toBeNull();
+  });
+
+  it('stays in the game when the player cancels leaving', async () => {
+    renderDashboard();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
+    fireEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Zrušiť' }),
+    );
+
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(playerApi.leave).not.toHaveBeenCalled();
+    expect(usePlayerStore.getState().identity).not.toBeNull();
   });
 
   it('shows elapsed time instead of a countdown when the game has no time limit', async () => {
