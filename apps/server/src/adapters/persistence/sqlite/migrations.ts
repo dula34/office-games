@@ -49,6 +49,7 @@ const MIGRATIONS: readonly string[] = [
   `,
   `ALTER TABLE sessions ADD COLUMN categories TEXT;`,
   `ALTER TABLE sessions ADD COLUMN enabled_games TEXT;`,
+  `ALTER TABLE sessions ADD COLUMN join_qr_visible INTEGER NOT NULL DEFAULT 0;`,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

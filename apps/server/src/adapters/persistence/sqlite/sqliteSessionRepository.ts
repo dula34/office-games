@@ -29,6 +29,7 @@ interface SessionRow {
   decks: string | null;
   categories: string | null;
   enabled_games: string | null;
+  join_qr_visible: number;
 }
 
 interface ProgressRow {
@@ -79,8 +80,8 @@ export class SqliteSessionRepository implements SessionRepository {
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
              max_team_size, team_selection, question_limit, game_limits, decks, categories,
-             enabled_games)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             enabled_games, join_qr_visible)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
@@ -92,7 +93,8 @@ export class SqliteSessionRepository implements SessionRepository {
              game_limits = excluded.game_limits,
              decks = excluded.decks,
              categories = excluded.categories,
-             enabled_games = excluded.enabled_games`,
+             enabled_games = excluded.enabled_games,
+             join_qr_visible = excluded.join_qr_visible`,
         )
         .run(
           session.id,
@@ -109,6 +111,7 @@ export class SqliteSessionRepository implements SessionRepository {
           session.decks === null ? null : JSON.stringify(session.decks),
           session.categories === null ? null : JSON.stringify(session.categories),
           session.enabledGames === null ? null : JSON.stringify(session.enabledGames),
+          session.joinQrVisible ? 1 : 0,
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -188,6 +191,7 @@ export class SqliteSessionRepository implements SessionRepository {
       elapsedBeforeRunMs: row.elapsed_before_run_ms,
       runningSince: row.running_since,
       leaderboardHidden: row.leaderboard_hidden === 1,
+      joinQrVisible: row.join_qr_visible === 1,
       maxTeamSize: row.max_team_size === 0 ? null : row.max_team_size,
       teamSelection: row.team_selection,
       questionLimit: row.question_limit === 0 ? null : row.question_limit,

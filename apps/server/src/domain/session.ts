@@ -37,6 +37,8 @@ export interface Session {
   teamSelection: TeamSelection;
   /** When set, the public big screen hides scores and order until the session finishes. */
   leaderboardHidden: boolean;
+  /** When set, the big screen keeps the join QR code visible while the game runs. */
+  joinQrVisible: boolean;
   /** Questions per game for every game without its own limit; null means all of them. */
   questionLimit: number | null;
   /** Per-game overrides of questionLimit, keyed by game id. */
@@ -61,6 +63,7 @@ export interface CreateSessionInput {
   gameLimits?: Record<string, number>;
   categories?: QuestionCategory[] | null;
   enabledGames?: string[] | null;
+  joinQrVisible?: boolean;
 }
 
 export function createSession(input: CreateSessionInput): Session {
@@ -92,6 +95,7 @@ export function createSession(input: CreateSessionInput): Session {
     maxTeamSize,
     teamSelection: input.teamSelection ?? 'PLAYERS',
     leaderboardHidden: false,
+    joinQrVisible: input.joinQrVisible ?? false,
     questionLimit: input.questionLimit ?? null,
     gameLimits: input.gameLimits ?? {},
     categories: input.categories ?? null,
@@ -173,6 +177,10 @@ export function endSession(session: Session, now: number): Session {
 
 export function setLeaderboardHidden(session: Session, hidden: boolean): Session {
   return { ...session, leaderboardHidden: hidden };
+}
+
+export function setJoinQrVisible(session: Session, visible: boolean): Session {
+  return { ...session, joinQrVisible: visible };
 }
 
 export function joinPlayer(session: Session, player: Player): Session {

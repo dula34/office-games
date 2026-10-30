@@ -17,6 +17,8 @@ export const createSessionRequestSchema = z.object({
   maxTeamSize: z.number().int().min(1).max(20).nullable().optional(),
   /** Questions per game; null or omitted: all. */
   questionLimit: z.number().int().min(1).max(1000).nullable().optional(),
+  /** Keep the join QR code on the big screen while the game runs. */
+  joinQrVisible: z.boolean().optional(),
   /** Ids of the games to use; omitted means all of them. */
   gameIds: z.array(z.string().min(1)).min(1).optional(),
   /** Topics to draw questions from; omitted means all of them. */
@@ -54,6 +56,8 @@ export const moveTeamRequestSchema = z.object({ teamId: z.string().min(1) });
 export const extendRequestSchema = z.object({ minutes: z.number().int().min(1).max(240) });
 
 export const leaderboardVisibilityRequestSchema = z.object({ hidden: z.boolean() });
+
+export const joinQrVisibilityRequestSchema = z.object({ visible: z.boolean() });
 
 export const answerRequestSchema = z.object({
   playerId: z.string().min(1),

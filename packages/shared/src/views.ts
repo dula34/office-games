@@ -115,6 +115,8 @@ export interface SessionOverviewView {
   answeredTotal: number;
   /** True while the big screen hides scores and order (public view only). */
   leaderboardHidden: boolean;
+  /** True while the big screen should keep the join QR code visible during the game. */
+  joinQrVisible: boolean;
   teams: { id: string; name: string; memberCount: number }[];
   leaderboard: RankedTeamView[];
   activity: ActivityItemView[];

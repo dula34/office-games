@@ -72,3 +72,24 @@ describe('leaving', () => {
     expect(removed.json().players).toEqual([]);
   });
 });
+
+describe('join QR toggle', () => {
+  it('needs the host token and is visible on the public display view', async () => {
+    const kit = createHttpTestApp();
+    const ctx = await startedSession(kit);
+    const url = `/api/sessions/${ctx.sessionId}/join-qr`;
+
+    expect(
+      (await kit.app.inject({ method: 'POST', url, payload: { visible: true } })).statusCode,
+    ).toBe(401);
+    await kit.app.inject({
+      method: 'POST',
+      url,
+      headers: await kit.loginHost(),
+      payload: { visible: true },
+    });
+
+    const display = await kit.app.inject({ method: 'GET', url: `/api/display/${ctx.pin}` });
+    expect(display.json()).toMatchObject({ joinQrVisible: true });
+  });
+});

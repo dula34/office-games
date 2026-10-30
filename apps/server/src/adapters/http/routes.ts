@@ -9,6 +9,7 @@ import {
   hostLoginRequestSchema,
   joinRequestSchema,
   leaveRequestSchema,
+  joinQrVisibilityRequestSchema,
   leaderboardVisibilityRequestSchema,
   moveTeamRequestSchema,
   type HealthResponse,
@@ -94,6 +95,13 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   app.get<{ Params: SessionParams }>('/api/sessions/:sessionId/host', host, async (request) =>
     timed(await sessionService.getHostView(request.params.sessionId)),
   );
+
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/join-qr', host, async (request) => {
+    const { visible } = joinQrVisibilityRequestSchema.parse(request.body);
+    return timed(
+      sessionDto(await sessionService.setJoinQrVisible(request.params.sessionId, visible)),
+    );
+  });
 
   app.post<{ Params: SessionParams }>(
     '/api/sessions/:sessionId/leaderboard-visibility',

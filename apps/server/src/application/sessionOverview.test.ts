@@ -155,3 +155,37 @@ describe('leaving a session', () => {
     ).rejects.toMatchObject({ code: 'PLAYER_NOT_IN_TEAM' });
   });
 });
+
+describe('join QR code on the big screen', () => {
+  it('is off by default and can be toggled by the host, also while the game runs', async () => {
+    const ctx = await setup();
+
+    expect((await ctx.app.sessionService.getDisplayOverview(ctx.sessionId)).joinQrVisible).toBe(
+      false,
+    );
+    await ctx.app.sessionService.setJoinQrVisible(ctx.sessionId, true);
+
+    const display = await ctx.app.sessionService.getDisplayOverview(ctx.sessionId);
+    expect(display).toMatchObject({ joinQrVisible: true, status: 'RUNNING' });
+    expect(display.joinUrl).toContain(display.pin);
+  });
+
+  it('can be chosen when the game is created and still lets late players join', async () => {
+    const app = createTestApp();
+    const session = await app.sessionService.createSession({
+      durationMinutes: null,
+      joinQrVisible: true,
+    });
+    await app.sessionService.joinSession({
+      pin: session.pin,
+      name: 'Anna',
+      createTeam: { name: 'Orly' },
+    });
+    await app.sessionService.start(session.id);
+
+    const late = await app.sessionService.joinSession({ pin: session.pin, name: 'Boris' });
+
+    expect((await app.sessionService.getDisplayOverview(session.id)).joinQrVisible).toBe(true);
+    expect(late.player.teamId).not.toBeNull();
+  });
+});

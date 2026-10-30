@@ -11,6 +11,7 @@ import {
   remainingMs,
   removePlayer,
   resumeSession,
+  setJoinQrVisible,
   setLeaderboardHidden,
   startSession,
   teamMembers,
@@ -57,6 +58,8 @@ export interface CreateSessionCommand {
   gameLimits?: Record<string, number>;
   /** Topics to draw from; undefined or null means all. */
   categories?: QuestionCategory[] | null;
+  /** Keep the join QR code on the big screen during the game. */
+  joinQrVisible?: boolean;
   /** Ids of the games to use; undefined or null means all of them. */
   gameIds?: string[] | null;
   teamSelection?: TeamSelection;
@@ -125,6 +128,7 @@ export class SessionService {
       gameLimits,
       categories,
       enabledGames,
+      ...(command.joinQrVisible !== undefined && { joinQrVisible: command.joinQrVisible }),
       ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
@@ -340,6 +344,10 @@ export class SessionService {
     });
   }
 
+  setJoinQrVisible(sessionId: string, visible: boolean): Promise<Session> {
+    return this.update(sessionId, (session) => setJoinQrVisible(session, visible));
+  }
+
   setLeaderboardHidden(sessionId: string, hidden: boolean): Promise<Session> {
     return this.update(sessionId, (session) => setLeaderboardHidden(session, hidden));
   }
@@ -393,6 +401,7 @@ export class SessionService {
       gameCount: games.filter((game) => isGameActive(session, game.id)).length,
       answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
       leaderboardHidden: false,
+      joinQrVisible: session.joinQrVisible,
       teams: session.teams.map((team) => ({
         id: team.id,
         name: team.name,
