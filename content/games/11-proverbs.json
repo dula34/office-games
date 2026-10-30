@@ -1,0 +1,982 @@
+{
+  "id": "proverbs",
+  "type": "proverbs",
+  "title": "Príslovia a slová",
+  "questions": [
+    {
+      "id": "pr01",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Bez práce nie sú …“",
+      "category": "slovakia",
+      "options": [
+        "výplaty",
+        "koláče",
+        "dôchodky",
+        "prázdniny"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bez práce nie sú koláče.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr02",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Lepší vrabec v hrsti ako …“",
+      "category": "slovakia",
+      "options": [
+        "holub na streche",
+        "sokol na strome",
+        "orol v oblakoch",
+        "kačica v rybníku"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr03",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Kto druhému jamu kope, …“",
+      "category": "slovakia",
+      "options": [
+        "dostane lopatu",
+        "sám do nej padne",
+        "ten sa nasadí",
+        "je dobrý záhradník"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr04",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Mnoho psov …“",
+      "category": "slovakia",
+      "options": [
+        "prinesie kosti",
+        "vlka prenasleduje",
+        "je mačke smrť",
+        "zajaca zabije"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr05",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Aj slepá kura …“",
+      "category": "slovakia",
+      "options": [
+        "kohúta nájde",
+        "vajce znesie",
+        "zrno nájde",
+        "cestu domov"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr06",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Ráno je múdrejšie …“",
+      "category": "slovakia",
+      "options": [
+        "večera",
+        "noci",
+        "obeda",
+        "poludnia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr07",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Hlad je najlepší …“",
+      "category": "slovakia",
+      "options": [
+        "recept",
+        "hosť",
+        "obed",
+        "kuchár"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr08",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Darovanému koňovi …“",
+      "category": "slovakia",
+      "options": [
+        "na zuby nehľaď",
+        "podkovy nezráčaj",
+        "sedlo neber",
+        "meno nedávaj"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr09",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Jablko nepadne ďaleko od …“",
+      "category": "slovakia",
+      "options": [
+        "plota",
+        "stromu",
+        "záhrady",
+        "koša"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr10",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Nie je všetko zlato, čo sa …“",
+      "category": "slovakia",
+      "options": [
+        "rozdáva",
+        "kupuje",
+        "láme",
+        "blyští"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr11",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Cesta do pekla je dláždená …“",
+      "category": "slovakia",
+      "options": [
+        "dobrými úmyslami",
+        "kameňmi",
+        "sľubmi",
+        "zlatými tehlami"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr12",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Všade dobre, doma …“",
+      "category": "slovakia",
+      "options": [
+        "draho",
+        "nudno",
+        "teplo",
+        "najlepšie"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr13",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Kto sa smeje naposledy, …“",
+      "category": "slovakia",
+      "options": [
+        "ten platí",
+        "ten vyhráva",
+        "ten je múdry",
+        "ten sa smeje najlepšie"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr14",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Aký pán, …“",
+      "category": "slovakia",
+      "options": [
+        "taký dom",
+        "taký sluha",
+        "taký plat",
+        "taký krám"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr15",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Ako sa do lesa volá, …“",
+      "category": "slovakia",
+      "options": [
+        "tak sa stratíš",
+        "tak sa vracia vietor",
+        "tak sa z lesa ozýva",
+        "tak sa ozve vlk"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr16",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Čo sa v mladosti naučíš, …“",
+      "category": "slovakia",
+      "options": [
+        "v starobe ako keby si našiel",
+        "to ti vyjde na zdravie",
+        "to zabudneš",
+        "to ti vždy pomôže"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr17",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Strach má veľké …“",
+      "category": "slovakia",
+      "options": [
+        "ruky",
+        "oči",
+        "uši",
+        "nohy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr18",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Dvakrát meraj, …“",
+      "category": "slovakia",
+      "options": [
+        "raz kúp",
+        "raz strihaj",
+        "trikrát hádaj",
+        "potom píš"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr19",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Pomaly ďalej …“",
+      "category": "slovakia",
+      "options": [
+        "zájdeš",
+        "dobehneš",
+        "vyhráš",
+        "prídeš včas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr20",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Kto ráno vstáva, …“",
+      "category": "slovakia",
+      "options": [
+        "ten je zdravý",
+        "ten stíha",
+        "tomu pán Boh dáva",
+        "ten dlho nespí"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr21",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Keď sa dvaja hádajú, …“",
+      "category": "slovakia",
+      "options": [
+        "tretí mlčí",
+        "tretí sa smeje",
+        "štvrtý platí",
+        "piaty rozhoduje"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr22",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Opakovanie je matka …“",
+      "category": "slovakia",
+      "options": [
+        "múdrosti",
+        "pamäte",
+        "úspechu",
+        "nudy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr23",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Pes, ktorý šteká, …“",
+      "category": "slovakia",
+      "options": [
+        "je hladný",
+        "sa bojí",
+        "nehryzie",
+        "je verný"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr24",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Lepšie neskoro ako …“",
+      "category": "slovakia",
+      "options": [
+        "zajtra",
+        "skoro",
+        "nepozerať",
+        "nikdy"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr25",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Reč je strieborná, mlčanie je …“",
+      "category": "slovakia",
+      "options": [
+        "drahé",
+        "zlato",
+        "diamant",
+        "bronz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr26",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Dobrá rada je …“",
+      "category": "slovakia",
+      "options": [
+        "nad zlato",
+        "zadarmo",
+        "drahá",
+        "vzácna"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr27",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Šaty robia …“",
+      "category": "slovakia",
+      "options": [
+        "bohatého",
+        "človeka",
+        "pána",
+        "umelca"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr28",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Jeden za všetkých, všetci za …“",
+      "category": "slovakia",
+      "options": [
+        "jednu",
+        "jedného",
+        "seba",
+        "nikoho"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr29",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Pýcha predchádza …“",
+      "category": "slovakia",
+      "options": [
+        "zisk",
+        "víťazstvo",
+        "pád",
+        "úspech"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr30",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Nehas, čo ťa …“",
+      "category": "slovakia",
+      "options": [
+        "neláka",
+        "nebolí",
+        "nepotrebuje",
+        "nepáli"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr31",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Čo môžeš urobiť dnes, …“",
+      "category": "slovakia",
+      "options": [
+        "zabudni",
+        "neodkladaj na zajtra",
+        "daj druhému",
+        "urob zajtra"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr32",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Kto nepracuje, …“",
+      "category": "slovakia",
+      "options": [
+        "ten bohatne",
+        "nech spí",
+        "ten nežije",
+        "nech neje"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr33",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Žiadny majster z neba …“",
+      "category": "slovakia",
+      "options": [
+        "nezišiel",
+        "nepadá",
+        "nespadol",
+        "sa nenarodil"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr34",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Čistota je polovica …“",
+      "category": "slovakia",
+      "options": [
+        "bohatstva",
+        "krásy",
+        "života",
+        "zdravia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr35",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Kto s čím zachádza, …“",
+      "category": "slovakia",
+      "options": [
+        "toho aj stráca",
+        "s tým aj schádza",
+        "toho aj nájde",
+        "ten sa aj žení"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr36",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Koľko hláv, toľko …“",
+      "category": "slovakia",
+      "options": [
+        "čiapok",
+        "nosov",
+        "vlasov",
+        "rozumov"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr37",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Zíde z očí, …“",
+      "category": "slovakia",
+      "options": [
+        "z nôh",
+        "príde na um",
+        "vráti sa",
+        "zíde z mysle"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr38",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Nové metly …“",
+      "category": "slovakia",
+      "options": [
+        "dobre zametajú",
+        "zle zametajú",
+        "sú drahé",
+        "dlho nevydržia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr39",
+      "answerType": "choice",
+      "prompt": "Dokonči príslovie: „Pod svietnikom je najväčšia …“",
+      "category": "slovakia",
+      "options": [
+        "ticho",
+        "prach",
+        "tma",
+        "mráz"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenské príslovie.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr40",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „lednice“?",
+      "category": "slovakia",
+      "options": [
+        "Mraznička",
+        "Chladnička",
+        "Komora",
+        "Špajza"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky lednice, slovensky chladnička.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr41",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „rajče“?",
+      "category": "slovakia",
+      "options": [
+        "Paradajka",
+        "Cvikla",
+        "Uhorka",
+        "Paprika"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky rajče, slovensky paradajka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr42",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „brambory“?",
+      "category": "slovakia",
+      "options": [
+        "Zemiaky",
+        "Mrkva",
+        "Repa",
+        "Batáty"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky brambory, slovensky zemiaky.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr43",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „mrkev“?",
+      "category": "slovakia",
+      "options": [
+        "Repa",
+        "Mrkva",
+        "Cvikla",
+        "Petržlen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky mrkev, slovensky mrkva.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr44",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „okurka“?",
+      "category": "slovakia",
+      "options": [
+        "Uhorka",
+        "Tekvica",
+        "Cuketa",
+        "Paprika"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky okurka, slovensky uhorka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr45",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „houska“?",
+      "category": "slovakia",
+      "options": [
+        "Žemľa",
+        "Rožok",
+        "Koláč",
+        "Chlieb"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky houska, slovensky žemľa.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr46",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „sklenice“?",
+      "category": "slovakia",
+      "options": [
+        "Fľaša",
+        "Tanier",
+        "Hrnček",
+        "Pohár"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česky sklenice, slovensky pohár.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr47",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „ručník“?",
+      "category": "slovakia",
+      "options": [
+        "Plachta",
+        "Obrúsok",
+        "Vreckovka",
+        "Uterák"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česky ručník, slovensky uterák.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr48",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „kolo“?",
+      "category": "slovakia",
+      "options": [
+        "Vozík",
+        "Auto",
+        "Bicykel",
+        "Kolobežka"
+      ],
+      "correctIndex": 2,
+      "explanation": "Česky jet na kole, slovensky ísť na bicykli.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr49",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „čepice“?",
+      "category": "slovakia",
+      "options": [
+        "Klobúk",
+        "Čiapka",
+        "Šál",
+        "Rukavica"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky čepice, slovensky čiapka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr50",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „kalhoty“?",
+      "category": "slovakia",
+      "options": [
+        "Nohavice",
+        "Sukňa",
+        "Ponožky",
+        "Šortky"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky kalhoty, slovensky nohavice.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr51",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „hrnek“?",
+      "category": "slovakia",
+      "options": [
+        "Lyžica",
+        "Pohár",
+        "Hrnček",
+        "Miska"
+      ],
+      "correctIndex": 2,
+      "explanation": "Česky hrnek, slovensky hrnček.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr52",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „ubrousek“?",
+      "category": "slovakia",
+      "options": [
+        "Uterák",
+        "Vreckovka",
+        "Plachta",
+        "Obrúsok"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česky ubrousek, slovensky obrúsok.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr53",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „nádraží“?",
+      "category": "slovakia",
+      "options": [
+        "Prístav",
+        "Stanica",
+        "Letisko",
+        "Námestie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky nádraží, slovensky stanica.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr54",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „dovolená“?",
+      "category": "slovakia",
+      "options": [
+        "Výplata",
+        "Dovolenka",
+        "Zamestnanie",
+        "Pracovná cesta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky dovolená, slovensky dovolenka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr55",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „kapesník“?",
+      "category": "slovakia",
+      "options": [
+        "Vreckovka",
+        "Obrúsok",
+        "Uterák",
+        "Plienka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky kapesník, slovensky vreckovka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr56",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „zelí“?",
+      "category": "slovakia",
+      "options": [
+        "Šalát",
+        "Kapusta",
+        "Cibuľa",
+        "Špenát"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky zelí, slovensky kapusta.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr57",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „borůvka“?",
+      "category": "slovakia",
+      "options": [
+        "Ostružina",
+        "Malina",
+        "Čučoriedka",
+        "Ríbezľa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Česky borůvka, slovensky čučoriedka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr58",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „pytel“?",
+      "category": "slovakia",
+      "options": [
+        "Kôš",
+        "Vrece",
+        "Taška",
+        "Škatuľa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Česky pytel, slovensky vrece.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr59",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „tužka“?",
+      "category": "slovakia",
+      "options": [
+        "Ceruzka",
+        "Guma",
+        "Pero",
+        "Fixka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky tužka, slovensky ceruzka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr60",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „pokoj (miestnosť)“?",
+      "category": "slovakia",
+      "options": [
+        "Chodba",
+        "Poschodie",
+        "Pivnica",
+        "Izba"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česky pokoj (miestnosť), slovensky izba.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr61",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „ložnice“?",
+      "category": "slovakia",
+      "options": [
+        "Spálňa",
+        "Kuchyňa",
+        "Kúpeľňa",
+        "Obývačka"
+      ],
+      "correctIndex": 0,
+      "explanation": "Česky ložnice, slovensky spálňa.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr62",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „sirky“?",
+      "category": "slovakia",
+      "options": [
+        "Sviečky",
+        "Svietniky",
+        "Zápalky",
+        "Zapaľovače"
+      ],
+      "correctIndex": 2,
+      "explanation": "Česky sirky, slovensky zápalky.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr63",
+      "answerType": "choice",
+      "prompt": "Ako sa po slovensky povie české „bota“?",
+      "category": "slovakia",
+      "options": [
+        "Pančucha",
+        "Ponožka",
+        "Rukavica",
+        "Topánka"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česky bota, slovensky topánka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "pr64",
+      "answerType": "choice",
+      "prompt": "Čo je fujara?",
+      "category": "slovakia",
+      "options": [
+        "Slovenský ľudový hudobný nástroj",
+        "Ľudový tanec",
+        "Súčasť kroja",
+        "Nádoba na mlieko"
+      ],
+      "correctIndex": 0,
+      "explanation": "Veľká pastierska píšťala, zapísaná v zozname UNESCO.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "pr65",
+      "answerType": "choice",
+      "prompt": "Aký je správny plurál slova „dieťa“?",
+      "category": "slovakia",
+      "options": [
+        "Dieťatá",
+        "Detia",
+        "Diet",
+        "Deti"
+      ],
+      "correctIndex": 3,
+      "explanation": "Plurál je deti.",
+      "timeLimitSec": 20
+    }
+  ]
+}

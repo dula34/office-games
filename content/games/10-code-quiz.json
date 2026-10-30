@@ -1,0 +1,1147 @@
+{
+  "id": "code-quiz",
+  "type": "code-quiz",
+  "title": "Kód kvíz",
+  "questions": [
+    {
+      "id": "cq01",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(1 + '2');\n```",
+      "category": "programming",
+      "options": [
+        "Chyba",
+        "12",
+        "NaN",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Číslo sa pri sčítaní s reťazcom zmení na reťazec.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq02",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log('5' - 2);\n```",
+      "category": "programming",
+      "options": [
+        "NaN",
+        "7",
+        "52",
+        "3"
+      ],
+      "correctIndex": 3,
+      "explanation": "Odčítanie prevedie reťazec na číslo.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq03",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(typeof null);\n```",
+      "category": "programming",
+      "options": [
+        "null",
+        "number",
+        "object",
+        "undefined"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slávna historická chyba jazyka, ktorá zostala.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq04",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(0.1 + 0.2 === 0.3);\n```",
+      "category": "programming",
+      "options": [
+        "true",
+        "Chyba",
+        "undefined",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "Čísla s plávajúcou rádovou čiarkou sú nepresné: 0.30000000000000004.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq05",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([] + []);\n```",
+      "category": "programming",
+      "options": [
+        "undefined",
+        "Prázdny reťazec",
+        "0",
+        "[]"
+      ],
+      "correctIndex": 1,
+      "explanation": "Obe polia sa zmenia na prázdne reťazce a spoja sa.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq06",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([1, 2, 3].map(x => x * 2));\n```",
+      "category": "programming",
+      "options": [
+        "[1, 2, 3]",
+        "12",
+        "[2, 4, 6, 8]",
+        "[2, 4, 6]"
+      ],
+      "correctIndex": 3,
+      "explanation": "map vytvorí nové pole s vynásobenými prvkami.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq07",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(typeof NaN);\n```",
+      "category": "programming",
+      "options": [
+        "number",
+        "NaN",
+        "object",
+        "undefined"
+      ],
+      "correctIndex": 0,
+      "explanation": "NaN je špeciálna hodnota typu number.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq08",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconst a = [1, 2, 3];\na.length = 1;\nconsole.log(a);\n```",
+      "category": "programming",
+      "options": [
+        "[]",
+        "[1, 2, 3]",
+        "[3]",
+        "[1]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zmenšením length sa pole skráti.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq09",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([10, 9, 1].sort());\n```",
+      "category": "programming",
+      "options": [
+        "[10, 9, 1]",
+        "[9, 10, 1]",
+        "[1, 9, 10]",
+        "[1, 10, 9]"
+      ],
+      "correctIndex": 3,
+      "explanation": "sort bez porovnávacej funkcie triedi ako reťazce.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq10",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(parseInt('08'));\n```",
+      "category": "programming",
+      "options": [
+        "6",
+        "8",
+        "NaN",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Moderné JavaScript enginy berú predponu 0 ako desiatkovú sústavu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq11",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(null == undefined, null === undefined);\n```",
+      "category": "programming",
+      "options": [
+        "false false",
+        "false true",
+        "true false",
+        "true true"
+      ],
+      "correctIndex": 2,
+      "explanation": "Voľné porovnanie ich považuje za rovnaké, striktné nie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq12",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nvar x = 1;\n{ var x = 2; }\nconsole.log(x);\n```",
+      "category": "programming",
+      "options": [
+        "1",
+        "Chyba",
+        "2",
+        "undefined"
+      ],
+      "correctIndex": 2,
+      "explanation": "var nemá blokový rozsah, je to stále tá istá premenná.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq13",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nlet x = 1;\n{ let x = 2; }\nconsole.log(x);\n```",
+      "category": "programming",
+      "options": [
+        "1",
+        "Chyba",
+        "2",
+        "undefined"
+      ],
+      "correctIndex": 0,
+      "explanation": "let má blokový rozsah, vnútri je iná premenná.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq14",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(!!'false');\n```",
+      "category": "programming",
+      "options": [
+        "undefined",
+        "false",
+        "Chyba",
+        "true"
+      ],
+      "correctIndex": 3,
+      "explanation": "Neprázdny reťazec je truthy, aj keď obsahuje slovo false.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq15",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```",
+      "category": "programming",
+      "options": [
+        "0 0 0",
+        "3 3 3",
+        "0 1 2",
+        "1 2 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "var je spoločná pre celý cyklus a callbacky bežia až po jeho skončení.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq16",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```",
+      "category": "programming",
+      "options": [
+        "1 2 3",
+        "0 1 2",
+        "Nič nevypíše",
+        "3 3 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "let vytvorí novú premennú pre každú iteráciu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq17",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([...'abc'].reverse().join(''));\n```",
+      "category": "programming",
+      "options": [
+        "abc",
+        "cba",
+        "bca",
+        "[\"c\",\"b\",\"a\"]"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rozloženie na znaky, otočenie a spojenie späť.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq18",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(Math.max());\n```",
+      "category": "programming",
+      "options": [
+        "NaN",
+        "-Infinity",
+        "Infinity",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maximum prázdnej množiny je mínus nekonečno.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq19",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log('b' + 'a' + +'a' + 'a');\n```",
+      "category": "programming",
+      "options": [
+        "baNaNa",
+        "ba0a",
+        "baaa",
+        "baNaN"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unárne plus z 'a' dáva NaN, ktoré sa zreťazí.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq20",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(typeof (() => {}));\n```",
+      "category": "programming",
+      "options": [
+        "object",
+        "function",
+        "undefined",
+        "arrow"
+      ],
+      "correctIndex": 1,
+      "explanation": "Funkcie majú v typeof vlastný výsledok.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq21",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(3 > 2 > 1);\n```",
+      "category": "programming",
+      "options": [
+        "Chyba",
+        "false",
+        "true",
+        "1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Najprv sa vyhodnotí 3 > 2 na true, potom true > 1, čo je 1 > 1.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq22",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([1, 2, 3].includes('2'));\n```",
+      "category": "programming",
+      "options": [
+        "undefined",
+        "Chyba",
+        "true",
+        "false"
+      ],
+      "correctIndex": 3,
+      "explanation": "includes porovnáva striktne, číslo 2 sa nerovná reťazcu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq23",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconst o = { a: 1 };\no.a = 2;\nconsole.log(o.a);\n```",
+      "category": "programming",
+      "options": [
+        "Chyba",
+        "undefined",
+        "2",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": "const bráni prepísaniu premennej, nie zmene objektu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq24",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(Number(''));\n```",
+      "category": "programming",
+      "options": [
+        "undefined",
+        "NaN",
+        "0",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": "Prázdny reťazec sa prevedie na nulu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq25",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([1, 2, 3].indexOf(4));\n```",
+      "category": "programming",
+      "options": [
+        "null",
+        "undefined",
+        "-1",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanation": "Keď prvok nie je v poli, vráti sa -1.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq26",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(2 ** 3 ** 2);\n```",
+      "category": "programming",
+      "options": [
+        "64",
+        "512",
+        "36",
+        "256"
+      ],
+      "correctIndex": 1,
+      "explanation": "Umocňovanie sa viaže sprava: 3 ** 2 = 9, potom 2 ** 9.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq27",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log([1, 2, 3].reduce((a, b) => a + b, 10));\n```",
+      "category": "programming",
+      "options": [
+        "16",
+        "10",
+        "60",
+        "6"
+      ],
+      "correctIndex": 0,
+      "explanation": "Počiatočná hodnota je 10 a pripočítame 1 + 2 + 3.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq28",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```js\nconsole.log(typeof undefined, typeof []);\n```",
+      "category": "programming",
+      "options": [
+        "undefined object",
+        "undefined array",
+        "object object",
+        "null object"
+      ],
+      "correctIndex": 0,
+      "explanation": "Polia sú v JavaScripte objekty.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq29",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(3 * 'ab')\n```",
+      "category": "programming",
+      "options": [
+        "abab",
+        "ababab",
+        "ab3",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Násobenie reťazca ho zopakuje.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq30",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(10 // 3, 10 % 3)\n```",
+      "category": "programming",
+      "options": [
+        "3 0",
+        "3 1",
+        "3.33 1",
+        "3 3"
+      ],
+      "correctIndex": 1,
+      "explanation": "// je celočíselné delenie, % zvyšok.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq31",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(bool([]), bool([0]))\n```",
+      "category": "programming",
+      "options": [
+        "False True",
+        "True False",
+        "True True",
+        "False False"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prázdny zoznam je nepravdivý, zoznam s prvkom pravdivý.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq32",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\n```",
+      "category": "programming",
+      "options": [
+        "[4]",
+        "[1, 2, 3, 4]",
+        "[1, 2, 3]",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "b a a sú tá istá referencia na jeden zoznam.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq33",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint('hello'[1:3])\n```",
+      "category": "programming",
+      "options": [
+        "he",
+        "hel",
+        "ell",
+        "el"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rez vrátane začiatku a bez konca.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq34",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\ndef f(x, items=[]):\n    items.append(x)\n    return items\n\nprint(f(1), f(2))\n```",
+      "category": "programming",
+      "options": [
+        "[1] [1, 2]",
+        "[1] [2]",
+        "[1, 2] [2]",
+        "[1, 2] [1, 2]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Predvolený zoznam vzniká raz a zdieľa sa medzi volaniami.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq35",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(0.1 + 0.2)\n```",
+      "category": "programming",
+      "options": [
+        "0.2999999",
+        "0.30",
+        "0.30000000000000004",
+        "0.3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rovnaká nepresnosť desatinných čísel ako v iných jazykoch.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq36",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(type(5 / 2))\n```",
+      "category": "programming",
+      "options": [
+        "<class 'decimal'>",
+        "<class 'float'>",
+        "<class 'str'>",
+        "<class 'int'>"
+      ],
+      "correctIndex": 1,
+      "explanation": "Delenie / vždy vracia float.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq37",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(len({1, 2, 2, 3}))\n```",
+      "category": "programming",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Množina neobsahuje duplicity.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq38",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint('a' < 'b', 'Z' < 'a')\n```",
+      "category": "programming",
+      "options": [
+        "False True",
+        "True True",
+        "False False",
+        "True False"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veľké písmená majú nižší kód ako malé.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq39",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint([1, 2, 3][-1], [1, 2, 3][::-1])\n```",
+      "category": "programming",
+      "options": [
+        "2 [3, 2, 1]",
+        "3 [1, 2, 3]",
+        "1 [1, 2, 3]",
+        "3 [3, 2, 1]"
+      ],
+      "correctIndex": 3,
+      "explanation": "Záporný index ide od konca, [::-1] otočí zoznam.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq40",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(not 0 and 'x')\n```",
+      "category": "programming",
+      "options": [
+        "0",
+        "x",
+        "False",
+        "True"
+      ],
+      "correctIndex": 1,
+      "explanation": "not 0 je True, a potom and vráti druhý operand.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq41",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(sum(i for i in range(5)))\n```",
+      "category": "programming",
+      "options": [
+        "4",
+        "10",
+        "15",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "0 + 1 + 2 + 3 + 4.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq42",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nd = {'a': 1}\nprint(d.get('b', 0))\n```",
+      "category": "programming",
+      "options": [
+        "None",
+        "Chyba KeyError",
+        "0",
+        "1"
+      ],
+      "correctIndex": 2,
+      "explanation": "get vráti predvolenú hodnotu, keď kľúč chýba.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq43",
+      "answerType": "choice",
+      "prompt": "Tabuľka t má v stĺpci x hodnoty 1, 2 a NULL. Čo vráti tento dotaz?\n```sql\nSELECT COUNT(x) FROM t;\n```",
+      "category": "programming",
+      "options": [
+        "1",
+        "NULL",
+        "2",
+        "3"
+      ],
+      "correctIndex": 2,
+      "explanation": "COUNT(stĺpec) preskakuje NULL, COUNT(*) by dalo 3.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq44",
+      "answerType": "choice",
+      "prompt": "Riadok má x = NULL. Vráti ho tento dotaz?\n```sql\nSELECT * FROM t WHERE x = NULL;\n```",
+      "category": "programming",
+      "options": [
+        "Áno",
+        "Nie, správne je IS NULL",
+        "Chyba syntaxe",
+        "Vráti všetky riadky"
+      ],
+      "correctIndex": 1,
+      "explanation": "Porovnanie s NULL nikdy nie je pravdivé.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq45",
+      "answerType": "choice",
+      "prompt": "Ktorý JOIN vráti aj riadky bez zhody z ľavej tabuľky?\n```sql\nSELECT * FROM a ___ JOIN b\n  ON a.id = b.a_id;\n```",
+      "category": "programming",
+      "options": [
+        "INNER",
+        "SELF",
+        "CROSS",
+        "LEFT"
+      ],
+      "correctIndex": 3,
+      "explanation": "LEFT JOIN zachová všetky riadky ľavej tabuľky.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq46",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```sql\nSELECT 5 / 2;\n```",
+      "category": "programming",
+      "options": [
+        "2",
+        "3",
+        "2.0",
+        "2.5"
+      ],
+      "correctIndex": 0,
+      "explanation": "V PostgreSQL je delenie dvoch celých čísel celočíselné.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq47",
+      "answerType": "choice",
+      "prompt": "Čo spraví tento príkaz?\n```sql\nDELETE FROM users;\n```",
+      "category": "programming",
+      "options": [
+        "Zmaže len prvý riadok",
+        "Nezmaže nič",
+        "Zmaže všetky riadky",
+        "Zmaže tabuľku vrátane štruktúry"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bez WHERE sa zmažú všetky riadky, štruktúra ostane.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq48",
+      "answerType": "choice",
+      "prompt": "Ktoré kľúčové slovo chýba na mieste ___ ?\n```sql\nSELECT dept, COUNT(*) FROM emp\nGROUP BY dept\n___ COUNT(*) > 5;\n```",
+      "category": "programming",
+      "options": [
+        "HAVING",
+        "LIMIT",
+        "WHERE",
+        "FILTER"
+      ],
+      "correctIndex": 0,
+      "explanation": "WHERE filtruje riadky pred zoskupením, HAVING skupiny po ňom.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq49",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```sql\nSELECT 'a' || 'b';\n```",
+      "category": "programming",
+      "options": [
+        "a||b",
+        "NULL",
+        "2",
+        "ab"
+      ],
+      "correctIndex": 3,
+      "explanation": "Operátor || spája reťazce (PostgreSQL, SQLite).",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq50",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```sql\nSELECT 10 % 3;\n```",
+      "category": "programming",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zvyšok po delení.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq51",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nconst sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\n```",
+      "category": "programming",
+      "options": [
+        "Chýba bodkočiarka",
+        "Zlý typ stĺpca",
+        "Príliš veľa úvodzoviek",
+        "SQL injection"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vstup používateľa treba posielať ako parameter, nie lepiť do dotazu.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq52",
+      "answerType": "choice",
+      "prompt": "Aký veľký je ľavý okraj odseku?\n```css\np { margin: 10px 20px; }\n```",
+      "category": "programming",
+      "options": [
+        "20px",
+        "0",
+        "10px",
+        "30px"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dve hodnoty: hore/dole 10px, vľavo/vpravo 20px.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq53",
+      "answerType": "choice",
+      "prompt": "Čo spraví táto vlastnosť?\n```css\n.box {\n  display: flex;\n  justify-content: center;\n}\n```",
+      "category": "programming",
+      "options": [
+        "Skryje deti",
+        "Vždy vycentruje obsah aj zvislo",
+        "Vycentruje deti po hlavnej osi",
+        "Zalomí text"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hlavná os je pri flex-direction: row vodorovná.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq54",
+      "answerType": "choice",
+      "prompt": "Akú farbu má element <i>&lt;p id=\"a\" class=\"a\"&gt;</i>?\n```css\n#a { color: red; }\n.a { color: blue; }\n```",
+      "category": "programming",
+      "options": [
+        "Modrú",
+        "Čiernu",
+        "Náhodnú",
+        "Červenú"
+      ],
+      "correctIndex": 3,
+      "explanation": "Selektor podľa id má vyššiu špecificitu než trieda.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq55",
+      "answerType": "choice",
+      "prompt": "Akú šírku zaberie element vrátane paddingu?\n```css\ndiv {\n  box-sizing: border-box;\n  width: 100px;\n  padding: 10px;\n  border: 0;\n}\n```",
+      "category": "programming",
+      "options": [
+        "110px",
+        "120px",
+        "80px",
+        "100px"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pri border-box sa padding započíta do šírky.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq56",
+      "answerType": "choice",
+      "prompt": "Voči čomu sa polohuje element?\n```css\n.x { position: absolute; }\n```",
+      "category": "programming",
+      "options": [
+        "Voči predošlému súrodencovi",
+        "Vždy voči rodičovi",
+        "Voči najbližšiemu predkovi s inou ako static pozíciou",
+        "Vždy voči oknu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ak taký predok neexistuje, použije sa celá stránka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq57",
+      "answerType": "choice",
+      "prompt": "Čo spraví toto pravidlo na bloku so šírkou?\n```css\n.card {\n  width: 300px;\n  margin: 0 auto;\n}\n```",
+      "category": "programming",
+      "options": [
+        "Vycentruje ho vodorovne",
+        "Vycentruje ho zvislo",
+        "Skryje ho",
+        "Zruší šírku"
+      ],
+      "correctIndex": 0,
+      "explanation": "Automatické ľavé a pravé okraje si rozdelia voľné miesto.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq58",
+      "answerType": "choice",
+      "prompt": "Čomu sa rovná 1rem?\n```css\nhtml { font-size: 16px; }\n.t { font-size: 1rem; }\n```",
+      "category": "programming",
+      "options": [
+        "Jednému pixelu",
+        "Výške okna",
+        "Veľkosti písma koreňového elementu",
+        "Veľkosti písma rodiča"
+      ],
+      "correctIndex": 2,
+      "explanation": "rem je relatívne k elementu html.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq59",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```bash\necho $((2 + 3 * 4))\n```",
+      "category": "programming",
+      "options": [
+        "24",
+        "9",
+        "14",
+        "20"
+      ],
+      "correctIndex": 2,
+      "explanation": "Násobenie má prednosť pred sčítaním.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq60",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento príkaz?\n```bash\nls | wc -l\n```",
+      "category": "programming",
+      "options": [
+        "Počet súborov a priečinkov",
+        "Zoznam súborov",
+        "Počet riadkov v súbore",
+        "Veľkosť priečinka"
+      ],
+      "correctIndex": 0,
+      "explanation": "wc -l počíta riadky a ls vypíše jeden záznam na riadok.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq61",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```bash\necho \"a b c\" | wc -w\n```",
+      "category": "programming",
+      "options": [
+        "6",
+        "5",
+        "1",
+        "3"
+      ],
+      "correctIndex": 3,
+      "explanation": "wc -w počíta slová.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq62",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```bash\nx=5\necho \"$x\"\necho '$x'\n```",
+      "category": "programming",
+      "options": [
+        "5 a 5",
+        "$x a $x",
+        "$x a 5",
+        "5 a $x"
+      ],
+      "correctIndex": 3,
+      "explanation": "Apostrofy nerozvíjajú premenné.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq63",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```bash\nfalse || echo A && echo B\n```",
+      "category": "programming",
+      "options": [
+        "Nič",
+        "Len B",
+        "Len A",
+        "A a potom B"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vyhodnocuje sa zľava: (false || echo A) && echo B.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq64",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```bash\ntrue\necho $?\n```",
+      "category": "programming",
+      "options": [
+        "1",
+        "true",
+        "Nič",
+        "0"
+      ],
+      "correctIndex": 3,
+      "explanation": "Návratový kód úspechu je 0.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq65",
+      "answerType": "choice",
+      "prompt": "Aké práva nastaví tento príkaz?\n```bash\nchmod 755 script.sh\n```",
+      "category": "programming",
+      "options": [
+        "Iba vlastník číta",
+        "Všetci rwx",
+        "Nikto nič",
+        "Vlastník rwx, ostatní r-x"
+      ],
+      "correctIndex": 3,
+      "explanation": "7 = rwx, 5 = r-x.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq66",
+      "answerType": "choice",
+      "prompt": "Čo spraví tento príkaz?\n```bash\ngit reset --hard HEAD~1\n```",
+      "category": "programming",
+      "options": [
+        "Zahodí posledný commit aj zmeny v súboroch",
+        "Nahrá commit na server",
+        "Zmení správu posledného commitu",
+        "Vytvorí nový commit"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nebezpečný príkaz: zmeny sa strácajú.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq67",
+      "answerType": "choice",
+      "prompt": "Čo spraví tento príkaz?\n```bash\ngit commit --amend\n```",
+      "category": "programming",
+      "options": [
+        "Vytvorí novú vetvu",
+        "Zmaže všetky commity",
+        "Zlúči dve vetvy",
+        "Upraví posledný commit"
+      ],
+      "correctIndex": 3,
+      "explanation": "Posledný commit sa nahradí novým.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq68",
+      "answerType": "choice",
+      "prompt": "Čo spraví tento príkaz na vetve feature?\n```bash\ngit rebase main\n```",
+      "category": "programming",
+      "options": [
+        "Zlúči main do feature merge commitom",
+        "Zmaže vetvu main",
+        "Nahrá feature na server",
+        "Prehrá commity vetvy feature nad main"
+      ],
+      "correctIndex": 3,
+      "explanation": "História sa prepíše, commity dostanú nové hash.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq69",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nif (x = 5) {\n  console.log(\"päť\");\n}\n```",
+      "category": "programming",
+      "options": [
+        "Priraďuje sa namiesto porovnania",
+        "Nesprávna zátvorka",
+        "Chýbajú úvodzovky",
+        "Chýba else"
+      ],
+      "correctIndex": 0,
+      "explanation": "Má byť x === 5; priradenie je vždy truthy.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq70",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nfor (let i = 0; i <= arr.length; i++) {\n  console.log(arr[i]);\n}\n```",
+      "category": "programming",
+      "options": [
+        "Posledná iterácia číta mimo poľa",
+        "Zlé meno premennej",
+        "Cyklus nikdy nezačne",
+        "Chýba var"
+      ],
+      "correctIndex": 0,
+      "explanation": "Má byť i < arr.length, klasická chyba o jedna.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq71",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nfunction sum(a, b) {\n  a + b;\n}\nconsole.log(sum(1, 2));\n```",
+      "category": "programming",
+      "options": [
+        "Zlý počet parametrov",
+        "Zlé meno funkcie",
+        "Chýba bodkočiarka",
+        "Chýba return"
+      ],
+      "correctIndex": 3,
+      "explanation": "Funkcia bez return vráti undefined.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq72",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```python\nx = 1\nif x == 1\n    print(\"jeden\")\n```",
+      "category": "programming",
+      "options": [
+        "Chýba dvojbodka",
+        "Zlý operátor",
+        "Chýba else",
+        "Zlé odsadenie"
+      ],
+      "correctIndex": 0,
+      "explanation": "Za podmienkou musí nasledovať :.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq73",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nconst a = 1;\na = 2;\n```",
+      "category": "programming",
+      "options": [
+        "Zlé číslo",
+        "Chýba let",
+        "Prepisuje sa konštanta",
+        "Chýba bodkočiarka"
+      ],
+      "correctIndex": 2,
+      "explanation": "TypeError: Assignment to constant variable.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq74",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nlet user;\nconsole.log(user.name);\n```",
+      "category": "programming",
+      "options": [
+        "Zlý názov vlastnosti",
+        "Chýba const",
+        "user je undefined",
+        "Chýba import"
+      ],
+      "correctIndex": 2,
+      "explanation": "TypeError: Cannot read properties of undefined.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq75",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```js\nfunction f() {\n  return f();\n}\nf();\n```",
+      "category": "programming",
+      "options": [
+        "Chýba parameter",
+        "Chýba bodkočiarka",
+        "Nekonečná rekurzia",
+        "Zlý názov funkcie"
+      ],
+      "correctIndex": 2,
+      "explanation": "RangeError: Maximum call stack size exceeded.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "cq76",
+      "answerType": "choice",
+      "prompt": "Nájdi chybu v tomto kóde.\n```python\nprint(1 / 0)\n```",
+      "category": "programming",
+      "options": [
+        "Zlý typ čísla",
+        "Delenie nulou",
+        "Chýba zátvorka",
+        "print nie je funkcia"
+      ],
+      "correctIndex": 1,
+      "explanation": "ZeroDivisionError.",
+      "timeLimitSec": 45
+    }
+  ]
+}

@@ -9,9 +9,9 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 
 ## Features
 
-- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 9 game types
-  (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus), each with 30
-  questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
+- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 11 game types
+  (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus, weird facts,
+  code quiz, proverbs and Czech vs Slovak words), each with 20+ questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.
@@ -144,8 +144,9 @@ is always safe.
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 9 games with 625 questions in total (emoji, logos, general knowledge, true or
-  false, pictures, music, estimation, riddles and "Neuveriteľné fakty"). Every question has a topic:
+- `content/games/*.json`: 11 games with 766 questions in total (emoji, logos, general knowledge, true or
+  false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz and proverbs).
+  A prompt may contain a fenced code block (```js ... ```), shown in a monospace box. Every question has a topic:
   film, games, programming, sport, facts or Slovensko (`"category"` in the JSON).
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
   geometric approximations, not official brand assets.
