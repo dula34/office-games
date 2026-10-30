@@ -1,4 +1,4 @@
-import type { SessionStatus, TeamSelection } from '@office-games/shared';
+import type { QuestionCategory, SessionStatus, TeamSelection } from '@office-games/shared';
 import { DomainError } from './errors.js';
 
 export type { TeamSelection };
@@ -41,6 +41,8 @@ export interface Session {
   questionLimit: number | null;
   /** Per-game overrides of questionLimit, keyed by game id. */
   gameLimits: Record<string, number>;
+  /** Topics questions are drawn from; null means all of them. */
+  categories: QuestionCategory[] | null;
   /** Questions chosen for each game when the session started (null before the start). */
   decks: Record<string, string[]> | null;
 }
@@ -55,6 +57,7 @@ export interface CreateSessionInput {
   teamSelection?: TeamSelection;
   questionLimit?: number | null;
   gameLimits?: Record<string, number>;
+  categories?: QuestionCategory[] | null;
 }
 
 export function createSession(input: CreateSessionInput): Session {
@@ -88,6 +91,7 @@ export function createSession(input: CreateSessionInput): Session {
     leaderboardHidden: false,
     questionLimit: input.questionLimit ?? null,
     gameLimits: input.gameLimits ?? {},
+    categories: input.categories ?? null,
     decks: null,
   };
 }

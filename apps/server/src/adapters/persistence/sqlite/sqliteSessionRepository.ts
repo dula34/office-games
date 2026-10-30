@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
-import type { SessionStatus } from '@office-games/shared';
+import type { QuestionCategory, SessionStatus } from '@office-games/shared';
 import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
 import type { SessionRepository } from '../../../domain/ports.js';
 import type { Player, Session, Team, TeamSelection } from '../../../domain/session.js';
@@ -27,6 +27,7 @@ interface SessionRow {
   question_limit: number;
   game_limits: string;
   decks: string | null;
+  categories: string | null;
 }
 
 interface ProgressRow {
@@ -76,8 +77,8 @@ export class SqliteSessionRepository implements SessionRepository {
       this.db
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
-             max_team_size, team_selection, question_limit, game_limits, decks)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             max_team_size, team_selection, question_limit, game_limits, decks, categories)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
@@ -87,7 +88,8 @@ export class SqliteSessionRepository implements SessionRepository {
              team_selection = excluded.team_selection,
              question_limit = excluded.question_limit,
              game_limits = excluded.game_limits,
-             decks = excluded.decks`,
+             decks = excluded.decks,
+             categories = excluded.categories`,
         )
         .run(
           session.id,
@@ -102,6 +104,7 @@ export class SqliteSessionRepository implements SessionRepository {
           session.questionLimit ?? 0,
           JSON.stringify(session.gameLimits),
           session.decks === null ? null : JSON.stringify(session.decks),
+          session.categories === null ? null : JSON.stringify(session.categories),
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -186,6 +189,8 @@ export class SqliteSessionRepository implements SessionRepository {
       questionLimit: row.question_limit === 0 ? null : row.question_limit,
       gameLimits: JSON.parse(row.game_limits) as Record<string, number>,
       decks: row.decks === null ? null : (JSON.parse(row.decks) as Record<string, string[]>),
+      categories:
+        row.categories === null ? null : (JSON.parse(row.categories) as QuestionCategory[]),
       teams: teams.map((team) => ({ id: team.id, name: team.name })),
       players,
     };

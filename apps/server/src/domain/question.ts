@@ -1,8 +1,10 @@
-import type { GameType } from '@office-games/shared';
+import type { GameType, QuestionCategory } from '@office-games/shared';
 
 interface QuestionBase {
   id: string;
   prompt: string;
+  /** Topic of the question; questions without one count as "facts". */
+  category?: QuestionCategory;
   media?: string;
   explanation: string;
   timeLimitSec: number;

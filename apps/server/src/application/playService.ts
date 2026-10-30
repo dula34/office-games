@@ -13,7 +13,7 @@ import {
 } from '../domain/gameProgress.js';
 import type { Answer, Game, Question } from '../domain/question.js';
 import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
-import { teamQuestionOrder } from '../domain/questionSelection.js';
+import { isGameActive, teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import type {
@@ -55,13 +55,15 @@ export class PlayService {
         durationMs: session.durationMs,
         remainingMs: remainingMs(session, this.deps.clock.now()),
         elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
-        games: games.map((game) =>
-          summarize(
-            game,
-            own.find((progress) => progress.gameId === game.id) ?? null,
-            questionOrder(session, game, teamId).length,
+        games: games
+          .filter((game) => isGameActive(session, game.id))
+          .map((game) =>
+            summarize(
+              game,
+              own.find((progress) => progress.gameId === game.id) ?? null,
+              questionOrder(session, game, teamId).length,
+            ),
           ),
-        ),
       };
     });
   }
@@ -70,7 +72,7 @@ export class PlayService {
     return this.lifecycle.withSession(sessionId, async (session) => {
       requireTeam(session, teamId);
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
-      const game = await this.requireGame(gameId);
+      const game = await this.requireGame(session, gameId);
       const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       return this.buildGameState(session, game, progress, teamId);
     });
@@ -81,7 +83,7 @@ export class PlayService {
     return this.lifecycle.withSession(sessionId, async (session) => {
       requireTeam(session, teamId);
       requireRunning(session);
-      const game = await this.requireGame(gameId);
+      const game = await this.requireGame(session, gameId);
       const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       if (existing) return this.buildGameState(session, game, existing, teamId);
 
@@ -102,7 +104,7 @@ export class PlayService {
       requireTeam(session, teamId);
       requireRunning(session);
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
-      const game = await this.requireGame(gameId);
+      const game = await this.requireGame(session, gameId);
       const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       const progress =
         existing ?? createProgress(teamId, game, questionOrder(session, game, teamId));
@@ -135,7 +137,7 @@ export class PlayService {
       }
       requireRunning(session);
 
-      const game = await this.requireGame(gameId);
+      const game = await this.requireGame(session, gameId);
       const question = game.questions.find((q) => q.id === questionId);
       if (!question)
         throw new DomainError('QUESTION_NOT_FOUND', `Question ${questionId} not found`);
@@ -150,9 +152,12 @@ export class PlayService {
     });
   }
 
-  private async requireGame(gameId: string): Promise<Game> {
+  private async requireGame(session: Session, gameId: string): Promise<Game> {
     const game = await this.deps.content.findGame(gameId);
-    if (!game) throw new DomainError('GAME_NOT_FOUND', `Game ${gameId} not found`);
+    // A game without questions in the chosen topics is not part of this session.
+    if (!game || !isGameActive(session, gameId)) {
+      throw new DomainError('GAME_NOT_FOUND', `Game ${gameId} not found`);
+    }
     return game;
   }
 
@@ -228,6 +233,7 @@ function publicQuestion(
   return {
     id: question.id,
     index,
+    category: question.category ?? null,
     prompt: question.prompt,
     ...(question.media !== undefined && { media: question.media }),
     answerType: question.answerType,
@@ -252,6 +258,7 @@ function correctAnswerOf(question: Question): Answer {
 function reveal(question: Question, record: AnswerRecord): RevealView {
   return {
     questionId: question.id,
+    category: question.category ?? null,
     prompt: question.prompt,
     ...(question.media !== undefined && { media: question.media }),
     answerType: question.answerType,

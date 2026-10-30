@@ -8,6 +8,7 @@ import {
 } from './questionSelection.js';
 import { createSession } from './session.js';
 
+const refs = (prefix: string, count: number) => ids(prefix, count).map((id) => ({ id }));
 const ids = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
 
@@ -73,9 +74,9 @@ describe('selectDecks', () => {
     const decked = selectDecks(
       session,
       [
-        { id: 'a', questionIds: ids('a', 10) },
-        { id: 'b', questionIds: ids('b', 10) },
-        { id: 'c', questionIds: ids('c', 2) },
+        { id: 'a', questions: refs('a', 10) },
+        { id: 'b', questions: refs('b', 10) },
+        { id: 'c', questions: refs('c', 2) },
       ],
       new FakeRandomizer(),
     );
@@ -90,7 +91,7 @@ describe('selectDecks', () => {
     };
     const session = createSession({ id: 's', pin: '1', durationMs: null, questionLimit: 3 });
 
-    const decked = selectDecks(session, [{ id: 'a', questionIds: ids('a', 6) }], reversing);
+    const decked = selectDecks(session, [{ id: 'a', questions: refs('a', 6) }], reversing);
 
     expect(decked.decks?.a).toEqual(['a4', 'a5', 'a6']);
   });

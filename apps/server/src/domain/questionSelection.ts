@@ -1,3 +1,4 @@
+import type { QuestionCategory } from '@office-games/shared';
 import { DomainError } from './errors.js';
 import type { Randomizer } from './ports.js';
 import type { Session } from './session.js';
@@ -45,16 +46,34 @@ export function validateQuestionLimits(
  */
 export function selectDecks(
   session: Session,
-  games: readonly { id: string; questionIds: readonly string[] }[],
+  games: readonly { id: string; questions: readonly QuestionRef[] }[],
   random: Randomizer,
 ): Session {
   const decks: Record<string, string[]> = {};
   for (const game of games) {
-    const count = effectiveQuestionCount(session, game.id, game.questionIds.length);
-    const chosen = new Set(random.shuffle(game.questionIds).slice(0, count));
-    decks[game.id] = game.questionIds.filter((id) => chosen.has(id));
+    const pool = inCategories(game.questions, session.categories).map((question) => question.id);
+    // A game with no question in the chosen topics is left out of this session (empty deck).
+    const count = pool.length === 0 ? 0 : effectiveQuestionCount(session, game.id, pool.length);
+    const chosen = new Set(random.shuffle(pool).slice(0, count));
+    decks[game.id] = pool.filter((id) => chosen.has(id));
   }
   return { ...session, decks };
+}
+
+export interface QuestionRef {
+  id: string;
+  category?: QuestionCategory;
+}
+
+export const DEFAULT_CATEGORY: QuestionCategory = 'facts';
+
+/** The questions whose topic is selected; null selects everything. */
+export function inCategories<T extends QuestionRef>(
+  questions: readonly T[],
+  categories: readonly QuestionCategory[] | null,
+): T[] {
+  if (categories === null) return [...questions];
+  return questions.filter((question) => categories.includes(question.category ?? DEFAULT_CATEGORY));
 }
 
 /** The same deck in a stable, team-specific order: seeded, so it can be recomputed at any time. */
@@ -86,4 +105,20 @@ function mulberry32(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** False for a game that has no question in the topics chosen for a started session. */
+export function isGameActive(session: Session, gameId: string): boolean {
+  return session.decks === null || (session.decks[gameId]?.length ?? 0) > 0;
+}
+
+export function countByCategory(
+  questions: readonly QuestionRef[],
+): Partial<Record<QuestionCategory, number>> {
+  const counts: Partial<Record<QuestionCategory, number>> = {};
+  for (const question of questions) {
+    const category = question.category ?? DEFAULT_CATEGORY;
+    counts[category] = (counts[category] ?? 0) + 1;
+  }
+  return counts;
 }

@@ -188,3 +188,108 @@ describe('unlimited team size', () => {
     ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
   });
 });
+
+describe('topics', () => {
+  const topical = (id: string, category: 'film' | 'sport' | 'facts', count: number): Game => ({
+    id,
+    type: 'general-knowledge',
+    title: id,
+    questions: Array.from({ length: count }, (_, i) => ({
+      id: `${id}${i + 1}`,
+      answerType: 'boolean' as const,
+      prompt: `${id} ${i + 1}`,
+      category,
+      correct: true,
+      explanation: '',
+      timeLimitSec: 20,
+    })),
+  });
+
+  async function topicApp(
+    options: Parameters<ReturnType<typeof createTestApp>['sessionService']['createSession']>[0],
+  ) {
+    const app = createTestApp([
+      topical('movies', 'film', 6),
+      topical('mixed', 'sport', 4),
+      topical('stuff', 'facts', 5),
+    ]);
+    const session = await app.sessionService.createSession(options);
+    const { player } = await app.sessionService.joinSession({
+      pin: session.pin,
+      name: 'Anna',
+      createTeam: { name: 'Orly' },
+    });
+    return { app, session, player };
+  }
+
+  it('draws only from the chosen topics and leaves out games without any', async () => {
+    const { app, session, player } = await topicApp({
+      durationMinutes: null,
+      categories: ['film', 'facts'],
+    });
+    await app.sessionService.start(session.id);
+
+    const dashboard = await app.playService.getTeamDashboard(session.id, player.teamId as string);
+    const host = await app.sessionService.getHostView(session.id);
+
+    expect(dashboard.games.map((g) => [g.gameId, g.total])).toEqual([
+      ['movies', 6],
+      ['stuff', 5],
+    ]);
+    expect(host.gameCount).toBe(2);
+    expect(host.questionPlan.find((g) => g.gameId === 'mixed')).toMatchObject({
+      available: 0,
+      selected: 0,
+    });
+    await expect(
+      app.playService.openGame(session.id, player.teamId as string, 'mixed'),
+    ).rejects.toMatchObject({
+      code: 'GAME_NOT_FOUND',
+    });
+  });
+
+  it('checks limits against the questions the chosen topics leave', async () => {
+    const app = createTestApp([topical('movies', 'film', 6), topical('mixed', 'sport', 4)]);
+
+    await expect(
+      app.sessionService.createSession({
+        durationMinutes: null,
+        categories: ['sport'],
+        questionLimit: 5,
+      }),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(
+      app.sessionService.createSession({
+        durationMinutes: null,
+        categories: ['sport'],
+        questionLimit: 4,
+      }),
+    ).resolves.toBeDefined();
+  });
+
+  it('rejects an empty or unusable topic selection', async () => {
+    const app = createTestApp([topical('movies', 'film', 6)]);
+
+    await expect(
+      app.sessionService.createSession({ durationMinutes: null, categories: [] }),
+    ).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    });
+    await expect(
+      app.sessionService.createSession({ durationMinutes: null, categories: ['sport'] }),
+    ).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    });
+  });
+
+  it('reports question counts per topic to the host and tags questions with their topic', async () => {
+    const { app, session, player } = await topicApp({ durationMinutes: null });
+    await app.sessionService.start(session.id);
+
+    const info = await app.sessionService.getGamesInfo();
+    const state = await app.playService.openGame(session.id, player.teamId as string, 'movies');
+
+    expect(info.find((g) => g.id === 'movies')?.categoryCounts).toEqual({ film: 6 });
+    expect(state.question?.category).toBe('film');
+  });
+});

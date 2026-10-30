@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { GAME_TYPES } from '@office-games/shared';
+import { GAME_TYPES, QUESTION_CATEGORIES } from '@office-games/shared';
 
 const questionBase = {
   id: z.string().min(1),
   prompt: z.string().min(1),
+  category: z.enum(QUESTION_CATEGORIES).optional(),
   media: z.string().min(1).optional(),
   explanation: z.string(),
   timeLimitSec: z.number().int().positive(),

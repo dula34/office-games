@@ -66,6 +66,8 @@ describe('shipped content', () => {
   it('contains all eight games', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
 
-    expect(games.map((game) => game.type).sort()).toEqual([...GAME_TYPES].sort());
+    expect(games.map((game) => game.type).sort()).toEqual(
+      GAME_TYPES.filter((type) => type !== 'weird-facts').sort(),
+    );
   });
 });

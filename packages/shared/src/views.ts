@@ -1,4 +1,10 @@
-import type { GameProgressStatus, GameType, SessionStatus, TeamSelection } from './session.js';
+import type {
+  GameProgressStatus,
+  GameType,
+  QuestionCategory,
+  SessionStatus,
+  TeamSelection,
+} from './session.js';
 import type { AnswerDto } from './protocol.js';
 
 /** Read models returned by the REST API. They never contain a correct answer before reveal. */
@@ -6,6 +12,7 @@ import type { AnswerDto } from './protocol.js';
 export interface PublicQuestionView {
   id: string;
   index: number;
+  category: QuestionCategory | null;
   prompt: string;
   media?: string;
   answerType: 'choice' | 'boolean' | 'number';
@@ -18,6 +25,7 @@ export interface PublicQuestionView {
 
 export interface RevealView {
   questionId: string;
+  category: QuestionCategory | null;
   /** The answered question, so clients can show it next to the correct answer. */
   prompt: string;
   media?: string;
@@ -129,6 +137,8 @@ export interface GameInfoView {
   type: GameType;
   title: string;
   questionCount: number;
+  /** Questions per topic, so the host can see what a topic selection leaves. */
+  categoryCounts: Partial<Record<QuestionCategory, number>>;
 }
 
 export interface QuestionPlanView {

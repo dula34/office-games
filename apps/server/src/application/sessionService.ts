@@ -1,3 +1,4 @@
+import type { QuestionCategory } from '@office-games/shared';
 import { DomainError } from '../domain/errors.js';
 import {
   assignPlayerToTeam,
@@ -31,7 +32,10 @@ import type {
 } from './views.js';
 import { createTeamForPlayer, formTeams, removeEmptyTeams } from '../domain/teamFormation.js';
 import {
+  countByCategory,
   effectiveQuestionCount,
+  inCategories,
+  isGameActive,
   selectDecks,
   validateQuestionLimits,
 } from '../domain/questionSelection.js';
@@ -50,6 +54,8 @@ export interface CreateSessionCommand {
   /** Questions per game (null or undefined: all) and per-game overrides. */
   questionLimit?: number | null;
   gameLimits?: Record<string, number>;
+  /** Topics to draw from; undefined or null means all. */
+  categories?: QuestionCategory[] | null;
   teamSelection?: TeamSelection;
 }
 
@@ -78,10 +84,22 @@ export class SessionService {
     const games = await this.deps.content.listGames();
     const questionLimit = command.questionLimit ?? null;
     const gameLimits = command.gameLimits ?? {};
-    validateQuestionLimits(
-      { questionLimit, gameLimits },
-      games.map((game) => ({ id: game.id, title: game.title, count: game.questions.length })),
-    );
+    const categories = command.categories ?? null;
+    if (categories !== null && categories.length === 0) {
+      throw new DomainError('INVALID_ARGUMENT', 'Choose at least one topic');
+    }
+    // Limits are checked against what the chosen topics actually leave in each game.
+    const sizes = games
+      .map((game) => ({
+        id: game.id,
+        title: game.title,
+        count: inCategories(game.questions, categories).length,
+      }))
+      .filter((game) => game.count > 0);
+    if (sizes.length === 0) {
+      throw new DomainError('INVALID_ARGUMENT', 'The chosen topics contain no questions');
+    }
+    validateQuestionLimits({ questionLimit, gameLimits }, sizes);
     const session = createSession({
       id: ids.newId(),
       pin: await this.newUniquePin(),
@@ -90,6 +108,7 @@ export class SessionService {
       ...(command.maxTeamSize !== undefined && { maxTeamSize: command.maxTeamSize }),
       questionLimit,
       gameLimits,
+      categories,
       ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
@@ -164,7 +183,7 @@ export class SessionService {
       const games = await this.deps.content.listGames();
       const decked = selectDecks(
         formed,
-        games.map((game) => ({ id: game.id, questionIds: game.questions.map((q) => q.id) })),
+        games.map((game) => ({ id: game.id, questions: game.questions })),
         this.deps.random,
       );
       return startSession(decked, now);
@@ -179,6 +198,7 @@ export class SessionService {
       type: game.type,
       title: game.title,
       questionCount: game.questions.length,
+      categoryCounts: countByCategory(game.questions),
     }));
   }
 
@@ -271,10 +291,14 @@ export class SessionService {
         questionPlan: games.map((game) => ({
           gameId: game.id,
           title: game.title,
-          available: game.questions.length,
+          available: inCategories(game.questions, session.categories).length,
           selected:
             session.decks?.[game.id]?.length ??
-            effectiveQuestionCount(session, game.id, game.questions.length),
+            effectiveQuestionCount(
+              session,
+              game.id,
+              inCategories(game.questions, session.categories).length,
+            ),
         })),
         players: session.players,
         teamProgress: session.teams.map((team) => {
@@ -347,7 +371,7 @@ export class SessionService {
       durationMs: session.durationMs,
       remainingMs: remainingMs(session, this.deps.clock.now()),
       elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
-      gameCount: games.length,
+      gameCount: games.filter((game) => isGameActive(session, game.id)).length,
       answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
       leaderboardHidden: false,
       teams: session.teams.map((team) => ({

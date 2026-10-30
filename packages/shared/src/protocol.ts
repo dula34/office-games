@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TEAM_SELECTIONS } from './session.js';
+import { QUESTION_CATEGORIES, TEAM_SELECTIONS } from './session.js';
 
 export const answerSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('choice'), index: z.number().int().nonnegative() }),
@@ -17,6 +17,8 @@ export const createSessionRequestSchema = z.object({
   maxTeamSize: z.number().int().min(1).max(20).nullable().optional(),
   /** Questions per game; null or omitted: all. */
   questionLimit: z.number().int().min(1).max(1000).nullable().optional(),
+  /** Topics to draw questions from; omitted means all of them. */
+  categories: z.array(z.enum(QUESTION_CATEGORIES)).min(1).optional(),
   /** Per-game overrides of questionLimit, keyed by game id. */
   gameLimits: z.record(z.string(), z.number().int().min(1).max(1000)).optional(),
   teamSelection: z.enum(TEAM_SELECTIONS).optional(),
