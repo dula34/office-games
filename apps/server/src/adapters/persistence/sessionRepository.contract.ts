@@ -58,6 +58,20 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect(await repository.findByPin('111111')).toEqual(session);
     });
 
+    it('lists only running sessions', async () => {
+      await repository.save(sampleSession());
+      await repository.save(
+        createSession({
+          id: 's2',
+          pin: '222222',
+          durationMs: 60_000,
+          teams: [{ id: 't1', name: 'Foxes' }],
+        }),
+      );
+
+      expect((await repository.listRunning()).map((session) => session.id)).toEqual(['s1']);
+    });
+
     it('overwrites an existing session on save', async () => {
       const session = sampleSession();
       await repository.save(session);

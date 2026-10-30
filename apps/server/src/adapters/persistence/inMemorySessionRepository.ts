@@ -15,6 +15,12 @@ export class InMemorySessionRepository implements SessionRepository {
     return clone(found) ?? null;
   }
 
+  async listRunning(): Promise<Session[]> {
+    return [...this.sessions.values()]
+      .filter((session) => session.status === 'RUNNING')
+      .map((session) => clone(session));
+  }
+
   async save(session: Session): Promise<void> {
     this.sessions.set(session.id, clone(session));
   }

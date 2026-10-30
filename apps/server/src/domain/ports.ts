@@ -14,6 +14,8 @@ export interface IdGenerator {
 export interface SessionRepository {
   findById(id: string): Promise<Session | null>;
   findByPin(pin: string): Promise<Session | null>;
+  /** Sessions in RUNNING state, i.e. the ones whose time-based events must be watched. */
+  listRunning(): Promise<Session[]>;
   save(session: Session): Promise<void>;
   findProgress(sessionId: string, teamId: string, gameId: string): Promise<GameProgress | null>;
   listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]>;

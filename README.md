@@ -43,4 +43,12 @@ before first paint. Tokens live in `apps/web/src/styles/tokens.css` (source: `de
 
 ## Status
 
-Milestones M0 (foundation), M1 (domain core) and M2 (application layer, SQLite) are done. Next: M3, transport.
+Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) are done. Next: M4, content.
+
+## API overview
+
+- REST under `/api` (host routes need `Authorization: Bearer <token>` from `POST /api/host/login`).
+- Realtime: connect to `/ws`, send `{"type":"subscribe","sessionId":"...","teamId":"..."}` (omit `teamId`
+  for host and big screen). The server pushes `session.changed` and `progress.changed`; clients then
+  refetch state over REST. Responses carry `serverTimeMs` for clock correction.
+- A sweeper applies question deadlines and the session end every second.

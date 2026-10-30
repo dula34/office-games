@@ -58,6 +58,13 @@ export class SqliteSessionRepository implements SessionRepository {
     return row ? this.hydrate(row) : null;
   }
 
+  async listRunning(): Promise<Session[]> {
+    const rows = this.db
+      .prepare("SELECT * FROM sessions WHERE status = 'RUNNING'")
+      .all() as unknown as SessionRow[];
+    return rows.map((row) => this.hydrate(row));
+  }
+
   async save(session: Session): Promise<void> {
     this.transaction(() => {
       this.db
