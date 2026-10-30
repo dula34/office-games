@@ -1,0 +1,28 @@
+# Portainer stack: Office Games behind a Cloudflare Tunnel (no ports opened to the internet).
+# Deploy with Portainer > Stacks > Add stack > Repository (compose path: NAS/portainer-stack.yml)
+# and set the variables from NAS/stack.env.example in the "Environment variables" section.
+services:
+  office-games:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      HOST_PASSWORD: ${HOST_PASSWORD:?Set HOST_PASSWORD}
+      PUBLIC_URL: ${PUBLIC_URL:?Set PUBLIC_URL}
+      # Only the tunnel can reach the app (no published ports), so the client IP header is trustworthy.
+      TRUST_PROXY: 'true'
+    volumes:
+      - office-games-data:/data
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN}
+    depends_on:
+      - office-games
+    restart: unless-stopped
+
+volumes:
+  office-games-data:
