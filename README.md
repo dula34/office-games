@@ -79,6 +79,19 @@ In production the server refuses to start with the default or a short `HOST_PASS
 
 Backups: copy the SQLite file (and its `-wal`/`-shm` siblings, or stop the server first).
 
+## Teams
+
+The host never has to create teams. A session has a maximum team size and one of two modes:
+
+- **Players choose (default):** each player creates a team (with an optional name, otherwise the server
+  invents a fun one such as "Tichí Vydry"), joins a team that still has room, or asks to be placed
+  anywhere.
+- **Automatic:** players only join; at the start the server forms balanced teams at random.
+
+When the game starts, everyone without a team is placed into the smallest team with room (or a new
+team), and teams nobody joined disappear. Players who join later are placed immediately. The host can
+move or remove players at any time.
+
 ## Structure
 
 ```
