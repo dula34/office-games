@@ -1,0 +1,78 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.back {
+  width: auto;
+  min-height: 44px;
+  padding: 0;
+}
+
+.stats {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.session {
+  font-size: 16px;
+}
+
+.score {
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.gameLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gameLine strong {
+  color: var(--text);
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-weight: 600;
+  text-align: center;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prompt {
+  text-align: center;
+}
+
+.promptText {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.intro,
+.done {
+  text-align: center;
+}
+
+.introTitle,
+.doneTitle {
+  margin: 0 0 8px;
+  font-size: 26px;
+}

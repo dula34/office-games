@@ -1,0 +1,193 @@
+import { useEffect, useState } from 'react';
+import { Navigate, useParams } from 'react-router-dom';
+import type { AnswerDto } from '@office-games/shared';
+import { ApiError } from '../../api/client';
+import { playerApi } from '../../api/playerApi';
+import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { useResource } from '../../hooks/useResource';
+import { sk } from '../../i18n/sk';
+import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
+import { useRealtime } from '../../realtime/useRealtime';
+import { AnswerPanel } from '../components/AnswerPanel';
+import { Button, ButtonLink } from '../components/Button';
+import { Card } from '../components/Card';
+import { ConnectionBadge } from '../components/ConnectionBadge';
+import { MediaView } from '../components/MediaView';
+import { QuestionTimer } from '../components/QuestionTimer';
+import { RevealPanel } from '../components/RevealPanel';
+import { Screen } from '../components/Screen';
+import styles from './GamePage.module.css';
+
+/** After a deadline passes, ask the server again: its sweeper resolves the question within ~1 s. */
+const EXPIRY_REFETCH_DELAYS_MS = [900, 2500];
+
+export function GamePage() {
+  const identity = usePlayerStore((state) => state.identity);
+  const { gameId } = useParams<{ gameId: string }>();
+  if (!identity || !gameId) return <Navigate to="/" replace />;
+  return <GameView identity={identity} gameId={gameId} />;
+}
+
+function GameView({ identity, gameId }: { identity: PlayerIdentity; gameId: string }) {
+  const { sessionId, teamId, playerId } = identity;
+  const game = useResource(
+    () => playerApi.game(sessionId, teamId, gameId),
+    [sessionId, teamId, gameId],
+  );
+  const dashboard = useResource(() => playerApi.dashboard(sessionId, teamId), [sessionId, teamId]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const reloadAll = () => {
+    game.reload();
+    dashboard.reload();
+  };
+  const connection = useRealtime(sessionId, teamId, reloadAll);
+
+  const state = game.data;
+  const running = dashboard.data?.sessionStatus === 'RUNNING';
+  const sessionRemaining = useCountdown(
+    dashboard.data?.remainingMs ?? null,
+    dashboard.receivedAt,
+    running,
+  );
+  const questionRemaining = useCountdown(
+    state?.question?.remainingMs ?? null,
+    game.receivedAt,
+    running,
+  );
+
+  const expired = running && state?.question?.opened === true && questionRemaining === 0;
+  useEffect(() => {
+    if (!expired) return;
+    const timers = EXPIRY_REFETCH_DELAYS_MS.map((delay) => window.setTimeout(reloadAll, delay));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expired, state?.question?.id]);
+
+  const run = async (action: () => Promise<unknown>) => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      await action();
+    } catch (failure) {
+      // A teammate may have answered first; the refetch below shows the current state.
+      if (failure instanceof ApiError && failure.code === 'QUESTION_MISMATCH')
+        setMessage(sk.game.alreadyAnswered);
+      else setMessage(failure instanceof ApiError ? failure.message : sk.game.error);
+    } finally {
+      reloadAll();
+      setBusy(false);
+    }
+  };
+
+  const openQuestion = (questionId: string) =>
+    run(() => playerApi.openQuestion(sessionId, teamId, gameId, questionId));
+  const submit = (questionId: string, answer: AnswerDto) =>
+    run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
+
+  if (game.error instanceof ApiError && game.error.status === 404)
+    return <Navigate to="/play" replace />;
+  if (!state || !dashboard.data) {
+    return (
+      <Screen>
+        <p role="status">{game.error ? sk.game.error : sk.loading}</p>
+        {game.error && <Button onClick={reloadAll}>{sk.retry}</Button>}
+      </Screen>
+    );
+  }
+
+  const { question, lastResult } = state;
+  const sessionStatus = dashboard.data.sessionStatus;
+
+  return (
+    <Screen>
+      <ConnectionBadge state={connection} />
+      <header className={styles.header}>
+        <ButtonLink
+          variant="ghost"
+          to="/play"
+          className={styles.back}
+          aria-label={sk.game.backToTeam}
+        >
+          ‹ {sk.back}
+        </ButtonLink>
+        <div className={styles.stats}>
+          <span className={styles.session}>
+            {formatClock(sessionRemaining ?? dashboard.data.remainingMs)}
+          </span>
+          <span className={styles.score}>{dashboard.data.score} b</span>
+        </div>
+      </header>
+
+      <div className={styles.gameLine}>
+        <strong>{dashboard.data.games.find((g) => g.gameId === gameId)?.title}</strong>
+        {question && <span>{sk.dashboard.questionOf(question.index + 1, state.total)}</span>}
+      </div>
+
+      {sessionStatus !== 'RUNNING' && (
+        <p role="status" className={styles.notice}>
+          {sk.game.sessionNotRunning[sessionStatus as 'LOBBY' | 'PAUSED' | 'FINISHED']}
+        </p>
+      )}
+      {message && (
+        <p role="alert" className={styles.notice}>
+          {message}
+        </p>
+      )}
+
+      {question === null ? (
+        <>
+          <Card className={styles.done}>
+            <h1 className={styles.doneTitle}>{sk.game.completedTitle}</h1>
+            <p>{sk.game.completedText(state.points)}</p>
+          </Card>
+          {lastResult && (
+            <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
+          )}
+          <ButtonLink to="/play">{sk.game.backToTeam}</ButtonLink>
+        </>
+      ) : question.opened ? (
+        <div key={question.id} className={styles.question}>
+          {questionRemaining !== null && (
+            <QuestionTimer remainingMs={questionRemaining} limitSec={question.timeLimitSec} />
+          )}
+          <Card className={styles.prompt}>
+            <p className={styles.promptText}>{question.prompt}</p>
+          </Card>
+          {question.media && <MediaView media={question.media} />}
+          <AnswerPanel
+            question={question}
+            disabled={busy || !running || expired}
+            onSubmit={(answer) => submit(question.id, answer)}
+          />
+        </div>
+      ) : lastResult ? (
+        <>
+          <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
+          <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
+            {sk.game.next(question.index + 1, state.total)}
+          </Button>
+          <ButtonLink variant="ghost" to="/play">
+            {sk.game.backToTeam}
+          </ButtonLink>
+        </>
+      ) : (
+        <>
+          <Card className={styles.intro}>
+            <h1 className={styles.introTitle}>
+              {dashboard.data.games.find((g) => g.gameId === gameId)?.title}
+            </h1>
+            <p>{sk.game.startHint(question.timeLimitSec)}</p>
+          </Card>
+          <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
+            {sk.game.start}
+          </Button>
+          <ButtonLink variant="ghost" to="/play">
+            {sk.game.backToTeam}
+          </ButtonLink>
+        </>
+      )}
+    </Screen>
+  );
+}

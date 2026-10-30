@@ -1,0 +1,121 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.correct {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.wrong,
+.expired {
+  background: var(--bad-bg);
+  border-color: var(--bad);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.correct .title {
+  color: var(--ok);
+}
+
+.wrong .title,
+.expired .title {
+  color: var(--bad);
+}
+
+.points {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.detail {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.prompt {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.right,
+.other {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.right {
+  border: 2px solid var(--ok);
+  background: var(--ok-bg);
+}
+
+.other {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.optionText {
+  flex: 1;
+}
+
+.tag {
+  font-size: 12px;
+}
+
+.explanationTitle {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.explanation {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}

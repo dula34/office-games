@@ -48,6 +48,7 @@ export class PlayService {
         score: ranking?.score ?? 0,
         rank: ranking?.rank ?? session.teams.length,
         sessionStatus: session.status,
+        durationMs: session.durationMs,
         remainingMs: remainingMs(session, this.deps.clock.now()),
         games: games.map((game) =>
           summarize(game, own.find((progress) => progress.gameId === game.id) ?? null),

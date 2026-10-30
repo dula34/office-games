@@ -1,0 +1,173 @@
+import { Navigate } from 'react-router-dom';
+import type { GameSummaryView } from '@office-games/shared';
+import { ApiError } from '../../api/client';
+import { playerApi } from '../../api/playerApi';
+import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { useResource } from '../../hooks/useResource';
+import { sk } from '../../i18n/sk';
+import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
+import { useRealtime } from '../../realtime/useRealtime';
+import { Button, ButtonLink } from '../components/Button';
+import { Card } from '../components/Card';
+import { Chip, type ChipTone } from '../components/Chip';
+import { ConnectionBadge } from '../components/ConnectionBadge';
+import { GameIcon } from '../components/GameIcon';
+import { ProgressBar } from '../components/ProgressBar';
+import { Screen } from '../components/Screen';
+import { ThemeSwitcher } from '../components/ThemeSwitcher';
+import styles from './TeamDashboardPage.module.css';
+
+const TONES: Record<GameSummaryView['status'], ChipTone> = {
+  COMPLETED: 'ok',
+  IN_PROGRESS: 'warn',
+  NOT_STARTED: 'muted',
+};
+
+export function TeamDashboardPage() {
+  const identity = usePlayerStore((state) => state.identity);
+  return identity ? <Dashboard identity={identity} /> : <Navigate to="/" replace />;
+}
+
+function Dashboard({ identity }: { identity: PlayerIdentity }) {
+  const leave = usePlayerStore((state) => state.leave);
+  const dashboard = useResource(
+    () => playerApi.dashboard(identity.sessionId, identity.teamId),
+    [identity.sessionId, identity.teamId],
+  );
+  const connection = useRealtime(identity.sessionId, identity.teamId, dashboard.reload);
+  const view = dashboard.data;
+  const remaining = useCountdown(
+    view?.remainingMs ?? null,
+    dashboard.receivedAt,
+    view?.sessionStatus === 'RUNNING',
+  );
+
+  if (dashboard.error instanceof ApiError && dashboard.error.status === 404) {
+    leave();
+    return <Navigate to="/" replace />;
+  }
+  if (!view) {
+    return (
+      <Screen>
+        <p role="status">{dashboard.error ? sk.game.error : sk.loading}</p>
+        {dashboard.error && <Button onClick={dashboard.reload}>{sk.retry}</Button>}
+      </Screen>
+    );
+  }
+
+  const inProgress = view.games
+    .filter((game) => game.status === 'IN_PROGRESS')
+    .sort((a, b) => b.answered - a.answered)[0];
+  const banner = {
+    LOBBY: sk.dashboard.lobby,
+    PAUSED: sk.dashboard.paused,
+    FINISHED: sk.dashboard.finished,
+    RUNNING: null,
+  }[view.sessionStatus];
+  const playable = view.sessionStatus === 'RUNNING' || view.sessionStatus === 'PAUSED';
+
+  return (
+    <Screen>
+      <ConnectionBadge state={connection} />
+      <header className={styles.header}>
+        <div className={styles.team}>
+          <span className={styles.label}>{sk.dashboard.yourTeam}</span>
+          <h1 className={styles.teamName}>{view.teamName}</h1>
+        </div>
+        <div className={styles.rank}>
+          <span className={styles.label}>{sk.dashboard.rank}</span>
+          <span className={styles.rankValue}>{view.rank}.</span>
+        </div>
+      </header>
+
+      <Card className={styles.scoreCard}>
+        <div className={styles.scoreRow}>
+          <div className={styles.metric}>
+            <span className={styles.label}>{sk.dashboard.score}</span>
+            <span className={styles.score}>{view.score}</span>
+          </div>
+          <div className={`${styles.metric} ${styles.right}`}>
+            <span className={styles.label}>{sk.dashboard.remaining}</span>
+            <span className={styles.clock}>{formatClock(remaining ?? view.remainingMs)}</span>
+          </div>
+        </div>
+        <ProgressBar
+          label="Zostávajúci čas session"
+          value={(remaining ?? view.remainingMs) / view.durationMs}
+        />
+      </Card>
+
+      {banner && (
+        <p role="status" className={styles.banner}>
+          {banner}
+        </p>
+      )}
+
+      {inProgress && view.sessionStatus === 'RUNNING' && (
+        <ButtonLink to={`/play/${inProgress.gameId}`} className={styles.continue}>
+          <span className={styles.continueText}>
+            <span className={styles.continueHint}>{sk.dashboard.inProgress}</span>
+            <span>
+              {sk.dashboard.continue}: {inProgress.title}
+            </span>
+            <span className={styles.continueHint}>
+              {sk.dashboard.questionOf(
+                Math.min(inProgress.answered + 1, inProgress.total),
+                inProgress.total,
+              )}
+            </span>
+          </span>
+        </ButtonLink>
+      )}
+
+      <section className={styles.games} aria-label={sk.dashboard.games}>
+        <h2 className={styles.gamesTitle}>{sk.dashboard.games}</h2>
+        {view.games.map((game) => {
+          const content = (
+            <>
+              <span className={styles.icon}>
+                <GameIcon type={game.type} />
+              </span>
+              <span className={styles.gameText}>
+                <span className={styles.gameTitle}>{game.title}</span>
+                <span className={styles.gameMeta}>
+                  {game.status === 'NOT_STARTED'
+                    ? sk.dashboard.notStarted
+                    : sk.dashboard.answered(game.answered, game.total)}
+                </span>
+              </span>
+              <span className={styles.gameSide}>
+                <span className={styles.gamePoints}>{sk.dashboard.points(game.points)}</span>
+                <Chip tone={TONES[game.status]}>{sk.dashboard.status[game.status]}</Chip>
+              </span>
+            </>
+          );
+          return playable ? (
+            <ButtonLink
+              key={game.gameId}
+              variant="secondary"
+              to={`/play/${game.gameId}`}
+              className={styles.game}
+            >
+              {content}
+            </ButtonLink>
+          ) : (
+            <div key={game.gameId} className={`${styles.game} ${styles.disabled}`}>
+              {content}
+            </div>
+          );
+        })}
+      </section>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerRow}>
+          <span className={styles.label}>{sk.theme.appearance}</span>
+          <ThemeSwitcher />
+        </div>
+        <Button variant="ghost" onClick={leave}>
+          {sk.dashboard.leave}
+        </Button>
+      </footer>
+    </Screen>
+  );
+}

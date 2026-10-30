@@ -60,6 +60,7 @@ export interface TeamDashboardView {
   score: number;
   rank: number;
   sessionStatus: SessionStatus;
+  durationMs: number;
   remainingMs: number;
   games: GameSummaryView[];
 }
