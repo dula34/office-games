@@ -1,3 +1,4 @@
+import type { BonusRun } from '../domain/bonus.js';
 import { DomainError } from '../domain/errors.js';
 import {
   closeOpenQuestion,
@@ -50,6 +51,15 @@ export class SessionLifecycle {
       type: 'progress.changed',
       sessionId,
       payload: { teamId: progress.teamId, gameId: progress.gameId },
+    });
+  }
+
+  async saveBonusRun(sessionId: string, run: BonusRun): Promise<void> {
+    await this.deps.sessions.saveBonusRun(sessionId, run);
+    this.deps.events.publish({
+      type: 'progress.changed',
+      sessionId,
+      payload: { teamId: run.teamId, gameId: 'bonus' },
     });
   }
 

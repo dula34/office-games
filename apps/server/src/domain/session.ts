@@ -1,3 +1,4 @@
+import { BONUS_ATTEMPTS_DEFAULT, BONUS_ATTEMPTS_MAX } from '@office-games/shared';
 import type { QuestionCategory, SessionStatus, TeamSelection } from '@office-games/shared';
 import { DomainError } from './errors.js';
 
@@ -49,6 +50,8 @@ export interface Session {
   enabledGames: string[] | null;
   /** Questions chosen for each game when the session started (null before the start). */
   decks: Record<string, string[]> | null;
+  /** Bonus game attempts per team once all games are done; 0 means no bonus game. */
+  bonusAttempts: number;
 }
 
 export interface CreateSessionInput {
@@ -64,6 +67,7 @@ export interface CreateSessionInput {
   categories?: QuestionCategory[] | null;
   enabledGames?: string[] | null;
   joinQrVisible?: boolean;
+  bonusAttempts?: number;
 }
 
 export function createSession(input: CreateSessionInput): Session {
@@ -83,6 +87,13 @@ export function createSession(input: CreateSessionInput): Session {
   if (input.teamSelection === 'AUTO' && maxTeamSize === null) {
     throw new DomainError('INVALID_ARGUMENT', 'Automatic teams need a maximum team size');
   }
+  const bonusAttempts = input.bonusAttempts ?? BONUS_ATTEMPTS_DEFAULT;
+  if (!Number.isInteger(bonusAttempts) || bonusAttempts < 0 || bonusAttempts > BONUS_ATTEMPTS_MAX) {
+    throw new DomainError(
+      'INVALID_ARGUMENT',
+      `Bonus attempts must be between 0 and ${BONUS_ATTEMPTS_MAX}`,
+    );
+  }
   return {
     id: input.id,
     pin: input.pin,
@@ -101,6 +112,7 @@ export function createSession(input: CreateSessionInput): Session {
     categories: input.categories ?? null,
     enabledGames: input.enabledGames ?? null,
     decks: null,
+    bonusAttempts,
   };
 }
 

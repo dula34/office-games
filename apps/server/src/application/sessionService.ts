@@ -60,6 +60,8 @@ export interface CreateSessionCommand {
   categories?: QuestionCategory[] | null;
   /** Keep the join QR code on the big screen during the game. */
   joinQrVisible?: boolean;
+  /** Bonus game attempts per team; 0 turns it off, undefined uses the default. */
+  bonusAttempts?: number;
   /** Ids of the games to use; undefined or null means all of them. */
   gameIds?: string[] | null;
   teamSelection?: TeamSelection;
@@ -129,6 +131,7 @@ export class SessionService {
       categories,
       enabledGames,
       ...(command.joinQrVisible !== undefined && { joinQrVisible: command.joinQrVisible }),
+      ...(command.bonusAttempts !== undefined && { bonusAttempts: command.bonusAttempts }),
       ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
@@ -266,7 +269,11 @@ export class SessionService {
   getLeaderboard(sessionId: string): Promise<RankedTeam[]> {
     return this.lifecycle.withSession(sessionId, async (session) => {
       await this.lifecycle.sweepExpiredQuestions(session);
-      return computeLeaderboard(session, await this.deps.sessions.listProgress(session.id));
+      const [progress, runs] = await Promise.all([
+        this.deps.sessions.listProgress(session.id),
+        this.deps.sessions.listBonusRuns(session.id),
+      ]);
+      return computeLeaderboard(session, progress, runs);
     });
   }
 
@@ -382,9 +389,10 @@ export class SessionService {
   }
 
   private async build(session: Session) {
-    const [progress, games] = await Promise.all([
+    const [progress, games, runs] = await Promise.all([
       this.deps.sessions.listProgress(session.id),
       this.deps.content.listGames(),
+      this.deps.sessions.listBonusRuns(session.id),
     ]);
     const overview: SessionOverviewView = {
       sessionId: session.id,
@@ -406,7 +414,7 @@ export class SessionService {
         name: team.name,
         memberCount: teamMembers(session, team.id).length,
       })),
-      leaderboard: computeLeaderboard(session, progress),
+      leaderboard: computeLeaderboard(session, progress, runs),
       activity: recentActivity(session, progress, games),
     };
     return { overview, progress, games };

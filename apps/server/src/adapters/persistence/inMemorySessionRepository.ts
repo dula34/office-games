@@ -1,3 +1,4 @@
+import type { BonusRun } from '../../domain/bonus.js';
 import type { GameProgress } from '../../domain/gameProgress.js';
 import type { SessionRepository } from '../../domain/ports.js';
 import type { Session } from '../../domain/session.js';
@@ -5,6 +6,7 @@ import type { Session } from '../../domain/session.js';
 export class InMemorySessionRepository implements SessionRepository {
   private readonly sessions = new Map<string, Session>();
   private readonly progress = new Map<string, GameProgress>();
+  private readonly bonusRuns = new Map<string, BonusRun[]>();
 
   async findById(id: string): Promise<Session | null> {
     return clone(this.sessions.get(id)) ?? null;
@@ -44,6 +46,16 @@ export class InMemorySessionRepository implements SessionRepository {
 
   async saveProgress(sessionId: string, progress: GameProgress): Promise<void> {
     this.progress.set(key(sessionId, progress.teamId, progress.gameId), clone(progress));
+  }
+
+  async listBonusRuns(sessionId: string, teamId?: string): Promise<BonusRun[]> {
+    return (this.bonusRuns.get(sessionId) ?? [])
+      .filter((run) => teamId === undefined || run.teamId === teamId)
+      .map((run) => clone(run));
+  }
+
+  async saveBonusRun(sessionId: string, run: BonusRun): Promise<void> {
+    this.bonusRuns.set(sessionId, [...(this.bonusRuns.get(sessionId) ?? []), clone(run)]);
   }
 }
 

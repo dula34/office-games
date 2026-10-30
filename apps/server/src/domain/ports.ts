@@ -1,4 +1,5 @@
 import type { Game } from './question.js';
+import type { BonusRun } from './bonus.js';
 import type { GameProgress } from './gameProgress.js';
 import type { Session } from './session.js';
 
@@ -26,6 +27,8 @@ export interface SessionRepository {
   findProgress(sessionId: string, teamId: string, gameId: string): Promise<GameProgress | null>;
   listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]>;
   saveProgress(sessionId: string, progress: GameProgress): Promise<void>;
+  listBonusRuns(sessionId: string, teamId?: string): Promise<BonusRun[]>;
+  saveBonusRun(sessionId: string, run: BonusRun): Promise<void>;
 }
 
 export interface ContentRepository {

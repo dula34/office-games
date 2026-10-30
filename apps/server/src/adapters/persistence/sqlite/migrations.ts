@@ -50,6 +50,19 @@ const MIGRATIONS: readonly string[] = [
   `ALTER TABLE sessions ADD COLUMN categories TEXT;`,
   `ALTER TABLE sessions ADD COLUMN enabled_games TEXT;`,
   `ALTER TABLE sessions ADD COLUMN join_qr_visible INTEGER NOT NULL DEFAULT 0;`,
+  `
+  ALTER TABLE sessions ADD COLUMN bonus_attempts INTEGER NOT NULL DEFAULT 10;
+  CREATE TABLE bonus_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    team_id TEXT NOT NULL,
+    player_id TEXT NOT NULL,
+    score INTEGER NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    played_at_active_ms INTEGER NOT NULL
+  );
+  CREATE INDEX bonus_runs_session ON bonus_runs (session_id, team_id);
+  `,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

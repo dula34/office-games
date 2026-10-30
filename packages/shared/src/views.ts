@@ -62,6 +62,18 @@ export interface GameSummaryView {
   points: number;
 }
 
+export type BonusStatus = 'DISABLED' | 'LOCKED' | 'AVAILABLE' | 'EXHAUSTED';
+
+/** The bonus game: unlocked once a team has completed every game of the session. */
+export interface BonusView {
+  status: BonusStatus;
+  attemptsMax: number;
+  attemptsUsed: number;
+  bestScore: number;
+  /** Points the best attempt is worth (already part of the team score). */
+  points: number;
+}
+
 export interface TeamDashboardView {
   teamId: string;
   teamName: string;
@@ -76,6 +88,7 @@ export interface TeamDashboardView {
   /** Active time since the start, for sessions without a limit. */
   elapsedMs: number;
   games: GameSummaryView[];
+  bonus: BonusView;
 }
 
 export interface RankedTeamView {

@@ -1,6 +1,12 @@
 export const SESSION_STATUSES = ['LOBBY', 'RUNNING', 'PAUSED', 'FINISHED'] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
+/** Bonus game: attempts a team gets after completing every game (0 turns the bonus off). */
+export const BONUS_ATTEMPTS_DEFAULT = 10;
+export const BONUS_ATTEMPTS_MAX = 50;
+/** Points for every obstacle passed in the team's best attempt. */
+export const BONUS_POINTS_PER_OBSTACLE = 5;
+
 export const TEAM_SELECTIONS = ['PLAYERS', 'AUTO'] as const;
 export type TeamSelection = (typeof TEAM_SELECTIONS)[number];
 

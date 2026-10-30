@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   answerRequestSchema,
+  bonusRunRequestSchema,
   chooseTeamRequestSchema,
   createTeamRequestSchema,
   createSessionRequestSchema,
@@ -213,6 +214,17 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
       const { playerId, answer } = answerRequestSchema.parse(request.body);
       return timed(
         await playService.submitAnswer(sessionId, teamId, gameId, playerId, questionId, answer),
+      );
+    },
+  );
+
+  app.post<{ Params: TeamParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/bonus/runs',
+    async (request) => {
+      const { sessionId, teamId } = request.params;
+      const { playerId, score, durationMs } = bonusRunRequestSchema.parse(request.body);
+      return timed(
+        await playService.submitBonusRun(sessionId, teamId, playerId, score, durationMs),
       );
     },
   );

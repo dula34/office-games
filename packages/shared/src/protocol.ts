@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { QUESTION_CATEGORIES, TEAM_SELECTIONS } from './session.js';
+import { BONUS_ATTEMPTS_MAX, QUESTION_CATEGORIES, TEAM_SELECTIONS } from './session.js';
 
 export const answerSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('choice'), index: z.number().int().nonnegative() }),
@@ -26,6 +26,8 @@ export const createSessionRequestSchema = z.object({
   /** Per-game overrides of questionLimit, keyed by game id. */
   gameLimits: z.record(z.string(), z.number().int().min(1).max(1000)).optional(),
   teamSelection: z.enum(TEAM_SELECTIONS).optional(),
+  /** Bonus attempts per team after all games; 0 turns the bonus off, omitted uses the default. */
+  bonusAttempts: z.number().int().min(0).max(BONUS_ATTEMPTS_MAX).optional(),
   /** Optional pre-made teams; normally players create teams themselves. */
   teamNames: z.array(z.string().min(1).max(30)).max(30).optional(),
 });
@@ -62,6 +64,14 @@ export const joinQrVisibilityRequestSchema = z.object({ visible: z.boolean() });
 export const answerRequestSchema = z.object({
   playerId: z.string().min(1),
   answer: answerSchema,
+});
+
+export const bonusRunRequestSchema = z.object({
+  playerId: z.string().min(1),
+  /** Obstacles passed in the attempt. */
+  score: z.number().int().min(0).max(500),
+  /** How long the attempt lasted, used to reject impossible scores. */
+  durationMs: z.number().int().min(0).max(3_600_000),
 });
 
 export const subscribeMessageSchema = z.object({

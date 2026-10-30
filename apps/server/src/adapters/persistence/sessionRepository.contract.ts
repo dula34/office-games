@@ -90,6 +90,24 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect((await repository.findById('s1'))?.leaderboardHidden).toBe(true);
     });
 
+    it('stores bonus runs per session and team in order', async () => {
+      await repository.save(sampleSession());
+      const run = {
+        teamId: 't1',
+        playerId: 'p1',
+        score: 3,
+        durationMs: 5000,
+        playedAtActiveMs: 100,
+      };
+      await repository.saveBonusRun('s1', run);
+      await repository.saveBonusRun('s1', { ...run, teamId: 't2', score: 7 });
+      await repository.saveBonusRun('s1', { ...run, score: 1 });
+
+      expect((await repository.listBonusRuns('s1', 't1')).map((r) => r.score)).toEqual([3, 1]);
+      expect(await repository.listBonusRuns('s1')).toHaveLength(3);
+      expect(await repository.listBonusRuns('other')).toEqual([]);
+    });
+
     it('lists only running sessions', async () => {
       await repository.save(sampleSession());
       await repository.save(

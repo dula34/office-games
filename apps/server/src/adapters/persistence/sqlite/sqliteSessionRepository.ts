@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import type { QuestionCategory, SessionStatus } from '@office-games/shared';
+import type { BonusRun } from '../../../domain/bonus.js';
 import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
 import type { SessionRepository } from '../../../domain/ports.js';
 import type { Player, Session, Team, TeamSelection } from '../../../domain/session.js';
@@ -30,6 +31,15 @@ interface SessionRow {
   categories: string | null;
   enabled_games: string | null;
   join_qr_visible: number;
+  bonus_attempts: number;
+}
+
+interface BonusRunRow {
+  team_id: string;
+  player_id: string;
+  score: number;
+  duration_ms: number;
+  played_at_active_ms: number;
 }
 
 interface ProgressRow {
@@ -80,8 +90,8 @@ export class SqliteSessionRepository implements SessionRepository {
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
              max_team_size, team_selection, question_limit, game_limits, decks, categories,
-             enabled_games, join_qr_visible)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             enabled_games, join_qr_visible, bonus_attempts)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
@@ -94,7 +104,8 @@ export class SqliteSessionRepository implements SessionRepository {
              decks = excluded.decks,
              categories = excluded.categories,
              enabled_games = excluded.enabled_games,
-             join_qr_visible = excluded.join_qr_visible`,
+             join_qr_visible = excluded.join_qr_visible,
+             bonus_attempts = excluded.bonus_attempts`,
         )
         .run(
           session.id,
@@ -112,6 +123,7 @@ export class SqliteSessionRepository implements SessionRepository {
           session.categories === null ? null : JSON.stringify(session.categories),
           session.enabledGames === null ? null : JSON.stringify(session.enabledGames),
           session.joinQrVisible ? 1 : 0,
+          session.bonusAttempts,
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -173,6 +185,30 @@ export class SqliteSessionRepository implements SessionRepository {
       );
   }
 
+  async listBonusRuns(sessionId: string, teamId?: string): Promise<BonusRun[]> {
+    const rows = (teamId === undefined
+      ? this.db.prepare('SELECT * FROM bonus_runs WHERE session_id = ? ORDER BY id').all(sessionId)
+      : this.db
+          .prepare('SELECT * FROM bonus_runs WHERE session_id = ? AND team_id = ? ORDER BY id')
+          .all(sessionId, teamId)) as unknown as BonusRunRow[];
+    return rows.map((row) => ({
+      teamId: row.team_id,
+      playerId: row.player_id,
+      score: row.score,
+      durationMs: row.duration_ms,
+      playedAtActiveMs: row.played_at_active_ms,
+    }));
+  }
+
+  async saveBonusRun(sessionId: string, run: BonusRun): Promise<void> {
+    this.db
+      .prepare(
+        `INSERT INTO bonus_runs (session_id, team_id, player_id, score, duration_ms, played_at_active_ms)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+      .run(sessionId, run.teamId, run.playerId, run.score, run.durationMs, run.playedAtActiveMs);
+  }
+
   private hydrate(row: SessionRow): Session {
     const teams = this.db
       .prepare('SELECT id, name FROM teams WHERE session_id = ? ORDER BY position')
@@ -192,6 +228,7 @@ export class SqliteSessionRepository implements SessionRepository {
       runningSince: row.running_since,
       leaderboardHidden: row.leaderboard_hidden === 1,
       joinQrVisible: row.join_qr_visible === 1,
+      bonusAttempts: row.bonus_attempts,
       maxTeamSize: row.max_team_size === 0 ? null : row.max_team_size,
       teamSelection: row.team_selection,
       questionLimit: row.question_limit === 0 ? null : row.question_limit,

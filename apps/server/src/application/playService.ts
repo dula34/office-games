@@ -1,3 +1,4 @@
+import { bestScore, bonusPoints, isBonusUnlocked, validateRun } from '../domain/bonus.js';
 import { DomainError } from '../domain/errors.js';
 import {
   createProgress,
@@ -12,6 +13,7 @@ import {
   type GameProgress,
 } from '../domain/gameProgress.js';
 import type { Answer, Game, Question } from '../domain/question.js';
+import type { BonusView } from './views.js';
 import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
 import { isGameActive, teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
@@ -36,12 +38,16 @@ export class PlayService {
       const team = requireTeam(session, teamId);
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
 
-      const [games, allProgress] = await Promise.all([
+      const [games, allProgress, allRuns] = await Promise.all([
         this.deps.content.listGames(),
         this.deps.sessions.listProgress(session.id),
+        this.deps.sessions.listBonusRuns(session.id),
       ]);
       const own = allProgress.filter((progress) => progress.teamId === teamId);
-      const ranking = computeLeaderboard(session, allProgress).find((r) => r.teamId === teamId);
+      const ranking = computeLeaderboard(session, allProgress, allRuns).find(
+        (r) => r.teamId === teamId,
+      );
+      const activeGames = games.filter((game) => isGameActive(session, game.id));
 
       return {
         teamId,
@@ -55,15 +61,19 @@ export class PlayService {
         durationMs: session.durationMs,
         remainingMs: remainingMs(session, this.deps.clock.now()),
         elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
-        games: games
-          .filter((game) => isGameActive(session, game.id))
-          .map((game) =>
-            summarize(
-              game,
-              own.find((progress) => progress.gameId === game.id) ?? null,
-              questionOrder(session, game, teamId).length,
-            ),
+        bonus: bonusView(
+          session,
+          activeGames.map((game) => game.id),
+          own,
+          allRuns.filter((run) => run.teamId === teamId),
+        ),
+        games: activeGames.map((game) =>
+          summarize(
+            game,
+            own.find((progress) => progress.gameId === game.id) ?? null,
+            questionOrder(session, game, teamId).length,
           ),
+        ),
       };
     });
   }
@@ -152,6 +162,45 @@ export class PlayService {
     });
   }
 
+  /** Records one bonus attempt. Only a team that finished every game, with attempts left, can play. */
+  submitBonusRun(
+    sessionId: string,
+    teamId: string,
+    playerId: string,
+    score: number,
+    durationMs: number,
+  ): Promise<BonusView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      if (!session.players.some((p) => p.id === playerId && p.teamId === teamId)) {
+        throw new DomainError('PLAYER_NOT_IN_TEAM', `Player ${playerId} is not in team ${teamId}`);
+      }
+      requireRunning(session);
+      validateRun(score, durationMs);
+
+      const [games, progress, runs] = await Promise.all([
+        this.deps.content.listGames(),
+        this.deps.sessions.listProgress(session.id, teamId),
+        this.deps.sessions.listBonusRuns(session.id, teamId),
+      ]);
+      const gameIds = games.filter((g) => isGameActive(session, g.id)).map((g) => g.id);
+      const current = bonusView(session, gameIds, progress, runs);
+      if (current.status !== 'AVAILABLE') {
+        throw new DomainError('BONUS_NOT_AVAILABLE', `The bonus game is ${current.status}`);
+      }
+
+      const run = {
+        teamId,
+        playerId,
+        score,
+        durationMs,
+        playedAtActiveMs: elapsedActiveMs(session, this.deps.clock.now()),
+      };
+      await this.lifecycle.saveBonusRun(session.id, run);
+      return bonusView(session, gameIds, progress, [...runs, run]);
+    });
+  }
+
   private async requireGame(session: Session, gameId: string): Promise<Game> {
     const game = await this.deps.content.findGame(gameId);
     // A game without questions in the chosen topics is not part of this session.
@@ -188,6 +237,23 @@ export class PlayService {
       lastResult: lastRecord && lastQuestion ? reveal(lastQuestion, lastRecord) : null,
     };
   }
+}
+
+function bonusView(
+  session: Session,
+  activeGameIds: string[],
+  teamProgress: GameProgress[],
+  runs: { score: number }[],
+): BonusView {
+  const base = {
+    attemptsMax: session.bonusAttempts,
+    attemptsUsed: runs.length,
+    bestScore: bestScore(runs as Parameters<typeof bestScore>[0]),
+    points: bonusPoints(runs as Parameters<typeof bonusPoints>[0]),
+  };
+  if (session.bonusAttempts === 0) return { ...base, status: 'DISABLED' };
+  if (!isBonusUnlocked(activeGameIds, teamProgress)) return { ...base, status: 'LOCKED' };
+  return { ...base, status: runs.length >= session.bonusAttempts ? 'EXHAUSTED' : 'AVAILABLE' };
 }
 
 function requireTeam(session: Session, teamId: string) {
