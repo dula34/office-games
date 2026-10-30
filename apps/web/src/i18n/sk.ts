@@ -64,7 +64,8 @@ export const sk = {
   },
   game: {
     start: 'Spustiť otázku',
-    startHint: (seconds: number) => `Na odpoveď máš ${seconds} s. Čas beží od spustenia.`,
+    startHint: (seconds: number) =>
+      `Na odpoveď máš ${seconds} s. Čas beží od spustenia. Odpoveď za tím odošle prvý, kto potvrdí.`,
     submit: 'Odoslať odpoveď',
     teamRule: 'Odpoveď za tím odošle prvý, kto potvrdí.',
     next: (current: number, total: number) => `Ďalšia otázka (${current} z ${total})`,

@@ -58,7 +58,7 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
         : sk.waiting.runningText;
 
   return (
-    <Screen>
+    <Screen fit>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
         <span className={styles.brand}>{sk.brand}</span>

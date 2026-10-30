@@ -15,6 +15,8 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.
+- Player screens fit a phone without scrolling (checked down to 375x667): compact dashboard grid, a
+  picture that shrinks to the free space, pinned answer and next buttons.
 - Dark, light and auto theme. Everything survives reloads, lost connections and server restarts.
 
 ## Quick start (development)
@@ -86,6 +88,7 @@ When creating a game the host chooses:
 - **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
   elapsed time up, and the time cannot be extended).
 - **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
+- **Games**: tick which games take part; unticked games do not appear for the players.
 - **Topics**: questions are drawn only from the ticked topics. A game with no question in them is left out.
 - **Questions per game**: 20 by default, or all. Each game can have its own number (a game can never get
   more than it offers in the chosen topics; the form shows the maximum).

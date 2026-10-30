@@ -89,7 +89,7 @@ function JoinForm() {
     lobby !== null && lobby.status !== 'FINISHED' && lobby.teamSelection === 'PLAYERS';
 
   return (
-    <Screen>
+    <Screen fit>
       <header className={styles.header}>
         <span className={styles.brand}>{sk.brand}</span>
         <h1 className={styles.title}>{sk.join.title}</h1>

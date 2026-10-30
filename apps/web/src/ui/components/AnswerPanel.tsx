@@ -83,7 +83,6 @@ export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) 
         </label>
       )}
 
-      <p className={styles.rule}>{sk.game.teamRule}</p>
       <Button disabled={disabled || answer === null} onClick={() => answer && onSubmit(answer)}>
         {sk.game.submit}
       </Button>

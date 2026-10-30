@@ -104,7 +104,7 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
   const sessionStatus = dashboard.data.sessionStatus;
 
   return (
-    <Screen>
+    <Screen fit>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
         <ButtonLink
@@ -168,7 +168,11 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
               <PromptText text={question.prompt} />
             </p>
           </Card>
-          {question.media && <MediaView media={question.media} />}
+          {question.media && (
+            <div className={styles.media}>
+              <MediaView media={question.media} />
+            </div>
+          )}
           <AnswerPanel
             question={question}
             disabled={busy || !running || expired}
@@ -176,15 +180,17 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           />
         </div>
       ) : lastResult ? (
-        <>
+        <div className={styles.reveal}>
           <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
-          <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
-            {sk.game.next(question.index + 1, state.total)}
-          </Button>
-          <ButtonLink variant="ghost" to="/play">
-            {sk.game.backToTeam}
-          </ButtonLink>
-        </>
+          <div className={styles.actions}>
+            <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
+              {sk.game.next(question.index + 1, state.total)}
+            </Button>
+            <ButtonLink variant="ghost" to="/play" className={styles.link}>
+              {sk.game.backToTeam}
+            </ButtonLink>
+          </div>
+        </div>
       ) : (
         <>
           <Card className={styles.intro}>

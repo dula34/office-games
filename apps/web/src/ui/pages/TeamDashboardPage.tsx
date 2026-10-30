@@ -10,7 +10,6 @@ import { WaitingForTeam } from './WaitingForTeam';
 import { useRealtime } from '../../realtime/useRealtime';
 import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
-import { Chip, type ChipTone } from '../components/Chip';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { GameIcon } from '../components/GameIcon';
 import { ProgressBar } from '../components/ProgressBar';
@@ -18,10 +17,11 @@ import { Screen } from '../components/Screen';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './TeamDashboardPage.module.css';
 
-const TONES: Record<GameSummaryView['status'], ChipTone> = {
-  COMPLETED: 'ok',
-  IN_PROGRESS: 'warn',
-  NOT_STARTED: 'muted',
+/** Visual state of a game tile: finished, started or untouched. */
+const TONE_CLASS: Record<GameSummaryView['status'], 'done' | 'started' | 'fresh'> = {
+  COMPLETED: 'done',
+  IN_PROGRESS: 'started',
+  NOT_STARTED: 'fresh',
 };
 
 export function TeamDashboardPage() {
@@ -81,17 +81,13 @@ function Dashboard({ identity }: { identity: TeamMember }) {
   const playable = view.sessionStatus === 'RUNNING' || view.sessionStatus === 'PAUSED';
 
   return (
-    <Screen>
+    <Screen fit>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
-        <div className={styles.team}>
-          <span className={styles.label}>{sk.dashboard.yourTeam}</span>
-          <h1 className={styles.teamName}>{view.teamName}</h1>
-        </div>
-        <div className={styles.rank}>
-          <span className={styles.label}>{sk.dashboard.rank}</span>
-          <span className={styles.rankValue}>{view.rank}.</span>
-        </div>
+        <h1 className={styles.teamName}>{view.teamName}</h1>
+        <span className={styles.rank}>
+          <span className={styles.label}>{sk.dashboard.rank}</span> {view.rank}.
+        </span>
       </header>
 
       <Card className={styles.scoreCard}>
@@ -112,7 +108,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
         )}
       </Card>
 
-      <Card className={styles.members} aria-label={sk.dashboard.teammates}>
+      <div className={styles.members} aria-label={sk.dashboard.teammates}>
         <span className={styles.label}>{sk.dashboard.teammates}</span>
         <ul className={styles.memberList}>
           {view.members.map((member) => (
@@ -125,7 +121,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
             </li>
           ))}
         </ul>
-      </Card>
+      </div>
 
       {banner && (
         <p role="status" className={styles.banner}>
@@ -136,7 +132,6 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       {inProgress && view.sessionStatus === 'RUNNING' && (
         <ButtonLink to={`/play/${inProgress.gameId}`} className={styles.continue}>
           <span className={styles.continueText}>
-            <span className={styles.continueHint}>{sk.dashboard.inProgress}</span>
             <span>
               {sk.dashboard.continue}: {inProgress.title}
             </span>
@@ -151,38 +146,37 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       )}
 
       <section className={styles.games} aria-label={sk.dashboard.games}>
-        <h2 className={styles.gamesTitle}>{sk.dashboard.games}</h2>
         {view.games.map((game) => {
+          const status = sk.dashboard.status[game.status];
           const content = (
             <>
               <span className={styles.icon}>
-                <GameIcon type={game.type} />
+                <GameIcon type={game.type} size={18} />
               </span>
               <span className={styles.gameText}>
                 <span className={styles.gameTitle}>{game.title}</span>
                 <span className={styles.gameMeta}>
                   {game.status === 'NOT_STARTED'
                     ? sk.dashboard.notStarted
-                    : sk.dashboard.answered(game.answered, game.total)}
+                    : `${game.answered}/${game.total}`}
+                  {game.points > 0 && ` · ${sk.dashboard.points(game.points)}`}
                 </span>
-              </span>
-              <span className={styles.gameSide}>
-                <span className={styles.gamePoints}>{sk.dashboard.points(game.points)}</span>
-                <Chip tone={TONES[game.status]}>{sk.dashboard.status[game.status]}</Chip>
               </span>
             </>
           );
+          const className = `${styles.game} ${styles[TONE_CLASS[game.status]]}`;
           return playable ? (
             <ButtonLink
               key={game.gameId}
               variant="secondary"
               to={`/play/${game.gameId}`}
-              className={styles.game}
+              className={className}
+              aria-label={`${game.title}: ${status}`}
             >
               {content}
             </ButtonLink>
           ) : (
-            <div key={game.gameId} className={`${styles.game} ${styles.disabled}`}>
+            <div key={game.gameId} className={`${className} ${styles.disabled}`}>
               {content}
             </div>
           );
@@ -190,11 +184,8 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       </section>
 
       <footer className={styles.footer}>
-        <div className={styles.footerRow}>
-          <span className={styles.label}>{sk.theme.appearance}</span>
-          <ThemeSwitcher />
-        </div>
-        <Button variant="ghost" onClick={leaveGame}>
+        <ThemeSwitcher />
+        <Button variant="ghost" className={styles.leave} onClick={leaveGame}>
           {sk.dashboard.leave}
         </Button>
       </footer>

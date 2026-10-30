@@ -8,3 +8,13 @@
   flex-direction: column;
   gap: 16px;
 }
+
+.fit {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  gap: 10px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}

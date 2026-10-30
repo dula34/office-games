@@ -3,5 +3,6 @@
   width: min(100%, 220px);
   aspect-ratio: 1;
   margin: 0 auto;
+  min-height: 0;
   border-radius: var(--radius-md);
 }
