@@ -177,3 +177,32 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.memberList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.member,
+.me {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.me {
+  background: var(--primary);
+  color: var(--on-primary);
+}

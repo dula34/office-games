@@ -1,0 +1,106 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SessionOverviewView } from '@office-games/shared';
+import { playerApi } from '../../api/playerApi';
+import { DisplayPage } from './DisplayPage';
+
+vi.mock('../../api/playerApi', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../../api/playerApi')>();
+  return { ...original, playerApi: { lobby: vi.fn() } };
+});
+vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
+
+const base: SessionOverviewView = {
+  sessionId: 's1',
+  pin: '123456',
+  joinUrl: 'http://localhost/?pin=123456',
+  status: 'RUNNING',
+  durationMs: 3_600_000,
+  remainingMs: 2_052_000,
+  gameCount: 8,
+  answeredTotal: 13,
+  leaderboardHidden: false,
+  teams: [
+    { id: 't1', name: 'Foxes', memberCount: 2 },
+    { id: 't2', name: 'Wolves', memberCount: 3 },
+  ],
+  leaderboard: [
+    { teamId: 't2', score: 300, lastScoredAtActiveMs: 5_000, completedGames: 1, rank: 1 },
+    { teamId: 't1', score: 120, lastScoredAtActiveMs: 9_000, completedGames: 0, rank: 2 },
+  ],
+  activity: [
+    {
+      teamId: 't2',
+      teamName: 'Wolves',
+      gameTitle: 'Emoji kvíz',
+      outcome: 'ANSWERED',
+      isCorrect: true,
+      points: 142,
+      atActiveMs: 65_000,
+    },
+    {
+      teamId: 't1',
+      teamName: 'Foxes',
+      gameTitle: 'Odhady',
+      outcome: 'EXPIRED',
+      isCorrect: false,
+      points: 0,
+      atActiveMs: 60_000,
+    },
+  ],
+};
+
+function renderDisplay(view: Partial<SessionOverviewView> = {}) {
+  vi.mocked(playerApi.lobby).mockResolvedValue({ ...base, ...view, serverTimeMs: 0 });
+  return render(
+    <MemoryRouter initialEntries={['/display/123456']}>
+      <Routes>
+        <Route path="/display/:pin" element={<DisplayPage />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('DisplayPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+  });
+
+  it('shows the PIN and joined teams while waiting for the start', async () => {
+    renderDisplay({ status: 'LOBBY' });
+
+    expect(await screen.findByText('123456')).toBeInTheDocument();
+    expect(screen.getByText('Čakáme na štart hry')).toBeInTheDocument();
+    expect(screen.getByText('Wolves')).toBeInTheDocument();
+  });
+
+  it('ranks teams and lists recent activity while running', async () => {
+    renderDisplay();
+
+    expect(await screen.findByText('Poradie tímov')).toBeInTheDocument();
+    expect(screen.getByText('300')).toBeInTheDocument();
+    expect(screen.getByText(/získali \+142 b/)).toBeInTheDocument();
+    expect(screen.getByText(/nestihli odpovedať/)).toBeInTheDocument();
+    expect(screen.getByText('13')).toBeInTheDocument();
+  });
+
+  it('hides scores when the host hides the leaderboard', async () => {
+    renderDisplay({
+      leaderboardHidden: true,
+      activity: [],
+      leaderboard: base.leaderboard.map((entry) => ({ ...entry, score: 0 })),
+    });
+
+    expect(await screen.findByText(/Poradie je skryté/)).toBeInTheDocument();
+    expect(screen.getAllByText('?')).toHaveLength(2);
+  });
+
+  it('shows the final results when the session finished', async () => {
+    renderDisplay({ status: 'FINISHED', remainingMs: 0 });
+
+    expect(await screen.findByText('Konečné výsledky')).toBeInTheDocument();
+    expect(screen.queryByText('Čo sa deje')).not.toBeInTheDocument();
+  });
+});

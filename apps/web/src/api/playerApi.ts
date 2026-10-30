@@ -23,6 +23,9 @@ export const playerApi = {
   join: (body: { pin: string; name: string; playerId?: string; teamId?: string }) =>
     request<JoinResponse>('POST', '/api/join', body),
 
+  leave: (sessionId: string, playerId: string) =>
+    request<SessionDto>('POST', `/api/sessions/${sessionId}/leave`, { playerId }),
+
   chooseTeam: (sessionId: string, playerId: string, teamId: string) =>
     request<SessionDto>('POST', `/api/sessions/${sessionId}/team`, { playerId, teamId }),
 

@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { GamePage } from './ui/pages/GamePage';
+import { DisplayPage } from './ui/pages/DisplayPage';
+import { HostPage } from './ui/pages/HostPage';
 import { JoinPage } from './ui/pages/JoinPage';
 import { PlaceholderPage } from './ui/pages/PlaceholderPage';
 import { TeamDashboardPage } from './ui/pages/TeamDashboardPage';
@@ -10,14 +12,8 @@ export function App() {
       <Route path="/" element={<JoinPage />} />
       <Route path="/play" element={<TeamDashboardPage />} />
       <Route path="/play/:gameId" element={<GamePage />} />
-      <Route
-        path="/host"
-        element={<PlaceholderPage title="Host Dashboard" subtitle="Ovládanie session (M6)." />}
-      />
-      <Route
-        path="/display/:pin"
-        element={<PlaceholderPage title="Big Screen" subtitle="Poradie tímov (M6)." />}
-      />
+      <Route path="/host" element={<HostPage />} />
+      <Route path="/display/:pin" element={<DisplayPage />} />
       <Route
         path="*"
         element={<PlaceholderPage title="Stránka neexistuje" subtitle="Skontroluj adresu." />}

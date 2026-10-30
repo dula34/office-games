@@ -43,7 +43,7 @@ before first paint. Tokens live in `apps/web/src/styles/tokens.css` (source: `de
 
 ## Status
 
-Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) M4 (content) and M5 (player UI) are done. Next: M6, host dashboard and big screen.
+Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) M4 (content), M5 (player UI) and M6 (host dashboard, big screen) are done. Next: M7, hardening and release.
 
 ## Player UI
 
@@ -51,6 +51,15 @@ Mobile-first screens: join (`/`, supports `/?pin=123456` from the QR code), team
 game screen (`/play/:gameId`). The player identity is kept in localStorage, so a reload or a lost
 connection resumes exactly where the team was. In Claude Code, `.claude/launch.json` defines the
 `server` and `web` dev servers for the preview pane.
+
+## Host and big screen
+
+- `/host`: sign in with `HOST_PASSWORD`, create a session (duration, teams), then start, pause, resume,
+  extend or end it. Shows the join QR code and PIN, live team progress, connected players (with
+  removal) and a toggle that hides scores on the big screen until the game ends.
+- `/display/:pin`: projector view. Lobby with QR code and PIN, then countdown, ranking bars, completed
+  games, an activity feed and the final results. Defaults to the dark theme.
+- The QR code encodes `PUBLIC_URL`; for a local event set it to the host machine's LAN address.
 
 ## API overview
 

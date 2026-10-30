@@ -1,0 +1,68 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { playerApi } from '../../api/playerApi';
+import { usePlayerStore } from '../../player/playerStore';
+import { TeamDashboardPage } from './TeamDashboardPage';
+
+vi.mock('../../api/playerApi', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../../api/playerApi')>();
+  return { ...original, playerApi: { dashboard: vi.fn(), leave: vi.fn() } };
+});
+vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
+
+const dashboard = {
+  teamId: 't1',
+  teamName: 'Foxes',
+  members: [
+    { id: 'p1', name: 'Marek' },
+    { id: 'p2', name: 'Jana' },
+  ],
+  score: 120,
+  rank: 2,
+  sessionStatus: 'RUNNING' as const,
+  durationMs: 3_600_000,
+  remainingMs: 1_800_000,
+  games: [],
+  serverTimeMs: 0,
+};
+
+function renderDashboard() {
+  return render(
+    <MemoryRouter initialEntries={['/play']}>
+      <Routes>
+        <Route path="/play" element={<TeamDashboardPage />} />
+        <Route path="/" element={<p>join</p>} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('TeamDashboardPage', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    vi.mocked(playerApi.dashboard).mockResolvedValue(dashboard);
+    vi.mocked(playerApi.leave).mockResolvedValue({} as never);
+  });
+
+  it('shows who is in the team and marks the current player', async () => {
+    renderDashboard();
+
+    expect(await screen.findByText('Marek (ty)')).toBeInTheDocument();
+    expect(screen.getByText('Jana')).toBeInTheDocument();
+  });
+
+  it('tells the server when the player leaves, then returns to the join screen', async () => {
+    renderDashboard();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
+
+    await waitFor(() => expect(screen.getByText('join')).toBeInTheDocument());
+    expect(playerApi.leave).toHaveBeenCalledWith('s1', 'p1');
+    expect(usePlayerStore.getState().identity).toBeNull();
+  });
+});

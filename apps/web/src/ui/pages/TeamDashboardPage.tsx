@@ -30,6 +30,13 @@ export function TeamDashboardPage() {
 
 function Dashboard({ identity }: { identity: PlayerIdentity }) {
   const leave = usePlayerStore((state) => state.leave);
+  const leaveGame = () => {
+    // Tell the server first so teammates see the correct member count; leave locally either way.
+    playerApi
+      .leave(identity.sessionId, identity.playerId)
+      .catch(() => undefined)
+      .finally(leave);
+  };
   const dashboard = useResource(
     () => playerApi.dashboard(identity.sessionId, identity.teamId),
     [identity.sessionId, identity.teamId],
@@ -95,6 +102,21 @@ function Dashboard({ identity }: { identity: PlayerIdentity }) {
           label="Zostávajúci čas session"
           value={(remaining ?? view.remainingMs) / view.durationMs}
         />
+      </Card>
+
+      <Card className={styles.members} aria-label={sk.dashboard.teammates}>
+        <span className={styles.label}>{sk.dashboard.teammates}</span>
+        <ul className={styles.memberList}>
+          {view.members.map((member) => (
+            <li
+              key={member.id}
+              className={member.id === identity.playerId ? styles.me : styles.member}
+            >
+              {member.name}
+              {member.id === identity.playerId ? ` (${sk.dashboard.you})` : ''}
+            </li>
+          ))}
+        </ul>
       </Card>
 
       {banner && (
@@ -164,7 +186,7 @@ function Dashboard({ identity }: { identity: PlayerIdentity }) {
           <span className={styles.label}>{sk.theme.appearance}</span>
           <ThemeSwitcher />
         </div>
-        <Button variant="ghost" onClick={leave}>
+        <Button variant="ghost" onClick={leaveGame}>
           {sk.dashboard.leave}
         </Button>
       </footer>
