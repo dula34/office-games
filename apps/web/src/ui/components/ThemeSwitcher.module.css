@@ -1,0 +1,26 @@
+.group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.option,
+.active {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.option {
+  background: transparent;
+  color: var(--muted);
+}
+
+.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
