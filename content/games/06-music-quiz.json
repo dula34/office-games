@@ -7,7 +7,7 @@
       "id": "mu01",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m01.json",
+      "media": "melodies/m01.rtttl",
       "options": [
         "London Bridge Is Falling Down",
         "Jingle Bells",
@@ -22,7 +22,7 @@
       "id": "mu02",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m02.json",
+      "media": "melodies/m02.rtttl",
       "options": [
         "Old MacDonald Had a Farm",
         "Bella Ciao",
@@ -37,7 +37,7 @@
       "id": "mu03",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m03.json",
+      "media": "melodies/m03.rtttl",
       "options": [
         "London Bridge Is Falling Down",
         "Yankee Doodle",
@@ -52,7 +52,7 @@
       "id": "mu04",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m04.json",
+      "media": "melodies/m04.rtttl",
       "options": [
         "Turecký pochod (Mozart)",
         "Amazing Grace",
@@ -67,7 +67,7 @@
       "id": "mu05",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m05.json",
+      "media": "melodies/m05.rtttl",
       "options": [
         "Pachelbelov Kánon",
         "Óda na radosť",
@@ -82,7 +82,7 @@
       "id": "mu06",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m06.json",
+      "media": "melodies/m06.rtttl",
       "options": [
         "When the Saints Go Marching In",
         "Tetris (Korobeiniki)",
@@ -97,7 +97,7 @@
       "id": "mu07",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m07.json",
+      "media": "melodies/m07.rtttl",
       "options": [
         "Oh! Susanna",
         "La Cucaracha",
@@ -112,7 +112,7 @@
       "id": "mu08",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m08.json",
+      "media": "melodies/m08.rtttl",
       "options": [
         "La Cucaracha",
         "Itsy Bitsy Spider",
@@ -127,7 +127,7 @@
       "id": "mu09",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m09.json",
+      "media": "melodies/m09.rtttl",
       "options": [
         "Row, Row, Row Your Boat",
         "Menuet G dur (Bach)",
@@ -142,7 +142,7 @@
       "id": "mu10",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m10.json",
+      "media": "melodies/m10.rtttl",
       "options": [
         "Au clair de la lune",
         "Jingle Bells",
@@ -157,7 +157,7 @@
       "id": "mu11",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m11.json",
+      "media": "melodies/m11.rtttl",
       "options": [
         "Tetris (Korobeiniki)",
         "London Bridge Is Falling Down",
@@ -172,7 +172,7 @@
       "id": "mu12",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m12.json",
+      "media": "melodies/m12.rtttl",
       "options": [
         "Au clair de la lune",
         "Pachelbelov Kánon",
@@ -187,7 +187,7 @@
       "id": "mu13",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m13.json",
+      "media": "melodies/m13.rtttl",
       "options": [
         "Happy Birthday",
         "We Wish You a Merry Christmas",
@@ -202,7 +202,7 @@
       "id": "mu14",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m14.json",
+      "media": "melodies/m14.rtttl",
       "options": [
         "Toccata a fúga d mol (Bach)",
         "Frère Jacques",
@@ -217,7 +217,7 @@
       "id": "mu15",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m15.json",
+      "media": "melodies/m15.rtttl",
       "options": [
         "We Wish You a Merry Christmas",
         "Tetris (Korobeiniki)",
@@ -232,7 +232,7 @@
       "id": "mu16",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m16.json",
+      "media": "melodies/m16.rtttl",
       "options": [
         "Twinkle, Twinkle, Little Star",
         "Hot Cross Buns",
@@ -247,7 +247,7 @@
       "id": "mu17",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m17.json",
+      "media": "melodies/m17.rtttl",
       "options": [
         "Au clair de la lune",
         "Frère Jacques",
@@ -262,7 +262,7 @@
       "id": "mu18",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m18.json",
+      "media": "melodies/m18.rtttl",
       "options": [
         "Joy to the World",
         "Pre Elišku (Für Elise)",
@@ -277,7 +277,7 @@
       "id": "mu19",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m19.json",
+      "media": "melodies/m19.rtttl",
       "options": [
         "Pachelbelov Kánon",
         "Menuet G dur (Bach)",
@@ -292,7 +292,7 @@
       "id": "mu20",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m20.json",
+      "media": "melodies/m20.rtttl",
       "options": [
         "Au clair de la lune",
         "Happy Birthday",
@@ -307,7 +307,7 @@
       "id": "mu21",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m21.json",
+      "media": "melodies/m21.rtttl",
       "options": [
         "Óda na radosť",
         "Jingle Bells",
@@ -322,7 +322,7 @@
       "id": "mu22",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m22.json",
+      "media": "melodies/m22.rtttl",
       "options": [
         "We Wish You a Merry Christmas",
         "Yankee Doodle",
@@ -337,7 +337,7 @@
       "id": "mu23",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m23.json",
+      "media": "melodies/m23.rtttl",
       "options": [
         "Joy to the World",
         "La Cucaracha",
@@ -352,7 +352,7 @@
       "id": "mu24",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m24.json",
+      "media": "melodies/m24.rtttl",
       "options": [
         "Beethoven: 5. symfónia (Osud)",
         "Yankee Doodle",
@@ -367,7 +367,7 @@
       "id": "mu25",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m25.json",
+      "media": "melodies/m25.rtttl",
       "options": [
         "Toccata a fúga d mol (Bach)",
         "Pre Elišku (Für Elise)",
@@ -382,7 +382,7 @@
       "id": "mu26",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m26.json",
+      "media": "melodies/m26.rtttl",
       "options": [
         "Nokia tune (Gran Vals)",
         "The Entertainer (Scott Joplin)",
@@ -397,7 +397,7 @@
       "id": "mu27",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m27.json",
+      "media": "melodies/m27.rtttl",
       "options": [
         "Turecký pochod (Mozart)",
         "Jingle Bells",
@@ -412,7 +412,7 @@
       "id": "mu28",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m28.json",
+      "media": "melodies/m28.rtttl",
       "options": [
         "Nokia tune (Gran Vals)",
         "Mary Had a Little Lamb",
@@ -427,7 +427,7 @@
       "id": "mu29",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m29.json",
+      "media": "melodies/m29.rtttl",
       "options": [
         "Tetris (Korobeiniki)",
         "Jingle Bells",
@@ -442,7 +442,7 @@
       "id": "mu30",
       "answerType": "choice",
       "prompt": "Akú pieseň počuješ? Stlač prehrať.",
-      "media": "melodies/m30.json",
+      "media": "melodies/m30.rtttl",
       "options": [
         "We Wish You a Merry Christmas",
         "Óda na radosť",

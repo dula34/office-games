@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GAME_TYPES, melodySchema } from '@office-games/shared';
+import { GAME_TYPES, parseRtttl } from '@office-games/shared';
 import { loadConfig } from '../../config.js';
 import { JsonContentRepository } from './jsonContentRepository.js';
 import { findMissingMedia } from './mediaValidation.js';
@@ -33,7 +33,7 @@ describe('shipped content', () => {
     expect(await findMissingMedia(games, config.mediaDirectory)).toEqual([]);
     for (const game of games) {
       for (const question of game.questions) {
-        if (question.media) expect(question.media).toMatch(/^[a-z]+\/[a-z]\d{2}\.(svg|json)$/);
+        if (question.media) expect(question.media).toMatch(/^[a-z]+\/[a-z]\d{2}\.(svg|rtttl)$/);
       }
     }
   });
@@ -59,7 +59,7 @@ describe('shipped content', () => {
 
     for (const question of music.questions) {
       const raw = await readFile(join(config.mediaDirectory, question.media as string), 'utf8');
-      expect(() => melodySchema.parse(JSON.parse(raw)), question.id).not.toThrow();
+      expect(() => parseRtttl(raw), question.id).not.toThrow();
     }
   });
 

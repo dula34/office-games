@@ -60,7 +60,7 @@ All content is Slovak and lives in `content/`:
 - `content/games/*.json`: 8 games with 30 questions each (240 in total), about half of them developer/IT themed.
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
   geometric approximations, not official brand assets.
-- `content/media/melodies`: public-domain or traditional melodies as note sequences, played by the
+- `content/media/melodies`: public-domain or traditional melodies in RTTTL format (`m01.rtttl`), played by the
   browser synth (`apps/web/src/audio`). No copyrighted recordings are used.
 - Media files have opaque names (`l01.svg`, `m07.json`) so file names never give an answer away.
 
