@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { CryptoIdGenerator } from './adapters/cryptoIdGenerator.js';
 import { JsonContentRepository } from './adapters/content/jsonContentRepository.js';
@@ -47,7 +48,11 @@ export async function createServer(config: ServerConfig): Promise<Server> {
       hostAuth: new HostAuth(config.hostPassword),
       clock,
     },
-    { mediaDirectory: config.mediaDirectory },
+    {
+      mediaDirectory: config.mediaDirectory,
+      logLevel: config.logLevel,
+      ...(existsSync(config.webDirectory) && { webDirectory: config.webDirectory }),
+    },
   );
   await hub.attach(app);
 

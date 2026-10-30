@@ -18,12 +18,14 @@ import type { Clock, SessionRepository } from '../../domain/ports.js';
 import { DomainError } from '../../domain/errors.js';
 import type { Session } from '../../domain/session.js';
 import type { HostAuth } from './hostAuth.js';
+import type { LoginThrottle } from './loginThrottle.js';
 
 export interface RouteDeps {
   sessionService: SessionService;
   playService: PlayService;
   sessions: SessionRepository;
   hostAuth: HostAuth;
+  loginThrottle: LoginThrottle;
   clock: Clock;
 }
 
@@ -41,7 +43,7 @@ interface QuestionParams extends GameParams {
 }
 
 export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
-  const { sessionService, playService, hostAuth, clock } = deps;
+  const { sessionService, playService, hostAuth, loginThrottle, clock } = deps;
 
   /** Every state response carries the server clock so clients can correct their local offset. */
   const timed = <T extends object>(data: T) => ({ serverTimeMs: clock.now(), ...data });
@@ -60,9 +62,18 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   // --- Host ---------------------------------------------------------------------------------
 
   app.post('/api/host/login', async (request, reply) => {
+    if (loginThrottle.isBlocked(request.ip)) {
+      return reply
+        .status(429)
+        .send({ error: 'TOO_MANY_ATTEMPTS', message: 'Too many failed logins, try again later' });
+    }
     const { password } = hostLoginRequestSchema.parse(request.body);
     const token = hostAuth.login(password);
-    if (!token) return reply.status(401).send({ error: 'UNAUTHORIZED', message: 'Wrong password' });
+    if (!token) {
+      loginThrottle.recordFailure(request.ip);
+      return reply.status(401).send({ error: 'UNAUTHORIZED', message: 'Wrong password' });
+    }
+    loginThrottle.reset(request.ip);
     return { token };
   });
 

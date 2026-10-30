@@ -8,6 +8,10 @@ export interface ServerConfig {
   contentDirectory: string;
   mediaDirectory: string;
   sweepIntervalMs: number;
+  /** Built web app directory; served only when it exists. */
+  webDirectory: string;
+  logLevel: string;
+  production: boolean;
 }
 
 const repoRoot = (relative: string): string =>
@@ -22,5 +26,23 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     contentDirectory: env.CONTENT_DIR ?? repoRoot('content/games'),
     mediaDirectory: env.MEDIA_DIR ?? repoRoot('content/media'),
     sweepIntervalMs: Number(env.SWEEP_INTERVAL_MS ?? 1000),
+    webDirectory: env.WEB_DIR ?? repoRoot('apps/web/dist'),
+    logLevel: env.LOG_LEVEL ?? (env.NODE_ENV === 'production' ? 'info' : 'warn'),
+    production: env.NODE_ENV === 'production',
   };
+}
+
+const MIN_PRODUCTION_PASSWORD_LENGTH = 8;
+
+/** Refuses to start in production with a missing, default or trivially short host password. */
+export function assertSafeConfig(config: ServerConfig): void {
+  if (!config.production) return;
+  if (
+    config.hostPassword === 'change-me' ||
+    config.hostPassword.length < MIN_PRODUCTION_PASSWORD_LENGTH
+  ) {
+    throw new Error(
+      `HOST_PASSWORD must be set to a custom value of at least ${MIN_PRODUCTION_PASSWORD_LENGTH} characters in production`,
+    );
+  }
 }

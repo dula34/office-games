@@ -51,6 +51,9 @@ describe('server end to end', () => {
       contentDirectory: directory,
       mediaDirectory: directory,
       sweepIntervalMs: 50,
+      webDirectory: join(directory, 'no-web'),
+      logLevel: 'silent',
+      production: false,
     });
     const port = await server.start();
     base = `http://127.0.0.1:${port}`;

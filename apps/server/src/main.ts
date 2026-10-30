@@ -1,7 +1,8 @@
-import { loadConfig } from './config.js';
+import { assertSafeConfig, loadConfig } from './config.js';
 import { createServer } from './server.js';
 
 const config = loadConfig();
+assertSafeConfig(config);
 const server = await createServer(config);
 
 await server.start();
