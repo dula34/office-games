@@ -101,13 +101,6 @@
 
 .actions {
   margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.link {
-  min-height: 40px;
 }
 
 .intro,

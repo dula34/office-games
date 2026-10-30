@@ -186,9 +186,6 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
               {sk.game.next(question.index + 1, state.total)}
             </Button>
-            <ButtonLink variant="ghost" to="/play" className={styles.link}>
-              {sk.game.backToTeam}
-            </ButtonLink>
           </div>
         </div>
       ) : (
