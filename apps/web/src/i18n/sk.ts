@@ -60,6 +60,14 @@ export const sk = {
     needTeam: 'Vyber si tím.',
     needName: 'Zadaj prezývku.',
   },
+  review: {
+    open: 'Prehľad odpovedí',
+    title: 'Prehľad odpovedí',
+    answeredByName: (name: string) => `Odpovedal: ${name}`,
+    empty: 'V tejto hre ste ešte neodpovedali na žiadnu otázku.',
+    summary: (answered: number, total: number, points: number) =>
+      `${answered}/${total} otázok · ${points} b`,
+  },
   dashboard: {
     yourTeam: 'Tvoj tím',
     rank: 'Poradie',

@@ -23,6 +23,7 @@ import type {
   GameSummaryView,
   PublicQuestionView,
   RevealView,
+  GameReviewView,
   TeamDashboardView,
 } from './views.js';
 
@@ -85,6 +86,29 @@ export class PlayService {
       const game = await this.requireGame(session, gameId);
       const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       return this.buildGameState(session, game, progress, teamId);
+    });
+  }
+
+  /** Every question the team has resolved in a game, with the teammate who answered it. */
+  getGameReview(sessionId: string, teamId: string, gameId: string): Promise<GameReviewView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      await this.lifecycle.sweepExpiredQuestions(session, teamId);
+      const game = await this.requireGame(session, gameId);
+      const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      const records = progress?.records ?? [];
+      return {
+        gameId,
+        title: game.title,
+        total: progress?.questionIds.length ?? 0,
+        points: progress ? progressPoints(progress) : 0,
+        items: records.flatMap((record, index) => {
+          const question = game.questions.find((candidate) => candidate.id === record.questionId);
+          if (!question) return [];
+          const author = session.players.find((player) => player.id === record.submittedBy);
+          return [{ ...reveal(question, record), index, submittedByName: author?.name ?? null }];
+        }),
+      };
     });
   }
 

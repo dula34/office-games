@@ -204,6 +204,16 @@ function Dashboard({ identity }: { identity: TeamMember }) {
             >
               {content}
             </ButtonLink>
+          ) : view.sessionStatus === 'FINISHED' && game.answered > 0 ? (
+            <ButtonLink
+              key={game.gameId}
+              variant="secondary"
+              to={`/play/${game.gameId}/review`}
+              className={className}
+              aria-label={`${sk.review.open}: ${game.title}`}
+            >
+              {content}
+            </ButtonLink>
           ) : (
             <div key={game.gameId} className={`${className} ${styles.disabled}`}>
               {content}

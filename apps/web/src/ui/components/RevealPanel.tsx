@@ -7,6 +7,8 @@ import styles from './RevealPanel.module.css';
 interface RevealPanelProps {
   reveal: RevealView;
   ownAnswer: boolean;
+  /** Teammate who answered; when given it replaces the generic "you or a teammate" line. */
+  answeredByName?: string | null;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -21,7 +23,7 @@ function same(a: AnswerDto | null, b: AnswerDto | null): boolean {
   return a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function RevealPanel({ reveal, ownAnswer }: RevealPanelProps) {
+export function RevealPanel({ reveal, ownAnswer, answeredByName }: RevealPanelProps) {
   const verdict = reveal.outcome === 'EXPIRED' ? 'expired' : reveal.isCorrect ? 'correct' : 'wrong';
   const title = { correct: sk.game.correct, wrong: sk.game.wrong, expired: sk.game.expired }[
     verdict
@@ -38,7 +40,11 @@ export function RevealPanel({ reveal, ownAnswer }: RevealPanelProps) {
           </span>
         )}
         <span className={styles.detail}>
-          {reveal.outcome === 'EXPIRED' ? sk.game.noAnswer : sk.game.answeredBy(ownAnswer)}
+          {reveal.outcome === 'EXPIRED'
+            ? sk.game.noAnswer
+            : answeredByName
+              ? sk.review.answeredByName(answeredByName)
+              : sk.game.answeredBy(ownAnswer)}
         </span>
       </Card>
 

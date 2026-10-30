@@ -59,6 +59,23 @@ describe('session overview', () => {
     ]);
   });
 
+  it('reviews a game with the teammate who answered each question', async () => {
+    const ctx = await setup();
+    await answerCorrectly(ctx.app, ctx);
+
+    const review = await ctx.app.playService.getGameReview(ctx.sessionId, ctx.foxes.id, 'quiz');
+
+    expect(review).toMatchObject({ gameId: 'quiz', title: 'Quiz' });
+    expect(review.items).toHaveLength(1);
+    expect(review.items[0]).toMatchObject({
+      index: 0,
+      questionId: 'qz1',
+      submittedByName: 'Marek',
+      givenAnswer: { type: 'choice', index: 1 },
+    });
+    expect(review.items[0]?.correctAnswer).toBeDefined();
+  });
+
   it('builds the host view with players and team progress', async () => {
     const ctx = await setup();
     await ctx.app.playService.openGame(ctx.sessionId, ctx.foxes.id, 'quiz');

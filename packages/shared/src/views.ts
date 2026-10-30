@@ -42,6 +42,21 @@ export interface RevealView {
   submittedBy: string | null;
 }
 
+/** One resolved question of a team, in the order the team played it. */
+export interface ReviewItemView extends RevealView {
+  index: number;
+  /** Nickname of the teammate who answered; null for an expired question or a player who left. */
+  submittedByName: string | null;
+}
+
+export interface GameReviewView {
+  gameId: string;
+  title: string;
+  total: number;
+  points: number;
+  items: ReviewItemView[];
+}
+
 export interface GameStateView {
   gameId: string;
   status: GameProgressStatus;

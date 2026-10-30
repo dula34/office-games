@@ -1,5 +1,6 @@
 import type {
   AnswerDto,
+  GameReviewView,
   GameStateView,
   JoinResponse,
   PlayerStateView,
@@ -48,6 +49,9 @@ export const playerApi = {
 
   dashboard: (sessionId: string, teamId: string) =>
     request<WithServerTime<TeamDashboardView>>('GET', `${teamPath(sessionId, teamId)}/dashboard`),
+
+  review: (sessionId: string, teamId: string, gameId: string) =>
+    request<WithServerTime<GameReviewView>>('GET', `${gamePath(sessionId, teamId, gameId)}/review`),
 
   game: (sessionId: string, teamId: string, gameId: string) =>
     request<WithServerTime<GameStateView>>('GET', gamePath(sessionId, teamId, gameId)),

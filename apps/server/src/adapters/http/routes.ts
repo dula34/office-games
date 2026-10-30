@@ -191,6 +191,14 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     },
   );
 
+  app.get<{ Params: GameParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/games/:gameId/review',
+    async (request) => {
+      const { sessionId, teamId, gameId } = request.params;
+      return timed(await playService.getGameReview(sessionId, teamId, gameId));
+    },
+  );
+
   app.post<{ Params: GameParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/open',
     async (request) => {

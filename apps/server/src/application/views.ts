@@ -2,6 +2,7 @@ export type {
   ActivityItemView,
   BonusView,
   GameInfoView,
+  GameReviewView,
   GameStateView,
   GameSummaryView,
   HostSessionView,

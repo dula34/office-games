@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { BonusPage } from './ui/pages/BonusPage';
+import { ReviewPage } from './ui/pages/ReviewPage';
 import { GamePage } from './ui/pages/GamePage';
 import { DisplayPage } from './ui/pages/DisplayPage';
 import { HostPage } from './ui/pages/HostPage';
@@ -14,6 +15,7 @@ export function App() {
       <Route path="/play" element={<TeamDashboardPage />} />
       <Route path="/play/bonus" element={<BonusPage />} />
       <Route path="/play/:gameId" element={<GamePage />} />
+      <Route path="/play/:gameId/review" element={<ReviewPage />} />
       <Route path="/host" element={<HostPage />} />
       <Route path="/display/:pin" element={<DisplayPage />} />
       <Route
