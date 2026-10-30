@@ -1,18 +1,21 @@
 import { sk } from '../../i18n/sk';
+import { LanguageCaption } from './LanguageCaption';
 import styles from './LineAnswer.module.css';
 
 interface LineAnswerProps {
   lines: string[];
+  language?: string;
   picked: number | null;
   disabled: boolean;
   onPick: (index: number) => void;
 }
 
 /** A code listing in which every line can be tapped. */
-export function LineAnswer({ lines, picked, disabled, onPick }: LineAnswerProps) {
+export function LineAnswer({ lines, language, picked, disabled, onPick }: LineAnswerProps) {
   return (
     <div className={styles.wrap}>
       <p className={styles.hint}>{sk.game.lineHint}</p>
+      <LanguageCaption language={language} />
       <div className={styles.code} role="radiogroup" aria-label={sk.game.lineHint}>
         {lines.map((line, index) => (
           <button

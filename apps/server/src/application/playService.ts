@@ -366,7 +366,7 @@ function publicQuestion(
 /** What a player needs to see to answer (and later to review) a question, without the solution. */
 function questionShape(
   question: Question,
-): Pick<PublicQuestionView, 'options' | 'lines' | 'pairs'> {
+): Pick<PublicQuestionView, 'options' | 'lines' | 'language' | 'pairs'> {
   switch (question.answerType) {
     case 'choice':
     case 'order':
@@ -374,7 +374,10 @@ function questionShape(
     case 'pairs':
       return { pairs: { left: question.left, right: question.right } };
     case 'line':
-      return { lines: question.lines };
+      return {
+        lines: question.lines,
+        ...(question.language !== undefined && { language: question.language }),
+      };
     default:
       return {};
   }

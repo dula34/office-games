@@ -134,6 +134,7 @@ export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) 
       {question.answerType === 'line' && (
         <LineAnswer
           lines={question.lines ?? []}
+          language={question.language}
           picked={line}
           disabled={disabled}
           onPick={setLine}

@@ -149,7 +149,7 @@ is always safe.
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 16 games with 953 questions in total (emoji, logos, general knowledge, true or
+- `content/games/*.json`: 16 games with 978 questions in total (emoji, logos, general knowledge, true or
   false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz, proverbs, "Zoraď to",
   "Spoj páry", "Nájdi chybu", "Kto alebo čo som?" and "Viac alebo menej").
   A prompt may contain a fenced code block (```js ... ```), shown in a monospace box. Every question has a topic:
@@ -166,7 +166,9 @@ Besides `choice`, `boolean` and `number` questions there are four more shapes (e
 - `order`: `items` listed in their correct order. The server scrambles them (the same way for every team).
   Every item must be in place to score.
 - `pairs`: `pairs` as `{ left, right }` objects. The right column is scrambled; every pair must be right.
-- `line`: `lines` of code and `correctLine` (0-based index of the buggy line); players tap a line.
+- `line`: `lines` of code, `correctLine` (0-based index of the buggy line) and `language` (js, ts, python,
+  java, csharp, c, sql, css, json); players tap a line. Fenced code blocks in prompts name their language
+  the same way, and the UI shows it as a small caption above the code.
 - `choice` with `hints`: 2–6 hints, weakest first. The team sees the first one and may reveal the next
   ones, each taking an equal share of the 100 base points (the speed bonus stays).
 

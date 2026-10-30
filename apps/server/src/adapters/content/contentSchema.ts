@@ -97,6 +97,7 @@ const lineQuestion = z
     answerType: z.literal('line'),
     lines: z.array(z.string()).min(3).max(16),
     correctLine: z.number().int().nonnegative(),
+    language: z.string().min(1).optional(),
   })
   .refine((q) => q.correctLine < q.lines.length, {
     message: 'correctLine must point to an existing line',

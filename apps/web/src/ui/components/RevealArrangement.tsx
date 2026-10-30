@@ -1,5 +1,6 @@
 import type { AnswerDto, RevealView } from '@office-games/shared';
 import { sk } from '../../i18n/sk';
+import { LanguageCaption } from './LanguageCaption';
 import styles from './RevealArrangement.module.css';
 
 /** Shows the solution of an ordering, matching or "find the line" question next to the team's try. */
@@ -43,6 +44,7 @@ export function RevealArrangement({ reveal }: { reveal: RevealView }) {
   const givenLine = givenAnswer?.type === 'line' ? givenAnswer.index : -1;
   return (
     <div className={styles.listing}>
+      <LanguageCaption language={reveal.language} />
       <div className={styles.code}>
         {lines.map((line, index) => (
           <div

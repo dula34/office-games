@@ -1352,6 +1352,156 @@
       "correctIndex": 1,
       "explanation": "Rozloží reťazec na znaky, otočí a spojí bez oddeľovača.",
       "timeLimitSec": 40
+    },
+    {
+      "id": "cq91",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```python\nprint(list(range(2, 8, 3)))\n```",
+      "category": "programming",
+      "options": [
+        "[2, 5]",
+        "[2, 5, 8]",
+        "[2, 8]",
+        "[3, 6]"
+      ],
+      "correctIndex": 0,
+      "explanation": "Range začína od 2 a pokračuje po 3, hodnota 8 sa už nezahrnie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq92",
+      "answerType": "choice",
+      "prompt": "Čo sa stane pri tomto kóde?\n```ts\nlet x: number = 5;\nx = 'päť';\n```",
+      "category": "programming",
+      "options": [
+        "Kompilátor vypíše chybu typu",
+        "x sa zmení na NaN",
+        "x bude mať hodnotu päť",
+        "Vyhodí sa výnimka až za behu"
+      ],
+      "correctIndex": 0,
+      "explanation": "TypeScript kontroluje typy už pri kompilácii, reťazec do čísla priradiť nemožno.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq93",
+      "answerType": "choice",
+      "prompt": "Čo sa stane pri tomto kóde?\n```ts\nconst user = { name: 'Eva' } as const;\nuser.name = 'Adam';\n```",
+      "category": "programming",
+      "options": [
+        "Meno sa zmení na Adam",
+        "Kompilátor vypíše chybu, vlastnosť je iba na čítanie",
+        "Vyhodí sa výnimka za behu",
+        "Vytvorí sa nová vlastnosť"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modifikátor as const robí všetky vlastnosti objektu iba na čítanie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq94",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```ts\nfunction id<T>(value: T): T {\n  return value;\n}\nconsole.log(typeof id('5'));\n```",
+      "category": "programming",
+      "options": [
+        "number",
+        "string",
+        "T",
+        "undefined"
+      ],
+      "correctIndex": 1,
+      "explanation": "Generický typ T sa odvodí z argumentu a typeof vráti typ hodnoty za behu: string.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq95",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```csharp\nConsole.WriteLine(10 / 4);\n```",
+      "category": "programming",
+      "options": [
+        "2.5",
+        "2",
+        "3",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Delenie dvoch celých čísel je v C# celočíselné.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq96",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```csharp\nConsole.WriteLine(\"1\" + 2 + 3);\n```",
+      "category": "programming",
+      "options": [
+        "6",
+        "123",
+        "15",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Spájanie s reťazcom zľava vytvorí \"12\" a potom \"123\".",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq97",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```csharp\nstring s = null;\nConsole.WriteLine(s?.Length ?? -1);\n```",
+      "category": "programming",
+      "options": [
+        "0",
+        "-1",
+        "NullReferenceException",
+        "Prázdny riadok"
+      ],
+      "correctIndex": 1,
+      "explanation": "Operátor ?. vráti null a ?? doplní náhradnú hodnotu -1.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq98",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```java\nSystem.out.println(1 + 2 + \"3\");\n```",
+      "category": "programming",
+      "options": [
+        "123",
+        "33",
+        "6",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Najprv sa sčítajú čísla (3) a až potom sa pripojí reťazec \"3\".",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq99",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```java\nString a = \"ahoj\";\nString b = new String(\"ahoj\");\nSystem.out.println(a == b);\n```",
+      "category": "programming",
+      "options": [
+        "true",
+        "false",
+        "Chyba",
+        "null"
+      ],
+      "correctIndex": 1,
+      "explanation": "Operátor == porovnáva odkazy na objekty, a tie sú dva rôzne.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "cq100",
+      "answerType": "choice",
+      "prompt": "Čo vypíše tento kód?\n```java\nint[] a = {1, 2, 3};\nSystem.out.println(a.length + a[1]);\n```",
+      "category": "programming",
+      "options": [
+        "4",
+        "5",
+        "23",
+        "Chyba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dĺžka poľa je 3 a prvok s indexom 1 má hodnotu 2, takže 3 + 2 = 5.",
+      "timeLimitSec": 40
     }
   ]
 }

@@ -53,6 +53,8 @@ export interface LineQuestion extends QuestionBase {
   answerType: 'line';
   lines: string[];
   correctLine: number;
+  /** Language id of the listing (js, ts, python, java, csharp, ...), shown as a small caption. */
+  language?: string;
 }
 
 export type Question =

@@ -167,7 +167,14 @@ describe('AnswerPanel', () => {
       ...base,
       answerType: 'line',
       lines: ['let a = 1;', 'a =+ 2;', 'print(a);'],
+      language: 'ts',
     };
+
+    it('names the language of the listing', () => {
+      render(<AnswerPanel question={question} disabled={false} onSubmit={vi.fn()} />);
+
+      expect(screen.getByText('TypeScript')).toBeInTheDocument();
+    });
 
     it('submits the tapped line', () => {
       const onSubmit = vi.fn();

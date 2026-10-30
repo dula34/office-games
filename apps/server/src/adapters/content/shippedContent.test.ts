@@ -81,6 +81,21 @@ describe('shipped content', () => {
     }
   });
 
+  it('names the language of every code listing', async () => {
+    const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
+    const known = ['js', 'ts', 'python', 'java', 'csharp', 'c', 'sql', 'css', 'json', 'bash'];
+
+    for (const game of games) {
+      for (const question of game.questions) {
+        const label = `${game.id}/${question.id}`;
+        if (question.answerType === 'line') expect(known, label).toContain(question.language);
+        for (const match of question.prompt.matchAll(/```(\w*)\n/g)) {
+          expect(known, label).toContain(match[1]);
+        }
+      }
+    }
+  });
+
   it('ships valid melodies for every music question', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
     const music = games.find((game) => game.type === 'music-quiz');

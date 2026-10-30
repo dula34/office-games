@@ -28,6 +28,8 @@ export interface PublicQuestionView {
   options?: string[];
   /** Code lines of a "find the line" question. */
   lines?: string[];
+  /** Language id of a code listing, so the UI can name it. */
+  language?: string;
   pairs?: PairsView;
   /** Hints revealed so far (progressive-hint questions only). */
   hints?: string[];
@@ -47,6 +49,7 @@ export interface RevealView {
   answerType: AnswerType;
   options?: string[];
   lines?: string[];
+  language?: string;
   pairs?: PairsView;
   /** Every hint of a progressive-hint question, shown after the question is resolved. */
   hints?: string[];

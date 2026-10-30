@@ -62,4 +62,12 @@ describe('code blocks', () => {
     expect(container.querySelector('pre')).toBeNull();
     expect(screen.getByText('Čo vypíše tento kód?')).toBeInTheDocument();
   });
+
+  it('names the language above a code block and stays quiet for an unknown one', () => {
+    const { rerender } = render(<PromptText text={'Čo vypíše?\n```csharp\nvar a = 1;\n```'} />);
+    expect(screen.getByText('C# (.NET)')).toBeInTheDocument();
+
+    rerender(<PromptText text={'Čo vypíše?\n```\nvar a = 1;\n```'} />);
+    expect(screen.queryByText('C# (.NET)')).not.toBeInTheDocument();
+  });
 });

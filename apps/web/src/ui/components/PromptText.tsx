@@ -1,3 +1,4 @@
+import { LanguageCaption } from './LanguageCaption';
 import styles from './PromptText.module.css';
 
 const EMOJI = /(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)/gu;
@@ -47,9 +48,12 @@ export function PromptText({ text, withoutCode = false }: PromptTextProps) {
       {blocks.map((block, blockIndex) =>
         block.kind === 'code' ? (
           withoutCode ? null : (
-            <pre key={blockIndex} className={styles.code} data-language={block.language}>
-              <code>{block.text}</code>
-            </pre>
+            <span key={blockIndex} className={styles.listing}>
+              <LanguageCaption language={block.language} />
+              <pre className={styles.code} data-language={block.language}>
+                <code>{block.text}</code>
+              </pre>
+            </span>
           )
         ) : (
           <Text key={blockIndex} text={block.text} />
