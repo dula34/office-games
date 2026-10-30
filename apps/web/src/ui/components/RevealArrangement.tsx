@@ -42,25 +42,30 @@ export function RevealArrangement({ reveal }: { reveal: RevealView }) {
   const correctLine = correctAnswer.type === 'line' ? correctAnswer.index : -1;
   const givenLine = givenAnswer?.type === 'line' ? givenAnswer.index : -1;
   return (
-    <div className={styles.code}>
-      {lines.map((line, index) => (
-        <div
-          key={index}
-          className={
-            index === correctLine ? styles.right : index === givenLine ? styles.wrong : styles.line
-          }
-        >
-          <span className={styles.number}>{index + 1}</span>
-          <code className={styles.source}>{line || ' '}</code>
-          <span className={styles.tag}>
-            {index === correctLine
-              ? sk.game.buggyLine
-              : index === givenLine
-                ? sk.game.yourLine
-                : ''}
-          </span>
-        </div>
-      ))}
+    <div className={styles.listing}>
+      <div className={styles.code}>
+        {lines.map((line, index) => (
+          <div
+            key={index}
+            className={
+              index === correctLine
+                ? styles.right
+                : index === givenLine
+                  ? styles.wrong
+                  : styles.line
+            }
+          >
+            <span className={styles.number}>{index + 1}</span>
+            <code className={styles.source}>{line || ' '}</code>
+          </div>
+        ))}
+      </div>
+      <p className={styles.legend}>
+        <span className={styles.rightKey}>{sk.game.buggyLine}</span>
+        {givenLine >= 0 && givenLine !== correctLine && (
+          <span className={styles.wrongKey}>{sk.game.yourLine}</span>
+        )}
+      </p>
     </div>
   );
 }

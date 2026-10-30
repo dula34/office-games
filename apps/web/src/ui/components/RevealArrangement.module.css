@@ -45,6 +45,12 @@
   list-style: none;
 }
 
+.listing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .code {
   display: flex;
   flex-direction: column;
@@ -56,23 +62,20 @@
 }
 
 .line,
-.right.line,
+.code .right,
 .wrong {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 100%;
+  width: max-content;
   min-height: 28px;
   padding: 0 8px;
+  border: 0;
   border-radius: 8px;
 }
 
 .code .right {
-  border-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 28px;
-  padding: 0 8px;
   background: var(--ok-bg);
   outline: 2px solid var(--ok);
 }
@@ -98,8 +101,18 @@
   white-space: pre;
 }
 
-.tag {
-  flex: none;
-  font-size: 11px;
-  font-weight: 700;
+.legend {
+  margin: 0;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rightKey {
+  color: var(--ok);
+}
+
+.wrongKey {
+  color: var(--bad);
 }
