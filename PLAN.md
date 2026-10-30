@@ -40,7 +40,7 @@ Based on SPEC.md (confirmed). Each milestone ends in a runnable, testable state.
 - Done when: a scripted multi-client test plays a full session.
 
 ### M4 – Content (AI-created, Slovak)
-- 8 game packs × 10 questions with explanations.
+- 8 game packs × 30 questions with explanations, about half developer/IT-themed.
 - SVG logos and picture illustrations, emoji and rebus sets.
 - Music: melody note sequences plus a Web Audio synth player.
 - Schema validation test for all packs.

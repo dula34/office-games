@@ -1,0 +1,247 @@
+{
+  "id": "estimation",
+  "type": "estimation",
+  "title": "Odhady",
+  "questions": [
+    {
+      "id": "es01",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Eiffelova veža v metroch (s anténami)?",
+      "correct": 330,
+      "explanation": "Dnes meria približne 330 m.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es02",
+      "answerType": "number",
+      "prompt": "Koľko kostí má dospelý človek?",
+      "correct": 206,
+      "explanation": "Deti sa rodia s vyše 270 kosťami, ktoré neskôr zrastajú.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es03",
+      "answerType": "number",
+      "prompt": "Aká dlhá je rieka Dunaj v kilometroch?",
+      "correct": 2850,
+      "explanation": "Preteká desiatimi štátmi.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es04",
+      "answerType": "number",
+      "prompt": "Koľko miliónov obyvateľov má Slovensko?",
+      "correct": 5.4,
+      "explanation": "Približne 5,4 milióna.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es05",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Gerlachovský štít v metroch?",
+      "correct": 2655,
+      "explanation": "Najvyšší vrch Slovenska aj Karpát.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es06",
+      "answerType": "number",
+      "prompt": "Koľko klávesov má štandardný klavír?",
+      "correct": 88,
+      "explanation": "52 bielych a 36 čiernych.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es07",
+      "answerType": "number",
+      "prompt": "Akou rýchlosťou sa šíri svetlo vo vákuu (v tisícoch km/s)?",
+      "correct": 300,
+      "explanation": "Presne 299 792 458 m/s.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es08",
+      "answerType": "number",
+      "prompt": "Aká hlboká je Mariánska priekopa v metroch?",
+      "correct": 10935,
+      "explanation": "Najhlbšie miesto oceánov, okolo 11 km.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es09",
+      "answerType": "number",
+      "prompt": "Koľko členských štátov má OSN?",
+      "correct": 193,
+      "explanation": "K tomu pristupujú dva pozorovateľské štáty.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es10",
+      "answerType": "number",
+      "prompt": "Aká je priemerná vzdialenosť Zeme od Mesiaca (v tisícoch km)?",
+      "correct": 384,
+      "explanation": "Približne 384 400 km.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es11",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Mount Everest v metroch?",
+      "correct": 8849,
+      "explanation": "Najvyššia hora sveta.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es12",
+      "answerType": "number",
+      "prompt": "Koľko zubov má dospelý človek (aj so zubami múdrosti)?",
+      "correct": 32,
+      "explanation": "Mliečny chrup má 20 zubov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es13",
+      "answerType": "number",
+      "prompt": "Aká dlhá je maratónska trať v kilometroch?",
+      "correct": 42.195,
+      "explanation": "Dĺžka bola štandardizovaná v roku 1921.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es14",
+      "answerType": "number",
+      "prompt": "Koľko sekúnd má jeden deň?",
+      "correct": 86400,
+      "explanation": "24 × 60 × 60.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es15",
+      "answerType": "number",
+      "prompt": "Aká je teplota povrchu Slnka v stupňoch Celzia?",
+      "correct": 5500,
+      "explanation": "Približne 5 500 °C, jadro má približne 15 miliónov stupňov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es16",
+      "answerType": "number",
+      "prompt": "Koľko bajtov má jeden kibibajt (KiB)?",
+      "correct": 1024,
+      "explanation": "2 na desiatu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es17",
+      "answerType": "number",
+      "prompt": "Koľko bitov má adresa IPv4?",
+      "correct": 32,
+      "explanation": "Štyri oktety po 8 bitov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es18",
+      "answerType": "number",
+      "prompt": "Koľko bitov má adresa IPv6?",
+      "correct": 128,
+      "explanation": "Dosť na prakticky neobmedzený počet zariadení.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es19",
+      "answerType": "number",
+      "prompt": "Najvyššie číslo portu TCP je približne...?",
+      "correct": 65535,
+      "explanation": "16-bitové číslo.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es20",
+      "answerType": "number",
+      "prompt": "Koľko miliónov farieb má 24-bitový RGB (true color)?",
+      "correct": 16.7,
+      "explanation": "2 na 24 je 16 777 216.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es21",
+      "answerType": "number",
+      "prompt": "Koľko znakov má rozšírená ASCII tabuľka (8 bitov)?",
+      "correct": 256,
+      "explanation": "Základné ASCII má 128 znakov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es22",
+      "answerType": "number",
+      "prompt": "Aká je hodnota hexadecimálneho čísla 0xFF v desiatkovej sústave?",
+      "correct": 255,
+      "explanation": "15 × 16 + 15.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es23",
+      "answerType": "number",
+      "prompt": "Akou teoretickou rýchlosťou prenáša USB 3.0 v Gbit/s?",
+      "correct": 5,
+      "explanation": "USB 3.0 (SuperSpeed) má 5 Gbit/s.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es24",
+      "answerType": "number",
+      "prompt": "Aká je šírka obrazu Full HD v pixeloch?",
+      "correct": 1920,
+      "explanation": "Rozlíšenie 1920 × 1080.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es25",
+      "answerType": "number",
+      "prompt": "Aká je šírka obrazu 4K UHD v pixeloch?",
+      "correct": 3840,
+      "explanation": "Rozlíšenie 3840 × 2160.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es26",
+      "answerType": "number",
+      "prompt": "Koľko megabajtov údajov sa zmestí na štandardné CD?",
+      "correct": 700,
+      "explanation": "Približne 650 až 700 MB.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es27",
+      "answerType": "number",
+      "prompt": "Koľko znakov sa zmestí do jednej SMS (kódovanie GSM-7)?",
+      "correct": 160,
+      "explanation": "S diakritikou len 70.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es28",
+      "answerType": "number",
+      "prompt": "Aký bol pôvodný limit znakov v jednom tweete?",
+      "correct": 140,
+      "explanation": "Neskôr bol zvýšený na 280.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es29",
+      "answerType": "number",
+      "prompt": "Koľko sekúnd má jedna hodina?",
+      "correct": 3600,
+      "explanation": "60 × 60.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es30",
+      "answerType": "number",
+      "prompt": "Koľko bajtov má jeden mebibajt (MiB)?",
+      "correct": 1048576,
+      "explanation": "1024 × 1024.",
+      "timeLimitSec": 40
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "id": "rebus",
+  "type": "rebus",
+  "title": "Rebusy a hádanky",
+  "questions": [
+    {
+      "id": "rb01",
+      "answerType": "choice",
+      "prompt": "Rebus: ☀️ + 🌻 = ?",
+      "options": [
+        "Tulipán",
+        "Margaréta",
+        "Slnečnica",
+        "Púpava"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slnko + kvet = slnečnica.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb02",
+      "answerType": "choice",
+      "prompt": "Rebus: 🌧️ + 🧥 = ?",
+      "options": [
+        "Mikina",
+        "Kabát",
+        "Pršiplášť",
+        "Dáždnik"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dážď (pršať) + plášť = pršiplášť.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb03",
+      "answerType": "choice",
+      "prompt": "Rebus: 🧊 + 🍦 = ?",
+      "options": [
+        "Nanuk",
+        "Kaša",
+        "Zmrzlina",
+        "Ľadová kocka"
+      ],
+      "correctIndex": 2,
+      "explanation": "Studený sladký dezert.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb04",
+      "answerType": "choice",
+      "prompt": "Rebus: 🚪 + 🔔 = ?",
+      "options": [
+        "Zvonček",
+        "Kľučka",
+        "Rolety",
+        "Zámok"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dvere + zvonenie = zvonček.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb05",
+      "answerType": "choice",
+      "prompt": "Rebus: 📖 + 🐛 = ?",
+      "options": [
+        "Knižný červ",
+        "Čitateľ",
+        "Spisovateľ",
+        "Knihovník"
+      ],
+      "correctIndex": 0,
+      "explanation": "Knižný červ je vášnivý čitateľ.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb06",
+      "answerType": "choice",
+      "prompt": "Rebus: 🦵 + ⚽ = ?",
+      "options": [
+        "Basketbal",
+        "Volejbal",
+        "Futbal",
+        "Hádzaná"
+      ],
+      "correctIndex": 2,
+      "explanation": "Noha + lopta = futbal.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb07",
+      "answerType": "choice",
+      "prompt": "Čím viac z toho vezmeš, tým je to väčšie. Čo to je?",
+      "options": [
+        "Tma",
+        "Dlh",
+        "Sneh",
+        "Diera"
+      ],
+      "correctIndex": 3,
+      "explanation": "Čím viac zeminy odoberieš z jamy, tým je väčšia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb08",
+      "answerType": "choice",
+      "prompt": "Má kľúče, ale nevie otvoriť žiadne dvere. Čo to je?",
+      "options": [
+        "Klavír",
+        "Hodiny",
+        "Kniha",
+        "Mapa"
+      ],
+      "correctIndex": 0,
+      "explanation": "Klavír má klávesy (kľúče).",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb09",
+      "answerType": "choice",
+      "prompt": "Čo ide hore, keď dážď ide dole?",
+      "options": [
+        "Dáždnik",
+        "Oblak",
+        "Dym",
+        "Para"
+      ],
+      "correctIndex": 0,
+      "explanation": "Otvorí sa nad hlavou.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb10",
+      "answerType": "choice",
+      "prompt": "Má ruky, ale nevie tlieskať. Čo to je?",
+      "options": [
+        "Hodiny",
+        "Strašiak",
+        "Rukavica",
+        "Socha"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ručičky hodín.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb11",
+      "answerType": "choice",
+      "prompt": "Čím viac sušíš, tým je mokrejší. Čo to je?",
+      "options": [
+        "Pračka",
+        "Špongia",
+        "Dážď",
+        "Uterák"
+      ],
+      "correctIndex": 3,
+      "explanation": "Uterák sa pri sušení namočí.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb12",
+      "answerType": "choice",
+      "prompt": "Je ľahký ako pierko, no ani najsilnejší muž ho neudrží dlho. Čo to je?",
+      "options": [
+        "Dych",
+        "Tieň",
+        "Vietor",
+        "Prach"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zadržať dych vydržíš len krátko.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb13",
+      "answerType": "choice",
+      "prompt": "Má mestá bez domov, lesy bez stromov a vodu bez rýb. Čo to je?",
+      "options": [
+        "Film",
+        "Sen",
+        "Obraz",
+        "Mapa"
+      ],
+      "correctIndex": 3,
+      "explanation": "Na mape sú len symboly.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb14",
+      "answerType": "choice",
+      "prompt": "Čo prichádza raz za minútu, dvakrát za moment, ale nikdy za tisíc rokov?",
+      "options": [
+        "Písmeno M",
+        "Sekunda",
+        "Ozvena",
+        "Hodina"
+      ],
+      "correctIndex": 0,
+      "explanation": "V slove „minúta\" je M raz, v „moment\" dvakrát a v „tisíc rokov\" vôbec.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb15",
+      "answerType": "choice",
+      "prompt": "Čo je vždy pred tebou, ale nikdy to nevidíš?",
+      "options": [
+        "Budúcnosť",
+        "Tieň",
+        "Nos",
+        "Zrkadlo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Budúcnosť ešte nenastala.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb16",
+      "answerType": "choice",
+      "prompt": "Hľadáš v ňom podľa kľúča a nájdeš hodnotu v konštantnom čase. Čo to je?",
+      "options": [
+        "Zásobník",
+        "Hašovacia tabuľka",
+        "Spájaný zoznam",
+        "Fronta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hash map: kľúč → hodnota.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb17",
+      "answerType": "choice",
+      "prompt": "Funkcia, ktorá volá samu seba, kým nenarazí na zastavovaciu podmienku. Čo to je?",
+      "options": [
+        "Dedičnosť",
+        "Polymorfizmus",
+        "Iterácia",
+        "Rekurzia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bez zastavovacej podmienky skončí pretečením zásobníka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb18",
+      "answerType": "choice",
+      "prompt": "Štruktúra „posledný dnu, prvý von\". Čo to je?",
+      "options": [
+        "Zásobník (stack)",
+        "Halda",
+        "Strom",
+        "Fronta"
+      ],
+      "correctIndex": 0,
+      "explanation": "LIFO: Last In, First Out.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb19",
+      "answerType": "choice",
+      "prompt": "Štruktúra „prvý dnu, prvý von\". Čo to je?",
+      "options": [
+        "Zásobník",
+        "Fronta (queue)",
+        "Pole",
+        "Množina"
+      ],
+      "correctIndex": 1,
+      "explanation": "FIFO: First In, First Out.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb20",
+      "answerType": "choice",
+      "prompt": "Chyba, ktorá sa pri ladení správa inak alebo zmizne, keď ju začneš sledovať. Čo to je?",
+      "options": [
+        "Hotfix",
+        "Segfault",
+        "Heisenbug",
+        "Syntax error"
+      ],
+      "correctIndex": 2,
+      "explanation": "Názov podľa Heisenbergovho princípu neurčitosti.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb21",
+      "answerType": "choice",
+      "prompt": "Dve vlákna čakajú jedno na druhé navždy. Čo to je?",
+      "options": [
+        "Memory leak",
+        "Overflow",
+        "Race condition",
+        "Deadlock"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vzájomné zablokovanie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb22",
+      "answerType": "choice",
+      "prompt": "Text v kóde, ktorý kompilátor ignoruje. Čo to je?",
+      "options": [
+        "Anotácia",
+        "Makro",
+        "Import",
+        "Komentár"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slúži len pre ľudí.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb23",
+      "answerType": "choice",
+      "prompt": "Ktorý príkaz nahrá lokálne commity na vzdialený repozitár?",
+      "options": [
+        "git push",
+        "git pull",
+        "git clone",
+        "git fetch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Push posiela, pull sťahuje.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb24",
+      "answerType": "choice",
+      "prompt": "Aký index má prvý prvok poľa vo väčšine programovacích jazykov?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Indexovanie začína od nuly.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb25",
+      "answerType": "choice",
+      "prompt": "Čo vzniká, keď program zabudne uvoľniť pamäť, ktorú už nepotrebuje?",
+      "options": [
+        "Segfault",
+        "Únik pamäte (memory leak)",
+        "Null pointer",
+        "Stack overflow"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pamäť rastie, až kým nedôjde.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb26",
+      "answerType": "choice",
+      "prompt": "Čo sa nemá robiť v piatok o 17:00?",
+      "options": [
+        "Stand-up",
+        "Nasadenie do produkcie",
+        "Refaktoring",
+        "Code review"
+      ],
+      "correctIndex": 1,
+      "explanation": "Klasické pravidlo: v piatok nenasadzuj.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb27",
+      "answerType": "choice",
+      "prompt": "„U mňa to funguje!\" Čo je klasické riešenie?",
+      "options": [
+        "Reštartovať internet",
+        "Poslať zákazníkovi svoj notebook",
+        "Vymeniť klávesnicu",
+        "Zabaliť aplikáciu do Docker kontajnera"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kontajner zabezpečí rovnaké prostredie všade.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb28",
+      "answerType": "choice",
+      "prompt": "Má vetvy a históriu, ale nie je to strom ani múzeum. Čo to je?",
+      "options": [
+        "Knižnica",
+        "Dub",
+        "Git repozitár",
+        "Wiki"
+      ],
+      "correctIndex": 2,
+      "explanation": "Branche a commity.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb29",
+      "answerType": "choice",
+      "prompt": "Princíp „Neopakuj sa\" má skratku...",
+      "options": [
+        "KISS",
+        "YAGNI",
+        "DRY",
+        "SOLID"
+      ],
+      "correctIndex": 2,
+      "explanation": "Don't Repeat Yourself.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb30",
+      "answerType": "choice",
+      "prompt": "Princíp „Nebudeš to potrebovať\" má skratku...",
+      "options": [
+        "YAGNI",
+        "DRY",
+        "KISS",
+        "SOLID"
+      ],
+      "correctIndex": 0,
+      "explanation": "You Aren't Gonna Need It.",
+      "timeLimitSec": 40
+    }
+  ]
+}

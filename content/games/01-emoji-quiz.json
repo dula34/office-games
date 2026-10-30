@@ -1,0 +1,427 @@
+{
+  "id": "emoji-quiz",
+  "type": "emoji-quiz",
+  "title": "Emoji kvíz",
+  "questions": [
+    {
+      "id": "em01",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦁👑🌅",
+      "options": [
+        "Madagaskar",
+        "Aladin",
+        "Leví kráľ",
+        "Kniha džunglí"
+      ],
+      "correctIndex": 2,
+      "explanation": "Leví kráľ (1994): levíča Simba sa vracia na Levie skalisko.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em02",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🚢🧊❤️",
+      "options": [
+        "Avatar",
+        "Poseidon",
+        "Titanic",
+        "Piráti z Karibiku"
+      ],
+      "correctIndex": 2,
+      "explanation": "Titanic (1997): loď, ľadovec a láska na palube.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em03",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧙‍♂️💍🌋",
+      "options": [
+        "Harry Potter",
+        "Narnia",
+        "Eragon",
+        "Pán prsteňov"
+      ],
+      "correctIndex": 3,
+      "explanation": "Čarodejník, prsteň a Hora osudu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em04",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐠🔍🌊",
+      "options": [
+        "Ponyo",
+        "Shark Tale",
+        "Hľadá sa Nemo",
+        "Malá morská víla"
+      ],
+      "correctIndex": 2,
+      "explanation": "Otec Marlin hľadá stratenú rybku Nema.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em05",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦈🏖️😱",
+      "options": [
+        "Piraňa",
+        "Hlbina",
+        "Dno",
+        "Čeľuste"
+      ],
+      "correctIndex": 3,
+      "explanation": "Čeľuste (1975) od Stevena Spielberga.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em06",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ❄️👸⛄",
+      "options": [
+        "Ľadové kráľovstvo",
+        "Rapunzel",
+        "Šípková Ruženka",
+        "Popoluška"
+      ],
+      "correctIndex": 0,
+      "explanation": "Elsa, Anna a snehuliak Olaf.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em07",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🕷️🕸️🦸",
+      "options": [
+        "Batman",
+        "Venom",
+        "Ant-Man",
+        "Spider-Man"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pavúk, pavučina a superhrdina.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em08",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🍫🏭🎟️",
+      "options": [
+        "Matilda",
+        "Charlie a továreň na čokoládu",
+        "Hugo",
+        "Coraline"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zlatý lístok do továrne Willyho Wonku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em09",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦇🃏🌃",
+      "options": [
+        "Daredevil",
+        "Temný rytier",
+        "Catwoman",
+        "Zelený lampáš"
+      ],
+      "correctIndex": 1,
+      "explanation": "Batman, Joker a Gotham.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em10",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🤖🌱🚀",
+      "options": [
+        "WALL-E",
+        "Terminátor",
+        "Interstellar",
+        "Star Wars"
+      ],
+      "correctIndex": 0,
+      "explanation": "Upratovací robot, rastlinka a cesta vesmírom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em11",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 👽🚲🌕",
+      "options": [
+        "Kontakt",
+        "E.T. Mimozemšťan",
+        "Signs",
+        "Avatar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chlapec s mimozemšťanom na bicykli pred Mesiacom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em12",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧪🚐🏜️",
+      "options": [
+        "Prison Break",
+        "Narcos",
+        "Breaking Bad",
+        "Dexter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Učiteľ chémie, karavan a púšť v Novom Mexiku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em13",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐉🔥👑🪑",
+      "options": [
+        "Game of Thrones",
+        "The Witcher",
+        "Vikings",
+        "Merlin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Draci, oheň a Železný trón.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em14",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 👓⚡🦉",
+      "options": [
+        "Narnia",
+        "Harry Potter",
+        "Percy Jackson",
+        "Merlin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Okuliare, jazva v tvare blesku a sova Hedviga.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em15",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🔴🔵💊",
+      "options": [
+        "Blade Runner",
+        "Inception",
+        "Tron",
+        "Matrix"
+      ],
+      "correctIndex": 3,
+      "explanation": "Červená alebo modrá tabletka.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em16",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐍",
+      "options": [
+        "Cobra",
+        "Python",
+        "Perl",
+        "Ruby"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python je pomenovaný podľa Monty Python, ale logo je had.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em17",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ☕",
+      "options": [
+        "Java",
+        "Scala",
+        "Kotlin",
+        "Swift"
+      ],
+      "correctIndex": 0,
+      "explanation": "Logo Javy je šálka kávy (java je slang pre kávu).",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em18",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐧",
+      "options": [
+        "Android",
+        "Unix",
+        "FreeBSD",
+        "Linux"
+      ],
+      "correctIndex": 3,
+      "explanation": "Maskot Linuxu je tučniak Tux.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em19",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐳",
+      "options": [
+        "Podman",
+        "Vagrant",
+        "Docker",
+        "Kubernetes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Maskot Dockera je veľryba Moby Dock.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em20",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦀",
+      "options": [
+        "Go",
+        "Zig",
+        "Rust",
+        "Swift"
+      ],
+      "correctIndex": 2,
+      "explanation": "Neoficiálny maskot Rustu je krab Ferris.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em21",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐛🔨",
+      "options": [
+        "Kompilácia",
+        "Ladenie (debugging)",
+        "Nasadenie",
+        "Refaktoring"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chrobák a kladivo: hľadanie a oprava chýb.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em22",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🌿🔀",
+      "options": [
+        "SQL JOIN",
+        "Git merge",
+        "HTTP redirect",
+        "Cyklus for"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vetvy, ktoré sa spájajú do jednej.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em23",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🔥🧱",
+      "options": [
+        "Router",
+        "Proxy",
+        "Load balancer",
+        "Firewall"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ohňová stena: filtruje sieťovú prevádzku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em24",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ☁️💾",
+      "options": [
+        "Záložná páska",
+        "Cloud storage",
+        "Cache",
+        "Defragmentácia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dáta uložené v oblaku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em25",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦆🗣️🐛",
+      "options": [
+        "Rubber duck debugging",
+        "Duck typing",
+        "Pair programming",
+        "Code review"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vysvetlíš kód gumenej kačičke a chybu nájdeš sám.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em26",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🔒✅🌐",
+      "options": [
+        "DNS",
+        "FTP",
+        "HTTPS",
+        "SSH"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zámok pri adrese znamená šifrované spojenie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em27",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🤖🧠💬",
+      "options": [
+        "Kompilátor",
+        "Databázový index",
+        "Regulárny výraz",
+        "Veľký jazykový model (LLM)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Robot s mozgom, ktorý konverzuje: ChatGPT a spol.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em28",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🍝💻",
+      "options": [
+        "Špagetový kód",
+        "Microservices",
+        "Monolit",
+        "Čistý kód"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zamotaný kód, v ktorom sa nikto nevyzná.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em29",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⏰🔁🛠️",
+      "options": [
+        "Hotfix",
+        "Cron job",
+        "Sprint",
+        "Release"
+      ],
+      "correctIndex": 1,
+      "explanation": "Úloha, ktorá sa spúšťa pravidelne podľa rozvrhu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em30",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧑‍💻🍕🌙",
+      "options": [
+        "Onboarding",
+        "Code review",
+        "Hackathon",
+        "Release"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nočné programovanie s pizzou.",
+      "timeLimitSec": 30
+    }
+  ]
+}

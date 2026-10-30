@@ -1,0 +1,247 @@
+{
+  "id": "true-or-false",
+  "type": "true-or-false",
+  "title": "Pravda alebo nepravda",
+  "questions": [
+    {
+      "id": "tf01",
+      "answerType": "boolean",
+      "prompt": "Veľký čínsky múr je voľným okom viditeľný z Mesiaca.",
+      "correct": false,
+      "explanation": "Mýtus. Z Mesiaca nie je viditeľný, ani z obežnej dráhy ho nie je ľahké vidieť.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf02",
+      "answerType": "boolean",
+      "prompt": "Chobotnice majú tri srdcia.",
+      "correct": true,
+      "explanation": "Dve srdcia pumpujú krv do žiabier a jedno do tela.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf03",
+      "answerType": "boolean",
+      "prompt": "Blesk nikdy neudrie dvakrát do toho istého miesta.",
+      "correct": false,
+      "explanation": "Udrie aj opakovane, napríklad do Empire State Building viackrát za rok.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf04",
+      "answerType": "boolean",
+      "prompt": "Banán je botanicky bobuľa.",
+      "correct": true,
+      "explanation": "Banán spĺňa botanickú definíciu bobule, jahoda nie.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf05",
+      "answerType": "boolean",
+      "prompt": "Slnko je najväčšia hviezda vo vesmíre.",
+      "correct": false,
+      "explanation": "Slnko je pomerne malá hviezda, existujú hviezdy státisíckrát objemnejšie.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf06",
+      "answerType": "boolean",
+      "prompt": "Človek využíva len 10 % svojho mozgu.",
+      "correct": false,
+      "explanation": "Mýtus. Zobrazovacie metódy ukazujú aktivitu vo všetkých oblastiach mozgu.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf07",
+      "answerType": "boolean",
+      "prompt": "Med sa pri správnom skladovaní prakticky nekazí.",
+      "correct": true,
+      "explanation": "Je veľmi sladký a má málo vody, preto sa baktériám nedarí.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf08",
+      "answerType": "boolean",
+      "prompt": "Sahara je najväčšia púšť na svete.",
+      "correct": false,
+      "explanation": "Najväčšia je Antarktída, Sahara je najväčšia horúca púšť.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf09",
+      "answerType": "boolean",
+      "prompt": "Netopiere sú slepé.",
+      "correct": false,
+      "explanation": "Vidia, a navyše sa orientujú aj pomocou echolokácie.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf10",
+      "answerType": "boolean",
+      "prompt": "Voda vrie pri 100 °C na úrovni mora.",
+      "correct": true,
+      "explanation": "S rastúcou nadmorskou výškou teplota varu klesá.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf11",
+      "answerType": "boolean",
+      "prompt": "Diamant je tvorený čistým uhlíkom.",
+      "correct": true,
+      "explanation": "Rovnako ako grafit, len s inou kryštalickou mriežkou.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf12",
+      "answerType": "boolean",
+      "prompt": "Zlatá rybka má pamäť len na tri sekundy.",
+      "correct": false,
+      "explanation": "Mýtus. Vedia sa naučiť úlohy a pamätajú si ich mesiace.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf13",
+      "answerType": "boolean",
+      "prompt": "Bratislava leží na Dunaji.",
+      "correct": true,
+      "explanation": "Je jediné hlavné mesto, ktoré hraničí až s dvoma štátmi.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf14",
+      "answerType": "boolean",
+      "prompt": "Tučniaky prirodzene žijú na severnom póle.",
+      "correct": false,
+      "explanation": "Žijú takmer výhradne na južnej pologuli.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf15",
+      "answerType": "boolean",
+      "prompt": "Zvuk sa vo vode šíri rýchlejšie ako vo vzduchu.",
+      "correct": true,
+      "explanation": "Vo vode približne 1 500 m/s, vo vzduchu približne 343 m/s.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf16",
+      "answerType": "boolean",
+      "prompt": "Prvý počítačový „bug\" bola skutočná mora uviaznutá v reléi počítača Harvard Mark II.",
+      "correct": true,
+      "explanation": "Rok 1947, mora bola nalepená do záznamu. Slovo bug sa však používalo už skôr.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf17",
+      "answerType": "boolean",
+      "prompt": "Java a JavaScript sú ten istý programovací jazyk.",
+      "correct": false,
+      "explanation": "Spája ich len podobný názov a marketing z 90. rokov.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf18",
+      "answerType": "boolean",
+      "prompt": "Binárna sústava používa iba číslice 0 a 1.",
+      "correct": true,
+      "explanation": "Základ binárnej sústavy je 2.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf19",
+      "answerType": "boolean",
+      "prompt": "Git vytvoril Linus Torvalds.",
+      "correct": true,
+      "explanation": "Vznikol v roku 2005 pre správu zdrojového kódu Linuxu.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf20",
+      "answerType": "boolean",
+      "prompt": "HTTP kód 404 znamená, že na serveri nastala vnútorná chyba.",
+      "correct": false,
+      "explanation": "404 znamená Not Found, vnútorná chyba je 500.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf21",
+      "answerType": "boolean",
+      "prompt": "Programovací jazyk Python je pomenovaný podľa hada.",
+      "correct": false,
+      "explanation": "Je pomenovaný podľa komediálnej skupiny Monty Python.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf22",
+      "answerType": "boolean",
+      "prompt": "Vyhľadávač Google vznikol ešte pred rokom 2000.",
+      "correct": true,
+      "explanation": "Larry Page a Sergey Brin ho založili v roku 1998.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf23",
+      "answerType": "boolean",
+      "prompt": "Bit je väčšia jednotka informácie ako bajt.",
+      "correct": false,
+      "explanation": "Bajt má 8 bitov.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf24",
+      "answerType": "boolean",
+      "prompt": "SQL je jazyk na štýlovanie webových stránok.",
+      "correct": false,
+      "explanation": "Na štýlovanie slúži CSS, SQL je jazyk na dotazovanie databáz.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf25",
+      "answerType": "boolean",
+      "prompt": "Jadro Linuxu je open-source.",
+      "correct": true,
+      "explanation": "Je šírené pod licenciou GPL v2.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf26",
+      "answerType": "boolean",
+      "prompt": "Skratka CSS znamená Cascading Style Sheets.",
+      "correct": true,
+      "explanation": "Kaskádové štýly.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf27",
+      "answerType": "boolean",
+      "prompt": "Chyba „off-by-one\" vzniká, keď cyklus prebehne o jedno opakovanie viac alebo menej, než mal.",
+      "correct": true,
+      "explanation": "Typicky pri použití < namiesto <= alebo naopak.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf28",
+      "answerType": "boolean",
+      "prompt": "Každý rekurzívny algoritmus sa dá prepísať aj bez rekurzie pomocou cyklu a zásobníka.",
+      "correct": true,
+      "explanation": "Rekurziu simuluje vlastný zásobník.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf29",
+      "answerType": "boolean",
+      "prompt": "Wi-Fi je oficiálna skratka pre Wireless Fidelity.",
+      "correct": false,
+      "explanation": "Wi-Fi Alliance uvádza, že ide len o obchodný názov, nie skratku.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf30",
+      "answerType": "boolean",
+      "prompt": "Prvý e-mail bol odoslaný pred vznikom World Wide Webu.",
+      "correct": true,
+      "explanation": "E-mail vznikol v roku 1971, web až okolo roku 1991.",
+      "timeLimitSec": 20
+    }
+  ]
+}

@@ -43,7 +43,7 @@ Server is the single source of truth for time. Clients only render countdowns fr
 ## 5. Gameplay Rules
 
 - Each team has an independent progress record per game: `NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`.
-- A game is a fixed list of questions (default 10), answered in order.
+- A game is a fixed list of 30 questions, answered in order. Content is a mix of general knowledge and developer/IT-themed questions, since the audience are programmers.
 - Team may leave a game anytime and resume at the current question.
 - A question timer (default 30 s, per question configurable) starts when the team first opens the question and is stored as a server-side deadline.
 - Leaving the game does not pause the question timer (prevents looking up answers). On expiry the answer closes with 0 points.
@@ -100,7 +100,7 @@ content/    JSON question packs + media assets
 2. **Team answer rule** – Default: first submit locks the answer for the team. Alternative: majority vote of team members.
 3. **Question timer on leave** – Default: keeps running (see section 5). Alternative: pauses while the team is away.
 4. **Scoring numbers** – Default: 100 + up to 50 speed bonus. OK?
-5. **Games per session** – Default: 8 games × 10 questions (~80 questions). Enough for 60 minutes?
+5. **Games per session** – Decided: 8 games × 30 questions (240 questions, about half IT-themed). Teams are not expected to finish everything in 60 minutes.
 6. **Music Quiz** – I cannot download copyrighted music. Default: short melodies of public-domain/folk songs synthesized in the browser (Web Audio), e.g. folk songs, classical themes. Alternative: link to licensed previews later.
 7. **Guess the Logo / Picture** – Trademarks and photos cannot be fetched by me reliably. Default: self-made simplified SVG logos and illustrations plus emoji; media adapter allows swapping in real images later. Alternative: you provide an image folder.
 8. **Answer input** – Default: multiple choice everywhere except Estimation (number). Free-text with fuzzy match later?

@@ -1,0 +1,427 @@
+{
+  "id": "general-knowledge",
+  "type": "general-knowledge",
+  "title": "Všeobecné vedomosti",
+  "questions": [
+    {
+      "id": "gk01",
+      "answerType": "choice",
+      "prompt": "Ktorý štít je najvyšším štítom Slovenska?",
+      "options": [
+        "Kriváň",
+        "Gerlachovský štít",
+        "Lomnický štít",
+        "Rysy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gerlachovský štít má 2 655 m n. m.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk02",
+      "answerType": "choice",
+      "prompt": "Kto namaľoval obraz Mona Lisa?",
+      "options": [
+        "Rembrandt",
+        "Leonardo da Vinci",
+        "Raffael",
+        "Michelangelo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Leonardo da Vinci ho maľoval na začiatku 16. storočia.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk03",
+      "answerType": "choice",
+      "prompt": "Ktorá rieka je najdlhšia na Slovensku?",
+      "options": [
+        "Hornád",
+        "Váh",
+        "Nitra",
+        "Hron"
+      ],
+      "correctIndex": 1,
+      "explanation": "Váh má 406 km, Hron 298 km.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk04",
+      "answerType": "choice",
+      "prompt": "Koľko planét má Slnečná sústava?",
+      "options": [
+        "10",
+        "8",
+        "7",
+        "9"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pluto bolo v roku 2006 preradené medzi trpasličie planéty.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk05",
+      "answerType": "choice",
+      "prompt": "Aká je chemická značka zlata?",
+      "options": [
+        "Ag",
+        "Go",
+        "Gd",
+        "Au"
+      ],
+      "correctIndex": 3,
+      "explanation": "Au pochádza z latinského aurum.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk06",
+      "answerType": "choice",
+      "prompt": "Kto ako prvý človek vystúpil na Mesiac?",
+      "options": [
+        "Buzz Aldrin",
+        "Jurij Gagarin",
+        "Neil Armstrong",
+        "Alan Shepard"
+      ],
+      "correctIndex": 2,
+      "explanation": "Apollo 11, 20. júla 1969.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk07",
+      "answerType": "choice",
+      "prompt": "Ktorý oceán je najväčší?",
+      "options": [
+        "Severný ľadový oceán",
+        "Tichý oceán",
+        "Atlantický oceán",
+        "Indický oceán"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tichý oceán pokrýva približne tretinu povrchu Zeme.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk08",
+      "answerType": "choice",
+      "prompt": "Kto napísal tragédiu Hamlet?",
+      "options": [
+        "Charles Dickens",
+        "Molière",
+        "Johann Wolfgang Goethe",
+        "William Shakespeare"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hamlet vznikol okolo roku 1600.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk09",
+      "answerType": "choice",
+      "prompt": "Ktoré mesto je hlavným mestom Austrálie?",
+      "options": [
+        "Perth",
+        "Canberra",
+        "Melbourne",
+        "Sydney"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sydney a Melbourne sú väčšie, ale hlavné mesto je Canberra.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk10",
+      "answerType": "choice",
+      "prompt": "Ktoré mesto je druhé najväčšie na Slovensku?",
+      "options": [
+        "Košice",
+        "Žilina",
+        "Prešov",
+        "Nitra"
+      ],
+      "correctIndex": 0,
+      "explanation": "Košice majú približne 230 tisíc obyvateľov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk11",
+      "answerType": "choice",
+      "prompt": "Koľko strún má klasická (španielska) gitara?",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ladenie E A D G H E.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk12",
+      "answerType": "choice",
+      "prompt": "Ktoré zviera je najväčším cicavcom na Zemi?",
+      "options": [
+        "Kosatka dravá",
+        "Modrá veloryba",
+        "Hroch",
+        "Slon africký"
+      ],
+      "correctIndex": 1,
+      "explanation": "Môže mať vyše 25 metrov a 150 ton.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk13",
+      "answerType": "choice",
+      "prompt": "Ktorý jazyk má najviac rodených hovoriacich?",
+      "options": [
+        "Hindčina",
+        "Angličtina",
+        "Španielčina",
+        "Mandarínska čínština"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mandarínčina má viac ako 900 miliónov rodených hovoriacich.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk14",
+      "answerType": "choice",
+      "prompt": "Kto objavil penicilín?",
+      "options": [
+        "Marie Curie",
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Robert Koch"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fleming ho objavil v roku 1928.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk15",
+      "answerType": "choice",
+      "prompt": "V ktorom roku vznikla samostatná Slovenská republika?",
+      "options": [
+        "1993",
+        "1995",
+        "1992",
+        "1989"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozdelenie Česko-Slovenska nadobudlo účinnosť 1. januára 1993.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk16",
+      "answerType": "choice",
+      "prompt": "Kto je považovaný za tvorcu jadra Linuxu?",
+      "options": [
+        "Dennis Ritchie",
+        "Linus Torvalds",
+        "Bill Gates",
+        "Richard Stallman"
+      ],
+      "correctIndex": 1,
+      "explanation": "Linus Torvalds ho začal písať v roku 1991.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk17",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka HTML?",
+      "options": [
+        "HyperText Markup Language",
+        "High Text Machine Language",
+        "Home Tool Markup Language",
+        "Hyper Transfer Markup Language"
+      ],
+      "correctIndex": 0,
+      "explanation": "HTML opisuje štruktúru webových stránok.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk18",
+      "answerType": "choice",
+      "prompt": "Ktorý programovací jazyk vytvoril Guido van Rossum?",
+      "options": [
+        "Python",
+        "Ruby",
+        "Perl",
+        "Java"
+      ],
+      "correctIndex": 0,
+      "explanation": "Python vznikol koncom 80. rokov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk19",
+      "answerType": "choice",
+      "prompt": "Aký je predvolený port pre HTTPS?",
+      "options": [
+        "22",
+        "8080",
+        "443",
+        "80"
+      ],
+      "correctIndex": 2,
+      "explanation": "HTTP používa 80, SSH 22.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk20",
+      "answerType": "choice",
+      "prompt": "Čo je Git?",
+      "options": [
+        "Distribuovaný systém na správu verzií",
+        "Relačná databáza",
+        "Textový editor",
+        "Webový server"
+      ],
+      "correctIndex": 0,
+      "explanation": "Git vytvoril Linus Torvalds pre vývoj Linuxu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk21",
+      "answerType": "choice",
+      "prompt": "Kto vynašiel World Wide Web?",
+      "options": [
+        "Steve Jobs",
+        "Vint Cerf",
+        "Tim Berners-Lee",
+        "Marc Andreessen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Berners-Lee navrhol web v roku 1989 v CERN-e.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk22",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka SQL?",
+      "options": [
+        "Standard Query Logic",
+        "Sequential Query Language",
+        "Simple Question Language",
+        "Structured Query Language"
+      ],
+      "correctIndex": 3,
+      "explanation": "SQL slúži na prácu s relačnými databázami.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk23",
+      "answerType": "choice",
+      "prompt": "Ktorá firma pôvodne vytvorila programovací jazyk Java?",
+      "options": [
+        "IBM",
+        "Sun Microsystems",
+        "Google",
+        "Microsoft"
+      ],
+      "correctIndex": 1,
+      "explanation": "Javu vytvoril James Gosling v Sun Microsystems, dnes patrí Oracle.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk24",
+      "answerType": "choice",
+      "prompt": "Čo robí príkaz `ls` v Linuxe?",
+      "options": [
+        "Zobrazí bežiace procesy",
+        "Zmaže súbor",
+        "Vypíše obsah adresára",
+        "Zmení adresár"
+      ],
+      "correctIndex": 2,
+      "explanation": "ls = list.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk25",
+      "answerType": "choice",
+      "prompt": "Aké číslo je binárne 1010 v desiatkovej sústave?",
+      "options": [
+        "6",
+        "10",
+        "12",
+        "8"
+      ],
+      "correctIndex": 1,
+      "explanation": "8 + 2 = 10.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk26",
+      "answerType": "choice",
+      "prompt": "Kto je považovaný za prvého programátora?",
+      "options": [
+        "Grace Hopper",
+        "Ada Lovelace",
+        "Charles Babbage",
+        "Alan Turing"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ada Lovelace napísala v 19. storočí algoritmus pre Babbageov stroj.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk27",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka API?",
+      "options": [
+        "Application Programming Interface",
+        "Automated Programming Interface",
+        "Applied Process Instruction",
+        "Advanced Program Integration"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozhranie, cez ktoré spolu komunikujú programy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk28",
+      "answerType": "choice",
+      "prompt": "Ktorý protokol slúži na bezpečný vzdialený prístup do príkazového riadku?",
+      "options": [
+        "Telnet",
+        "HTTP",
+        "SMTP",
+        "SSH"
+      ],
+      "correctIndex": 3,
+      "explanation": "Telnet je nešifrovaný, SSH je šifrovaný.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk29",
+      "answerType": "choice",
+      "prompt": "Čo zvyčajne spôsobí nekonečná rekurzia?",
+      "options": [
+        "Memory leak",
+        "Buffer underrun",
+        "Deadlock",
+        "Pretečenie zásobníka (stack overflow)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Každé volanie zaberie miesto na zásobníku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk30",
+      "answerType": "choice",
+      "prompt": "Kto spolu s Dennisom Ritchiem vytvoril operačný systém Unix?",
+      "options": [
+        "Linus Torvalds",
+        "Ken Thompson",
+        "Bill Joy",
+        "Steve Wozniak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unix vznikol v Bell Labs začiatkom 70. rokov.",
+      "timeLimitSec": 30
+    }
+  ]
+}
