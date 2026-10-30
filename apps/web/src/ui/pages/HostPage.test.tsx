@@ -6,7 +6,7 @@ import { useHostStore } from '../../host/hostStore';
 import { HostPage } from './HostPage';
 
 vi.mock('../../api/hostApi', () => ({
-  hostApi: { login: vi.fn(), create: vi.fn(), view: vi.fn() },
+  hostApi: { login: vi.fn(), create: vi.fn(), view: vi.fn(), games: vi.fn() },
 }));
 vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 
@@ -28,36 +28,104 @@ describe('HostPage', () => {
     expect(useHostStore.getState().token).toBeNull();
   });
 
-  it('creates a session with the chosen team size and mode after login', async () => {
+  const sessionDto = {
+    id: 's1',
+    pin: '123456',
+    status: 'LOBBY' as const,
+    durationMs: 1,
+    maxTeamSize: 3,
+    teamSelection: 'AUTO' as const,
+    teams: [],
+    players: [],
+  };
+
+  async function signIn() {
     vi.mocked(hostApi.login).mockResolvedValue({ token: 'tok' });
-    vi.mocked(hostApi.create).mockResolvedValue({
-      id: 's1',
-      pin: '123456',
-      status: 'LOBBY',
-      durationMs: 1,
-      maxTeamSize: 3,
-      teamSelection: 'AUTO',
-      teams: [],
-      players: [],
-    });
+    vi.mocked(hostApi.games).mockResolvedValue([
+      { id: 'emoji', type: 'emoji-quiz', title: 'Emoji', questionCount: 60 },
+      { id: 'music', type: 'music-quiz', title: 'Hudba', questionCount: 30 },
+    ]);
+    vi.mocked(hostApi.create).mockResolvedValue(sessionDto);
     vi.mocked(hostApi.view).mockReturnValue(new Promise(() => undefined));
     render(<HostPage />);
-
     fireEvent.change(screen.getByLabelText('Heslo'), { target: { value: 'secret' } });
     fireEvent.click(screen.getByRole('button', { name: 'Prihlásiť sa' }));
+    await screen.findByLabelText('Dĺžka hry (minúty)');
+  }
 
-    fireEvent.change(await screen.findByLabelText('Dĺžka hry (minúty)'), {
-      target: { value: '45' },
-    });
-    fireEvent.change(screen.getByLabelText('Najviac hráčov v tíme'), { target: { value: '3' } });
-    fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
+  it('creates a session with the defaults: 20 questions per game, limited teams and a timer', async () => {
+    await signIn();
+
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
 
     await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
+      durationMinutes: 60,
+      maxTeamSize: 4,
+      teamSelection: 'PLAYERS',
+      questionLimit: 20,
+      gameLimits: {},
+    });
+  });
+
+  it('can create a game without a timer, without a team limit and with all questions', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByLabelText('Bez časomiery (hru ukončíš ručne)'));
+    fireEvent.click(screen.getByLabelText('Neobmedzovať veľkosť tímu'));
+    fireEvent.click(screen.getByLabelText('Použiť všetky otázky'));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(hostApi.create).toHaveBeenCalledWith('tok', {
+      durationMinutes: null,
+      maxTeamSize: null,
+      teamSelection: 'PLAYERS',
+      questionLimit: null,
+      gameLimits: {},
+    });
+  });
+
+  it('sends per-game limits and the chosen team size and mode', async () => {
+    await signIn();
+
+    fireEvent.change(screen.getByLabelText('Dĺžka hry (minúty)'), { target: { value: '45' } });
+    fireEvent.change(screen.getByLabelText('Najviac hráčov v tíme'), { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
+    fireEvent.change(screen.getByLabelText('Hudba'), { target: { value: '10' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(hostApi.create).toHaveBeenCalledWith('tok', {
       durationMinutes: 45,
       maxTeamSize: 3,
       teamSelection: 'AUTO',
+      questionLimit: 20,
+      gameLimits: { music: 10 },
     });
+  });
+
+  it('refuses limits above the number of available questions', async () => {
+    await signIn();
+
+    fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
+      target: { value: '61' },
+    });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Zadaj číslo od 1 do 60.');
+    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
+      target: { value: '20' },
+    });
+    fireEvent.change(screen.getByLabelText('Hudba'), { target: { value: '31' } });
+    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+  });
+
+  it('keeps a team limit for automatic teams', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
+
+    expect(screen.getByLabelText(/Neobmedzovať veľkosť tímu/)).toBeDisabled();
   });
 });

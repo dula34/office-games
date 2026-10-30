@@ -72,7 +72,7 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
         <>
           <section className={styles.teams} aria-label={sk.join.pickTeam}>
             {state.teams.map((team) => {
-              const full = team.memberCount >= state.maxTeamSize;
+              const full = state.maxTeamSize !== null && team.memberCount >= state.maxTeamSize;
               return (
                 <Button
                   key={team.id}
@@ -85,7 +85,9 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
                 >
                   <span>{team.name}</span>
                   <span className={styles.count}>
-                    {full ? sk.waiting.full : `${team.memberCount}/${state.maxTeamSize}`}
+                    {full
+                      ? sk.waiting.full
+                      : sk.join.teamCount(team.memberCount, state.maxTeamSize)}
                   </span>
                 </Button>
               );

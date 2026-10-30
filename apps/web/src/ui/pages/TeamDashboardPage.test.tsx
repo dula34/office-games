@@ -23,6 +23,7 @@ const dashboard = {
   sessionStatus: 'RUNNING' as const,
   durationMs: 3_600_000,
   remainingMs: 1_800_000,
+  elapsedMs: 1_800_000,
   games: [],
   serverTimeMs: 0,
 };
@@ -64,5 +65,20 @@ describe('TeamDashboardPage', () => {
     await waitFor(() => expect(screen.getByText('join')).toBeInTheDocument());
     expect(playerApi.leave).toHaveBeenCalledWith('s1', 'p1');
     expect(usePlayerStore.getState().identity).toBeNull();
+  });
+
+  it('shows elapsed time instead of a countdown when the game has no time limit', async () => {
+    vi.mocked(playerApi.dashboard).mockResolvedValue({
+      ...dashboard,
+      sessionStatus: 'PAUSED',
+      durationMs: null,
+      remainingMs: null,
+      elapsedMs: 125_000,
+    });
+    renderDashboard();
+
+    expect(await screen.findByText('Uplynulo')).toBeInTheDocument();
+    expect(screen.getByText('2:05')).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 });

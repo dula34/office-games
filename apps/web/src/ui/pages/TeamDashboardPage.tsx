@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom';
 import type { GameSummaryView } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
-import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { formatClock, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
 import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
@@ -49,8 +49,9 @@ function Dashboard({ identity }: { identity: TeamMember }) {
   );
   const connection = useRealtime(identity.sessionId, identity.teamId, dashboard.reload);
   const view = dashboard.data;
-  const remaining = useCountdown(
+  const clock = useSessionClock(
     view?.remainingMs ?? null,
+    view?.elapsedMs ?? 0,
     dashboard.receivedAt,
     view?.sessionStatus === 'RUNNING',
   );
@@ -100,14 +101,15 @@ function Dashboard({ identity }: { identity: TeamMember }) {
             <span className={styles.score}>{view.score}</span>
           </div>
           <div className={`${styles.metric} ${styles.right}`}>
-            <span className={styles.label}>{sk.dashboard.remaining}</span>
-            <span className={styles.clock}>{formatClock(remaining ?? view.remainingMs)}</span>
+            <span className={styles.label}>
+              {clock.limited ? sk.dashboard.remaining : sk.dashboard.elapsed}
+            </span>
+            <span className={styles.clock}>{formatClock(clock.ms)}</span>
           </div>
         </div>
-        <ProgressBar
-          label="Zostávajúci čas session"
-          value={(remaining ?? view.remainingMs) / view.durationMs}
-        />
+        {view.durationMs !== null && (
+          <ProgressBar label="Zostávajúci čas session" value={clock.ms / view.durationMs} />
+        )}
       </Card>
 
       <Card className={styles.members} aria-label={sk.dashboard.teammates}>

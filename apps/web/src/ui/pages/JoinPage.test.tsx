@@ -21,6 +21,7 @@ const lobby: SessionOverviewView = {
   status: 'LOBBY',
   durationMs: 3_600_000,
   remainingMs: 3_600_000,
+  elapsedMs: 0,
   gameCount: 8,
   answeredTotal: 0,
   leaderboardHidden: false,

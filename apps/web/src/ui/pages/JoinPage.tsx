@@ -127,7 +127,7 @@ function JoinForm() {
           </legend>
 
           {lobby.teams.map((team) => {
-            const full = team.memberCount >= lobby.maxTeamSize;
+            const full = lobby.maxTeamSize !== null && team.memberCount >= lobby.maxTeamSize;
             const picked = choice.kind === 'team' && choice.teamId === team.id;
             return (
               <button
@@ -141,7 +141,7 @@ function JoinForm() {
               >
                 <span>{team.name}</span>
                 <span className={styles.count}>
-                  {full ? sk.join.teamFull : `${team.memberCount}/${lobby.maxTeamSize}`}
+                  {full ? sk.join.teamFull : sk.join.teamCount(team.memberCount, lobby.maxTeamSize)}
                 </span>
               </button>
             );

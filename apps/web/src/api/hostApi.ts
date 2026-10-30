@@ -1,4 +1,5 @@
 import type {
+  GameInfoView,
   HostSessionView,
   SessionDto,
   TeamSelection,
@@ -11,9 +12,17 @@ const session = (id: string) => `/api/sessions/${id}`;
 export const hostApi = {
   login: (password: string) => request<{ token: string }>('POST', '/api/host/login', { password }),
 
+  games: (token: string) => request<GameInfoView[]>('GET', '/api/games', undefined, token),
+
   create: (
     token: string,
-    body: { durationMinutes: number; maxTeamSize: number; teamSelection: TeamSelection },
+    body: {
+      durationMinutes: number | null;
+      maxTeamSize: number | null;
+      teamSelection: TeamSelection;
+      questionLimit: number | null;
+      gameLimits: Record<string, number>;
+    },
   ) => request<SessionDto>('POST', '/api/sessions', body, token),
 
   view: (token: string, sessionId: string) =>

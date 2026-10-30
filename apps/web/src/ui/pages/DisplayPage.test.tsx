@@ -21,6 +21,7 @@ const base: SessionOverviewView = {
   status: 'RUNNING',
   durationMs: 3_600_000,
   remainingMs: 2_052_000,
+  elapsedMs: 1_548_000,
   gameCount: 8,
   answeredTotal: 13,
   leaderboardHidden: false,
@@ -105,5 +106,12 @@ describe('DisplayPage', () => {
 
     expect(await screen.findByText('Konečné výsledky')).toBeInTheDocument();
     expect(screen.queryByText('Čo sa deje')).not.toBeInTheDocument();
+  });
+
+  it('counts the elapsed time up when the game has no time limit', async () => {
+    renderDisplay({ durationMs: null, remainingMs: null, elapsedMs: 5 * 60_000, status: 'PAUSED' });
+
+    expect(await screen.findByText('Uplynulo')).toBeInTheDocument();
+    expect(screen.getByText('5:00')).toBeInTheDocument();
   });
 });

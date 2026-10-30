@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import type { ActivityItemView, SessionOverviewView } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
-import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { formatClock, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
 import { useRealtime } from '../../realtime/useRealtime';
@@ -33,19 +33,28 @@ export function DisplayPage() {
   const view = resource.data;
   const connection = useRealtime(view?.sessionId ?? null, null, resource.reload);
   const running = view?.status === 'RUNNING';
-  const remaining = useCountdown(view?.remainingMs ?? null, resource.receivedAt, running);
+  const sessionClock = useSessionClock(
+    view?.remainingMs ?? null,
+    view?.elapsedMs ?? 0,
+    resource.receivedAt,
+    running,
+  );
 
   if (resource.error instanceof ApiError && resource.error.status === 404) {
     return <main className={styles.message}>{sk.display.notFound}</main>;
   }
   if (!view) return <main className={styles.message}>{sk.loading}</main>;
 
-  const clock = formatClock(remaining ?? view.remainingMs);
+  const clock = formatClock(sessionClock.ms);
 
   return (
     <main className={styles.screen}>
       <ConnectionBadge state={connection} />
-      {view.status === 'LOBBY' ? <Lobby view={view} /> : <Scoreboard view={view} clock={clock} />}
+      {view.status === 'LOBBY' ? (
+        <Lobby view={view} />
+      ) : (
+        <Scoreboard view={view} clock={clock} limited={sessionClock.limited} />
+      )}
       <footer className={styles.theme}>
         <ThemeSwitcher />
       </footer>
@@ -89,7 +98,15 @@ function eventText(item: ActivityItemView): string {
       : sk.display.event.wrong;
 }
 
-function Scoreboard({ view, clock }: { view: SessionOverviewView; clock: string }) {
+function Scoreboard({
+  view,
+  clock,
+  limited,
+}: {
+  view: SessionOverviewView;
+  clock: string;
+  limited: boolean;
+}) {
   const finished = view.status === 'FINISHED';
   const top = Math.max(1, ...view.leaderboard.map((entry) => entry.score));
   const completed = view.leaderboard.reduce((sum, entry) => sum + entry.completedGames, 0);
@@ -107,7 +124,7 @@ function Scoreboard({ view, clock }: { view: SessionOverviewView; clock: string 
         <div className={styles.timer}>
           {view.status === 'PAUSED' && <span className={styles.paused}>{sk.display.paused}</span>}
           <span className={styles.timerLabel}>
-            {finished ? sk.display.finished : sk.display.remaining}
+            {finished ? sk.display.finished : limited ? sk.display.remaining : sk.display.elapsed}
           </span>
           <span className={styles.clock}>{finished ? '0:00' : clock}</span>
         </div>

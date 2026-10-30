@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ApiError } from '../../api/client';
 import { hostApi } from '../../api/hostApi';
-import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { formatClock, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { useHostStore } from '../../host/hostStore';
 import { sk } from '../../i18n/sk';
@@ -27,7 +27,12 @@ export function HostControl({ token, sessionId }: HostControlProps) {
 
   const view = resource.data;
   const running = view?.status === 'RUNNING';
-  const remaining = useCountdown(view?.remainingMs ?? null, resource.receivedAt, running);
+  const clock = useSessionClock(
+    view?.remainingMs ?? null,
+    view?.elapsedMs ?? 0,
+    resource.receivedAt,
+    running,
+  );
 
   useEffect(() => {
     if (!(resource.error instanceof ApiError)) return;
@@ -66,8 +71,10 @@ export function HostControl({ token, sessionId }: HostControlProps) {
             {sk.host.status[view.status]}
           </Chip>
           <div className={styles.clockBlock}>
-            <span className={styles.muted}>{sk.host.remaining}</span>
-            <span className={styles.clock}>{formatClock(remaining ?? view.remainingMs)}</span>
+            <span className={styles.muted}>
+              {clock.limited ? sk.host.remaining : sk.host.elapsed}
+            </span>
+            <span className={styles.clock}>{formatClock(clock.ms)}</span>
           </div>
         </div>
       </header>
@@ -102,6 +109,7 @@ export function HostControl({ token, sessionId }: HostControlProps) {
           </Button>
         )}
         {!finished &&
+          view.durationMs !== null &&
           [5, 10].map((minutes) => (
             <Button
               key={minutes}
@@ -211,7 +219,11 @@ export function HostControl({ token, sessionId }: HostControlProps) {
                       <option
                         key={team.id}
                         value={team.id}
-                        disabled={team.id !== player.teamId && team.memberCount >= view.maxTeamSize}
+                        disabled={
+                          view.maxTeamSize !== null &&
+                          team.id !== player.teamId &&
+                          team.memberCount >= view.maxTeamSize
+                        }
                       >
                         {team.name}
                       </option>
@@ -232,6 +244,20 @@ export function HostControl({ token, sessionId }: HostControlProps) {
           </Card>
         </aside>
       </div>
+
+      <Card>
+        <h2 className={styles.sectionTitle}>{sk.host.plan}</h2>
+        <ul className={styles.plan}>
+          {view.questionPlan.map((game) => (
+            <li key={game.gameId} className={styles.planItem}>
+              <span>{game.title}</span>
+              <span className={styles.muted}>
+                {game.selected} {sk.host.available(game.available)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <div className={styles.footer}>
         <Button variant="ghost" className={styles.footerButton} onClick={() => setSessionId(null)}>

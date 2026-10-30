@@ -3,7 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import type { AnswerDto } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
-import { formatClock, useCountdown } from '../../hooks/useCountdown';
+import { formatClock, useCountdown, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
 import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
@@ -48,8 +48,9 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
 
   const state = game.data;
   const running = dashboard.data?.sessionStatus === 'RUNNING';
-  const sessionRemaining = useCountdown(
+  const sessionClock = useSessionClock(
     dashboard.data?.remainingMs ?? null,
+    dashboard.data?.elapsedMs ?? 0,
     dashboard.receivedAt,
     running,
   );
@@ -115,9 +116,7 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           ‹ {sk.back}
         </ButtonLink>
         <div className={styles.stats}>
-          <span className={styles.session}>
-            {formatClock(sessionRemaining ?? dashboard.data.remainingMs)}
-          </span>
+          <span className={styles.session}>{formatClock(sessionClock.ms)}</span>
           <span className={styles.score}>{dashboard.data.score} b</span>
         </div>
       </header>
