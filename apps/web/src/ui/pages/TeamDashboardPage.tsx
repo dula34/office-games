@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom';
-import type { GameSummaryView } from '@office-games/shared';
+import type { BonusView, GameSummaryView } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
 import { formatClock, useSessionClock } from '../../hooks/useCountdown';
@@ -23,6 +23,35 @@ const TONE_CLASS: Record<GameSummaryView['status'], 'done' | 'started' | 'fresh'
   IN_PROGRESS: 'started',
   NOT_STARTED: 'fresh',
 };
+
+function BonusTile({ bonus, playable }: { bonus: BonusView; playable: boolean }) {
+  const meta = {
+    LOCKED: sk.bonus.cardLocked,
+    AVAILABLE: sk.bonus.cardAvailable(bonus.attemptsMax - bonus.attemptsUsed, bonus.attemptsMax),
+    EXHAUSTED: sk.bonus.cardExhausted(bonus.bestScore),
+    DISABLED: '',
+  }[bonus.status];
+  const content = (
+    <>
+      <span className={styles.icon}>★</span>
+      <span className={styles.gameText}>
+        <span className={styles.gameTitle}>{sk.bonus.cardTitle}</span>
+        <span className={styles.gameMeta}>
+          {meta}
+          {bonus.points > 0 && ` · ${sk.dashboard.points(bonus.points)}`}
+        </span>
+      </span>
+    </>
+  );
+  const className = `${styles.game} ${styles.bonus}`;
+  return bonus.status === 'LOCKED' || !playable ? (
+    <div className={`${className} ${styles.disabled}`}>{content}</div>
+  ) : (
+    <ButtonLink variant="secondary" to="/play/bonus" className={className}>
+      {content}
+    </ButtonLink>
+  );
+}
 
 export function TeamDashboardPage() {
   const identity = usePlayerStore((state) => state.identity);
@@ -181,6 +210,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
             </div>
           );
         })}
+        {view.bonus.status !== 'DISABLED' && <BonusTile bonus={view.bonus} playable={playable} />}
       </section>
 
       <footer className={styles.footer}>

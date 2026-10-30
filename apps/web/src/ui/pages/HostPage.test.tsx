@@ -88,6 +88,7 @@ describe('HostPage', () => {
       teamSelection: 'PLAYERS',
       questionLimit: 20,
       gameLimits: {},
+      bonusAttempts: 10,
     });
   });
 
@@ -106,6 +107,7 @@ describe('HostPage', () => {
       teamSelection: 'PLAYERS',
       questionLimit: null,
       gameLimits: {},
+      bonusAttempts: 10,
     });
   });
 
@@ -127,6 +129,7 @@ describe('HostPage', () => {
       teamSelection: 'AUTO',
       questionLimit: 20,
       gameLimits: { music: 10 },
+      bonusAttempts: 10,
     });
   });
 

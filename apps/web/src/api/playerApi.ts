@@ -6,6 +6,7 @@ import type {
   RevealView,
   SessionDto,
   SessionOverviewView,
+  BonusView,
   TeamDashboardView,
   WithServerTime,
 } from '@office-games/shared';
@@ -59,6 +60,17 @@ export const playerApi = {
       'POST',
       `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/open`,
     ),
+
+  bonusRun: (
+    sessionId: string,
+    teamId: string,
+    playerId: string,
+    run: { score: number; durationMs: number },
+  ) =>
+    request<WithServerTime<BonusView>>('POST', `${teamPath(sessionId, teamId)}/bonus/runs`, {
+      playerId,
+      ...run,
+    }),
 
   answer: (
     sessionId: string,

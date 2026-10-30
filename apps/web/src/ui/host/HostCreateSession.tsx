@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
+  BONUS_ATTEMPTS_DEFAULT,
+  BONUS_ATTEMPTS_MAX,
   QUESTION_CATEGORIES,
   type GameInfoView,
   type QuestionCategory,
@@ -38,6 +40,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const [enabled, setEnabled] = useState<string[] | null>(null);
   const [topics, setTopics] = useState<QuestionCategory[]>([...QUESTION_CATEGORIES]);
   const [keepQr, setKeepQr] = useState(false);
+  const [bonusAttempts, setBonusAttempts] = useState(String(BONUS_ATTEMPTS_DEFAULT));
   const [allQuestions, setAllQuestions] = useState(false);
   const [questions, setQuestions] = useState(String(DEFAULT_QUESTIONS_PER_GAME));
   const [perGame, setPerGame] = useState<Record<string, string>>({});
@@ -64,9 +67,10 @@ export function HostCreateSession({ token }: { token: string }) {
     const text = perGame[game.id] ?? '';
     return text === '' || validCount(text, available(game));
   });
+  const bonusOk = /^\d+$/.test(bonusAttempts) && Number(bonusAttempts) <= BONUS_ATTEMPTS_MAX;
   const topicsOk = topics.length > 0;
   const gamesOk = games.some(isEnabled);
-  const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk && gamesOk;
+  const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk && gamesOk && bonusOk;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -86,6 +90,7 @@ export function HostCreateSession({ token }: { token: string }) {
         teamSelection: mode,
         questionLimit: allQuestions ? null : Number(questions),
         gameLimits,
+        bonusAttempts: Number(bonusAttempts),
         ...(topics.length < QUESTION_CATEGORIES.length && { categories: topics }),
         ...(enabled !== null && enabled.length < games.length && { gameIds: enabled }),
         ...(keepQr && { joinQrVisible: true }),
@@ -159,6 +164,20 @@ export function HostCreateSession({ token }: { token: string }) {
             </button>
           ))}
         </fieldset>
+
+        <label className={styles.field}>
+          <span>
+            {sk.bonus.attempts}
+            <span className={styles.muted}> · {sk.bonus.attemptsHint}</span>
+          </span>
+          <input
+            type="number"
+            min={0}
+            max={BONUS_ATTEMPTS_MAX}
+            value={bonusAttempts}
+            onChange={(event) => setBonusAttempts(event.target.value)}
+          />
+        </label>
 
         <label className={styles.check}>
           <input type="checkbox" checked={keepQr} onChange={(e) => setKeepQr(e.target.checked)} />

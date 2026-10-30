@@ -29,6 +29,8 @@ export const hostApi = {
       gameIds?: string[];
       /** Keep the join QR code on the big screen during the game. */
       joinQrVisible?: boolean;
+      /** Bonus game attempts per team; 0 turns the bonus off. */
+      bonusAttempts?: number;
     },
   ) => request<SessionDto>('POST', '/api/sessions', body, token),
 

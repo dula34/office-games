@@ -25,6 +25,7 @@ const dashboard = {
   remainingMs: 1_800_000,
   elapsedMs: 1_800_000,
   games: [],
+  bonus: { status: 'DISABLED' as const, attemptsMax: 10, attemptsUsed: 0, bestScore: 0, points: 0 },
   serverTimeMs: 0,
 };
 
@@ -80,5 +81,29 @@ describe('TeamDashboardPage', () => {
     expect(await screen.findByText('Uplynulo')).toBeInTheDocument();
     expect(screen.getByText('2:05')).toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
+  it('offers the bonus game only when it is unlocked', async () => {
+    const bonus = { attemptsMax: 10, attemptsUsed: 2, bestScore: 4, points: 20 };
+    vi.mocked(playerApi.dashboard).mockResolvedValue({
+      ...dashboard,
+      sessionStatus: 'RUNNING',
+      bonus: { ...bonus, status: 'LOCKED' },
+    });
+    const { unmount } = renderDashboard();
+    expect(await screen.findByText(/Odomkne sa po dokončení všetkých hier/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Bonusová hra/ })).not.toBeInTheDocument();
+    unmount();
+
+    vi.mocked(playerApi.dashboard).mockResolvedValue({
+      ...dashboard,
+      sessionStatus: 'RUNNING',
+      bonus: { ...bonus, status: 'AVAILABLE' },
+    });
+    renderDashboard();
+    expect(await screen.findByRole('link', { name: /Bonusová hra/ })).toHaveAttribute(
+      'href',
+      '/play/bonus',
+    );
   });
 });

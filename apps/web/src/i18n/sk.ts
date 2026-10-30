@@ -9,6 +9,26 @@ export const CATEGORY_LABELS = {
 } as const;
 
 export const sk = {
+  bonus: {
+    title: 'Bonus: Letiaci vták',
+    canvasLabel: 'Hra Letiaci vták',
+    tapToStart: 'Ťukni pre štart',
+    rules: (points: number) =>
+      `Ťukaj a preleť čo najviac prekážok. Je to ťažké! Za každú prekážku v najlepšom pokuse tímu dostanete ${points} b.`,
+    play: 'Hrať',
+    again: 'Hrať znova',
+    result: (score: number) => `Preletel si ${score}`,
+    record: 'Nový rekord tímu!',
+    best: (score: number, points: number) => `Najlepší pokus tímu: ${score} (${points} b)`,
+    attemptsLeft: (left: number, max: number) => `Pokusy: ${left}/${max}`,
+    noAttempts: 'Pokusy sú vyčerpané',
+    cardTitle: 'Bonusová hra',
+    cardLocked: 'Odomkne sa po dokončení všetkých hier',
+    cardAvailable: (left: number, max: number) => `Pokusy ${left}/${max}`,
+    cardExhausted: (best: number) => `Pokusy vyčerpané · rekord ${best}`,
+    attempts: 'Bonusová hra: pokusy na tím',
+    attemptsHint: 'Po dokončení všetkých hier. 0 = bonus vypnutý.',
+  },
   brand: 'Office Games',
   loading: 'Načítavam…',
   retry: 'Skúsiť znova',
