@@ -1,0 +1,457 @@
+{
+  "id": "music-quiz",
+  "type": "music-quiz",
+  "title": "Hudobný kvíz",
+  "questions": [
+    {
+      "id": "mu01",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m01.json",
+      "options": [
+        "London Bridge Is Falling Down",
+        "Jingle Bells",
+        "When the Saints Go Marching In",
+        "Itsy Bitsy Spider"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vianočná klasika z roku 1857.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu02",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m02.json",
+      "options": [
+        "Old MacDonald Had a Farm",
+        "Bella Ciao",
+        "Toccata a fúga d mol (Bach)",
+        "Pachelbelov Kánon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Talianska ľudová pieseň odboja.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu03",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m03.json",
+      "options": [
+        "London Bridge Is Falling Down",
+        "Yankee Doodle",
+        "Beethoven: 5. symfónia (Osud)",
+        "Mary Had a Little Lamb"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anglická riekanka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu04",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m04.json",
+      "options": [
+        "Turecký pochod (Mozart)",
+        "Amazing Grace",
+        "Happy Birthday",
+        "Pre Elišku (Für Elise)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Najspievanejšia pieseň sveta.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu05",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m05.json",
+      "options": [
+        "Pachelbelov Kánon",
+        "Óda na radosť",
+        "Nokia tune (Gran Vals)",
+        "The Entertainer (Scott Joplin)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zvonenie Nokie je úryvok z valčíka Gran Vals od Francisca Tárregu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu06",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m06.json",
+      "options": [
+        "When the Saints Go Marching In",
+        "Tetris (Korobeiniki)",
+        "Old MacDonald Had a Farm",
+        "Happy Birthday"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ruská ľudová pieseň, ktorú preslávila hra Tetris.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu07",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m07.json",
+      "options": [
+        "Oh! Susanna",
+        "La Cucaracha",
+        "Menuet G dur (Bach)",
+        "Hot Cross Buns"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slávny menuet, ktorý sa učí každý klavirista.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu08",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m08.json",
+      "options": [
+        "La Cucaracha",
+        "Itsy Bitsy Spider",
+        "Twinkle, Twinkle, Little Star",
+        "Tichá noc (Silent Night)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Detská pieseň o pavúčikovi.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu09",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m09.json",
+      "options": [
+        "Row, Row, Row Your Boat",
+        "Menuet G dur (Bach)",
+        "Beethoven: 5. symfónia (Osud)",
+        "Au clair de la lune"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stará francúzska pieseň.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu10",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m10.json",
+      "options": [
+        "Au clair de la lune",
+        "Jingle Bells",
+        "When the Saints Go Marching In",
+        "Toccata a fúga d mol (Bach)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gospel a dixielandová klasika.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu11",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m11.json",
+      "options": [
+        "Tetris (Korobeiniki)",
+        "London Bridge Is Falling Down",
+        "Amazing Grace",
+        "Toccata a fúga d mol (Bach)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gospel z 18. storočia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu12",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m12.json",
+      "options": [
+        "Au clair de la lune",
+        "Pachelbelov Kánon",
+        "Beethoven: 5. symfónia (Osud)",
+        "Tetris (Korobeiniki)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Najslávnejší štvortónový motív klasickej hudby.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu13",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m13.json",
+      "options": [
+        "Happy Birthday",
+        "We Wish You a Merry Christmas",
+        "Yankee Doodle",
+        "Old MacDonald Had a Farm"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pieseň o farme a zvieratkách.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu14",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m14.json",
+      "options": [
+        "Toccata a fúga d mol (Bach)",
+        "Frère Jacques",
+        "Oh! Susanna",
+        "Hot Cross Buns"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pieseň Stephena Fostera z roku 1848.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu15",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m15.json",
+      "options": [
+        "We Wish You a Merry Christmas",
+        "Tetris (Korobeiniki)",
+        "Jingle Bells",
+        "Hot Cross Buns"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anglická vianočná koleda.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu16",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m16.json",
+      "options": [
+        "Twinkle, Twinkle, Little Star",
+        "Hot Cross Buns",
+        "La Cucaracha",
+        "Yankee Doodle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Melódia pochádza z francúzskej piesne a Mozart na ňu napísal variácie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu17",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m17.json",
+      "options": [
+        "Au clair de la lune",
+        "Frère Jacques",
+        "Bella Ciao",
+        "Row, Row, Row Your Boat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Francúzska detská pieseň, známa ako kánon.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu18",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m18.json",
+      "options": [
+        "Joy to the World",
+        "Pre Elišku (Für Elise)",
+        "Óda na radosť",
+        "Jingle Bells"
+      ],
+      "correctIndex": 1,
+      "explanation": "Beethovenova klavírna skladba.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu19",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m19.json",
+      "options": [
+        "Pachelbelov Kánon",
+        "Menuet G dur (Bach)",
+        "Jingle Bells",
+        "Oh! Susanna"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kánon D dur od Johanna Pachelbela, obľúbený na svadbách.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu20",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m20.json",
+      "options": [
+        "Au clair de la lune",
+        "Happy Birthday",
+        "Row, Row, Row Your Boat",
+        "When the Saints Go Marching In"
+      ],
+      "correctIndex": 2,
+      "explanation": "Detský kánon.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu21",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m21.json",
+      "options": [
+        "Óda na radosť",
+        "Jingle Bells",
+        "Itsy Bitsy Spider",
+        "Menuet G dur (Bach)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Beethoven, záver 9. symfónie, dnes hymna Európskej únie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu22",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m22.json",
+      "options": [
+        "We Wish You a Merry Christmas",
+        "Yankee Doodle",
+        "Oh! Susanna",
+        "Joy to the World"
+      ],
+      "correctIndex": 1,
+      "explanation": "Americká vlastenecká pieseň z 18. storočia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu23",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m23.json",
+      "options": [
+        "Joy to the World",
+        "La Cucaracha",
+        "Frère Jacques",
+        "Pre Elišku (Für Elise)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vianočná pieseň s melódiou klesajúcej stupnice.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu24",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m24.json",
+      "options": [
+        "Beethoven: 5. symfónia (Osud)",
+        "Yankee Doodle",
+        "La Cucaracha",
+        "When the Saints Go Marching In"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tradičná mexická pieseň o švábovi.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu25",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m25.json",
+      "options": [
+        "Toccata a fúga d mol (Bach)",
+        "Pre Elišku (Für Elise)",
+        "Turecký pochod (Mozart)",
+        "We Wish You a Merry Christmas"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slávny organový úvod Johanna Sebastiana Bacha.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu26",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m26.json",
+      "options": [
+        "Nokia tune (Gran Vals)",
+        "The Entertainer (Scott Joplin)",
+        "Óda na radosť",
+        "Tetris (Korobeiniki)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ragtime z roku 1902, známy aj z filmu Podraz.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu27",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m27.json",
+      "options": [
+        "Turecký pochod (Mozart)",
+        "Jingle Bells",
+        "Frère Jacques",
+        "When the Saints Go Marching In"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rondo alla Turca z Mozartovej klavírnej sonáty.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu28",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m28.json",
+      "options": [
+        "Nokia tune (Gran Vals)",
+        "Mary Had a Little Lamb",
+        "Hot Cross Buns",
+        "Yankee Doodle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Anglická pouličná pieseň.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu29",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m29.json",
+      "options": [
+        "Tetris (Korobeiniki)",
+        "Jingle Bells",
+        "Mary Had a Little Lamb",
+        "Pachelbelov Kánon"
+      ],
+      "correctIndex": 2,
+      "explanation": "Detská pieseň z 19. storočia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "mu30",
+      "answerType": "choice",
+      "prompt": "Akú pieseň počuješ? Stlač prehrať.",
+      "media": "melodies/m30.json",
+      "options": [
+        "We Wish You a Merry Christmas",
+        "Óda na radosť",
+        "Tichá noc (Silent Night)",
+        "La Cucaracha"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vianočná koleda z roku 1818.",
+      "timeLimitSec": 40
+    }
+  ]
+}
