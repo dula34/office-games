@@ -104,213 +104,230 @@ export function HostCreateSession({ token }: { token: string }) {
   };
 
   return (
-    <Card className={styles.narrow}>
+    <Card className={styles.wide}>
       <form className={styles.form} onSubmit={submit}>
         <h1 className={styles.title}>{sk.host.newSession}</h1>
 
-        <label className={styles.field}>
-          <span>{sk.host.duration}</span>
-          <input
-            type="number"
-            min={1}
-            max={480}
-            disabled={noTimer}
-            value={minutes}
-            onChange={(event) => setMinutes(event.target.value)}
-          />
-        </label>
-        <label className={styles.check}>
-          <input type="checkbox" checked={noTimer} onChange={(e) => setNoTimer(e.target.checked)} />
-          <span>{sk.host.noTimer}</span>
-        </label>
+        <div className={styles.formColumns}>
+          <div className={styles.formColumn}>
+            <label className={styles.field}>
+              <span>{sk.host.duration}</span>
+              <input
+                type="number"
+                min={1}
+                max={480}
+                disabled={noTimer}
+                value={minutes}
+                onChange={(event) => setMinutes(event.target.value)}
+              />
+            </label>
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={noTimer}
+                onChange={(e) => setNoTimer(e.target.checked)}
+              />
+              <span>{sk.host.noTimer}</span>
+            </label>
 
-        <label className={styles.field}>
-          <span>{sk.host.teamSize}</span>
-          <input
-            type="number"
-            min={1}
-            max={20}
-            disabled={!teamsLimited}
-            value={teamSize}
-            onChange={(event) => setTeamSize(event.target.value)}
-          />
-        </label>
-        <label className={styles.check}>
-          <input
-            type="checkbox"
-            checked={!teamsLimited}
-            disabled={mode === 'AUTO'}
-            onChange={(event) => setNoTeamLimit(event.target.checked)}
-          />
-          <span>
-            {sk.host.noTeamLimit}
-            {mode === 'AUTO' && <span className={styles.muted}> · {sk.host.noTeamLimitAuto}</span>}
-          </span>
-        </label>
+            <label className={styles.field}>
+              <span>{sk.host.teamSize}</span>
+              <input
+                type="number"
+                min={1}
+                max={20}
+                disabled={!teamsLimited}
+                value={teamSize}
+                onChange={(event) => setTeamSize(event.target.value)}
+              />
+            </label>
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={!teamsLimited}
+                disabled={mode === 'AUTO'}
+                onChange={(event) => setNoTeamLimit(event.target.checked)}
+              />
+              <span>
+                {sk.host.noTeamLimit}
+                {mode === 'AUTO' && (
+                  <span className={styles.muted}> · {sk.host.noTeamLimitAuto}</span>
+                )}
+              </span>
+            </label>
 
-        <fieldset className={styles.teams}>
-          <legend>{sk.host.teamMode}</legend>
-          {MODES.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              role="radio"
-              aria-checked={mode === option.value}
-              className={mode === option.value ? styles.modePicked : styles.mode}
-              onClick={() => setMode(option.value)}
-            >
-              <span className={styles.strong}>{option.title}</span>
-              <span className={styles.muted}>{option.hint}</span>
-            </button>
-          ))}
-        </fieldset>
+            <fieldset className={styles.teams}>
+              <legend>{sk.host.teamMode}</legend>
+              {MODES.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === option.value}
+                  className={mode === option.value ? styles.modePicked : styles.mode}
+                  onClick={() => setMode(option.value)}
+                >
+                  <span className={styles.strong}>{option.title}</span>
+                  <span className={styles.muted}>{option.hint}</span>
+                </button>
+              ))}
+            </fieldset>
 
-        <label className={styles.field}>
-          <span>
-            {sk.bonus.attempts}
-            <span className={styles.muted}> · {sk.bonus.attemptsHint}</span>
-          </span>
-          <input
-            type="number"
-            min={0}
-            max={BONUS_ATTEMPTS_MAX}
-            value={bonusAttempts}
-            onChange={(event) => setBonusAttempts(event.target.value)}
-          />
-        </label>
+            <label className={styles.field}>
+              <span>
+                {sk.bonus.attempts}
+                <span className={styles.muted}> · {sk.bonus.attemptsHint}</span>
+              </span>
+              <input
+                type="number"
+                min={0}
+                max={BONUS_ATTEMPTS_MAX}
+                value={bonusAttempts}
+                onChange={(event) => setBonusAttempts(event.target.value)}
+              />
+            </label>
 
-        <label className={styles.check}>
-          <input type="checkbox" checked={keepQr} onChange={(e) => setKeepQr(e.target.checked)} />
-          <span>
-            {sk.host.keepJoinQr}
-            <span className={styles.muted}> · {sk.host.keepJoinQrHint}</span>
-          </span>
-        </label>
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={keepQr}
+                onChange={(e) => setKeepQr(e.target.checked)}
+              />
+              <span>
+                {sk.host.keepJoinQr}
+                <span className={styles.muted}> · {sk.host.keepJoinQrHint}</span>
+              </span>
+            </label>
+          </div>
+          <div className={styles.formColumn}>
+            <fieldset className={styles.teams}>
+              <legend>{sk.host.gamesTitle}</legend>
+              <div className={styles.topics}>
+                {games.map((game) => (
+                  <label key={game.id} className={styles.topic}>
+                    <input
+                      type="checkbox"
+                      checked={isEnabled(game)}
+                      onChange={(event) => {
+                        const current = enabled ?? games.map((g) => g.id);
+                        setEnabled(
+                          event.target.checked
+                            ? games
+                                .map((g) => g.id)
+                                .filter((id) => id === game.id || current.includes(id))
+                            : current.filter((id) => id !== game.id),
+                        );
+                      }}
+                    />
+                    <span>{game.title}</span>
+                  </label>
+                ))}
+              </div>
+              {!gamesOk && (
+                <p role="alert" className={styles.error}>
+                  {sk.host.noGame}
+                </p>
+              )}
+              <p className={styles.muted}>{sk.host.gamesHint}</p>
+            </fieldset>
 
-        <fieldset className={styles.teams}>
-          <legend>{sk.host.gamesTitle}</legend>
-          <div className={styles.topics}>
-            {games.map((game) => (
-              <label key={game.id} className={styles.topic}>
+            <fieldset className={styles.teams}>
+              <legend>{sk.host.topics}</legend>
+              <div className={styles.topics}>
+                {QUESTION_CATEGORIES.map((topic) => (
+                  <label key={topic} className={styles.topic}>
+                    <input
+                      type="checkbox"
+                      checked={topics.includes(topic)}
+                      onChange={(event) =>
+                        setTopics(
+                          event.target.checked
+                            ? QUESTION_CATEGORIES.filter((c) => c === topic || topics.includes(c))
+                            : topics.filter((c) => c !== topic),
+                        )
+                      }
+                    />
+                    <span>{CATEGORY_LABELS[topic]}</span>
+                  </label>
+                ))}
+              </div>
+              {!topicsOk && (
+                <p role="alert" className={styles.error}>
+                  {sk.host.noTopic}
+                </p>
+              )}
+              <p className={styles.muted}>{sk.host.topicsHint}</p>
+            </fieldset>
+
+            <fieldset className={styles.teams}>
+              <legend>{sk.host.questions}</legend>
+              <label className={styles.field}>
+                <span>{sk.host.questionsPerGame}</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={largest}
+                  disabled={allQuestions}
+                  value={questions}
+                  onChange={(event) => setQuestions(event.target.value)}
+                />
+              </label>
+              {!globalOk && (
+                <p role="alert" className={styles.error}>
+                  {sk.host.tooMany(largest)}
+                </p>
+              )}
+              <label className={styles.check}>
                 <input
                   type="checkbox"
-                  checked={isEnabled(game)}
-                  onChange={(event) => {
-                    const current = enabled ?? games.map((g) => g.id);
-                    setEnabled(
-                      event.target.checked
-                        ? games
-                            .map((g) => g.id)
-                            .filter((id) => id === game.id || current.includes(id))
-                        : current.filter((id) => id !== game.id),
-                    );
-                  }}
+                  checked={allQuestions}
+                  onChange={(event) => setAllQuestions(event.target.checked)}
                 />
-                <span>{game.title}</span>
+                <span>{sk.host.allQuestions}</span>
               </label>
-            ))}
+              <p className={styles.muted}>
+                {sk.host.questionsAvailable(largest)}. {sk.host.questionsNote}
+              </p>
+
+              <details className={styles.details}>
+                <summary>{sk.host.perGame}</summary>
+                <p className={styles.muted}>{sk.host.perGameHint}</p>
+                {games.map((game) => {
+                  const text = perGame[game.id] ?? '';
+                  const offered = available(game);
+                  const ok = text === '' || validCount(text, offered);
+                  return (
+                    <label key={game.id} className={styles.gameRow}>
+                      <span className={styles.gameName}>
+                        {game.title}{' '}
+                        <span className={styles.muted}>
+                          {!isEnabled(game)
+                            ? sk.host.gameOff
+                            : offered === 0
+                              ? sk.host.noQuestionsInTopics
+                              : sk.host.available(offered)}
+                        </span>
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={offered}
+                        disabled={offered === 0}
+                        aria-label={game.title}
+                        aria-invalid={!ok}
+                        value={text}
+                        placeholder={allQuestions ? String(offered) : questions}
+                        onChange={(event) =>
+                          setPerGame({ ...perGame, [game.id]: event.target.value })
+                        }
+                      />
+                    </label>
+                  );
+                })}
+              </details>
+            </fieldset>
           </div>
-          {!gamesOk && (
-            <p role="alert" className={styles.error}>
-              {sk.host.noGame}
-            </p>
-          )}
-          <p className={styles.muted}>{sk.host.gamesHint}</p>
-        </fieldset>
-
-        <fieldset className={styles.teams}>
-          <legend>{sk.host.topics}</legend>
-          <div className={styles.topics}>
-            {QUESTION_CATEGORIES.map((topic) => (
-              <label key={topic} className={styles.topic}>
-                <input
-                  type="checkbox"
-                  checked={topics.includes(topic)}
-                  onChange={(event) =>
-                    setTopics(
-                      event.target.checked
-                        ? QUESTION_CATEGORIES.filter((c) => c === topic || topics.includes(c))
-                        : topics.filter((c) => c !== topic),
-                    )
-                  }
-                />
-                <span>{CATEGORY_LABELS[topic]}</span>
-              </label>
-            ))}
-          </div>
-          {!topicsOk && (
-            <p role="alert" className={styles.error}>
-              {sk.host.noTopic}
-            </p>
-          )}
-          <p className={styles.muted}>{sk.host.topicsHint}</p>
-        </fieldset>
-
-        <fieldset className={styles.teams}>
-          <legend>{sk.host.questions}</legend>
-          <label className={styles.field}>
-            <span>{sk.host.questionsPerGame}</span>
-            <input
-              type="number"
-              min={1}
-              max={largest}
-              disabled={allQuestions}
-              value={questions}
-              onChange={(event) => setQuestions(event.target.value)}
-            />
-          </label>
-          {!globalOk && (
-            <p role="alert" className={styles.error}>
-              {sk.host.tooMany(largest)}
-            </p>
-          )}
-          <label className={styles.check}>
-            <input
-              type="checkbox"
-              checked={allQuestions}
-              onChange={(event) => setAllQuestions(event.target.checked)}
-            />
-            <span>{sk.host.allQuestions}</span>
-          </label>
-          <p className={styles.muted}>
-            {sk.host.questionsAvailable(largest)}. {sk.host.questionsNote}
-          </p>
-
-          <details className={styles.details}>
-            <summary>{sk.host.perGame}</summary>
-            <p className={styles.muted}>{sk.host.perGameHint}</p>
-            {games.map((game) => {
-              const text = perGame[game.id] ?? '';
-              const offered = available(game);
-              const ok = text === '' || validCount(text, offered);
-              return (
-                <label key={game.id} className={styles.gameRow}>
-                  <span className={styles.gameName}>
-                    {game.title}{' '}
-                    <span className={styles.muted}>
-                      {!isEnabled(game)
-                        ? sk.host.gameOff
-                        : offered === 0
-                          ? sk.host.noQuestionsInTopics
-                          : sk.host.available(offered)}
-                    </span>
-                  </span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={offered}
-                    disabled={offered === 0}
-                    aria-label={game.title}
-                    aria-invalid={!ok}
-                    value={text}
-                    placeholder={allQuestions ? String(offered) : questions}
-                    onChange={(event) => setPerGame({ ...perGame, [game.id]: event.target.value })}
-                  />
-                </label>
-              );
-            })}
-          </details>
-        </fieldset>
+        </div>
 
         {error && (
           <p role="alert" className={styles.error}>
