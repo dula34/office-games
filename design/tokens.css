@@ -1,0 +1,50 @@
+/* Office Games design tokens. Theme is selected by [data-theme="light|dark"] on <html>;
+   "auto" resolves to one of them from prefers-color-scheme at startup. */
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --tap-min: 44px;
+}
+
+:root,
+:root[data-theme='dark'] {
+  --bg: #0d1120;
+  --surface: #171c32;
+  --surface-2: #212844;
+  --line: #2d3556;
+  --text: #f1f3fb;
+  --muted: #a3abc7;
+  --primary: #2dd4bf;
+  --on-primary: #04201c;
+  --gold: #ffc53d;
+  --ok: #4ade80;
+  --ok-bg: #12362a;
+  --warn: #ffc53d;
+  --warn-bg: #3a2f10;
+  --bad: #fb7185;
+  --bad-bg: #401a26;
+  --on-bad: #2a0a12;
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f5fa;
+  --surface: #ffffff;
+  --surface-2: #e9ecf5;
+  --line: #d5dae8;
+  --text: #12152a;
+  --muted: #4b5470;
+  --primary: #0f766e;
+  --on-primary: #ffffff;
+  --gold: #9a5b00;
+  --ok: #047857;
+  --ok-bg: #d8f3e7;
+  --warn: #9a5b00;
+  --warn-bg: #fbebc8;
+  --bad: #be123c;
+  --bad-bg: #fde2e8;
+  --on-bad: #ffffff;
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Host Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{vars}}box-sizing:border-box;min-height:900px;padding:32px 40px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:24px">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font:700 14px 'Space Grotesk',sans-serif;color:var(--primary);letter-spacing:0.08em;text-transform:uppercase">Host</span>
+      <h1 style="margin:0;font:700 30px 'Space Grotesk',sans-serif">Firemný event · Jeseň 2026</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <span style="background:var(--okbg);color:var(--ok);font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px">Beží</span>
+      <div style="display:flex;flex-direction:column;align-items:flex-end">
+        <span style="font-size:13px;color:var(--muted)">Zostáva z 60:00</span>
+        <span style="font:700 40px/1 'Space Grotesk',sans-serif">34:12</span>
+      </div>
+    </div>
+  </header>
+
+  <section style="display:flex;gap:12px;flex-wrap:wrap">
+    <button style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px Inter,sans-serif">Pozastaviť</button>
+    <button style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px Inter,sans-serif">+5 min</button>
+    <button style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px Inter,sans-serif">+10 min</button>
+    <button style="min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px Inter,sans-serif">Zmraziť poradie na veľkej obrazovke</button>
+    <button style="margin-left:auto;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--bad);color:var(--on-bad);font:700 15px Inter,sans-serif">Ukončiť session</button>
+  </section>
+
+  <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+    <section style="flex:999 1 620px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
+      <h2 style="margin:0;font:600 16px Inter,sans-serif;color:var(--muted)">Priebeh tímov</h2>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px">
+          <thead>
+            <tr style="text-align:left;color:var(--muted);font-size:13px">
+              <th style="padding:8px 10px;font-weight:600">Tím</th>
+              <th style="padding:8px 10px;font-weight:600">Členov</th>
+              <th style="padding:8px 10px;font-weight:600">Hotové hry</th>
+              <th style="padding:8px 10px;font-weight:600">Práve hrá</th>
+              <th style="padding:8px 10px;font-weight:600;text-align:right">Skóre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{teams}}" as="t" hint-placeholder-count="6">
+              <tr style="border-top:1px solid var(--line)">
+                <td style="padding:12px 10px;font-weight:600">{{t.name}}</td>
+                <td style="padding:12px 10px">{{t.members}}</td>
+                <td style="padding:12px 10px">{{t.done}}</td>
+                <td style="padding:12px 10px;color:var(--muted)">{{t.current}}</td>
+                <td style="padding:12px 10px;text-align:right;font:700 18px 'Space Grotesk',sans-serif;color:var(--gold)">{{t.score}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center">
+        <div role="img" aria-label="Miesto pre QR kód" style="width:112px;height:112px;border-radius:12px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);text-align:center;flex:none">[QR KÓD]</div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:13px;color:var(--muted)">PIN na pripojenie</span>
+          <span style="font:700 34px 'Space Grotesk',sans-serif;letter-spacing:0.08em">482 913</span>
+          <a href="Display.dc.html" style="color:var(--primary);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center">Otvoriť veľkú obrazovku</a>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font:600 16px Inter,sans-serif;color:var(--muted)">Pripojení hráči (21)</h2>
+        <sc-for list="{{players}}" as="p" hint-placeholder-count="5">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:15px;min-height:32px">
+            <span style="font-weight:600">{{p.name}}</span>
+            <span style="color:var(--muted)">{{p.team}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["auto","light","dark"],"default":"dark"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const light = (this.props.mode ?? 'dark') === 'light';
+    const vars = light
+      ? '--bg:#F4F5FA;--surface:#FFFFFF;--surface2:#E9ECF5;--line:#D5DAE8;--text:#12152A;--muted:#4B5470;--primary:#0F766E;--gold:#9A5B00;--ok:#047857;--okbg:#D8F3E7;--bad:#BE123C;--on-bad:#FFFFFF;'
+      : '--bg:#0D1120;--surface:#171C32;--surface2:#212844;--line:#2D3556;--text:#F1F3FB;--muted:#A3ABC7;--primary:#2DD4BF;--gold:#FFC53D;--ok:#4ADE80;--okbg:#12362A;--bad:#FB7185;--on-bad:#2A0A12;';
+    const teams = [
+      { name: 'Kódoví Vlci', members: 4, done: '3 z 8', current: 'Odhady', score: '1 410' },
+      { name: 'Bledé Lišky', members: 4, done: '2 z 8', current: 'Emoji Quiz', score: '1 240' },
+      { name: 'Rýchle Šípy', members: 3, done: '2 z 8', current: 'Hudobný kvíz', score: '1 090' },
+      { name: 'Tichá Pošta', members: 4, done: '1 z 8', current: 'Rebusy', score: '860' },
+      { name: 'Zlatí Orly', members: 3, done: '2 z 8', current: 'Na prehľade', score: '640' },
+      { name: 'Noční Sovy', members: 3, done: '1 z 8', current: 'Pravda alebo nepravda', score: '410' }
+    ];
+    const players = [
+      { name: 'Marek', team: 'Bledé Lišky' },
+      { name: 'Jana', team: 'Bledé Lišky' },
+      { name: 'Peter', team: 'Bledé Lišky' },
+      { name: 'Zuzka', team: 'Rýchle Šípy' },
+      { name: 'Tomáš', team: 'Kódoví Vlci' }
+    ];
+    return { vars, teams, players };
+  }
+}
+</script>
+</body>
+</html>

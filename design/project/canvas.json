@@ -1,0 +1,22 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-30T12:00:00Z" },
+  "title": "Office Games Design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Join.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Join" },
+    "Main.dc.html": { "x": 470, "y": 0, "w": 390, "h": 1180, "title": "Team Dashboard" },
+    "Question.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Game Screen - Question" },
+    "Result.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "Game Screen - Result" },
+    "Display.dc.html": { "x": 0, "y": 1300, "w": 1280, "h": 720, "title": "Big Screen" },
+    "Host.dc.html": { "x": 1360, "y": 1300, "w": 1280, "h": 900, "title": "Host Dashboard", "expand": "fill" }
+  },
+  "order": ["Main.dc.html", "Join.dc.html", "Question.dc.html", "Result.dc.html", "Display.dc.html", "Host.dc.html"],
+  "notes": {
+    "t1": { "x": 0, "y": -260, "text": "Player flow (mobile, 390 px)", "kind": "title1", "maxW": 1800 },
+    "t2": { "x": 0, "y": 1040, "text": "Big Screen and Host Dashboard (desktop)", "kind": "title1", "maxW": 2640 },
+    "n1": { "x": 1900, "y": 0, "w": 300, "text": "Theme: every board has a Mode tweak (auto / light / dark). Auto follows the OS; the mock renders it dark. The ThemeSwitcher sits in the Team Dashboard footer.", "fill": "blue" }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Big Screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{vars}}width:1280px;height:720px;box-sizing:border-box;padding:36px 48px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:24px">
+  <header style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font:700 16px 'Space Grotesk',sans-serif;color:var(--primary);letter-spacing:0.08em;text-transform:uppercase">Office Games · PIN 482 913</span>
+      <h1 style="margin:0;font:700 40px 'Space Grotesk',sans-serif">Poradie tímov</h1>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0">
+      <span style="font-size:16px;color:var(--muted)">Zostáva</span>
+      <span style="font:700 88px/1 'Space Grotesk',sans-serif">34:12</span>
+    </div>
+  </header>
+
+  <div style="display:flex;gap:32px;flex:1;min-height:0">
+    <section style="flex:1.7;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{teams}}" as="t" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px;flex:1">
+          <span style="font:700 28px 'Space Grotesk',sans-serif;width:36px;color:var(--gold)">{{t.rank}}</span>
+          <span style="font:600 22px Inter,sans-serif;width:190px">{{t.name}}</span>
+          <div style="flex:1;height:14px;border-radius:7px;background:var(--surface2);overflow:hidden">
+            <div style="{{t.bar}}height:100%;background:var(--primary)"></div>
+          </div>
+          <span style="font-size:15px;color:var(--muted);width:92px;text-align:right">{{t.games}}</span>
+          <span style="font:700 28px 'Space Grotesk',sans-serif;color:var(--gold);width:110px;text-align:right">{{t.score}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <aside style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="display:flex;gap:12px">
+        <div style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:14px;color:var(--muted)">Dokončené hry</span>
+          <span style="font:700 36px 'Space Grotesk',sans-serif">11 / 48</span>
+        </div>
+        <div style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:14px;color:var(--muted)">Odpovedí spolu</span>
+          <span style="font:700 36px 'Space Grotesk',sans-serif">236</span>
+        </div>
+      </div>
+      <div style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0">
+        <h2 style="margin:0;font:600 15px Inter,sans-serif;color:var(--muted)">Čo sa deje</h2>
+        <sc-for list="{{feed}}" as="f" hint-placeholder-count="5">
+          <div style="display:flex;gap:10px;align-items:baseline;font-size:16px">
+            <span style="font:700 14px 'Space Grotesk',sans-serif;color:var(--muted);width:44px">{{f.time}}</span>
+            <span><strong>{{f.team}}</strong> {{f.text}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["auto","light","dark"],"default":"dark"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const light = (this.props.mode ?? 'dark') === 'light';
+    const vars = light
+      ? '--bg:#F4F5FA;--surface:#FFFFFF;--surface2:#E9ECF5;--line:#D5DAE8;--text:#12152A;--muted:#4B5470;--primary:#0F766E;--gold:#9A5B00;'
+      : '--bg:#0D1120;--surface:#171C32;--surface2:#212844;--line:#2D3556;--text:#F1F3FB;--muted:#A3ABC7;--primary:#2DD4BF;--gold:#FFC53D;';
+    const rows = [
+      ['Kódoví Vlci', 1410, 3], ['Bledé Lišky', 1240, 2], ['Rýchle Šípy', 1090, 2],
+      ['Tichá Pošta', 860, 1], ['Zlatí Orly', 640, 2], ['Noční Sovy', 410, 1]
+    ];
+    const teams = rows.map((r, i) => ({
+      rank: String(i + 1),
+      name: r[0],
+      score: String(r[1]).replace(/(\d)(\d{3})$/, '$1 $2'),
+      games: r[2] + ' hry hotové',
+      bar: 'width:' + Math.round((r[1] / 1410) * 100) + '%;'
+    }));
+    const feed = [
+      { time: '0:12', team: 'Kódoví Vlci', text: 'dokončili Guess the Logo' },
+      { time: '1:40', team: 'Bledé Lišky', text: 'získali +142 b v Emoji Quiz' },
+      { time: '2:05', team: 'Rýchle Šípy', text: 'začali Hudobný kvíz' },
+      { time: '3:30', team: 'Zlatí Orly', text: 'získali +96 b v Odhadoch' },
+      { time: '4:11', team: 'Noční Sovy', text: 'začali Rebusy' }
+    ];
+    return { vars, teams, feed };
+  }
+}
+</script>
+</body>
+</html>
