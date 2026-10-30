@@ -5,8 +5,14 @@ export interface PlayerIdentity {
   pin: string;
   playerId: string;
   name: string;
-  teamId: string;
+  /** Null until the player is placed in a team (at the latest when the game starts). */
+  teamId: string | null;
 }
+
+export type TeamMember = PlayerIdentity & { teamId: string };
+
+export const hasTeam = (identity: PlayerIdentity | null): identity is TeamMember =>
+  identity !== null && identity.teamId !== null;
 
 const STORAGE_KEY = 'office-games-player';
 

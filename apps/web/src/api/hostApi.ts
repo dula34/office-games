@@ -1,4 +1,9 @@
-import type { HostSessionView, SessionDto, WithServerTime } from '@office-games/shared';
+import type {
+  HostSessionView,
+  SessionDto,
+  TeamSelection,
+  WithServerTime,
+} from '@office-games/shared';
 import { request } from './client';
 
 const session = (id: string) => `/api/sessions/${id}`;
@@ -6,8 +11,10 @@ const session = (id: string) => `/api/sessions/${id}`;
 export const hostApi = {
   login: (password: string) => request<{ token: string }>('POST', '/api/host/login', { password }),
 
-  create: (token: string, body: { durationMinutes: number; teamNames: string[] }) =>
-    request<SessionDto>('POST', '/api/sessions', body, token),
+  create: (
+    token: string,
+    body: { durationMinutes: number; maxTeamSize: number; teamSelection: TeamSelection },
+  ) => request<SessionDto>('POST', '/api/sessions', body, token),
 
   view: (token: string, sessionId: string) =>
     request<WithServerTime<HostSessionView>>('GET', `${session(sessionId)}/host`, undefined, token),
@@ -20,6 +27,14 @@ export const hostApi = {
 
   setLeaderboardHidden: (token: string, sessionId: string, hidden: boolean) =>
     request<SessionDto>('POST', `${session(sessionId)}/leaderboard-visibility`, { hidden }, token),
+
+  movePlayer: (token: string, sessionId: string, playerId: string, teamId: string) =>
+    request<SessionDto>(
+      'POST',
+      `${session(sessionId)}/players/${playerId}/team`,
+      { teamId },
+      token,
+    ),
 
   removePlayer: (token: string, sessionId: string, playerId: string) =>
     request<SessionDto>(

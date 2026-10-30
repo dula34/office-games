@@ -28,13 +28,15 @@ describe('HostPage', () => {
     expect(useHostStore.getState().token).toBeNull();
   });
 
-  it('creates a session with the configured teams after login', async () => {
+  it('creates a session with the chosen team size and mode after login', async () => {
     vi.mocked(hostApi.login).mockResolvedValue({ token: 'tok' });
     vi.mocked(hostApi.create).mockResolvedValue({
       id: 's1',
       pin: '123456',
       status: 'LOBBY',
       durationMs: 1,
+      maxTeamSize: 3,
+      teamSelection: 'AUTO',
       teams: [],
       players: [],
     });
@@ -47,13 +49,15 @@ describe('HostPage', () => {
     fireEvent.change(await screen.findByLabelText('Dĺžka hry (minúty)'), {
       target: { value: '45' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Odstrániť tím 4' }));
+    fireEvent.change(screen.getByLabelText('Najviac hráčov v tíme'), { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
 
     await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
       durationMinutes: 45,
-      teamNames: ['Tím 1', 'Tím 2', 'Tím 3'],
+      maxTeamSize: 3,
+      teamSelection: 'AUTO',
     });
   });
 });

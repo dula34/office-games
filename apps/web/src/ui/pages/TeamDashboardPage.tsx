@@ -5,7 +5,8 @@ import { playerApi } from '../../api/playerApi';
 import { formatClock, useCountdown } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
-import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
+import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
+import { WaitingForTeam } from './WaitingForTeam';
 import { useRealtime } from '../../realtime/useRealtime';
 import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
@@ -25,10 +26,15 @@ const TONES: Record<GameSummaryView['status'], ChipTone> = {
 
 export function TeamDashboardPage() {
   const identity = usePlayerStore((state) => state.identity);
-  return identity ? <Dashboard identity={identity} /> : <Navigate to="/" replace />;
+  if (!identity) return <Navigate to="/" replace />;
+  return hasTeam(identity) ? (
+    <Dashboard identity={identity} />
+  ) : (
+    <WaitingForTeam identity={identity} />
+  );
 }
 
-function Dashboard({ identity }: { identity: PlayerIdentity }) {
+function Dashboard({ identity }: { identity: TeamMember }) {
   const leave = usePlayerStore((state) => state.leave);
   const leaveGame = () => {
     // Tell the server first so teammates see the correct member count; leave locally either way.

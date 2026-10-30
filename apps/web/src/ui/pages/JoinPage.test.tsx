@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SessionDto, SessionOverviewView } from '@office-games/shared';
 import { playerApi } from '../../api/playerApi';
 import { usePlayerStore } from '../../player/playerStore';
 import { JoinPage } from './JoinPage';
@@ -10,23 +11,36 @@ vi.mock('../../api/playerApi', async (importOriginal) => {
   return { ...original, playerApi: { lobby: vi.fn(), join: vi.fn() } };
 });
 
-const lobby = {
+const lobby: SessionOverviewView = {
   sessionId: 's1',
   pin: '123456',
-  status: 'LOBBY' as const,
+  joinUrl: 'http://localhost/?pin=123456',
+  maxTeamSize: 2,
+  teamSelection: 'PLAYERS',
+  unassignedCount: 0,
+  status: 'LOBBY',
   durationMs: 3_600_000,
   remainingMs: 3_600_000,
-  joinUrl: 'http://localhost/?pin=123456',
   gameCount: 8,
   answeredTotal: 0,
   leaderboardHidden: false,
-  activity: [],
   teams: [
     { id: 't1', name: 'Foxes', memberCount: 1 },
-    { id: 't2', name: 'Wolves', memberCount: 0 },
+    { id: 't2', name: 'Wolves', memberCount: 2 },
   ],
   leaderboard: [],
-  serverTimeMs: 0,
+  activity: [],
+};
+
+const session: SessionDto = {
+  id: 's1',
+  pin: '123456',
+  status: 'LOBBY',
+  durationMs: 1,
+  maxTeamSize: 2,
+  teamSelection: 'PLAYERS',
+  teams: [],
+  players: [],
 };
 
 function renderJoin(initial = '/') {
@@ -40,25 +54,29 @@ function renderJoin(initial = '/') {
   );
 }
 
+function fillBasics() {
+  fireEvent.change(screen.getByLabelText('Tvoja prezývka'), { target: { value: ' Marek ' } });
+}
+
 describe('JoinPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
     usePlayerStore.setState({ identity: null });
-    vi.mocked(playerApi.lobby).mockResolvedValue(lobby);
+    vi.mocked(playerApi.lobby).mockResolvedValue({ ...lobby, serverTimeMs: 0 });
     vi.mocked(playerApi.join).mockResolvedValue({
       player: { id: 'p1', name: 'Marek', teamId: 't1' },
-      session: { id: 's1', pin: '123456', status: 'LOBBY', durationMs: 1, teams: [], players: [] },
+      session,
     });
   });
 
-  it('lists the teams once a full PIN is entered and joins the chosen team', async () => {
+  it('lists the teams with their fill level once a full PIN is entered and joins the chosen one', async () => {
     renderJoin();
-    expect(screen.queryByText('Foxes')).not.toBeInTheDocument();
-
     fireEvent.change(screen.getByLabelText('PIN'), { target: { value: '123456' } });
-    fireEvent.change(screen.getByLabelText('Tvoja prezývka'), { target: { value: ' Marek ' } });
+    fillBasics();
+
     fireEvent.click(await screen.findByRole('radio', { name: /Foxes/ }));
+    expect(screen.getByText('1/2')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
 
     await waitFor(() => expect(screen.getByText('dashboard')).toBeInTheDocument());
@@ -66,21 +84,68 @@ describe('JoinPage', () => {
     expect(usePlayerStore.getState().identity).toMatchObject({ playerId: 'p1', teamId: 't1' });
   });
 
-  it('prefills the PIN from the QR link', async () => {
+  it('disables full teams', async () => {
     renderJoin('/?pin=123456');
 
-    expect(screen.getByLabelText('PIN')).toHaveValue('123456');
-    expect(await screen.findByText('Wolves')).toBeInTheDocument();
+    expect(await screen.findByRole('radio', { name: /Wolves/ })).toBeDisabled();
   });
 
-  it('asks for a team before joining', async () => {
+  it('creates a new team, optionally with a name', async () => {
     renderJoin('/?pin=123456');
-    fireEvent.change(screen.getByLabelText('Tvoja prezývka'), { target: { value: 'Marek' } });
+    fillBasics();
+
+    fireEvent.click(await screen.findByRole('radio', { name: 'Nový tím' }));
+    fireEvent.change(screen.getByLabelText('Názov tímu (nepovinný)'), {
+      target: { value: 'Orly ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
+
+    await waitFor(() => expect(playerApi.join).toHaveBeenCalled());
+    expect(playerApi.join).toHaveBeenCalledWith({
+      pin: '123456',
+      name: 'Marek',
+      createTeam: { name: 'Orly' },
+    });
+  });
+
+  it('joins without a team by default, to be placed automatically at the start', async () => {
+    vi.mocked(playerApi.join).mockResolvedValue({
+      player: { id: 'p1', name: 'Marek', teamId: null },
+      session,
+    });
+    renderJoin('/?pin=123456');
+    fillBasics();
     await screen.findByText('Foxes');
 
     fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Vyber si tím.');
+    await waitFor(() =>
+      expect(playerApi.join).toHaveBeenCalledWith({ pin: '123456', name: 'Marek' }),
+    );
+    expect(usePlayerStore.getState().identity?.teamId).toBeNull();
+  });
+
+  it('hides the team choice when teams are formed automatically', async () => {
+    vi.mocked(playerApi.lobby).mockResolvedValue({
+      ...lobby,
+      teamSelection: 'AUTO',
+      serverTimeMs: 0,
+    });
+    renderJoin('/?pin=123456');
+
+    expect(
+      await screen.findByText('Tímy rozdelíme automaticky pri štarte hry.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Foxes')).not.toBeInTheDocument();
+  });
+
+  it('asks for a nickname', async () => {
+    renderJoin('/?pin=123456');
+    await screen.findByText('Foxes');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Zadaj prezývku.');
     expect(playerApi.join).not.toHaveBeenCalled();
   });
 

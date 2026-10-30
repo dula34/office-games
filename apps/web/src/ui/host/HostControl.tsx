@@ -190,13 +190,33 @@ export function HostControl({ token, sessionId }: HostControlProps) {
           <Card>
             <h2 className={styles.sectionTitle}>{sk.host.players(view.players.length)}</h2>
             {view.players.length === 0 && <p className={styles.muted}>{sk.host.noPlayers}</p>}
+            {view.unassignedCount > 0 && (
+              <p className={styles.muted}>{sk.host.unassigned(view.unassignedCount)}</p>
+            )}
             <ul className={styles.players}>
               {view.players.map((player) => (
                 <li key={player.id} className={styles.player}>
                   <span className={styles.strong}>{player.name}</span>
-                  <span className={styles.muted}>
-                    {view.teams.find((team) => team.id === player.teamId)?.name ?? sk.host.noTeam}
-                  </span>
+                  <select
+                    className={styles.moveSelect}
+                    aria-label={`${sk.host.movePlayer}: ${player.name}`}
+                    value={player.teamId ?? ''}
+                    disabled={busy}
+                    onChange={(event) =>
+                      act(() => hostApi.movePlayer(token, sessionId, player.id, event.target.value))
+                    }
+                  >
+                    {player.teamId === null && <option value="">{sk.host.noTeam}</option>}
+                    {view.teams.map((team) => (
+                      <option
+                        key={team.id}
+                        value={team.id}
+                        disabled={team.id !== player.teamId && team.memberCount >= view.maxTeamSize}
+                      >
+                        {team.name}
+                      </option>
+                    ))}
+                  </select>
                   <button
                     type="button"
                     className={styles.remove}

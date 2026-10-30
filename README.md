@@ -9,10 +9,10 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 
 ## Features
 
-- **Players** (mobile first): join by PIN or QR, pick a team, see teammates, play 8 game types
+- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 8 game types
   (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus), each with 30
   questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
-- **Host** (`/host`): create a session, start, pause, resume, extend or end it, watch team progress,
+- **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.
 - Dark, light and auto theme. Everything survives reloads, lost connections and server restarts.

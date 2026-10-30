@@ -110,3 +110,39 @@
 .submit {
   margin-top: auto;
 }
+
+.legendHint {
+  font-weight: 400;
+}
+
+.info {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.team:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.team .count,
+.teamPicked .count {
+  max-width: 55%;
+  text-align: right;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.stack .count {
+  max-width: none;
+  text-align: left;
+}

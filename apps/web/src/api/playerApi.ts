@@ -2,6 +2,7 @@ import type {
   AnswerDto,
   GameStateView,
   JoinResponse,
+  PlayerStateView,
   RevealView,
   SessionDto,
   SessionOverviewView,
@@ -20,8 +21,23 @@ export const playerApi = {
   lobby: (pin: string) =>
     request<WithServerTime<SessionOverviewView>>('GET', `/api/display/${pin}`),
 
-  join: (body: { pin: string; name: string; playerId?: string; teamId?: string }) =>
-    request<JoinResponse>('POST', '/api/join', body),
+  join: (body: {
+    pin: string;
+    name: string;
+    playerId?: string;
+    teamId?: string;
+    createTeam?: { name?: string };
+  }) => request<JoinResponse>('POST', '/api/join', body),
+
+  /** The player's own situation: team (if any), lobby teams and capacity. */
+  me: (sessionId: string, playerId: string) =>
+    request<WithServerTime<PlayerStateView>>(
+      'GET',
+      `/api/sessions/${sessionId}/players/${playerId}`,
+    ),
+
+  createTeam: (sessionId: string, playerId: string, name?: string) =>
+    request<SessionDto>('POST', `/api/sessions/${sessionId}/teams`, { playerId, name }),
 
   leave: (sessionId: string, playerId: string) =>
     request<SessionDto>('POST', `/api/sessions/${sessionId}/leave`, { playerId }),

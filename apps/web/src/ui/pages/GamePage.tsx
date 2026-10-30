@@ -6,7 +6,7 @@ import { playerApi } from '../../api/playerApi';
 import { formatClock, useCountdown } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
-import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
+import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
 import { useRealtime } from '../../realtime/useRealtime';
 import { AnswerPanel } from '../components/AnswerPanel';
 import { Button, ButtonLink } from '../components/Button';
@@ -26,10 +26,11 @@ export function GamePage() {
   const identity = usePlayerStore((state) => state.identity);
   const { gameId } = useParams<{ gameId: string }>();
   if (!identity || !gameId) return <Navigate to="/" replace />;
+  if (!hasTeam(identity)) return <Navigate to="/play" replace />;
   return <GameView identity={identity} gameId={gameId} />;
 }
 
-function GameView({ identity, gameId }: { identity: PlayerIdentity; gameId: string }) {
+function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }) {
   const { sessionId, teamId, playerId } = identity;
   const game = useResource(
     () => playerApi.game(sessionId, teamId, gameId),

@@ -62,6 +62,10 @@ function Lobby({ view }: { view: SessionOverviewView }) {
         <p className={styles.hint}>{sk.display.joinHint}</p>
         <span className={styles.bigPin}>{view.pin}</span>
         <p className={styles.hint}>{sk.display.waiting}</p>
+        <p className={styles.hint}>
+          {sk.display.teamSizeHint(view.maxTeamSize)}
+          {view.unassignedCount > 0 && ` · ${sk.display.unassigned(view.unassignedCount)}`}
+        </p>
         <ul className={styles.teamChips}>
           {view.teams.map((team) => (
             <li key={team.id} className={styles.teamChip}>

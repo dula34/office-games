@@ -11,6 +11,8 @@ import styles from './JoinPage.module.css';
 
 const PIN_LENGTH = 6;
 
+type TeamChoice = { kind: 'team'; teamId: string } | { kind: 'new' } | { kind: 'any' };
+
 export function JoinPage() {
   const identity = usePlayerStore((state) => state.identity);
   return identity ? <Navigate to="/play" replace /> : <JoinForm />;
@@ -22,14 +24,15 @@ function JoinForm() {
   const [params] = useSearchParams();
   const [pin, setPin] = useState((params.get('pin') ?? '').replace(/\D/g, '').slice(0, PIN_LENGTH));
   const [name, setName] = useState('');
-  const [teamId, setTeamId] = useState<string | null>(null);
+  const [choice, setChoice] = useState<TeamChoice>({ kind: 'any' });
+  const [teamName, setTeamName] = useState('');
   const [lobby, setLobby] = useState<SessionOverviewView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     setLobby(null);
-    setTeamId(null);
+    setChoice({ kind: 'any' });
     if (pin.length !== PIN_LENGTH) return setError(null);
 
     let cancelled = false;
@@ -40,12 +43,13 @@ function JoinForm() {
         setLobby(result);
       },
       (failure: unknown) => {
-        if (!cancelled)
+        if (!cancelled) {
           setError(
             failure instanceof ApiError && failure.status === 404
               ? sk.join.sessionNotFound
               : sk.game.error,
           );
+        }
       },
     );
     return () => {
@@ -56,17 +60,23 @@ function JoinForm() {
   const submit = async () => {
     if (!lobby || lobby.status === 'FINISHED') return;
     if (name.trim() === '') return setError(sk.join.needName);
-    if (!teamId) return setError(sk.join.needTeam);
 
     setBusy(true);
     try {
-      const { player, session } = await playerApi.join({ pin, name: name.trim(), teamId });
+      const { player, session } = await playerApi.join({
+        pin,
+        name: name.trim(),
+        ...(lobby.teamSelection === 'PLAYERS' &&
+          choice.kind === 'team' && { teamId: choice.teamId }),
+        ...(lobby.teamSelection === 'PLAYERS' &&
+          choice.kind === 'new' && { createTeam: { name: teamName.trim() } }),
+      });
       setIdentity({
         sessionId: session.id,
         pin: session.pin,
         playerId: player.id,
         name: player.name,
-        teamId,
+        teamId: player.teamId,
       });
       navigate('/play');
     } catch (failure) {
@@ -74,6 +84,9 @@ function JoinForm() {
       setBusy(false);
     }
   };
+
+  const choosing =
+    lobby !== null && lobby.status !== 'FINISHED' && lobby.teamSelection === 'PLAYERS';
 
   return (
     <Screen>
@@ -106,23 +119,73 @@ function JoinForm() {
         />
       </label>
 
-      {lobby && lobby.status !== 'FINISHED' && (
+      {choosing && (
         <fieldset className={styles.teams}>
-          <legend>{sk.join.pickTeam}</legend>
-          {lobby.teams.map((team) => (
-            <button
-              key={team.id}
-              type="button"
-              role="radio"
-              aria-checked={teamId === team.id}
-              className={teamId === team.id ? styles.teamPicked : styles.team}
-              onClick={() => setTeamId(team.id)}
-            >
-              <span>{team.name}</span>
-              <span className={styles.count}>{sk.join.members(team.memberCount)}</span>
-            </button>
-          ))}
+          <legend>
+            {sk.join.pickTeam}
+            <span className={styles.legendHint}> · {sk.join.teamsHint(lobby.maxTeamSize)}</span>
+          </legend>
+
+          {lobby.teams.map((team) => {
+            const full = team.memberCount >= lobby.maxTeamSize;
+            const picked = choice.kind === 'team' && choice.teamId === team.id;
+            return (
+              <button
+                key={team.id}
+                type="button"
+                role="radio"
+                aria-checked={picked}
+                disabled={full}
+                className={picked ? styles.teamPicked : styles.team}
+                onClick={() => setChoice({ kind: 'team', teamId: team.id })}
+              >
+                <span>{team.name}</span>
+                <span className={styles.count}>
+                  {full ? sk.join.teamFull : `${team.memberCount}/${lobby.maxTeamSize}`}
+                </span>
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            role="radio"
+            aria-checked={choice.kind === 'new'}
+            className={choice.kind === 'new' ? styles.teamPicked : styles.team}
+            onClick={() => setChoice({ kind: 'new' })}
+          >
+            <span>{sk.join.newTeam}</span>
+          </button>
+          {choice.kind === 'new' && (
+            <label className={styles.field}>
+              <span>{sk.join.newTeamName}</span>
+              <input
+                className={styles.name}
+                maxLength={30}
+                placeholder={sk.join.newTeamHint}
+                value={teamName}
+                onChange={(event) => setTeamName(event.target.value)}
+              />
+            </label>
+          )}
+
+          <button
+            type="button"
+            role="radio"
+            aria-checked={choice.kind === 'any'}
+            className={choice.kind === 'any' ? styles.teamPicked : styles.team}
+            onClick={() => setChoice({ kind: 'any' })}
+          >
+            <span className={styles.stack}>
+              <span>{sk.join.anyTeam}</span>
+              <span className={styles.count}>{sk.join.anyTeamHint}</span>
+            </span>
+          </button>
         </fieldset>
+      )}
+
+      {lobby && lobby.status !== 'FINISHED' && lobby.teamSelection === 'AUTO' && (
+        <p className={styles.info}>{sk.join.autoTeams}</p>
       )}
 
       {error && (

@@ -96,7 +96,7 @@ content/    JSON question packs + media assets
 
 ## 9. Open Questions (defaults are my proposal – confirm or change)
 
-1. **Team formation** – Default: host pre-creates N named teams, players choose a team, host can move players. Alternative: auto-balance on start.
+1. **Team formation** – Changed (2026-10-30): the host only sets duration and maximum team size. Players create or pick teams (name optional, fun names generated); whoever has no team is placed automatically at the start. A second mode forms balanced random teams at the start. The host can move and remove players.
 2. **Team answer rule** – Default: first submit locks the answer for the team. Alternative: majority vote of team members.
 3. **Question timer on leave** – Default: keeps running (see section 5). Alternative: pauses while the team is away.
 4. **Scoring numbers** – Default: 100 + up to 50 speed bonus. OK?

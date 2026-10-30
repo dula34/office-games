@@ -268,3 +268,38 @@
 .footerButton {
   width: auto;
 }
+
+.mode,
+.modePicked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-align: left;
+}
+
+.mode {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.modePicked {
+  border: 2px solid var(--primary);
+  background: var(--surface-2);
+}
+
+.moveSelect {
+  min-height: 32px;
+  max-width: 130px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}

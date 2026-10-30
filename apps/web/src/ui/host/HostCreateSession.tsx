@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import type { TeamSelection } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { hostApi } from '../../api/hostApi';
 import { useHostStore } from '../../host/hostStore';
@@ -7,15 +8,17 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import styles from './Host.module.css';
 
-const MAX_TEAMS = 20;
-const defaultTeams = (count: number) =>
-  Array.from({ length: count }, (_, i) => sk.host.teamName(i + 1));
+const MODES: { value: TeamSelection; title: string; hint: string }[] = [
+  { value: 'PLAYERS', title: sk.host.modePlayers, hint: sk.host.modePlayersHint },
+  { value: 'AUTO', title: sk.host.modeAuto, hint: sk.host.modeAutoHint },
+];
 
 export function HostCreateSession({ token }: { token: string }) {
   const setSessionId = useHostStore((state) => state.setSessionId);
   const setToken = useHostStore((state) => state.setToken);
   const [minutes, setMinutes] = useState(60);
-  const [teams, setTeams] = useState(defaultTeams(4));
+  const [teamSize, setTeamSize] = useState(4);
+  const [mode, setMode] = useState<TeamSelection>('PLAYERS');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -25,7 +28,8 @@ export function HostCreateSession({ token }: { token: string }) {
     try {
       const session = await hostApi.create(token, {
         durationMinutes: minutes,
-        teamNames: teams.map((name) => name.trim()),
+        maxTeamSize: teamSize,
+        teamSelection: mode,
       });
       setSessionId(session.id);
     } catch (failure) {
@@ -35,7 +39,7 @@ export function HostCreateSession({ token }: { token: string }) {
     }
   };
 
-  const valid = minutes >= 1 && teams.length > 0 && teams.every((name) => name.trim() !== '');
+  const valid = minutes >= 1 && teamSize >= 1 && teamSize <= 20;
 
   return (
     <Card className={styles.narrow}>
@@ -51,37 +55,32 @@ export function HostCreateSession({ token }: { token: string }) {
             onChange={(event) => setMinutes(Number(event.target.value))}
           />
         </label>
+        <label className={styles.field}>
+          <span>{sk.host.teamSize}</span>
+          <input
+            type="number"
+            min={1}
+            max={20}
+            value={teamSize}
+            onChange={(event) => setTeamSize(Number(event.target.value))}
+          />
+        </label>
 
         <fieldset className={styles.teams}>
-          <legend>{sk.host.teams}</legend>
-          {teams.map((name, index) => (
-            <div key={index} className={styles.teamRow}>
-              <input
-                aria-label={sk.host.teamName(index + 1)}
-                value={name}
-                maxLength={30}
-                onChange={(event) =>
-                  setTeams(teams.map((current, i) => (i === index ? event.target.value : current)))
-                }
-              />
-              <Button
-                variant="secondary"
-                className={styles.small}
-                aria-label={`${sk.host.removeTeam} ${index + 1}`}
-                disabled={teams.length === 1}
-                onClick={() => setTeams(teams.filter((_, i) => i !== index))}
-              >
-                ×
-              </Button>
-            </div>
+          <legend>{sk.host.teamMode}</legend>
+          {MODES.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="radio"
+              aria-checked={mode === option.value}
+              className={mode === option.value ? styles.modePicked : styles.mode}
+              onClick={() => setMode(option.value)}
+            >
+              <span className={styles.strong}>{option.title}</span>
+              <span className={styles.muted}>{option.hint}</span>
+            </button>
           ))}
-          <Button
-            variant="secondary"
-            disabled={teams.length >= MAX_TEAMS}
-            onClick={() => setTeams([...teams, sk.host.teamName(teams.length + 1)])}
-          >
-            {sk.host.addTeam}
-          </Button>
         </fieldset>
 
         {error && (
