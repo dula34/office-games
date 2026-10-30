@@ -2,6 +2,7 @@ import type { AnswerDto, RevealView } from '@office-games/shared';
 import { CATEGORY_LABELS, sk } from '../../i18n/sk';
 import { Card } from './Card';
 import { PromptText } from './PromptText';
+import { RevealArrangement } from './RevealArrangement';
 import styles from './RevealPanel.module.css';
 
 interface RevealPanelProps {
@@ -16,7 +17,8 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 function describe(answer: AnswerDto, reveal: RevealView): string {
   if (answer.type === 'choice') return reveal.options?.[answer.index] ?? '';
   if (answer.type === 'boolean') return answer.value ? sk.game.true : sk.game.false;
-  return String(answer.value);
+  if (answer.type === 'number') return String(answer.value);
+  return '';
 }
 
 function same(a: AnswerDto | null, b: AnswerDto | null): boolean {
@@ -53,7 +55,19 @@ export function RevealPanel({ reveal, ownAnswer, answeredByName }: RevealPanelPr
         <PromptText text={reveal.prompt} withoutCode />
       </p>
 
-      {reveal.answerType === 'choice' ? (
+      {reveal.hints && (
+        <ol className={styles.hints}>
+          {reveal.hints.map((hint, index) => (
+            <li key={index}>{hint}</li>
+          ))}
+        </ol>
+      )}
+
+      {reveal.answerType === 'order' ||
+      reveal.answerType === 'pairs' ||
+      reveal.answerType === 'line' ? (
+        <RevealArrangement reveal={reveal} />
+      ) : reveal.answerType === 'choice' ? (
         <ul className={styles.options}>
           {reveal.options?.map((option, index) => {
             const isCorrect = same({ type: 'choice', index }, reveal.correctAnswer);

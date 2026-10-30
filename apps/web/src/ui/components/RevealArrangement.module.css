@@ -1,0 +1,105 @@
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.right,
+.other {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.right {
+  border: 2px solid var(--ok);
+  background: var(--ok-bg);
+}
+
+.other {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.title {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.numbers,
+.plain {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.numbers {
+  padding-left: 20px;
+}
+
+.plain {
+  padding: 0;
+  list-style: none;
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.line,
+.right.line,
+.wrong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+.code .right {
+  border-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 0 8px;
+  background: var(--ok-bg);
+  outline: 2px solid var(--ok);
+}
+
+.wrong {
+  background: var(--bad-bg);
+  outline: 2px solid var(--bad);
+}
+
+.number {
+  flex: none;
+  width: 20px;
+  color: var(--muted);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+.source {
+  flex: 1;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  white-space: pre;
+}
+
+.tag {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+}

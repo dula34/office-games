@@ -65,6 +65,12 @@ export const playerApi = {
       `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/open`,
     ),
 
+  revealHint: (sessionId: string, teamId: string, gameId: string, questionId: string) =>
+    request<WithServerTime<GameStateView>>(
+      'POST',
+      `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/hint`,
+    ),
+
   bonusRun: (
     sessionId: string,
     teamId: string,

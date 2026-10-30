@@ -1,0 +1,88 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.column {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item,
+.active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  text-align: left;
+}
+
+.item {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.active {
+  border: 2px solid var(--primary);
+  background: var(--surface-2);
+}
+
+.item:disabled,
+.active:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.badge,
+.emptyBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.badge {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.emptyBadge {
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

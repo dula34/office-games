@@ -13,6 +13,13 @@ const PATHS: Record<GameType, string> = {
   rebus: 'M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5H5z',
   'code-quiz': 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
   proverbs: 'M4 5h16v11H10l-6 4z',
+  'sort-it': 'M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3',
+  'match-pairs': 'M5 7h4M15 7h4M5 17h4M15 17h4M9 7l6 10M9 17l6-10',
+  'find-the-bug':
+    'M10 8h4a3 3 0 0 1 3 3v3a5 5 0 0 1-10 0v-3a3 3 0 0 1 3-3zM12 8V5M5 12H3M21 12h-2M6 18l-2 2M18 18l2 2M7 7L5 5M17 7l2-2',
+  'hint-quiz':
+    'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+  'higher-lower': 'M8 4l-4 5h8zM16 20l4-5h-8zM8 9v11M16 4v11',
   'weird-facts': 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
 };
 

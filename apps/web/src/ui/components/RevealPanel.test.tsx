@@ -63,4 +63,72 @@ describe('RevealPanel', () => {
     expect(screen.getByText('Čas vypršal')).toBeInTheDocument();
     expect(screen.getByText('Tím neodpovedal.')).toBeInTheDocument();
   });
+
+  it('shows the right order next to the team own attempt', () => {
+    render(
+      <RevealPanel
+        reveal={{
+          ...reveal,
+          answerType: 'order',
+          options: ['Mačka', 'Mravec', 'Slon'],
+          givenAnswer: { type: 'order', order: [0, 1, 2] },
+          correctAnswer: { type: 'order', order: [1, 0, 2] },
+        }}
+        ownAnswer
+      />,
+    );
+
+    expect(screen.getByText('Správne poradie')).toBeInTheDocument();
+    expect(screen.getByText('Vaše poradie')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(
+      expect.arrayContaining(['Mravec', 'Mačka', 'Slon']),
+    );
+  });
+
+  it('lists the right pairs and hides the attempt when it was right', () => {
+    render(
+      <RevealPanel
+        reveal={{
+          ...reveal,
+          isCorrect: true,
+          answerType: 'pairs',
+          pairs: { left: ['Slovensko', 'Rakúsko'], right: ['Viedeň', 'Bratislava'] },
+          givenAnswer: { type: 'pairs', matches: [1, 0] },
+          correctAnswer: { type: 'pairs', matches: [1, 0] },
+        }}
+        ownAnswer
+      />,
+    );
+
+    expect(screen.getByText('Slovensko — Bratislava')).toBeInTheDocument();
+    expect(screen.getByText('Rakúsko — Viedeň')).toBeInTheDocument();
+    expect(screen.queryByText('Vaše páry')).not.toBeInTheDocument();
+  });
+
+  it('marks the buggy line and the line the team picked', () => {
+    render(
+      <RevealPanel
+        reveal={{
+          ...reveal,
+          answerType: 'line',
+          lines: ['let a = 1;', 'a =+ 2;', 'print(a);'],
+          givenAnswer: { type: 'line', index: 0 },
+          correctAnswer: { type: 'line', index: 1 },
+        }}
+        ownAnswer
+      />,
+    );
+
+    expect(screen.getByText('Riadok s chybou')).toBeInTheDocument();
+    expect(screen.getByText('Váš výber')).toBeInTheDocument();
+  });
+
+  it('shows every hint of a riddle after the answer', () => {
+    render(
+      <RevealPanel reveal={{ ...reveal, hints: ['Prvá nápoveda', 'Druhá nápoveda'] }} ownAnswer />,
+    );
+
+    expect(screen.getByText('Prvá nápoveda')).toBeInTheDocument();
+    expect(screen.getByText('Druhá nápoveda')).toBeInTheDocument();
+  });
 });

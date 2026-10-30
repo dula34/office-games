@@ -12,6 +12,7 @@ import { AnswerPanel } from '../components/AnswerPanel';
 import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConnectionBadge } from '../components/ConnectionBadge';
+import { HintPanel } from '../components/HintPanel';
 import { MediaView } from '../components/MediaView';
 import { PromptText } from '../components/PromptText';
 import { QuestionTimer } from '../components/QuestionTimer';
@@ -86,6 +87,8 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
 
   const openQuestion = (questionId: string) =>
     run(() => playerApi.openQuestion(sessionId, teamId, gameId, questionId));
+  const revealHint = (questionId: string) =>
+    run(() => playerApi.revealHint(sessionId, teamId, gameId, questionId));
   const submit = (questionId: string, answer: AnswerDto) =>
     run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
 
@@ -178,6 +181,14 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             <div className={styles.media}>
               <MediaView media={question.media} />
             </div>
+          )}
+          {question.hints && question.hintsTotal && (
+            <HintPanel
+              hints={question.hints}
+              total={question.hintsTotal}
+              disabled={busy || !running || expired}
+              onReveal={() => revealHint(question.id)}
+            />
           )}
           <AnswerPanel
             question={question}
