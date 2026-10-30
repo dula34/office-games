@@ -5,6 +5,7 @@ import { RevealPanel } from './RevealPanel';
 
 const reveal: RevealView = {
   questionId: 'q1',
+  category: null,
   prompt: 'Pick B',
   answerType: 'choice',
   options: ['A', 'B', 'C'],

@@ -11,6 +11,7 @@ const PATHS: Record<GameType, string> = {
     'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
   estimation: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   rebus: 'M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5H5z',
+  'weird-facts': 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
 };
 
 export function GameIcon({ type, size = 22 }: { type: GameType; size?: number }) {

@@ -1,9 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { GameInfoView, TeamSelection } from '@office-games/shared';
+import {
+  QUESTION_CATEGORIES,
+  type GameInfoView,
+  type QuestionCategory,
+  type TeamSelection,
+} from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { hostApi } from '../../api/hostApi';
 import { useHostStore } from '../../host/hostStore';
-import { sk } from '../../i18n/sk';
+import { CATEGORY_LABELS, sk } from '../../i18n/sk';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import styles from './Host.module.css';
@@ -30,6 +35,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const [teamSize, setTeamSize] = useState('4');
   const [noTeamLimit, setNoTeamLimit] = useState(false);
   const [mode, setMode] = useState<TeamSelection>('PLAYERS');
+  const [topics, setTopics] = useState<QuestionCategory[]>([...QUESTION_CATEGORIES]);
   const [allQuestions, setAllQuestions] = useState(false);
   const [questions, setQuestions] = useState(String(DEFAULT_QUESTIONS_PER_GAME));
   const [perGame, setPerGame] = useState<Record<string, string>>({});
@@ -42,7 +48,10 @@ export function HostCreateSession({ token }: { token: string }) {
     });
   }, [token, setToken]);
 
-  const largest = Math.max(1, ...games.map((game) => game.questionCount));
+  // What each game offers once the chosen topics are applied.
+  const available = (game: GameInfoView) =>
+    topics.reduce((sum, topic) => sum + (game.categoryCounts[topic] ?? 0), 0);
+  const largest = Math.max(1, ...games.map(available));
   const teamsLimited = mode === 'AUTO' || !noTeamLimit;
 
   const minutesOk = noTimer || validCount(minutes, 480);
@@ -50,9 +59,10 @@ export function HostCreateSession({ token }: { token: string }) {
   const globalOk = allQuestions || validCount(questions, largest);
   const perGameOk = games.every((game) => {
     const text = perGame[game.id] ?? '';
-    return text === '' || validCount(text, game.questionCount);
+    return text === '' || validCount(text, available(game));
   });
-  const valid = minutesOk && teamSizeOk && globalOk && perGameOk;
+  const topicsOk = topics.length > 0;
+  const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -60,7 +70,10 @@ export function HostCreateSession({ token }: { token: string }) {
     try {
       const gameLimits = Object.fromEntries(
         Object.entries(perGame)
-          .filter(([, text]) => text !== '')
+          .filter(
+            ([id, text]) =>
+              text !== '' && games.some((game) => game.id === id && available(game) > 0),
+          )
           .map(([id, text]) => [id, Number(text)]),
       );
       const session = await hostApi.create(token, {
@@ -69,6 +82,7 @@ export function HostCreateSession({ token }: { token: string }) {
         teamSelection: mode,
         questionLimit: allQuestions ? null : Number(questions),
         gameLimits,
+        ...(topics.length < QUESTION_CATEGORIES.length && { categories: topics }),
       });
       setSessionId(session.id);
     } catch (failure) {
@@ -141,6 +155,34 @@ export function HostCreateSession({ token }: { token: string }) {
         </fieldset>
 
         <fieldset className={styles.teams}>
+          <legend>{sk.host.topics}</legend>
+          <div className={styles.topics}>
+            {QUESTION_CATEGORIES.map((topic) => (
+              <label key={topic} className={styles.topic}>
+                <input
+                  type="checkbox"
+                  checked={topics.includes(topic)}
+                  onChange={(event) =>
+                    setTopics(
+                      event.target.checked
+                        ? QUESTION_CATEGORIES.filter((c) => c === topic || topics.includes(c))
+                        : topics.filter((c) => c !== topic),
+                    )
+                  }
+                />
+                <span>{CATEGORY_LABELS[topic]}</span>
+              </label>
+            ))}
+          </div>
+          {!topicsOk && (
+            <p role="alert" className={styles.error}>
+              {sk.host.noTopic}
+            </p>
+          )}
+          <p className={styles.muted}>{sk.host.topicsHint}</p>
+        </fieldset>
+
+        <fieldset className={styles.teams}>
           <legend>{sk.host.questions}</legend>
           <label className={styles.field}>
             <span>{sk.host.questionsPerGame}</span>
@@ -175,21 +217,25 @@ export function HostCreateSession({ token }: { token: string }) {
             <p className={styles.muted}>{sk.host.perGameHint}</p>
             {games.map((game) => {
               const text = perGame[game.id] ?? '';
-              const ok = text === '' || validCount(text, game.questionCount);
+              const offered = available(game);
+              const ok = text === '' || validCount(text, offered);
               return (
                 <label key={game.id} className={styles.gameRow}>
                   <span className={styles.gameName}>
                     {game.title}{' '}
-                    <span className={styles.muted}>{sk.host.available(game.questionCount)}</span>
+                    <span className={styles.muted}>
+                      {offered === 0 ? sk.host.noQuestionsInTopics : sk.host.available(offered)}
+                    </span>
                   </span>
                   <input
                     type="number"
                     min={1}
-                    max={game.questionCount}
+                    max={offered}
+                    disabled={offered === 0}
                     aria-label={game.title}
                     aria-invalid={!ok}
                     value={text}
-                    placeholder={allQuestions ? String(game.questionCount) : questions}
+                    placeholder={allQuestions ? String(offered) : questions}
                     onChange={(event) => setPerGame({ ...perGame, [game.id]: event.target.value })}
                   />
                 </label>

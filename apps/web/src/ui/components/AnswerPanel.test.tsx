@@ -6,6 +6,7 @@ import { AnswerPanel } from './AnswerPanel';
 const base = {
   id: 'q1',
   index: 0,
+  category: null,
   prompt: 'P',
   timeLimitSec: 30,
   opened: true,

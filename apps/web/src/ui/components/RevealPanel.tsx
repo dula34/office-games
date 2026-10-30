@@ -1,5 +1,5 @@
 import type { AnswerDto, RevealView } from '@office-games/shared';
-import { sk } from '../../i18n/sk';
+import { CATEGORY_LABELS, sk } from '../../i18n/sk';
 import { Card } from './Card';
 import { MediaView } from './MediaView';
 import { PromptText } from './PromptText';
@@ -43,6 +43,7 @@ export function RevealPanel({ reveal, ownAnswer }: RevealPanelProps) {
         </span>
       </Card>
 
+      {reveal.category && <span className={styles.topic}>{CATEGORY_LABELS[reveal.category]}</span>}
       <p className={styles.prompt}>
         <PromptText text={reveal.prompt} />
       </p>

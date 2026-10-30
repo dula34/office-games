@@ -5,7 +5,7 @@ import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
 import { formatClock, useCountdown, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
-import { sk } from '../../i18n/sk';
+import { CATEGORY_LABELS, sk } from '../../i18n/sk';
 import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
 import { useRealtime } from '../../realtime/useRealtime';
 import { AnswerPanel } from '../components/AnswerPanel';
@@ -161,6 +161,9 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             <QuestionTimer remainingMs={questionRemaining} limitSec={question.timeLimitSec} />
           )}
           <Card className={styles.prompt}>
+            {question.category && (
+              <span className={styles.topic}>{CATEGORY_LABELS[question.category]}</span>
+            )}
             <p className={styles.promptText}>
               <PromptText text={question.prompt} />
             </p>

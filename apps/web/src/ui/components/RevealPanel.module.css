@@ -119,3 +119,13 @@
   font-size: 15px;
   line-height: 1.45;
 }
+
+.topic {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}

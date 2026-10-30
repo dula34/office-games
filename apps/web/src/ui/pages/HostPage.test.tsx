@@ -42,8 +42,20 @@ describe('HostPage', () => {
   async function signIn() {
     vi.mocked(hostApi.login).mockResolvedValue({ token: 'tok' });
     vi.mocked(hostApi.games).mockResolvedValue([
-      { id: 'emoji', type: 'emoji-quiz', title: 'Emoji', questionCount: 60 },
-      { id: 'music', type: 'music-quiz', title: 'Hudba', questionCount: 30 },
+      {
+        id: 'emoji',
+        type: 'emoji-quiz',
+        title: 'Emoji',
+        questionCount: 60,
+        categoryCounts: { film: 20, facts: 40 },
+      },
+      {
+        id: 'music',
+        type: 'music-quiz',
+        title: 'Hudba',
+        questionCount: 30,
+        categoryCounts: { facts: 30 },
+      },
     ]);
     vi.mocked(hostApi.create).mockResolvedValue(sessionDto);
     vi.mocked(hostApi.view).mockReturnValue(new Promise(() => undefined));
@@ -127,5 +139,43 @@ describe('HostPage', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Automaticky pri štarte/ }));
 
     expect(screen.getByLabelText(/Neobmedzovať veľkosť tímu/)).toBeDisabled();
+  });
+
+  it('narrows the available questions to the chosen topics and sends them', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByLabelText('Film'));
+    expect(screen.getByText(/Najviac 40/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
+      target: { value: '41' },
+    });
+    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
+      target: { value: '20' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(hostApi.create).toHaveBeenCalledWith(
+      'tok',
+      expect.objectContaining({
+        categories: ['games', 'programming', 'sport', 'facts', 'slovakia'],
+      }),
+    );
+  });
+
+  it('requires at least one topic and leaves out games without questions in the topics', async () => {
+    await signIn();
+
+    for (const topic of ['Film', 'Hry', 'Programovanie', 'Šport', 'Fakty', 'Slovensko']) {
+      fireEvent.click(screen.getByLabelText(topic));
+    }
+    expect(screen.getByText('Vyber aspoň jeden okruh.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+
+    fireEvent.click(screen.getByLabelText('Film'));
+    expect(screen.getAllByText('bez otázok')).toHaveLength(2);
+    expect(screen.getByLabelText('Hudba')).toBeDisabled();
   });
 });

@@ -1,4 +1,13 @@
 /** All user-facing text lives here so the UI can be translated later. */
+export const CATEGORY_LABELS = {
+  film: 'Film',
+  games: 'Hry',
+  programming: 'Programovanie',
+  sport: 'Šport',
+  facts: 'Fakty',
+  slovakia: 'Slovensko',
+} as const;
+
 export const sk = {
   brand: 'Office Games',
   loading: 'Načítavam…',
@@ -108,6 +117,11 @@ export const sk = {
     teamSize: 'Najviac hráčov v tíme',
     noTeamLimit: 'Neobmedzovať veľkosť tímu',
     noTeamLimitAuto: 'Pri automatických tímoch je limit potrebný.',
+    topics: 'Okruhy otázok',
+    topicsHint:
+      'Otázky sa vyberú len z označených okruhov. Hra bez otázky v týchto okruhoch sa vynechá.',
+    noTopic: 'Vyber aspoň jeden okruh.',
+    noQuestionsInTopics: 'bez otázok',
     questions: 'Otázky v hre',
     questionsPerGame: 'Počet otázok na každú hru',
     allQuestions: 'Použiť všetky otázky',

@@ -1,5 +1,6 @@
 import type {
   GameInfoView,
+  QuestionCategory,
   HostSessionView,
   SessionDto,
   TeamSelection,
@@ -22,6 +23,8 @@ export const hostApi = {
       teamSelection: TeamSelection;
       questionLimit: number | null;
       gameLimits: Record<string, number>;
+      /** Omitted means all topics. */
+      categories?: QuestionCategory[];
     },
   ) => request<SessionDto>('POST', '/api/sessions', body, token),
 
