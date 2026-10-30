@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { CryptoIdGenerator } from './adapters/cryptoIdGenerator.js';
 import { JsonContentRepository } from './adapters/content/jsonContentRepository.js';
+import { findMissingMedia } from './adapters/content/mediaValidation.js';
 import { buildApp } from './adapters/http/app.js';
 import { HostAuth } from './adapters/http/hostAuth.js';
 import { SqliteSessionRepository } from './adapters/persistence/sqlite/sqliteSessionRepository.js';
@@ -24,22 +25,30 @@ export async function createServer(config: ServerConfig): Promise<Server> {
   const sessions = new SqliteSessionRepository(config.databaseFile);
   const clock = new SystemClock();
   const hub = new WebSocketHub();
+  const content = await JsonContentRepository.load(config.contentDirectory);
+  const missingMedia = await findMissingMedia(await content.listGames(), config.mediaDirectory);
+  if (missingMedia.length > 0) {
+    throw new Error(`Content references missing media:\n${missingMedia.join('\n')}`);
+  }
   const lifecycle = new SessionLifecycle({
     sessions,
-    content: await JsonContentRepository.load(config.contentDirectory),
+    content,
     clock,
     events: hub,
     ids: new CryptoIdGenerator(),
   });
   const sessionService = new SessionService(lifecycle);
 
-  const app = buildApp({
-    sessionService,
-    playService: new PlayService(lifecycle),
-    sessions,
-    hostAuth: new HostAuth(config.hostPassword),
-    clock,
-  });
+  const app = buildApp(
+    {
+      sessionService,
+      playService: new PlayService(lifecycle),
+      sessions,
+      hostAuth: new HostAuth(config.hostPassword),
+      clock,
+    },
+    { mediaDirectory: config.mediaDirectory },
+  );
   await hub.attach(app);
 
   const sweeper = new SessionSweeper(sessions, sessionService, config.sweepIntervalMs);

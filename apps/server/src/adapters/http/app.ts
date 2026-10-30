@@ -1,8 +1,14 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { errorHandler } from './errorMapping.js';
+import { registerMediaRoutes } from './mediaRoutes.js';
 import { registerRoutes, type RouteDeps } from './routes.js';
 
-export function buildApp(deps: RouteDeps): FastifyInstance {
+export interface BuildAppOptions {
+  /** Directory with question media (SVG, melodies); served read-only under /api/media. */
+  mediaDirectory?: string;
+}
+
+export function buildApp(deps: RouteDeps, options: BuildAppOptions = {}): FastifyInstance {
   const app = Fastify({ logger: false });
   app.setErrorHandler(errorHandler);
 
@@ -18,5 +24,6 @@ export function buildApp(deps: RouteDeps): FastifyInstance {
   });
 
   registerRoutes(app, deps);
+  if (options.mediaDirectory) registerMediaRoutes(app, options.mediaDirectory);
   return app;
 }

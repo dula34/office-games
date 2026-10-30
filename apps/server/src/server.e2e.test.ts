@@ -49,6 +49,7 @@ describe('server end to end', () => {
       publicUrl: 'http://localhost',
       databaseFile: ':memory:',
       contentDirectory: directory,
+      mediaDirectory: directory,
       sweepIntervalMs: 50,
     });
     const port = await server.start();
