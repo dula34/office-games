@@ -1,0 +1,53 @@
+import { z } from 'zod';
+
+export const answerSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('choice'), index: z.number().int().nonnegative() }),
+  z.object({ type: z.literal('boolean'), value: z.boolean() }),
+  z.object({ type: z.literal('number'), value: z.number().finite() }),
+]);
+export type AnswerDto = z.infer<typeof answerSchema>;
+
+export const hostLoginRequestSchema = z.object({ password: z.string().min(1) });
+
+export const createSessionRequestSchema = z.object({
+  durationMinutes: z.number().int().min(1).max(480),
+  teamNames: z.array(z.string().min(1).max(30)).min(1).max(20),
+});
+
+export const joinRequestSchema = z.object({
+  pin: z.string().regex(/^\d{6}$/),
+  name: z.string().min(1).max(30),
+  playerId: z.string().min(1).optional(),
+  teamId: z.string().min(1).optional(),
+});
+
+export const chooseTeamRequestSchema = z.object({
+  playerId: z.string().min(1),
+  teamId: z.string().min(1),
+});
+
+export const moveTeamRequestSchema = z.object({ teamId: z.string().min(1) });
+
+export const extendRequestSchema = z.object({ minutes: z.number().int().min(1).max(240) });
+
+export const answerRequestSchema = z.object({
+  playerId: z.string().min(1),
+  answer: answerSchema,
+});
+
+export const subscribeMessageSchema = z.object({
+  type: z.literal('subscribe'),
+  sessionId: z.string().min(1),
+  /** Present for team devices; omitted for the host and the big screen, who see everything. */
+  teamId: z.string().min(1).optional(),
+});
+export type SubscribeMessage = z.infer<typeof subscribeMessageSchema>;
+
+/**
+ * Realtime messages only say "something changed"; clients refetch the state over REST.
+ * That keeps reconnects trivial: after any reconnect the client simply refetches.
+ */
+export type ServerMessage =
+  | { type: 'subscribed'; sessionId: string }
+  | { type: 'session.changed'; sessionId: string; status: string }
+  | { type: 'progress.changed'; sessionId: string; teamId: string; gameId: string };
