@@ -131,4 +131,11 @@ describe('DisplayPage', () => {
     await screen.findByText('Konečné výsledky');
     expect(screen.queryByText('Pridaj sa aj teraz')).not.toBeInTheDocument();
   });
+
+  it('explains how to join a game that was started without any player', async () => {
+    renderDisplay({ teams: [], leaderboard: [], activity: [], answeredTotal: 0 });
+
+    expect(await screen.findByText('Zatiaľ nikto nehrá')).toBeInTheDocument();
+    expect(screen.getByText(/Hra už beží/)).toHaveTextContent('123456');
+  });
 });

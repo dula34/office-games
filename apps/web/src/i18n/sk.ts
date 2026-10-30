@@ -196,6 +196,8 @@ export const sk = {
     noActivity: 'Zatiaľ ticho. Hrajte!',
     joinTitle: 'Pripoj sa a hraj',
     joinLate: 'Pridaj sa aj teraz',
+    noTeams: 'Zatiaľ nikto nehrá',
+    noTeamsHint: 'Hra už beží. Pripoj sa cez QR kód alebo zadaj PIN',
     joinPin: 'PIN',
     joinHint: 'Naskenuj QR kód alebo zadaj PIN na',
     waiting: 'Čakáme na štart hry',

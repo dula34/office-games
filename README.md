@@ -91,6 +91,8 @@ When creating a game the host chooses:
 - **Join QR code during the game**: keep the QR code and PIN on the big screen while the game runs, so
   people can still join a game in progress (late joiners are placed into a team automatically). It can
   also be switched on or off at any time from the host dashboard.
+- **Start without players**: the host may start the game before anyone has joined (for example with the QR
+  code on the big screen); everyone who joins afterwards is placed into a team on arrival.
 - **Games**: tick which games take part; unticked games do not appear for the players.
 - **Topics**: questions are drawn only from the ticked topics. A game with no question in them is left out.
 - **Questions per game**: 20 by default, or all. Each game can have its own number (a game can never get

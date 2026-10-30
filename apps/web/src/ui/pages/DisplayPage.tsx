@@ -133,6 +133,15 @@ function Scoreboard({
       {view.leaderboardHidden && <p className={styles.hidden}>{sk.display.hidden}</p>}
 
       <div className={styles.body}>
+        {view.leaderboard.length === 0 && (
+          <div className={styles.empty}>
+            <p className={styles.emptyTitle}>{sk.display.noTeams}</p>
+            <p className={styles.hint}>
+              {sk.display.noTeamsHint} <strong>{view.pin}</strong>
+            </p>
+            {!view.joinQrVisible && !finished && <QrCode value={view.joinUrl} size={200} />}
+          </div>
+        )}
         <ol className={styles.leaderboard}>
           {view.leaderboard.map((entry) => (
             <li
