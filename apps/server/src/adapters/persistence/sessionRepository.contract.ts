@@ -2,7 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createProgress, openQuestion, submitAnswer } from '../../domain/gameProgress.js';
 import type { SessionRepository } from '../../domain/ports.js';
 import type { Game } from '../../domain/question.js';
-import { createSession, joinPlayer, startSession } from '../../domain/session.js';
+import {
+  createSession,
+  joinPlayer,
+  setLeaderboardHidden,
+  startSession,
+} from '../../domain/session.js';
 
 const game: Game = {
   id: 'g1',
@@ -56,6 +61,12 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
 
       expect(await repository.findById('s1')).toEqual(session);
       expect(await repository.findByPin('111111')).toEqual(session);
+    });
+
+    it('persists the hidden leaderboard flag', async () => {
+      await repository.save(setLeaderboardHidden(sampleSession(), true));
+
+      expect((await repository.findById('s1'))?.leaderboardHidden).toBe(true);
     });
 
     it('lists only running sessions', async () => {

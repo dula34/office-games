@@ -57,6 +57,8 @@ export interface GameSummaryView {
 export interface TeamDashboardView {
   teamId: string;
   teamName: string;
+  /** Everyone currently in the team, so players can see who they play with. */
+  members: { id: string; name: string }[];
   score: number;
   rank: number;
   sessionStatus: SessionStatus;
@@ -73,14 +75,48 @@ export interface RankedTeamView {
   rank: number;
 }
 
+export interface ActivityItemView {
+  teamId: string;
+  teamName: string;
+  gameTitle: string;
+  outcome: 'ANSWERED' | 'EXPIRED';
+  isCorrect: boolean;
+  points: number;
+  /** Session active time of the answer; the feed is ordered by it, newest first. */
+  atActiveMs: number;
+}
+
 export interface SessionOverviewView {
   sessionId: string;
   pin: string;
+  /** Absolute URL players open (or scan) to join this session. */
+  joinUrl: string;
   status: SessionStatus;
   durationMs: number;
   remainingMs: number;
+  gameCount: number;
+  answeredTotal: number;
+  /** True while the big screen hides scores and order (public view only). */
+  leaderboardHidden: boolean;
   teams: { id: string; name: string; memberCount: number }[];
   leaderboard: RankedTeamView[];
+  activity: ActivityItemView[];
+}
+
+export interface HostTeamView {
+  id: string;
+  name: string;
+  memberCount: number;
+  score: number;
+  completedGames: number;
+  answered: number;
+  /** Title of the game with an open question right now, if any. */
+  currentGameTitle: string | null;
+}
+
+export interface HostSessionView extends SessionOverviewView {
+  players: PlayerDto[];
+  teamProgress: HostTeamView[];
 }
 
 export interface PlayerDto {

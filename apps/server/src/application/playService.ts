@@ -45,6 +45,9 @@ export class PlayService {
       return {
         teamId,
         teamName: team.name,
+        members: session.players
+          .filter((player) => player.teamId === teamId)
+          .map((player) => ({ id: player.id, name: player.name })),
         score: ranking?.score ?? 0,
         rank: ranking?.rank ?? session.teams.length,
         sessionStatus: session.status,

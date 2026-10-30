@@ -7,7 +7,9 @@ import {
   joinPlayer,
   pauseSession,
   remainingMs,
+  removePlayer,
   resumeSession,
+  setLeaderboardHidden,
   startSession,
   teamMembers,
   type Player,
@@ -16,7 +18,9 @@ import {
 import type { RankedTeam } from '../domain/leaderboard.js';
 import { computeLeaderboard } from './standings.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
-import type { SessionOverviewView } from './views.js';
+import { isCompleted, type GameProgress } from '../domain/gameProgress.js';
+import type { Game } from '../domain/question.js';
+import type { ActivityItemView, HostSessionView, SessionOverviewView } from './views.js';
 
 const MINUTE_MS = 60_000;
 const MAX_NAME_LENGTH = 30;
@@ -36,7 +40,10 @@ export interface JoinSessionCommand {
 }
 
 export class SessionService {
-  constructor(private readonly lifecycle: SessionLifecycle) {}
+  constructor(
+    private readonly lifecycle: SessionLifecycle,
+    private readonly options: { publicUrl?: string } = {},
+  ) {}
 
   private get deps() {
     return this.lifecycle.deps;
@@ -71,6 +78,11 @@ export class SessionService {
       await this.lifecycle.saveSession(updated);
       return { session: updated, player };
     });
+  }
+
+  /** A player leaves (or the host removes them); the team's member count drops immediately. */
+  leave(sessionId: string, playerId: string): Promise<Session> {
+    return this.update(sessionId, (session) => removePlayer(session, playerId));
   }
 
   chooseTeam(sessionId: string, playerId: string, teamId: string): Promise<Session> {
@@ -112,24 +124,66 @@ export class SessionService {
     });
   }
 
+  /** Full overview, for the host. */
   getOverview(sessionId: string): Promise<SessionOverviewView> {
     return this.lifecycle.withSession(sessionId, async (session) => {
       await this.lifecycle.sweepExpiredQuestions(session);
-      const progress = await this.deps.sessions.listProgress(session.id);
+      return (await this.build(session)).overview;
+    });
+  }
+
+  /** Public overview for the big screen and the join screen; scores can be hidden by the host. */
+  getDisplayOverview(sessionId: string): Promise<SessionOverviewView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      await this.lifecycle.sweepExpiredQuestions(session);
+      const { overview } = await this.build(session);
+      if (!session.leaderboardHidden || session.status === 'FINISHED') return overview;
+
       return {
-        sessionId: session.id,
-        pin: session.pin,
-        status: session.status,
-        durationMs: session.durationMs,
-        remainingMs: remainingMs(session, this.deps.clock.now()),
-        teams: session.teams.map((team) => ({
-          id: team.id,
-          name: team.name,
-          memberCount: teamMembers(session, team.id).length,
-        })),
-        leaderboard: computeLeaderboard(session, progress),
+        ...overview,
+        leaderboardHidden: true,
+        activity: [],
+        leaderboard: [...overview.leaderboard]
+          .sort((a, b) => nameOf(session, a.teamId).localeCompare(nameOf(session, b.teamId)))
+          .map((entry, index) => ({
+            ...entry,
+            score: 0,
+            lastScoredAtActiveMs: null,
+            rank: index + 1,
+          })),
       };
     });
+  }
+
+  getHostView(sessionId: string): Promise<HostSessionView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      await this.lifecycle.sweepExpiredQuestions(session);
+      const { overview, progress, games } = await this.build(session);
+      return {
+        ...overview,
+        players: session.players,
+        teamProgress: session.teams.map((team) => {
+          const own = progress.filter((p) => p.teamId === team.id);
+          const open = own.find((p) => p.openedAtActiveMs !== null && !isCompleted(p));
+          const standing = overview.leaderboard.find((entry) => entry.teamId === team.id);
+          return {
+            id: team.id,
+            name: team.name,
+            memberCount: teamMembers(session, team.id).length,
+            score: standing?.score ?? 0,
+            completedGames: standing?.completedGames ?? 0,
+            answered: own.reduce((sum, p) => sum + p.records.length, 0),
+            currentGameTitle: open
+              ? (games.find((g) => g.id === open.gameId)?.title ?? null)
+              : null,
+          };
+        }),
+      };
+    });
+  }
+
+  setLeaderboardHidden(sessionId: string, hidden: boolean): Promise<Session> {
+    return this.update(sessionId, (session) => setLeaderboardHidden(session, hidden));
   }
 
   /** Time-based expiry for a scheduler: applies session end and question deadlines. */
@@ -150,6 +204,32 @@ export class SessionService {
     });
   }
 
+  private async build(session: Session) {
+    const [progress, games] = await Promise.all([
+      this.deps.sessions.listProgress(session.id),
+      this.deps.content.listGames(),
+    ]);
+    const overview: SessionOverviewView = {
+      sessionId: session.id,
+      pin: session.pin,
+      joinUrl: `${this.options.publicUrl ?? 'http://localhost:5173'}/?pin=${session.pin}`,
+      status: session.status,
+      durationMs: session.durationMs,
+      remainingMs: remainingMs(session, this.deps.clock.now()),
+      gameCount: games.length,
+      answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
+      leaderboardHidden: false,
+      teams: session.teams.map((team) => ({
+        id: team.id,
+        name: team.name,
+        memberCount: teamMembers(session, team.id).length,
+      })),
+      leaderboard: computeLeaderboard(session, progress),
+      activity: recentActivity(session, progress, games),
+    };
+    return { overview, progress, games };
+  }
+
   private async newUniquePin(): Promise<string> {
     for (let attempt = 0; attempt < MAX_PIN_ATTEMPTS; attempt++) {
       const pin = this.deps.ids.newPin();
@@ -165,4 +245,31 @@ function cleanName(raw: string): string {
     throw new DomainError('INVALID_ARGUMENT', `Name must be 1-${MAX_NAME_LENGTH} characters`);
   }
   return name;
+}
+
+const ACTIVITY_LIMIT = 10;
+
+function nameOf(session: Session, teamId: string): string {
+  return session.teams.find((team) => team.id === teamId)?.name ?? '';
+}
+
+function recentActivity(
+  session: Session,
+  progress: GameProgress[],
+  games: Game[],
+): ActivityItemView[] {
+  return progress
+    .flatMap((entry) =>
+      entry.records.map((record) => ({
+        teamId: entry.teamId,
+        teamName: nameOf(session, entry.teamId),
+        gameTitle: games.find((game) => game.id === entry.gameId)?.title ?? entry.gameId,
+        outcome: record.outcome,
+        isCorrect: record.isCorrect,
+        points: record.points,
+        atActiveMs: record.resolvedAtActiveMs,
+      })),
+    )
+    .sort((a, b) => b.atActiveMs - a.atActiveMs)
+    .slice(0, ACTIVITY_LIMIT);
 }

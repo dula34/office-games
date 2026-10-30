@@ -7,6 +7,8 @@ import {
   healthResponseSchema,
   hostLoginRequestSchema,
   joinRequestSchema,
+  leaveRequestSchema,
+  leaderboardVisibilityRequestSchema,
   moveTeamRequestSchema,
   type HealthResponse,
 } from '@office-games/shared';
@@ -75,6 +77,21 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     timed(await sessionService.getOverview(request.params.sessionId)),
   );
 
+  app.get<{ Params: SessionParams }>('/api/sessions/:sessionId/host', host, async (request) =>
+    timed(await sessionService.getHostView(request.params.sessionId)),
+  );
+
+  app.post<{ Params: SessionParams }>(
+    '/api/sessions/:sessionId/leaderboard-visibility',
+    host,
+    async (request) => {
+      const { hidden } = leaderboardVisibilityRequestSchema.parse(request.body);
+      return timed(
+        sessionDto(await sessionService.setLeaderboardHidden(request.params.sessionId, hidden)),
+      );
+    },
+  );
+
   for (const action of ['start', 'pause', 'resume', 'end'] as const) {
     app.post<{ Params: SessionParams }>(
       `/api/sessions/:sessionId/${action}`,
@@ -106,6 +123,18 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     );
     return { player, session: sessionDto(session) };
   });
+
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/leave', async (request) => {
+    const { playerId } = leaveRequestSchema.parse(request.body);
+    return sessionDto(await sessionService.leave(request.params.sessionId, playerId));
+  });
+
+  app.post<{ Params: SessionParams & { playerId: string } }>(
+    '/api/sessions/:sessionId/players/:playerId/remove',
+    host,
+    async (request) =>
+      sessionDto(await sessionService.leave(request.params.sessionId, request.params.playerId)),
+  );
 
   app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/team', async (request) => {
     const { playerId, teamId } = chooseTeamRequestSchema.parse(request.body);
@@ -161,7 +190,7 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     const session = await deps.sessions.findByPin(request.params.pin);
     if (!session)
       throw new DomainError('SESSION_NOT_FOUND', `No session with PIN ${request.params.pin}`);
-    return timed(await sessionService.getOverview(session.id));
+    return timed(await sessionService.getDisplayOverview(session.id));
   });
 }
 

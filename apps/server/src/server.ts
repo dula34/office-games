@@ -37,7 +37,7 @@ export async function createServer(config: ServerConfig): Promise<Server> {
     events: hub,
     ids: new CryptoIdGenerator(),
   });
-  const sessionService = new SessionService(lifecycle);
+  const sessionService = new SessionService(lifecycle, { publicUrl: config.publicUrl });
 
   const app = buildApp(
     {

@@ -26,9 +26,13 @@ export const chooseTeamRequestSchema = z.object({
   teamId: z.string().min(1),
 });
 
+export const leaveRequestSchema = z.object({ playerId: z.string().min(1) });
+
 export const moveTeamRequestSchema = z.object({ teamId: z.string().min(1) });
 
 export const extendRequestSchema = z.object({ minutes: z.number().int().min(1).max(240) });
+
+export const leaderboardVisibilityRequestSchema = z.object({ hidden: z.boolean() });
 
 export const answerRequestSchema = z.object({
   playerId: z.string().min(1),

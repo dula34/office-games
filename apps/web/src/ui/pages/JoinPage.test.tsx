@@ -16,6 +16,11 @@ const lobby = {
   status: 'LOBBY' as const,
   durationMs: 3_600_000,
   remainingMs: 3_600_000,
+  joinUrl: 'http://localhost/?pin=123456',
+  gameCount: 8,
+  answeredTotal: 0,
+  leaderboardHidden: false,
+  activity: [],
   teams: [
     { id: 't1', name: 'Foxes', memberCount: 1 },
     { id: 't2', name: 'Wolves', memberCount: 0 },

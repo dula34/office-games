@@ -25,6 +25,8 @@ export interface Session {
   runningSince: number | null;
   teams: Team[];
   players: Player[];
+  /** When set, the public big screen hides scores and order until the session finishes. */
+  leaderboardHidden: boolean;
 }
 
 export interface CreateSessionInput {
@@ -50,6 +52,7 @@ export function createSession(input: CreateSessionInput): Session {
     runningSince: null,
     teams: input.teams,
     players: [],
+    leaderboardHidden: false,
   };
 }
 
@@ -118,10 +121,19 @@ export function endSession(session: Session, now: number): Session {
   };
 }
 
+export function setLeaderboardHidden(session: Session, hidden: boolean): Session {
+  return { ...session, leaderboardHidden: hidden };
+}
+
 export function joinPlayer(session: Session, player: Player): Session {
   requireStatus(session, ['LOBBY', 'RUNNING', 'PAUSED'], 'join');
   if (player.teamId !== null) requireTeam(session, player.teamId);
   return { ...session, players: [...session.players, player] };
+}
+
+/** Removes a player from the session; unknown players are ignored so leaving is idempotent. */
+export function removePlayer(session: Session, playerId: string): Session {
+  return { ...session, players: session.players.filter((player) => player.id !== playerId) };
 }
 
 export function assignPlayerToTeam(session: Session, playerId: string, teamId: string): Session {

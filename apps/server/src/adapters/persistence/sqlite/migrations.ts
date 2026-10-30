@@ -36,6 +36,7 @@ const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (session_id, team_id, game_id)
   );
   `,
+  `ALTER TABLE sessions ADD COLUMN leaderboard_hidden INTEGER NOT NULL DEFAULT 0;`,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

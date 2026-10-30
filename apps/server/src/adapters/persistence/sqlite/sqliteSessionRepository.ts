@@ -21,6 +21,7 @@ interface SessionRow {
   duration_ms: number;
   elapsed_before_run_ms: number;
   running_since: number | null;
+  leaderboard_hidden: number;
 }
 
 interface ProgressRow {
@@ -69,12 +70,13 @@ export class SqliteSessionRepository implements SessionRepository {
     this.transaction(() => {
       this.db
         .prepare(
-          `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since)
-           VALUES (?, ?, ?, ?, ?, ?)
+          `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden)
+           VALUES (?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
-             running_since = excluded.running_since`,
+             running_since = excluded.running_since,
+             leaderboard_hidden = excluded.leaderboard_hidden`,
         )
         .run(
           session.id,
@@ -83,6 +85,7 @@ export class SqliteSessionRepository implements SessionRepository {
           session.durationMs,
           session.elapsedBeforeRunMs,
           session.runningSince,
+          session.leaderboardHidden ? 1 : 0,
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -161,6 +164,7 @@ export class SqliteSessionRepository implements SessionRepository {
       durationMs: row.duration_ms,
       elapsedBeforeRunMs: row.elapsed_before_run_ms,
       runningSince: row.running_since,
+      leaderboardHidden: row.leaderboard_hidden === 1,
       teams: teams.map((team) => ({ id: team.id, name: team.name })),
       players,
     };
