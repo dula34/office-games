@@ -2,6 +2,7 @@ import type { AnswerDto, RevealView } from '@office-games/shared';
 import { sk } from '../../i18n/sk';
 import { Card } from './Card';
 import { MediaView } from './MediaView';
+import { PromptText } from './PromptText';
 import styles from './RevealPanel.module.css';
 
 interface RevealPanelProps {
@@ -42,7 +43,9 @@ export function RevealPanel({ reveal, ownAnswer }: RevealPanelProps) {
         </span>
       </Card>
 
-      <p className={styles.prompt}>{reveal.prompt}</p>
+      <p className={styles.prompt}>
+        <PromptText text={reveal.prompt} />
+      </p>
       {reveal.media && <MediaView media={reveal.media} />}
 
       {reveal.answerType === 'choice' ? (

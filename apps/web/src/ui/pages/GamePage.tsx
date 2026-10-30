@@ -13,6 +13,7 @@ import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { MediaView } from '../components/MediaView';
+import { PromptText } from '../components/PromptText';
 import { QuestionTimer } from '../components/QuestionTimer';
 import { RevealPanel } from '../components/RevealPanel';
 import { Screen } from '../components/Screen';
@@ -160,7 +161,9 @@ function GameView({ identity, gameId }: { identity: PlayerIdentity; gameId: stri
             <QuestionTimer remainingMs={questionRemaining} limitSec={question.timeLimitSec} />
           )}
           <Card className={styles.prompt}>
-            <p className={styles.promptText}>{question.prompt}</p>
+            <p className={styles.promptText}>
+              <PromptText text={question.prompt} />
+            </p>
           </Card>
           {question.media && <MediaView media={question.media} />}
           <AnswerPanel
