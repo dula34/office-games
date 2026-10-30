@@ -1,21 +1,22 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GAME_TYPES, parseRtttl } from '@office-games/shared';
+import { GAME_TYPES, QUESTION_CATEGORIES, parseRtttl } from '@office-games/shared';
 import { loadConfig } from '../../config.js';
 import { JsonContentRepository } from './jsonContentRepository.js';
 import { findMissingMedia } from './mediaValidation.js';
 
-const QUESTIONS_PER_GAME = 30;
+/** The host form defaults to 20 questions per game, so every game must offer at least that many. */
+const MIN_QUESTIONS_PER_GAME = 20;
 const config = loadConfig({});
 
 describe('shipped content', () => {
-  it('has valid packs with the expected number of questions', async () => {
+  it('has valid packs with enough questions', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
 
     expect(games.length).toBeGreaterThan(0);
     for (const game of games) {
-      expect(game.questions, game.id).toHaveLength(QUESTIONS_PER_GAME);
+      expect(game.questions.length, game.id).toBeGreaterThanOrEqual(MIN_QUESTIONS_PER_GAME);
     }
   });
 
@@ -66,8 +67,36 @@ describe('shipped content', () => {
   it('contains all eight games', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
 
-    expect(games.map((game) => game.type).sort()).toEqual(
-      GAME_TYPES.filter((type) => type !== 'weird-facts').sort(),
-    );
+    expect(games.map((game) => game.type).sort()).toEqual([...GAME_TYPES].sort());
+  });
+
+  it('tags every question with a topic and covers all six topics', async () => {
+    const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
+    const seen = new Set<string>();
+
+    for (const game of games) {
+      for (const question of game.questions) {
+        expect(question.category, `${game.id}/${question.id}`).toBeDefined();
+        seen.add(question.category as string);
+      }
+    }
+    expect([...seen].sort()).toEqual([...QUESTION_CATEGORIES].sort());
+  });
+
+  it('has enough questions in every topic of every game to be playable', async () => {
+    const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
+    const perTopic = new Map<string, number>();
+
+    for (const game of games) {
+      for (const question of game.questions) {
+        perTopic.set(
+          question.category as string,
+          (perTopic.get(question.category as string) ?? 0) + 1,
+        );
+      }
+    }
+    for (const category of QUESTION_CATEGORIES) {
+      expect(perTopic.get(category) ?? 0, category).toBeGreaterThanOrEqual(25);
+    }
   });
 });

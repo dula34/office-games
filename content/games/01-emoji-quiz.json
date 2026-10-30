@@ -15,7 +15,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Leví kráľ (1994): levíča Simba sa vracia na Levie skalisko.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em02",
@@ -29,7 +30,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Titanic (1997): loď, ľadovec a láska na palube.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em03",
@@ -43,7 +45,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Čarodejník, prsteň a Hora osudu.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em04",
@@ -57,7 +60,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Otec Marlin hľadá stratenú rybku Nema.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em05",
@@ -71,7 +75,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Čeľuste (1975) od Stevena Spielberga.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em06",
@@ -85,7 +90,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Elsa, Anna a snehuliak Olaf.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em07",
@@ -99,7 +105,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Pavúk, pavučina a superhrdina.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em08",
@@ -113,7 +120,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Zlatý lístok do továrne Willyho Wonku.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em09",
@@ -127,7 +135,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Batman, Joker a Gotham.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em10",
@@ -141,7 +150,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Upratovací robot, rastlinka a cesta vesmírom.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em11",
@@ -155,7 +165,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Chlapec s mimozemšťanom na bicykli pred Mesiacom.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em12",
@@ -169,7 +180,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Učiteľ chémie, karavan a púšť v Novom Mexiku.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em13",
@@ -183,7 +195,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Draci, oheň a Železný trón.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em14",
@@ -197,7 +210,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Okuliare, jazva v tvare blesku a sova Hedviga.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em15",
@@ -211,7 +225,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Červená alebo modrá tabletka.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "film"
     },
     {
       "id": "em16",
@@ -225,7 +240,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Python je pomenovaný podľa Monty Python, ale logo je had.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em17",
@@ -239,7 +255,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Logo Javy je šálka kávy (java je slang pre kávu).",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em18",
@@ -253,7 +270,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Maskot Linuxu je tučniak Tux.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em19",
@@ -267,7 +285,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Maskot Dockera je veľryba Moby Dock.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em20",
@@ -281,7 +300,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Neoficiálny maskot Rustu je krab Ferris.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em21",
@@ -295,7 +315,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Chrobák a kladivo: hľadanie a oprava chýb.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em22",
@@ -309,7 +330,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Vetvy, ktoré sa spájajú do jednej.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em23",
@@ -323,7 +345,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Ohňová stena: filtruje sieťovú prevádzku.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em24",
@@ -337,7 +360,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Dáta uložené v oblaku.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em25",
@@ -351,7 +375,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Vysvetlíš kód gumenej kačičke a chybu nájdeš sám.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em26",
@@ -365,7 +390,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Zámok pri adrese znamená šifrované spojenie.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em27",
@@ -379,7 +405,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Robot s mozgom, ktorý konverzuje: ChatGPT a spol.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em28",
@@ -393,7 +420,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Zamotaný kód, v ktorom sa nikto nevyzná.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em29",
@@ -407,7 +435,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Úloha, ktorá sa spúšťa pravidelne podľa rozvrhu.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "em30",
@@ -421,6 +450,622 @@
       ],
       "correctIndex": 2,
       "explanation": "Nočné programovanie s pizzou.",
+      "timeLimitSec": 30,
+      "category": "programming"
+    },
+    {
+      "id": "em31",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧸🤠🚀",
+      "category": "film",
+      "options": [
+        "Zloději hračiek",
+        "Toy Story",
+        "Medvedík Pú",
+        "Mimoni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cowboy Woody a vesmírny strážca Buzz.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em32",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐼🥋🍜",
+      "category": "film",
+      "options": [
+        "Madagaskar",
+        "Kniha džunglí",
+        "Kung Fu Panda",
+        "Mulan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Panda Po sa stáva bojovníkom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em33",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧛‍♂️🦇🏰",
+      "category": "film",
+      "options": [
+        "Frankenstein",
+        "Shrek",
+        "Drakula",
+        "Twilight"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gróf z Transylvánie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em34",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦖🌴🧬",
+      "category": "film",
+      "options": [
+        "Godzilla",
+        "Jurassic Park",
+        "Kong",
+        "Epoch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dinosaury oživené z DNA.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em35",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🚗⚡🏁",
+      "category": "film",
+      "options": [
+        "Rýchlo a zbesilo",
+        "Ratatouille",
+        "Planes",
+        "Autá (Cars)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Blesk McQueen na pretekoch.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em36",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐀👨‍🍳🇫🇷",
+      "category": "film",
+      "options": [
+        "Gru",
+        "Stuart Little",
+        "Rio",
+        "Ratatouille"
+      ],
+      "correctIndex": 3,
+      "explanation": "Potkan, ktorý chce variť v Paríži.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em37",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏠🎈👴",
+      "category": "film",
+      "options": [
+        "Rio",
+        "Soul",
+        "Coco",
+        "Hore (Up)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Starček a dom zdvihnutý balónmi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em38",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏴‍☠️🦜🚢",
+      "category": "film",
+      "options": [
+        "Titanic",
+        "Piráti z Karibiku",
+        "Ostrov pokladov",
+        "Peter Pan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapitán Jack Sparrow.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em39",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦍🏙️🏢",
+      "category": "film",
+      "options": [
+        "Jumanji",
+        "King Kong",
+        "Planéta opíc",
+        "Tarzan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Obrovská opica na mrakodrape.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em40",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧞‍♂️🪔🐒",
+      "category": "film",
+      "options": [
+        "Sindbad",
+        "Aladin",
+        "Shrek",
+        "Mulan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Čarovná lampa a džin.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em41",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐻🍯🎈",
+      "category": "film",
+      "options": [
+        "Paddington",
+        "Macko Pú",
+        "Brother Bear",
+        "Kung Fu Panda"
+      ],
+      "correctIndex": 1,
+      "explanation": "Medvedík, ktorý miluje med.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em42",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🍌👀👓",
+      "category": "film",
+      "options": [
+        "Minecraft",
+        "Mimoni",
+        "Gru",
+        "Madagaskar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Žlté bytosti v montérkach.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em43",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐇⏰🎩",
+      "category": "film",
+      "options": [
+        "Narnia",
+        "Čarodejník z krajiny Oz",
+        "Alica v krajine zázrakov",
+        "Peter Pan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Biely králik s hodinkami.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em44",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🍄🔧👑",
+      "category": "games",
+      "options": [
+        "Super Mario",
+        "Zelda",
+        "Pac-Man",
+        "Sonic"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inštalatér a princezná Peach.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em45",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⛏️🟩💎",
+      "category": "games",
+      "options": [
+        "Minecraft",
+        "Roblox",
+        "Lego Star Wars",
+        "Terraria"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kociková hra, v ktorej ťažíš a staviaš.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em46",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🟡👻🍒",
+      "category": "games",
+      "options": [
+        "Pac-Man",
+        "Donkey Kong",
+        "Space Invaders",
+        "Tetris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Žltá gulička unikajúca pred duchmi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em47",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧱⬇️🔲",
+      "category": "games",
+      "options": [
+        "Lemmings",
+        "Minecraft",
+        "Bejeweled",
+        "Tetris"
+      ],
+      "correctIndex": 3,
+      "explanation": "Padajúce tvary, ktoré skladáš do riadkov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em48",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐦💥🐷",
+      "category": "games",
+      "options": [
+        "Cut the Rope",
+        "Angry Birds",
+        "Fruit Ninja",
+        "Flappy Bird"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vtáky strieľané na zelené prasatá.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em49",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦔💨💍",
+      "category": "games",
+      "options": [
+        "Crash Bandicoot",
+        "Spyro",
+        "Rayman",
+        "Sonic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Modrý ježko od Segy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em50",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🗡️🛡️🧝‍♂️",
+      "category": "games",
+      "options": [
+        "Final Fantasy",
+        "The Legend of Zelda",
+        "Dark Souls",
+        "Skyrim"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hrdina Link a princezná Zelda.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em51",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🧟🌻🌱",
+      "category": "games",
+      "options": [
+        "Minecraft",
+        "Left 4 Dead",
+        "Plants vs. Zombies",
+        "Angry Birds"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slnečnice a hrášok proti zombíkom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em52",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🚀🔴🔪",
+      "category": "games",
+      "options": [
+        "Among Us",
+        "Fall Guys",
+        "Fortnite",
+        "Roblox"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hľadáš impostora na lodi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em53",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏎️🍄🐢",
+      "category": "games",
+      "options": [
+        "Gran Turismo",
+        "Need for Speed",
+        "Mario Kart",
+        "Forza"
+      ],
+      "correctIndex": 2,
+      "explanation": "Preteky s banánmi a korytnačími panciermi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em54",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🔵🟠🌀",
+      "category": "games",
+      "options": [
+        "Portal",
+        "Half-Life",
+        "Tetris",
+        "Doom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Strieľaš portály a riešiš testy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em55",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⚽🚗🥅",
+      "category": "games",
+      "options": [
+        "Rocket League",
+        "FIFA",
+        "Need for Speed",
+        "Mario Kart"
+      ],
+      "correctIndex": 0,
+      "explanation": "Futbal s autami.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em56",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⚽🏆🌍",
+      "category": "sport",
+      "options": [
+        "Majstrovstvá sveta vo futbale",
+        "Super Bowl",
+        "Tour de France",
+        "Wimbledon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Futbalový svetový šampionát.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em57",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏀🗽🏆",
+      "category": "sport",
+      "options": [
+        "NFL",
+        "MLB",
+        "NBA",
+        "NHL"
+      ],
+      "correctIndex": 2,
+      "explanation": "Basketbalová liga v USA.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em58",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🎾🍓🇬🇧",
+      "category": "sport",
+      "options": [
+        "Australian Open",
+        "Roland Garros",
+        "Wimbledon",
+        "US Open"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tenis, jahody so šľahačkou a tráva.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em59",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏒🥅🧊",
+      "category": "sport",
+      "options": [
+        "Bandy",
+        "Hokej",
+        "Krasokorčuľovanie",
+        "Curling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Puk, palica a ľad.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em60",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🚴‍♂️🟡🇫🇷",
+      "category": "sport",
+      "options": [
+        "Vuelta",
+        "Tour de France",
+        "Paríž–Roubaix",
+        "Giro d’Italia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Žltý dres vedúceho pretekára.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em61",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⛳🕳️🏌️",
+      "category": "sport",
+      "options": [
+        "Bowling",
+        "Kriket",
+        "Golf",
+        "Pétanque"
+      ],
+      "correctIndex": 2,
+      "explanation": "Loptička do jamky.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em62",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏎️🏁🔧",
+      "category": "sport",
+      "options": [
+        "Rely",
+        "Formula 1",
+        "MotoGP",
+        "NASCAR"
+      ],
+      "correctIndex": 1,
+      "explanation": "Boxová zastávka a pretekárske monoposty.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em63",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🥊🏆🔔",
+      "category": "sport",
+      "options": [
+        "Judo",
+        "Box",
+        "MMA",
+        "Karate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rukavice a zvonček pred kolom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em64",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🎿⛷️🏔️",
+      "category": "sport",
+      "options": [
+        "Bobovanie",
+        "Snowboarding",
+        "Biatlon",
+        "Lyžovanie"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zjazd po svahu na lyžiach.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em65",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ♟️👑🧠",
+      "category": "sport",
+      "options": [
+        "Go",
+        "Backgammon",
+        "Dáma",
+        "Šach"
+      ],
+      "correctIndex": 3,
+      "explanation": "Šach-mat a kráľ.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em66",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🥟🧀🐑",
+      "category": "slovakia",
+      "options": [
+        "Strapačky",
+        "Pirohy",
+        "Langoše",
+        "Bryndzové halušky"
+      ],
+      "correctIndex": 3,
+      "explanation": "Národné slovenské jedlo.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em67",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⛰️❄️🇸🇰",
+      "category": "slovakia",
+      "options": [
+        "Nízke Tatry",
+        "Malá Fatra",
+        "Slovenský raj",
+        "Vysoké Tatry"
+      ],
+      "correctIndex": 3,
+      "explanation": "Najvyššie slovenské hory.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em68",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🥃🍑🇸🇰",
+      "category": "slovakia",
+      "options": [
+        "Borovička",
+        "Tokaj",
+        "Medovina",
+        "Slivovica"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pálenka zo sliviek.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em69",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏰🌊🇸🇰",
+      "category": "slovakia",
+      "options": [
+        "Oravský hrad",
+        "Bojnice",
+        "Bratislavský hrad",
+        "Spišský hrad"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hrad nad Dunajom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em70",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🪈🐑⛰️",
+      "category": "slovakia",
+      "options": [
+        "Fujara",
+        "Gajdy",
+        "Heligónka",
+        "Cimbal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pastiersky nástroj zapísaný v UNESCO.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em71",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🚂🌲🏞️",
+      "category": "slovakia",
+      "options": [
+        "Alpský expres",
+        "Cesta do Poľska",
+        "Tatranská električka",
+        "Čiernohronská železnica"
+      ],
+      "correctIndex": 3,
+      "explanation": "Úzkokoľajka v lesoch.",
       "timeLimitSec": 30
     }
   ]

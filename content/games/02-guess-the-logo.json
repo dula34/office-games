@@ -7,176 +7,12 @@
       "id": "lg01",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l01.svg",
       "options": [
-        "Vue.js",
-        "Twitch",
-        "Docker",
-        "React"
-      ],
-      "correctIndex": 3,
-      "explanation": "Atóm s troma orbitmi.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg02",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l02.svg",
-      "options": [
-        "Nike",
-        "Apple",
-        "Instagram",
-        "Adidas"
-      ],
-      "correctIndex": 0,
-      "explanation": "Slávny „swoosh\".",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg03",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l03.svg",
-      "options": [
-        "React",
-        "Java",
-        "Google",
-        "Git"
-      ],
-      "correctIndex": 3,
-      "explanation": "Oranžový diamant s vetvami.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg04",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l04.svg",
-      "options": [
-        "Bitcoin",
-        "npm",
-        "Twitch",
-        "Git"
-      ],
-      "correctIndex": 0,
-      "explanation": "Oranžový kruh s písmenom B.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg05",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l05.svg",
-      "options": [
-        "Instagram",
-        "Windows",
-        "Adidas",
-        "McDonald's"
-      ],
-      "correctIndex": 3,
-      "explanation": "Zlaté oblúky v tvare písmena M.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg06",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l06.svg",
-      "options": [
-        "Slack",
-        "Netflix",
-        "Twitch",
-        "TypeScript"
-      ],
-      "correctIndex": 1,
-      "explanation": "Červené N na čiernom pozadí.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg07",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l07.svg",
-      "options": [
-        "Mercedes-Benz",
-        "Audi",
-        "Adidas",
-        "YouTube"
-      ],
-      "correctIndex": 1,
-      "explanation": "Štyri prepojené kruhy.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg08",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l08.svg",
-      "options": [
-        "Mercedes-Benz",
-        "Nike",
-        "Windows",
-        "YouTube"
-      ],
-      "correctIndex": 2,
-      "explanation": "Logo Windows: štyri okná.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg09",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l09.svg",
-      "options": [
-        "Docker",
-        "Android",
         "Python",
-        "Java"
-      ],
-      "correctIndex": 3,
-      "explanation": "Šálka kávy s parou.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg10",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l10.svg",
-      "options": [
-        "Adidas",
-        "YouTube",
-        "Mercedes-Benz",
-        "Windows"
-      ],
-      "correctIndex": 2,
-      "explanation": "Trojcípa hviezda v kruhu.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg11",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l11.svg",
-      "options": [
-        "Google",
-        "Vue.js",
-        "Java",
-        "JavaScript"
-      ],
-      "correctIndex": 0,
-      "explanation": "Farebné písmeno G.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg12",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l12.svg",
-      "options": [
-        "TypeScript",
-        "Slack",
-        "Chrome",
+        "Git",
+        "npm",
         "Vue.js"
       ],
       "correctIndex": 3,
@@ -184,75 +20,256 @@
       "timeLimitSec": 30
     },
     {
+      "id": "lg02",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l02.svg",
+      "options": [
+        "The Legend of Zelda",
+        "Pac-Man",
+        "Tetris",
+        "Pokémon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Triforce, tri zlaté trojuholníky.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg03",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l03.svg",
+      "options": [
+        "Linux (Tux)",
+        "Slack",
+        "Python",
+        "Docker"
+      ],
+      "correctIndex": 3,
+      "explanation": "Veľryba s kontajnermi na chrbte.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg04",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l04.svg",
+      "options": [
+        "Git",
+        "Java",
+        "Chrome",
+        "Google"
+      ],
+      "correctIndex": 0,
+      "explanation": "Oranžový diamant s vetvami.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg05",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l05.svg",
+      "options": [
+        "C++",
+        "Bitcoin",
+        "PHP",
+        "JavaScript"
+      ],
+      "correctIndex": 3,
+      "explanation": "Žltý štvorec s písmenami JS.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg06",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "slovakia",
+      "media": "logos/l06.svg",
+      "options": [
+        "Český znak",
+        "Slovenský znak",
+        "Poľský znak",
+        "Maďarský znak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dvojkríž na troch vrchoch.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg07",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l07.svg",
+      "options": [
+        "Google",
+        "TypeScript",
+        "Python",
+        "PHP"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modrý štvorec s písmenami TS.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg08",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l08.svg",
+      "options": [
+        "Java",
+        "PHP",
+        "Linux (Tux)",
+        "Chrome"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tučniak Tux, maskot Linuxu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg09",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "sport",
+      "media": "logos/l09.svg",
+      "options": [
+        "Nike",
+        "Adidas",
+        "Olympijské hry",
+        "Futbalová lopta"
+      ],
+      "correctIndex": 3,
+      "explanation": "Päťuholníky na bielom podklade.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg10",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l10.svg",
+      "options": [
+        "Python",
+        "Google",
+        "C++",
+        "npm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Modrý šesťuholník s C++.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg11",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l11.svg",
+      "options": [
+        "Nintendo",
+        "Pokémon",
+        "Among Us",
+        "Tetris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Biely nápis na červenom podklade.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg12",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "film",
+      "media": "logos/l12.svg",
+      "options": [
+        "Netflix",
+        "Batman",
+        "Marvel",
+        "Superman"
+      ],
+      "correctIndex": 3,
+      "explanation": "Červené S v žltom štíte.",
+      "timeLimitSec": 30
+    },
+    {
       "id": "lg13",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
       "media": "logos/l13.svg",
       "options": [
-        "C++",
-        "Google",
-        "Netflix",
-        "Docker"
+        "Xbox",
+        "Pac-Man",
+        "Minecraft (Creeper)",
+        "Pokémon"
       ],
       "correctIndex": 0,
-      "explanation": "Modrý šesťuholník s C++.",
+      "explanation": "Zelená guľa s písmenom X.",
       "timeLimitSec": 30
     },
     {
       "id": "lg14",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
       "media": "logos/l14.svg",
       "options": [
-        "Docker",
-        "Chrome",
-        "Git",
-        "Slack"
+        "Mercedes-Benz",
+        "Audi",
+        "Windows",
+        "Instagram"
       ],
       "correctIndex": 0,
-      "explanation": "Veľryba s kontajnermi na chrbte.",
+      "explanation": "Trojcípa hviezda v kruhu.",
       "timeLimitSec": 30
     },
     {
       "id": "lg15",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
       "media": "logos/l15.svg",
       "options": [
-        "Node.js",
-        "Python",
-        "npm",
-        "C++"
+        "Windows",
+        "Mercedes-Benz",
+        "YouTube",
+        "McDonald's"
       ],
       "correctIndex": 0,
-      "explanation": "Zelený šesťuholník.",
+      "explanation": "Logo Windows: štyri okná.",
       "timeLimitSec": 30
     },
     {
       "id": "lg16",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l16.svg",
       "options": [
-        "npm",
+        "React",
+        "Google",
         "Chrome",
-        "Python",
-        "JavaScript"
+        "C++"
       ],
       "correctIndex": 0,
-      "explanation": "Červený obdĺžnik s písmenami npm.",
+      "explanation": "Atóm s troma orbitmi.",
       "timeLimitSec": 30
     },
     {
       "id": "lg17",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l17.svg",
       "options": [
-        "TypeScript",
-        "Git",
+        "Docker",
+        "Linux (Tux)",
         "Slack",
-        "Android"
+        "TypeScript"
       ],
       "correctIndex": 2,
       "explanation": "Štyri farebné kapsuly v tvare mriežky.",
@@ -262,195 +279,464 @@
       "id": "lg18",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l18.svg",
       "options": [
-        "Spotify",
-        "Adidas",
-        "YouTube",
-        "Mercedes-Benz"
+        "Android",
+        "Python",
+        "Google",
+        "React"
       ],
       "correctIndex": 1,
-      "explanation": "Tri šikmé pruhy.",
+      "explanation": "Dva prepletené hady, modrý a žltý.",
       "timeLimitSec": 30
     },
     {
       "id": "lg19",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l19.svg",
       "options": [
         "Git",
-        "Bitcoin",
-        "Linux (Tux)",
-        "Google"
+        "Slack",
+        "npm",
+        "Vue.js"
       ],
       "correctIndex": 2,
-      "explanation": "Tučniak Tux, maskot Linuxu.",
+      "explanation": "Červený obdĺžnik s písmenami npm.",
       "timeLimitSec": 30
     },
     {
       "id": "lg20",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
       "media": "logos/l20.svg",
       "options": [
-        "Chrome",
-        "Vue.js",
-        "Python",
-        "PHP"
+        "Among Us",
+        "Xbox",
+        "Pac-Man",
+        "Tetris"
       ],
       "correctIndex": 3,
-      "explanation": "Fialová elipsa s písmenami php.",
+      "explanation": "Farebné padajúce kocky.",
       "timeLimitSec": 30
     },
     {
       "id": "lg21",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "slovakia",
       "media": "logos/l21.svg",
       "options": [
-        "Java",
-        "JavaScript",
-        "Chrome",
-        "Vue.js"
+        "Slovinská vlajka",
+        "Ruská vlajka",
+        "Slovenská vlajka",
+        "Česká vlajka"
       ],
       "correctIndex": 2,
-      "explanation": "Červeno-žlto-zelený kruh s modrým stredom.",
+      "explanation": "Biela, modrá, červená so znakom.",
       "timeLimitSec": 30
     },
     {
       "id": "lg22",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "film",
       "media": "logos/l22.svg",
       "options": [
-        "Bitcoin",
-        "Android",
-        "TypeScript",
-        "Netflix"
+        "Batman",
+        "Superman",
+        "Netflix",
+        "Marvel"
       ],
       "correctIndex": 2,
-      "explanation": "Modrý štvorec s písmenami TS.",
+      "explanation": "Červené N na čiernom pozadí.",
       "timeLimitSec": 30
     },
     {
       "id": "lg23",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
       "media": "logos/l23.svg",
       "options": [
-        "Instagram",
-        "McDonald's",
-        "YouTube",
-        "Adidas"
+        "PlayStation",
+        "Xbox",
+        "Among Us",
+        "Nintendo"
       ],
       "correctIndex": 2,
-      "explanation": "Červený obdĺžnik s tlačidlom prehrať.",
+      "explanation": "Člen posádky s priezorom.",
       "timeLimitSec": 30
     },
     {
       "id": "lg24",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l24.svg",
       "options": [
-        "Python",
-        "Chrome",
-        "React",
-        "Android"
+        "Slack",
+        "Bitcoin",
+        "C++",
+        "Chrome"
       ],
       "correctIndex": 3,
-      "explanation": "Zelený robot Android.",
+      "explanation": "Červeno-žlto-zelený kruh s modrým stredom.",
       "timeLimitSec": 30
     },
     {
       "id": "lg25",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
       "media": "logos/l25.svg",
       "options": [
-        "Spotify",
-        "McDonald's",
         "Apple",
-        "YouTube"
-      ],
-      "correctIndex": 0,
-      "explanation": "Zelený kruh s tromi zvukovými oblúkmi.",
-      "timeLimitSec": 30
-    },
-    {
-      "id": "lg26",
-      "answerType": "choice",
-      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
-      "media": "logos/l26.svg",
-      "options": [
-        "Apple",
-        "Mercedes-Benz",
-        "Adidas",
-        "Windows"
+        "Instagram",
+        "Windows",
+        "Audi"
       ],
       "correctIndex": 0,
       "explanation": "Logo Apple: nahryznuté jablko.",
       "timeLimitSec": 30
     },
     {
+      "id": "lg26",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l26.svg",
+      "options": [
+        "PlayStation",
+        "Twitch",
+        "Tetris",
+        "Pokémon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Štyri symboly ovládača: trojuholník, kruh, kríž a štvorec.",
+      "timeLimitSec": 30
+    },
+    {
       "id": "lg27",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l27.svg",
       "options": [
-        "Slack",
-        "Twitch",
-        "Linux (Tux)",
-        "JavaScript"
+        "npm",
+        "Android",
+        "Python",
+        "Git"
       ],
       "correctIndex": 1,
-      "explanation": "Fialová bublina s dvoma čiarkami.",
+      "explanation": "Zelený robot Android.",
       "timeLimitSec": 30
     },
     {
       "id": "lg28",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
       "media": "logos/l28.svg",
       "options": [
-        "Python",
-        "Vue.js",
-        "npm",
-        "Chrome"
+        "Bitcoin",
+        "Git",
+        "Linux (Tux)",
+        "React"
       ],
       "correctIndex": 0,
-      "explanation": "Dva prepletené hady, modrý a žltý.",
+      "explanation": "Oranžový kruh s písmenom B.",
       "timeLimitSec": 30
     },
     {
       "id": "lg29",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
       "media": "logos/l29.svg",
       "options": [
-        "Instagram",
-        "Mercedes-Benz",
         "McDonald's",
-        "Windows"
+        "Instagram",
+        "Windows",
+        "Audi"
       ],
       "correctIndex": 0,
-      "explanation": "Fotoaparát s farebným prechodom.",
+      "explanation": "Zlaté oblúky v tvare písmena M.",
       "timeLimitSec": 30
     },
     {
       "id": "lg30",
       "answerType": "choice",
       "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
       "media": "logos/l30.svg",
       "options": [
-        "Linux (Tux)",
-        "Google",
-        "Docker",
-        "JavaScript"
+        "Nintendo",
+        "Minecraft (Creeper)",
+        "Tetris",
+        "Pac-Man"
       ],
       "correctIndex": 3,
-      "explanation": "Žltý štvorec s písmenami JS.",
+      "explanation": "Žltá gulička s výrezom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg31",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "film",
+      "media": "logos/l31.svg",
+      "options": [
+        "Marvel",
+        "Batman",
+        "Superman",
+        "Netflix"
+      ],
+      "correctIndex": 1,
+      "explanation": "Netopier v žltom elipsovom poli.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg32",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l32.svg",
+      "options": [
+        "Google",
+        "Android",
+        "PHP",
+        "Vue.js"
+      ],
+      "correctIndex": 0,
+      "explanation": "Farebné písmeno G.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg33",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "sport",
+      "media": "logos/l33.svg",
+      "options": [
+        "Futbalová lopta",
+        "Nike",
+        "Adidas",
+        "Olympijské hry"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slávny „swoosh\".",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg34",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
+      "media": "logos/l34.svg",
+      "options": [
+        "Spotify",
+        "Apple",
+        "Windows",
+        "Mercedes-Benz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zelený kruh s tromi zvukovými oblúkmi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg35",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l35.svg",
+      "options": [
+        "JavaScript",
+        "Slack",
+        "Java",
+        "C++"
+      ],
+      "correctIndex": 2,
+      "explanation": "Šálka kávy s parou.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg36",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l36.svg",
+      "options": [
+        "Xbox",
+        "Nintendo",
+        "Pac-Man",
+        "Minecraft (Creeper)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zelená tvár Creepera.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg37",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "sport",
+      "media": "logos/l37.svg",
+      "options": [
+        "Nike",
+        "Adidas",
+        "Olympijské hry",
+        "Futbalová lopta"
+      ],
+      "correctIndex": 2,
+      "explanation": "Päť prepojených kruhov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg38",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l38.svg",
+      "options": [
+        "Node.js",
+        "TypeScript",
+        "npm",
+        "Docker"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zelený šesťuholník.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg39",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "sport",
+      "media": "logos/l39.svg",
+      "options": [
+        "Nike",
+        "Futbalová lopta",
+        "Olympijské hry",
+        "Adidas"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tri šikmé pruhy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg40",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l40.svg",
+      "options": [
+        "Pac-Man",
+        "Twitch",
+        "Pokémon",
+        "The Legend of Zelda"
+      ],
+      "correctIndex": 2,
+      "explanation": "Červeno-biela Pokéball.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg41",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
+      "media": "logos/l41.svg",
+      "options": [
+        "Windows",
+        "McDonald's",
+        "Instagram",
+        "Mercedes-Benz"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fotoaparát s farebným prechodom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg42",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
+      "media": "logos/l42.svg",
+      "options": [
+        "Apple",
+        "YouTube",
+        "Spotify",
+        "Mercedes-Benz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Červený obdĺžnik s tlačidlom prehrať.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg43",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "film",
+      "media": "logos/l43.svg",
+      "options": [
+        "Superman",
+        "Marvel",
+        "Netflix",
+        "Batman"
+      ],
+      "correctIndex": 1,
+      "explanation": "Biely nápis na červenom obdĺžniku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg44",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "programming",
+      "media": "logos/l44.svg",
+      "options": [
+        "TypeScript",
+        "PHP",
+        "Bitcoin",
+        "Git"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fialová elipsa s písmenami php.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg45",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "facts",
+      "media": "logos/l45.svg",
+      "options": [
+        "Mercedes-Benz",
+        "Apple",
+        "Audi",
+        "YouTube"
+      ],
+      "correctIndex": 2,
+      "explanation": "Štyri prepojené kruhy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "lg46",
+      "answerType": "choice",
+      "prompt": "Akú značku alebo technológiu zobrazuje toto logo?",
+      "category": "games",
+      "media": "logos/l46.svg",
+      "options": [
+        "PlayStation",
+        "Among Us",
+        "Twitch",
+        "Pac-Man"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fialová bublina s dvoma čiarkami.",
       "timeLimitSec": 30
     }
   ]

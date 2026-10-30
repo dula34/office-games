@@ -1,0 +1,850 @@
+{
+  "id": "weird-facts",
+  "type": "weird-facts",
+  "title": "Neuveriteľné fakty",
+  "questions": [
+    {
+      "id": "wf01",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Banánová šupka je tvrdšia ako oceľ.",
+        "Banány sú mierne rádioaktívne.",
+        "Banány po dozretí vedia behať rýchlosťou 5 km/h.",
+        "Banány rastú pod zemou ako zemiaky."
+      ],
+      "correctIndex": 1,
+      "explanation": "Obsahujú draslík-40, ale je to úplne neškodné.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf02",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Chobotnice majú štyri srdcia a zelenú krv.",
+        "Chobotnice majú srdce v každom ramene.",
+        "Chobotnice majú tri srdcia a modrú krv.",
+        "Chobotnice vedia spievať operné árie."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dve srdcia pumpujú krv do žiabier, jedno do tela.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf03",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Stromy sú staršie ako Slnko.",
+        "Žraloky vznikli päť rokov pred dinosaurami.",
+        "Žraloky sú staršie ako stromy.",
+        "Žraloky sa objavili, keď Zem ešte nemala oceány."
+      ],
+      "correctIndex": 2,
+      "explanation": "Žraloky žijú okolo 400 miliónov rokov, stromy okolo 350.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf04",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Kleopatra posielala Caesarovi SMS-ky.",
+        "Veľká pyramída bola postavená za jeden víkend.",
+        "Kleopatra vlastnila prvú tlačiareň na svete.",
+        "Kleopatra žila bližšie k pristátiu na Mesiaci než k stavbe Veľkej pyramídy."
+      ],
+      "correctIndex": 3,
+      "explanation": "Pyramída stála okolo 2560 pr. n. l., Kleopatra žila okolo 30 pr. n. l., Mesiac sme dosiahli v roku 1969.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf05",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Aztékovia založili Oxford.",
+        "Oxfordská univerzita je staršia než Aztécka ríša.",
+        "Aztécka ríša mala vlak do Oxfordu.",
+        "Oxford vznikol až po vynáleze žiarovky."
+      ],
+      "correctIndex": 1,
+      "explanation": "V Oxforde sa učilo už okolo roku 1096, Tenochtitlan vznikol až v roku 1325.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf06",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Venuša sa otáča rýchlejšie ako Zem.",
+        "Rok na Venuši trvá presne jeden deň.",
+        "Na Venuši pršia čokoládové lupienky.",
+        "Deň na Venuši trvá dlhšie ako jej rok."
+      ],
+      "correctIndex": 3,
+      "explanation": "Otočenie okolo osi trvá 243 pozemských dní, obeh okolo Slnka 225.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf07",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Najkratšia vojna v histórii trvala menej než hodinu.",
+        "Najkratšia vojna trvala 6 rokov, ale bola veľmi tichá.",
+        "Najkratšia vojna sa skončila partiou šachu.",
+        "Prvá svetová vojna trvala 12 minút."
+      ],
+      "correctIndex": 0,
+      "explanation": "Anglo-zanzibarská vojna z roku 1896 trvala asi 40 minút.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf08",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Eiffelova veža sa každý piatok maľuje na ružovo.",
+        "Eiffelova veža v noci chodí po Paríži.",
+        "Eiffelova veža sa každý rok zníži o meter.",
+        "Eiffelova veža je v lete o pár centimetrov vyššia."
+      ],
+      "correctIndex": 3,
+      "explanation": "Železo sa teplom rozťahuje, až o približne 15 centimetrov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf09",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Šváby bez hlavy porastú tromi novými.",
+        "Šváby bez hlavy sa menia na chrobáky.",
+        "Šváby bez hlavy vedia napísať list.",
+        "Šváby dokážu žiť týždeň bez hlavy."
+      ],
+      "correctIndex": 3,
+      "explanation": "Dýchajú cez drobné otvory na tele a nepotrebujú hlavu na dýchanie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf10",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Krokodíly vedia vyplaziť jazyk až po pás.",
+        "Krokodíly nedokážu vyplaziť jazyk.",
+        "Krokodíly vedia spievať pod vodou.",
+        "Krokodíly majú jazyk dlhší ako telo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Jazyk majú pripevnený k podnebiu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf11",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Pštros zapadá hlavu do piesku, aby našiel čokoládu.",
+        "Pštros vie lietať, ak sa dobre naje.",
+        "Pštrosí mozog je väčší než celé jeho telo.",
+        "Pštrosie oko je väčšie ako jeho mozog."
+      ],
+      "correctIndex": 3,
+      "explanation": "Oko má priemer okolo 5 centimetrov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf12",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Vombaty produkujú kockovité výkaly.",
+        "Vombaty produkujú výkaly, ktoré poskakujú.",
+        "Vombaty tlačia výkaly na 3D tlačiarni.",
+        "Vombaty zbierajú kocky lega."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kockovitý tvar im pomáha označiť územie, aby kocky neskotúľali.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf13",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Koaly majú odtlačky len v nedeľu.",
+        "Koaly majú odtlačky prstov takmer nerozoznateľné od ľudských.",
+        "Koaly majú odtlačky prstov na chvoste.",
+        "Koaly odomykajú telefón odtlačkom labky."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pri vyšetrovaní by ich mohli zameniť s ľudskými.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf14",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Mačky rozoznajú chuť ananásu zo vzdialenosti metra.",
+        "Mačky ochutnávajú labkami.",
+        "Mačky chuťou rozoznajú len čokoládu.",
+        "Mačky nedokážu ochutnať sladké."
+      ],
+      "correctIndex": 3,
+      "explanation": "Chýba im gén pre receptor sladkej chuti.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf15",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Žaby nepijú vodu ústami, vstrebávajú ju kožou.",
+        "Žaby dýchajú výlučne ušami.",
+        "Žaby pijú iba mlieko.",
+        "Žaby uchovávajú vodu v zadných nohách."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kožou prijímajú vodu aj kyslík.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf16",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Slimáky nikdy nespia.",
+        "Slimáky spia raz za život sedem hodín.",
+        "Slimáky dokážu zaspať aj na tri roky.",
+        "Slimáky spia iba počas zimných olympijských hier."
+      ],
+      "correctIndex": 2,
+      "explanation": "V suchu sa uzavrú do ulity a spia, kým sa nevráti vlhko.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf17",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Medvedík vodný je najväčší cicavec oceánu.",
+        "Medvedík vodný dokáže zjesť medveďa.",
+        "Medvedík vodný žije iba v kávovare.",
+        "Medvedík vodný (tardigrada) prežije aj vo vesmíre."
+      ],
+      "correctIndex": 3,
+      "explanation": "Mikroskopický živočích znáša vákuum aj žiarenie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf18",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Pandy jedia iba lístky z jedného stromu.",
+        "Pandy trávia až 14 hodín denne jedením bambusu.",
+        "Pandy jedia iba raz za týždeň.",
+        "Pandy sa živia výlučne čokoládou."
+      ],
+      "correctIndex": 1,
+      "explanation": "Bambus má málo živín, musia ho jesť neustále.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf19",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Prvou plodinou vo vesmíre bola ananásová pizza.",
+        "Prvým pestovaným ovocím vo vesmíre bol banán, ktorý hneď odletel.",
+        "Zemiak bol prvou plodinou vypestovanou vo vesmíre.",
+        "Prvou plodinou bola mrkva v kancelárii šéfa NASA."
+      ],
+      "correctIndex": 2,
+      "explanation": "V roku 1995 v pokusoch NASA.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf20",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Mesiac je od Zeme vzdialený presne kilometer.",
+        "Mesiac sa každý rok približuje o kilometer.",
+        "Mesiac sa od Zeme každoročne vzďaľuje o niekoľko centimetrov.",
+        "Mesiac sa vzďaľuje rýchlosťou lietadla."
+      ],
+      "correctIndex": 2,
+      "explanation": "Približne 3,8 cm za rok.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf21",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Žirafy majú v krku 100 stavcov.",
+        "Žirafy majú rovnaký počet krčných stavcov ako človek.",
+        "Žirafy majú v krku výťah.",
+        "Žirafy majú krk z gumy."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sedem, len sú oveľa dlhšie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf22",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Havrany si pamätajú len čísla.",
+        "Vrany majú vlastné bankové účty.",
+        "Vrany nepoznajú nikoho, ani seba.",
+        "Vrany a havrany si pamätajú ľudské tváre."
+      ],
+      "correctIndex": 3,
+      "explanation": "Pamätajú si aj tých, čo ich nahnevali.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf23",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "facts",
+      "options": [
+        "Kolibrík mávne krídlami viac než 50-krát za sekundu.",
+        "Kolibrík mávne krídlami raz za sekundu.",
+        "Kolibrík mávne krídlami raz za minútu.",
+        "Kolibrík nemáva, nosí ho vietor."
+      ],
+      "correctIndex": 0,
+      "explanation": "Niektoré druhy aj okolo 80-krát.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf24",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Prvý gigabajtový disk sa zmestil do vrecka košele.",
+        "Prvý 1 GB pevný disk z roku 1980 vážil viac než 200 kg.",
+        "Prvý gigabajtový disk vážil tri gramy.",
+        "Prvý gigabajtový disk bol z papiera."
+      ],
+      "correctIndex": 1,
+      "explanation": "Disk IBM mal okolo 250 kilogramov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf25",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Prvá myš mala dvanásť tlačidiel a píšťalku.",
+        "Prvá počítačová myš bola vyrobená z dreva.",
+        "Prvá myš fungovala na parný pohon.",
+        "Prvá počítačová myš bola vyrobená zo syra."
+      ],
+      "correctIndex": 1,
+      "explanation": "Douglas Engelbart ju predstavil v roku 1964.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf26",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Google sa pôvodne volal Yahoo 2.",
+        "Google sa pôvodne volal Bing Bang.",
+        "Google sa pôvodne volal Gogol Mogol.",
+        "Google sa pôvodne volal BackRub."
+      ],
+      "correctIndex": 3,
+      "explanation": "Názov zmenili v roku 1997.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf27",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Softvér pre Apollo 11 bol čiastočne „utkaný\" ručne do pamäte z drôtov.",
+        "Softvér pre Apollo 11 sa zmestil na CD.",
+        "Softvér pre Apollo 11 bol napísaný v Exceli.",
+        "Apollo 11 riadil počítač so 64 GB pamäte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Core rope memory tkali ženy v továrni.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf28",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "V roku 2038 pretečie Dunaj do USB.",
+        "V roku 2038 hrozí 32-bitovým systémom problém s časom (Y2038).",
+        "V roku 2038 sa skončí pondelok.",
+        "V roku 2038 zmizne číslo 7."
+      ],
+      "correctIndex": 1,
+      "explanation": "Počet sekúnd od roku 1970 pretečie 32-bitové číslo.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf29",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Prvá doména s príponou .com bola zaregistrovaná v roku 1985.",
+        "Prvá doména .com bola zaregistrovaná v roku 2020.",
+        "Prvá doména .com bola zaregistrovaná v roku 1810.",
+        "Prvá doména .com patrila Bielemu domu."
+      ],
+      "correctIndex": 0,
+      "explanation": "Bola to symbolics.com.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf30",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Prvý bug bola moucha na obrazovke.",
+        "Prvý bug bol malý škrečok v disketovej mechanike.",
+        "Prvý fyzický „bug\" bola skutočná mora zaseknutá v reléi počítača Mark II.",
+        "Prvý bug bol chrobák v klávesnici IBM."
+      ],
+      "correctIndex": 2,
+      "explanation": "Grace Hopper ho nalepila do denníka v roku 1947.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf31",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "programming",
+      "options": [
+        "Pôvodný názov Javy bol Banana.",
+        "Pôvodný názov Javy bol Tuc-Tuc.",
+        "Pôvodný názov Javy bol Kávovar.",
+        "Pôvodný názov programovacieho jazyka Java bol Oak (Dub)."
+      ],
+      "correctIndex": 3,
+      "explanation": "Podľa dubu pred oknom jeho tvorcu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf32",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "film",
+      "options": [
+        "Vader v pôvodnom filme nepovedal „Luke, ja som tvoj otec\", ale „Nie, ja som tvoj otec.\"",
+        "Vader to nepovedal vôbec, bol to Chewbacca.",
+        "Vader to povedal až v siedmom diele.",
+        "Vader to povedal po slovensky."
+      ],
+      "correctIndex": 0,
+      "explanation": "Slávnu vetu si doplnila kultúra.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf33",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "film",
+      "options": [
+        "Mickey Mouse hovorí hlasom Pluta.",
+        "Hlas Mickey Mousea nahovoril dlhé roky sám Walt Disney.",
+        "Walt Disney sa bál myší, preto mu hlas robil robot.",
+        "Hlas Mickeymu robil Donald Duck."
+      ],
+      "correctIndex": 1,
+      "explanation": "Do roku 1947.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf34",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "film",
+      "options": [
+        "Žralok sa volal Steven, podľa režiséra.",
+        "Mechanický žralok sa volal Jaws Junior.",
+        "Mechanický žralok v Čeľustiach sa počas natáčania volal Bruce.",
+        "Žralok bol z plastelíny a volal sa Fero."
+      ],
+      "correctIndex": 2,
+      "explanation": "Spielberg ho pomenoval po svojom právnikovi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf35",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "film",
+      "options": [
+        "Bond je podľa scenára včelár.",
+        "Bond sa stretáva s Batmanom v každom diele.",
+        "Slávna hláška „Bond. James Bond\" patrí ku filmom o špiónovi 007.",
+        "Bond je v skutočnosti kuchár."
+      ],
+      "correctIndex": 2,
+      "explanation": "Prvý film vyšiel v roku 1962.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf36",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "games",
+      "options": [
+        "Creeper vznikol z loga Windows.",
+        "Creeper vznikol pri pokuse o tvorbu kávovaru.",
+        "Creeper v Minecrafte vznikol omylom pri chybe v modeli prasaťa.",
+        "Creeper je pomenovaný podľa zeleného hasiča."
+      ],
+      "correctIndex": 2,
+      "explanation": "Autor omylom pomiešal rozmery.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf37",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "games",
+      "options": [
+        "Hlas Maria robil Sonic.",
+        "Hlas Maria a Luigiho v hrách dlho robil herec Charles Martinet.",
+        "Hlas Maria robil kávovar.",
+        "Mario aj Luigi hovorili hlasom Pac-Mana."
+      ],
+      "correctIndex": 1,
+      "explanation": "Pre mnohých je to „hlas Maria\".",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf38",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "games",
+      "options": [
+        "Pac-Man vznikol podľa slnečnice.",
+        "Pac-Man vznikol podľa pneumatiky.",
+        "Pac-Man vznikol podľa hlavy Maria.",
+        "Tvar Pac-Mana vraj vznikol podľa pizze, z ktorej chýba kúsok."
+      ],
+      "correctIndex": 3,
+      "explanation": "Tak to opísal tvorca Toru Iwatani.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf39",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "games",
+      "options": [
+        "Tetris vznikol v roku 1984 na sovietskom počítači Elektronika 60.",
+        "Tetris vznikol na Nintendo Switch.",
+        "Tetris vznikol na hodinkách Prim.",
+        "Tetris vznikol na kalkulačke Casio."
+      ],
+      "correctIndex": 0,
+      "explanation": "Autor Alexej Pažitnov pracoval v Moskve.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf40",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "sport",
+      "options": [
+        "Basketbal vymyslel Michael Jordan počas prestávky.",
+        "Basketbal vymysleli dinosaury.",
+        "Basketbal sa pôvodne hral s tekvicou.",
+        "Basketbal vymyslel James Naismith a používal pôvodne košíky na broskyne."
+      ],
+      "correctIndex": 3,
+      "explanation": "V roku 1891.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf41",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "sport",
+      "options": [
+        "Golfová loptička má okolo 300 až 500 malých jamiek.",
+        "Golfová loptička nemá žiadne jamky, je dutá.",
+        "Golfová loptička má jednu jamku.",
+        "Golfová loptička má presne tri jamky."
+      ],
+      "correctIndex": 0,
+      "explanation": "Jamky zlepšujú let.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf42",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "sport",
+      "options": [
+        "Prvé moderné olympijské hry sa konali v Aténach.",
+        "Prvé olympijské hry sa konali v Bratislave.",
+        "Prvé olympijské hry sa konali na Mesiaci.",
+        "Prvé olympijské hry sa konali v roku 3000."
+      ],
+      "correctIndex": 0,
+      "explanation": "V roku 1896.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf43",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "sport",
+      "options": [
+        "Futbalové lopty sa vyrábali zo syra.",
+        "Futbalové lopty sa vyrábali zo sena a bol to piatok.",
+        "Futbalové lopty sa vyrábali z mramoru.",
+        "Futbalové lopty sa kedysi vyrábali z nafúknutého prasacieho mechúra."
+      ],
+      "correctIndex": 3,
+      "explanation": "Koža sa na ne nasadzovala až neskôr.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf44",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Dobšinská ľadová jaskyňa je v Tatrách v lietadle.",
+        "Dobšinská ľadová jaskyňa je pod hladinou Dunaja.",
+        "Dobšinskú ľadovú jaskyňu postavili Rimania.",
+        "Dobšinská ľadová jaskyňa je zapísaná v zozname UNESCO."
+      ],
+      "correctIndex": 3,
+      "explanation": "Je to ľadová jaskyňa v Slovenskom raji.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf45",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Bratislava vznikla v roku 1993.",
+        "Bratislava bola dlhé storočia korunovačným mestom uhorských kráľov.",
+        "Bratislava bola hlavným mestom Rímskej ríše.",
+        "Bratislava je pomenovaná podľa obyvateľa Slavomíra."
+      ],
+      "correctIndex": 1,
+      "explanation": "V rokoch 1563 až 1830 sa tam korunovali.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf46",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Slovák Ján Bahýľ zostrojil vrtuľník, ktorý sa v roku 1905 odlepil od zeme.",
+        "Slovák Ján Bahýľ zostrojil prvý kozmický raketoplán.",
+        "Slovák Ján Bahýľ zostrojil vlak vo vzduchu.",
+        "Slovák Ján Bahýľ vynašiel televízor v roku 1850."
+      ],
+      "correctIndex": 0,
+      "explanation": "Prototyp vrtuľníka s motorom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf47",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Michal Martikán získal olympijské zlato vo vodnom slalome v roku 1996.",
+        "Michal Martikán získal zlato v šachu.",
+        "Michal Martikán vyhral olympiádu v streľbe z luku.",
+        "Michal Martikán získal zlato v Tour de France."
+      ],
+      "correctIndex": 0,
+      "explanation": "V Atlante, kategória C1.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf48",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Banská Štiavnica mala prvú univerzitu na Marse.",
+        "Banská Štiavnica mala prvú školu pre drakov.",
+        "Banská Štiavnica mala najstaršiu burzu na svete.",
+        "Banská Štiavnica mala už v 18. storočí banícku akadémiu, jednu z prvých technických škôl na svete."
+      ],
+      "correctIndex": 3,
+      "explanation": "Banícka akadémia vznikla v roku 1762.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf49",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto tvrdení je pravdivé?",
+      "category": "slovakia",
+      "options": [
+        "Prvá koňmi ťahaná železnica na Slovensku premávala medzi Bratislavou a Svätým Jurom.",
+        "Prvú železnicu ťahali motýle.",
+        "Prvá železnica ťahala Dunaj.",
+        "Prvá železnica premávala medzi Košicami a Mesiacom."
+      ],
+      "correctIndex": 0,
+      "explanation": "Od roku 1840.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf50",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Včely tancujú, aby ostatným prezradili, kde sú kvety.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Takzvaný waggle dance.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf51",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Delfíny si dávajú mená pomocou jedinečných pískaní.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Každý delfín má svoj „podpis\".",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf52",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Najväčšia sopka v Slnečnej sústave je na Marse.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Olympus Mons je vysoký okolo 22 km.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf53",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Lyžica cukru z neutrónovej hviezdy by vážila miliardy ton.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Extrémne hustá hmota.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf54",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Banány rastú na stromoch.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Banánovník je obrovská bylina.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf55",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Slony sa boja myší a zbehnú pred nimi.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "To je mýtus.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf56",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Prehltnutá žuvačka zostane v bruchu sedem rokov.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Prejde tráviacim traktom ako všetko ostatné.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf57",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Zlaté rybky sa vedia naučiť prejsť labyrintom.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Majú aj pamäť na týždne až mesiace.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf58",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Vulkán Erebus je aktívny aj v Antarktíde.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Je to najjužnejšia aktívna sopka.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf59",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Prvé emoji vznikli v Japonsku koncom 90. rokov.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Autor Šigetaka Kurita.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf60",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Pri každom spustení softvéru sa v počítači zmenší jedna bajtová bublina.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Takú bublinu nemáme, vymysleli sme ju.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf61",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Medzi prvé hry v histórii patrí tenisový simulátor Tennis for Two z roku 1958.",
+      "category": "games",
+      "correct": true,
+      "explanation": "Bežal na osciloskope.",
+      "timeLimitSec": 25
+    }
+  ]
+}

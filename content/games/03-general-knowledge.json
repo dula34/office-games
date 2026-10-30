@@ -15,7 +15,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Gerlachovský štít má 2 655 m n. m.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "slovakia"
     },
     {
       "id": "gk02",
@@ -29,7 +30,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Leonardo da Vinci ho maľoval na začiatku 16. storočia.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk03",
@@ -43,7 +45,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Váh má 406 km, Hron 298 km.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "slovakia"
     },
     {
       "id": "gk04",
@@ -57,7 +60,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Pluto bolo v roku 2006 preradené medzi trpasličie planéty.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk05",
@@ -71,7 +75,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Au pochádza z latinského aurum.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk06",
@@ -85,7 +90,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Apollo 11, 20. júla 1969.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk07",
@@ -99,7 +105,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Tichý oceán pokrýva približne tretinu povrchu Zeme.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk08",
@@ -113,7 +120,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Hamlet vznikol okolo roku 1600.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk09",
@@ -127,7 +135,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Sydney a Melbourne sú väčšie, ale hlavné mesto je Canberra.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk10",
@@ -141,7 +150,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Košice majú približne 230 tisíc obyvateľov.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "slovakia"
     },
     {
       "id": "gk11",
@@ -155,7 +165,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Ladenie E A D G H E.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk12",
@@ -169,7 +180,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Môže mať vyše 25 metrov a 150 ton.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk13",
@@ -183,7 +195,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Mandarínčina má viac ako 900 miliónov rodených hovoriacich.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk14",
@@ -197,7 +210,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Fleming ho objavil v roku 1928.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "facts"
     },
     {
       "id": "gk15",
@@ -211,7 +225,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Rozdelenie Česko-Slovenska nadobudlo účinnosť 1. januára 1993.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "slovakia"
     },
     {
       "id": "gk16",
@@ -225,7 +240,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Linus Torvalds ho začal písať v roku 1991.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk17",
@@ -239,7 +255,8 @@
       ],
       "correctIndex": 0,
       "explanation": "HTML opisuje štruktúru webových stránok.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk18",
@@ -253,7 +270,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Python vznikol koncom 80. rokov.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk19",
@@ -267,7 +285,8 @@
       ],
       "correctIndex": 2,
       "explanation": "HTTP používa 80, SSH 22.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk20",
@@ -281,7 +300,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Git vytvoril Linus Torvalds pre vývoj Linuxu.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk21",
@@ -295,7 +315,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Berners-Lee navrhol web v roku 1989 v CERN-e.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk22",
@@ -309,7 +330,8 @@
       ],
       "correctIndex": 3,
       "explanation": "SQL slúži na prácu s relačnými databázami.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk23",
@@ -323,7 +345,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Javu vytvoril James Gosling v Sun Microsystems, dnes patrí Oracle.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk24",
@@ -337,7 +360,8 @@
       ],
       "correctIndex": 2,
       "explanation": "ls = list.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk25",
@@ -351,7 +375,8 @@
       ],
       "correctIndex": 1,
       "explanation": "8 + 2 = 10.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk26",
@@ -365,7 +390,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Ada Lovelace napísala v 19. storočí algoritmus pre Babbageov stroj.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk27",
@@ -379,7 +405,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Rozhranie, cez ktoré spolu komunikujú programy.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk28",
@@ -393,7 +420,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Telnet je nešifrovaný, SSH je šifrovaný.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk29",
@@ -407,7 +435,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Každé volanie zaberie miesto na zásobníku.",
-      "timeLimitSec": 30
+      "timeLimitSec": 30,
+      "category": "programming"
     },
     {
       "id": "gk30",
@@ -421,6 +450,1147 @@
       ],
       "correctIndex": 1,
       "explanation": "Unix vznikol v Bell Labs začiatkom 70. rokov.",
+      "timeLimitSec": 30,
+      "category": "programming"
+    },
+    {
+      "id": "gk31",
+      "answerType": "choice",
+      "prompt": "Kto režíroval film Titanic?",
+      "category": "film",
+      "options": [
+        "Ridley Scott",
+        "James Cameron",
+        "Steven Spielberg",
+        "Christopher Nolan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Titanic (1997) získal 11 Oscarov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk32",
+      "answerType": "choice",
+      "prompt": "Kto hral kapitána Jacka Sparrowa?",
+      "category": "film",
+      "options": [
+        "Johnny Depp",
+        "Tom Cruise",
+        "Brad Pitt",
+        "Orlando Bloom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Piráti z Karibiku.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk33",
+      "answerType": "choice",
+      "prompt": "Ako sa volá čarodejnícka škola Harryho Pottera?",
+      "category": "film",
+      "options": [
+        "Bradavice",
+        "Durmstrang",
+        "Rokfort",
+        "Beauxbatons"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hogwarts v origináli, v slovenčine Rokfort.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk34",
+      "answerType": "choice",
+      "prompt": "Kto vytvoril svet Star Wars?",
+      "category": "film",
+      "options": [
+        "George Lucas",
+        "James Cameron",
+        "J. J. Abrams",
+        "Steven Spielberg"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prvý film vyšiel v roku 1977.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk35",
+      "answerType": "choice",
+      "prompt": "V akom meste žije Batman?",
+      "category": "film",
+      "options": [
+        "Metropolis",
+        "Central City",
+        "Gotham",
+        "Star City"
+      ],
+      "correctIndex": 2,
+      "explanation": "Metropolis patrí Supermanovi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk36",
+      "answerType": "choice",
+      "prompt": "Kto hral Terminátora?",
+      "category": "film",
+      "options": [
+        "Bruce Willis",
+        "Arnold Schwarzenegger",
+        "Jean-Claude Van Damme",
+        "Sylvester Stallone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hlášku „I'll be back\" pozná každý.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk37",
+      "answerType": "choice",
+      "prompt": "Kto hrá Iron Mana v Marvel filmoch?",
+      "category": "film",
+      "options": [
+        "Mark Ruffalo",
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Chris Hemsworth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tony Stark.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk38",
+      "answerType": "choice",
+      "prompt": "Kto napísal Pána prsteňov?",
+      "category": "film",
+      "options": [
+        "J. K. Rowling",
+        "J. R. R. Tolkien",
+        "C. S. Lewis",
+        "George R. R. Martin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trilógia vyšla v 50. rokoch.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk39",
+      "answerType": "choice",
+      "prompt": "Ktorý slovenský film z roku 1962 režíroval Štefan Uher?",
+      "category": "slovakia",
+      "options": [
+        "Fontána pre Zuzanu",
+        "Pacho, hybský zbojník",
+        "Slnko v sieti",
+        "Obchod na korze"
+      ],
+      "correctIndex": 2,
+      "explanation": "Klasika slovenskej novej vlny.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk40",
+      "answerType": "choice",
+      "prompt": "Na ktorej planéte vyrastal Luke Skywalker?",
+      "category": "film",
+      "options": [
+        "Tatooine",
+        "Hoth",
+        "Endor",
+        "Naboo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Planéta s dvoma slnkami.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk41",
+      "answerType": "choice",
+      "prompt": "Ako sa volá hlavný darebák v Pánovi prsteňov?",
+      "category": "film",
+      "options": [
+        "Saruman",
+        "Sauron",
+        "Gollum",
+        "Smaug"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pán prsteňa.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk42",
+      "answerType": "choice",
+      "prompt": "Ktorý film je o rybke, ktorá hľadá svojho syna?",
+      "category": "film",
+      "options": [
+        "Hľadá sa Nemo",
+        "Žralok Tale",
+        "Ponyo",
+        "Hľadá sa Dory"
+      ],
+      "correctIndex": 0,
+      "explanation": "Otec Marlin.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk43",
+      "answerType": "choice",
+      "prompt": "Kto je maskot Nintenda?",
+      "category": "games",
+      "options": [
+        "Pikachu",
+        "Link",
+        "Sonic",
+        "Mario"
+      ],
+      "correctIndex": 3,
+      "explanation": "Inštalatér v červenej čiapke.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk44",
+      "answerType": "choice",
+      "prompt": "Ktorá firma vyrobila PlayStation?",
+      "category": "games",
+      "options": [
+        "Sony",
+        "Nintendo",
+        "Sega",
+        "Microsoft"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prvá konzola vyšla v 90. rokoch.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk45",
+      "answerType": "choice",
+      "prompt": "Ako sa volá hrdina série Zelda?",
+      "category": "games",
+      "options": [
+        "Zelda",
+        "Mario",
+        "Ganon",
+        "Link"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zelda je princezná.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk46",
+      "answerType": "choice",
+      "prompt": "Kto vytvoril hru Tetris?",
+      "category": "games",
+      "options": [
+        "Alexej Pažitnov",
+        "Shigeru Miyamoto",
+        "John Carmack",
+        "Hideo Kojima"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vznikla v roku 1984 v Moskve.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk47",
+      "answerType": "choice",
+      "prompt": "Ktorá spoločnosť vyvinula Fortnite?",
+      "category": "games",
+      "options": [
+        "Activision",
+        "Ubisoft",
+        "Valve",
+        "Epic Games"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hra vyšla v roku 2017.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk48",
+      "answerType": "choice",
+      "prompt": "Čo je povolaním Maria?",
+      "category": "games",
+      "options": [
+        "Inštalatér",
+        "Lekár",
+        "Kuchár",
+        "Pilot"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pôvodne tesár, potom inštalatér.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk49",
+      "answerType": "choice",
+      "prompt": "Aká konzola od Nintenda vyšla v roku 2017?",
+      "category": "games",
+      "options": [
+        "GameCube",
+        "Game Boy",
+        "Wii U",
+        "Switch"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hybridná konzola.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk50",
+      "answerType": "choice",
+      "prompt": "Ako sa volá hlavná postava Half-Life?",
+      "category": "games",
+      "options": [
+        "Marcus Fenix",
+        "Gordon Freeman",
+        "Duke Nukem",
+        "Master Chief"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fyzik s páčidlom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk51",
+      "answerType": "choice",
+      "prompt": "Ktorú princeznú zachraňuje Mario?",
+      "category": "games",
+      "options": [
+        "Daisy",
+        "Zelda",
+        "Rosalina",
+        "Peach"
+      ],
+      "correctIndex": 3,
+      "explanation": "Princezná Peach.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk52",
+      "answerType": "choice",
+      "prompt": "Aké zviera je Sonic?",
+      "category": "games",
+      "options": [
+        "Zajac",
+        "Ježko",
+        "Veverička",
+        "Líška"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modrý ježko od Segy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk53",
+      "answerType": "choice",
+      "prompt": "Čo zbiera Pac-Man?",
+      "category": "games",
+      "options": [
+        "Huby",
+        "Mince",
+        "Hviezdy",
+        "Bodky"
+      ],
+      "correctIndex": 3,
+      "explanation": "Utekajúc pred duchmi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk54",
+      "answerType": "choice",
+      "prompt": "Ako sa volá nepriateľ, ktorý vybuchne v Minecrafte?",
+      "category": "games",
+      "options": [
+        "Enderman",
+        "Creeper",
+        "Zombie",
+        "Skeleton"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zelený a tichý.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk55",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka CSS?",
+      "category": "programming",
+      "options": [
+        "Central Style System",
+        "Creative Site Structure",
+        "Cascading Style Sheets",
+        "Computer Style Syntax"
+      ],
+      "correctIndex": 2,
+      "explanation": "Štýlovanie webových stránok.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk56",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka HTTP?",
+      "category": "programming",
+      "options": [
+        "Hyper Terminal Tool Program",
+        "HyperText Transfer Protocol",
+        "Home Tool Transfer Protocol",
+        "High Transfer Text Process"
+      ],
+      "correctIndex": 1,
+      "explanation": "Protokol webu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk57",
+      "answerType": "choice",
+      "prompt": "Kto vytvoril JavaScript?",
+      "category": "programming",
+      "options": [
+        "Bjarne Stroustrup",
+        "Brendan Eich",
+        "James Gosling",
+        "Linus Torvalds"
+      ],
+      "correctIndex": 1,
+      "explanation": "V roku 1995 v Netscape.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk58",
+      "answerType": "choice",
+      "prompt": "Aká je IP adresa localhostu?",
+      "category": "programming",
+      "options": [
+        "10.0.0.1",
+        "255.255.255.0",
+        "192.168.0.1",
+        "127.0.0.1"
+      ],
+      "correctIndex": 3,
+      "explanation": "Slučka späť na vlastný počítač.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk59",
+      "answerType": "choice",
+      "prompt": "Ktorý SQL príkaz číta dáta z tabuľky?",
+      "category": "programming",
+      "options": [
+        "INSERT",
+        "DELETE",
+        "SELECT",
+        "UPDATE"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dotaz na údaje.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk60",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka OOP?",
+      "category": "programming",
+      "options": [
+        "Operational Online Process",
+        "Open Output Protocol",
+        "Ordered Object Pattern",
+        "Object-Oriented Programming"
+      ],
+      "correctIndex": 3,
+      "explanation": "Objektovo orientované programovanie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk61",
+      "answerType": "choice",
+      "prompt": "Aký typ hodnoty má iba true alebo false?",
+      "category": "programming",
+      "options": [
+        "String",
+        "Float",
+        "Boolean",
+        "Integer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pomenovaný podľa George Boolea.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk62",
+      "answerType": "choice",
+      "prompt": "Čo znamená skratka CI/CD?",
+      "category": "programming",
+      "options": [
+        "Code Inspection / Debugging",
+        "Compile Input / Deploy",
+        "Central Index / Database",
+        "Continuous Integration / Delivery"
+      ],
+      "correctIndex": 3,
+      "explanation": "Automatizované zostavenie a nasadenie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk63",
+      "answerType": "choice",
+      "prompt": "Čo znamená HTTP stavový kód 200?",
+      "category": "programming",
+      "options": [
+        "Not Found",
+        "OK",
+        "Forbidden",
+        "Server Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Požiadavka prebehla úspešne.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk64",
+      "answerType": "choice",
+      "prompt": "Čo robí Kubernetes?",
+      "category": "programming",
+      "options": [
+        "Spravuje databázy",
+        "Orchestruje kontajnery",
+        "Kompiluje kód",
+        "Šifruje disk"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pôvodne od Google.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk65",
+      "answerType": "choice",
+      "prompt": "Kto spolu s Paulom Allenom založil Microsoft?",
+      "category": "programming",
+      "options": [
+        "Steve Jobs",
+        "Elon Musk",
+        "Bill Gates",
+        "Larry Page"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rok 1975.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk66",
+      "answerType": "choice",
+      "prompt": "Čo je to pull request?",
+      "category": "programming",
+      "options": [
+        "Žiadosť o začlenenie zmien do vetvy",
+        "Reštart servera",
+        "Príkaz na zmazanie repozitára",
+        "Stiahnutie databázy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Základ spolupráce na GitHube.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk67",
+      "answerType": "choice",
+      "prompt": "Čo je to IDE?",
+      "category": "programming",
+      "options": [
+        "Sieťový protokol",
+        "Databázový server",
+        "Operačný systém",
+        "Vývojové prostredie"
+      ],
+      "correctIndex": 3,
+      "explanation": "Integrated Development Environment.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk68",
+      "answerType": "choice",
+      "prompt": "Koľko hráčov má futbalový tím na ihrisku?",
+      "category": "sport",
+      "options": [
+        "12",
+        "9",
+        "11",
+        "10"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vrátane brankára.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk69",
+      "answerType": "choice",
+      "prompt": "Kde sa konali olympijské hry v roku 2016?",
+      "category": "sport",
+      "options": [
+        "Londýn",
+        "Tokio",
+        "Peking",
+        "Rio de Janeiro"
+      ],
+      "correctIndex": 3,
+      "explanation": "Prvé OH v Južnej Amerike.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk70",
+      "answerType": "choice",
+      "prompt": "Kto je najlepším strelcom histórie majstrovstiev sveta vo futbale?",
+      "category": "sport",
+      "options": [
+        "Miroslav Klose",
+        "Cristiano Ronaldo",
+        "Lionel Messi",
+        "Pelé"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nemec s 16 gólmi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk71",
+      "answerType": "choice",
+      "prompt": "Aká dlhá je olympijská plavecká dráha?",
+      "category": "sport",
+      "options": [
+        "50 metrov",
+        "33 metrov",
+        "100 metrov",
+        "25 metrov"
+      ],
+      "correctIndex": 0,
+      "explanation": "Veľký olympijský bazén.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk72",
+      "answerType": "choice",
+      "prompt": "Koľko Grand Slam turnajov sa hrá v tenise ročne?",
+      "category": "sport",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "3"
+      ],
+      "correctIndex": 0,
+      "explanation": "Austrália, Paríž, Wimbledon, New York.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk73",
+      "answerType": "choice",
+      "prompt": "Kto vyhral majstrovstvá sveta vo futbale 2018?",
+      "category": "sport",
+      "options": [
+        "Francúzsko",
+        "Brazília",
+        "Chorvátsko",
+        "Nemecko"
+      ],
+      "correctIndex": 0,
+      "explanation": "Finále v Moskve.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk74",
+      "answerType": "choice",
+      "prompt": "Kto vyhral majstrovstvá sveta vo futbale 2022?",
+      "category": "sport",
+      "options": [
+        "Maroko",
+        "Brazília",
+        "Argentína",
+        "Francúzsko"
+      ],
+      "correctIndex": 2,
+      "explanation": "Katar, finále po penaltách.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk75",
+      "answerType": "choice",
+      "prompt": "Koľko kruhov je na olympijskej vlajke?",
+      "category": "sport",
+      "options": [
+        "7",
+        "4",
+        "5",
+        "6"
+      ],
+      "correctIndex": 2,
+      "explanation": "Päť kontinentov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk76",
+      "answerType": "choice",
+      "prompt": "Prezývka „Lightning Bolt\" patrí...",
+      "category": "sport",
+      "options": [
+        "Justinovi Gatlinovi",
+        "Carlovi Lewisovi",
+        "Tysonovi Gayovi",
+        "Usainovi Boltovi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Jamajský šprintér.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk77",
+      "answerType": "choice",
+      "prompt": "Čo znamená v športe „hetrik\"?",
+      "category": "sport",
+      "options": [
+        "Tri penalty",
+        "Tri víťazstvá za sebou",
+        "Tri góly jedného hráča v zápase",
+        "Tri karty v zápase"
+      ],
+      "correctIndex": 2,
+      "explanation": "Najčastejšie vo futbale a hokeji.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk78",
+      "answerType": "choice",
+      "prompt": "Koľko hráčov má hokejový tím na ľade vrátane brankára?",
+      "category": "sport",
+      "options": [
+        "11",
+        "6",
+        "5",
+        "7"
+      ],
+      "correctIndex": 1,
+      "explanation": "Päť hráčov a brankár.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk79",
+      "answerType": "choice",
+      "prompt": "V ktorom športe sa súťaží o „Žltý dres\"?",
+      "category": "sport",
+      "options": [
+        "V cyklistike",
+        "V atletike",
+        "V plávaní",
+        "V lyžovaní"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tour de France.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk80",
+      "answerType": "choice",
+      "prompt": "Ktorý Slovák je trojnásobným majstrom sveta v cestnej cyklistike?",
+      "category": "sport",
+      "options": [
+        "Martin Kalaš",
+        "Juraj Sagan",
+        "Michal Martikán",
+        "Peter Sagan"
+      ],
+      "correctIndex": 3,
+      "explanation": "2015, 2016, 2017.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk81",
+      "answerType": "choice",
+      "prompt": "Ktorý šport robí slovenská lyžiarka Petra Vlhová?",
+      "category": "sport",
+      "options": [
+        "Skoky na lyžiach",
+        "Alpské lyžovanie",
+        "Behy na lyžiach",
+        "Biatlon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Víťazka Svetového pohára 2021.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk82",
+      "answerType": "choice",
+      "prompt": "Ktoré pohorie je najvyššie na Slovensku?",
+      "category": "slovakia",
+      "options": [
+        "Vysoké Tatry",
+        "Slovenské rudohorie",
+        "Malá Fatra",
+        "Nízke Tatry"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gerlachovský štít má 2 655 m.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk83",
+      "answerType": "choice",
+      "prompt": "Kto napísal text piesne „Nad Tatrou sa blýska\"?",
+      "category": "slovakia",
+      "options": [
+        "Ľudovít Štúr",
+        "Samuel Tomášik",
+        "Pavol Országh Hviezdoslav",
+        "Janko Matúška"
+      ],
+      "correctIndex": 3,
+      "explanation": "Text vznikol v roku 1844.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk84",
+      "answerType": "choice",
+      "prompt": "Aká bola mena Slovenska pred eurom?",
+      "category": "slovakia",
+      "options": [
+        "Slovenský forint",
+        "Slovenský zlatý",
+        "Slovenská marka",
+        "Slovenská koruna"
+      ],
+      "correctIndex": 3,
+      "explanation": "Euro prijalo Slovensko v roku 2009.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk85",
+      "answerType": "choice",
+      "prompt": "Kto bol prvým prezidentom samostatnej Slovenskej republiky?",
+      "category": "slovakia",
+      "options": [
+        "Andrej Kiska",
+        "Ivan Gašparovič",
+        "Rudolf Schuster",
+        "Michal Kováč"
+      ],
+      "correctIndex": 3,
+      "explanation": "Funkciu zastával v rokoch 1993 – 1998.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk86",
+      "answerType": "choice",
+      "prompt": "Kto vynašiel padák vhodný na praktické použitie?",
+      "category": "slovakia",
+      "options": [
+        "Aurel Stodola",
+        "Ján Andrej Segner",
+        "Štefan Banič",
+        "Jozef Murgaš"
+      ],
+      "correctIndex": 2,
+      "explanation": "Slovenský vynálezca z 1913.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk87",
+      "answerType": "choice",
+      "prompt": "Ktorý slovenský kňaz a vynálezca sa preslávil bezdrôtovým telegrafom?",
+      "category": "slovakia",
+      "options": [
+        "Aurel Stodola",
+        "Ján Bahýľ",
+        "Jozef Murgaš",
+        "Štefan Banič"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pracoval aj ako maliar v USA.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk88",
+      "answerType": "choice",
+      "prompt": "Čo je národným jedlom Slovenska?",
+      "category": "slovakia",
+      "options": [
+        "Kapustnica",
+        "Segedínsky guláš",
+        "Vyprážaný syr",
+        "Bryndzové halušky"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zemiakové halušky s ovčím syrom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk89",
+      "answerType": "choice",
+      "prompt": "Ktorá rieka preteká Košicami?",
+      "category": "slovakia",
+      "options": [
+        "Nitra",
+        "Hornád",
+        "Hron",
+        "Váh"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hornád tečie do Slanej.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk90",
+      "answerType": "choice",
+      "prompt": "Aká je medzinárodná telefónna predvoľba Slovenska?",
+      "category": "slovakia",
+      "options": [
+        "+420",
+        "+48",
+        "+36",
+        "+421"
+      ],
+      "correctIndex": 3,
+      "explanation": "Česko má +420.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk91",
+      "answerType": "choice",
+      "prompt": "Kto bol legendárny slovenský zbojník?",
+      "category": "slovakia",
+      "options": [
+        "Matej Korvín",
+        "Juraj Jánošík",
+        "Milan Rastislav Štefánik",
+        "Ľudovít Štúr"
+      ],
+      "correctIndex": 1,
+      "explanation": "Popravený v Liptovskom Mikuláši.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk92",
+      "answerType": "choice",
+      "prompt": "Ktorá básnická zbierka je od Hviezdoslava?",
+      "category": "slovakia",
+      "options": [
+        "Hájnikova žena",
+        "Marína",
+        "Spevy",
+        "Slávy dcera"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pavol Országh Hviezdoslav.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk93",
+      "answerType": "choice",
+      "prompt": "Ktorý hrad patrí medzi najväčšie hradné komplexy v strednej Európe?",
+      "category": "slovakia",
+      "options": [
+        "Bojnický zámok",
+        "Trenčiansky hrad",
+        "Spišský hrad",
+        "Oravský hrad"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zapísaný v UNESCO.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk94",
+      "answerType": "choice",
+      "prompt": "V ktorom roku vstúpilo Slovensko do Európskej únie?",
+      "category": "slovakia",
+      "options": [
+        "2001",
+        "2004",
+        "2009",
+        "2007"
+      ],
+      "correctIndex": 1,
+      "explanation": "1. mája 2004.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk95",
+      "answerType": "choice",
+      "prompt": "Ktorá najväčšia umelá vodná plocha je na severe Slovenska?",
+      "category": "slovakia",
+      "options": [
+        "Domaša",
+        "Zemplínska šírava",
+        "Liptovská Mara",
+        "Oravská priehrada"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pri Námestove.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk96",
+      "answerType": "choice",
+      "prompt": "Čo je na slovenskom štátnom znaku?",
+      "category": "slovakia",
+      "options": [
+        "Tri kopce a hviezda",
+        "Lev a koruna",
+        "Orol so širokými krídlami",
+        "Dvojkríž na troch vrchoch"
+      ],
+      "correctIndex": 3,
+      "explanation": "Symbol z veľkomoravských čias.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk97",
+      "answerType": "choice",
+      "prompt": "Ktorý kontinent je najväčší?",
+      "category": "facts",
+      "options": [
+        "Európa",
+        "Ázia",
+        "Severná Amerika",
+        "Afrika"
+      ],
+      "correctIndex": 1,
+      "explanation": "Najväčší počtom obyvateľov aj rozlohou.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk98",
+      "answerType": "choice",
+      "prompt": "Koľko kontinentov je na Zemi?",
+      "category": "facts",
+      "options": [
+        "7",
+        "5",
+        "8",
+        "6"
+      ],
+      "correctIndex": 0,
+      "explanation": "Podľa bežného delenia.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk99",
+      "answerType": "choice",
+      "prompt": "Ktorá planéta je najbližšie k Slnku?",
+      "category": "facts",
+      "options": [
+        "Mars",
+        "Zem",
+        "Merkúr",
+        "Venuša"
+      ],
+      "correctIndex": 2,
+      "explanation": "Najmenšia planéta sústavy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk100",
+      "answerType": "choice",
+      "prompt": "Ktorý orgán v tele čistí krv?",
+      "category": "facts",
+      "options": [
+        "Slezina",
+        "Pankreas",
+        "Žalúdok",
+        "Obličky"
+      ],
+      "correctIndex": 3,
+      "explanation": "Filtrujú krv a tvoria moč.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk101",
+      "answerType": "choice",
+      "prompt": "Ktorý vták nelieta a žije na Antarktíde?",
+      "category": "facts",
+      "options": [
+        "Pštros",
+        "Emu",
+        "Kivi",
+        "Tučniak"
+      ],
+      "correctIndex": 3,
+      "explanation": "Plávať vie výborne.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk102",
+      "answerType": "choice",
+      "prompt": "Ktorý prvok má značku Fe?",
+      "category": "facts",
+      "options": [
+        "Železo",
+        "Fluór",
+        "Francium",
+        "Fosfor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Latinsky ferrum.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk103",
+      "answerType": "choice",
+      "prompt": "Aká je hlavná zložka vzduchu?",
+      "category": "facts",
+      "options": [
+        "Oxid uhličitý",
+        "Kyslík",
+        "Argón",
+        "Dusík"
+      ],
+      "correctIndex": 3,
+      "explanation": "Približne 78 %.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk104",
+      "answerType": "choice",
+      "prompt": "Ktoré mesto je hlavným mestom Francúzska?",
+      "category": "facts",
+      "options": [
+        "Lyon",
+        "Nice",
+        "Marseille",
+        "Paríž"
+      ],
+      "correctIndex": 3,
+      "explanation": "Na Seine.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk105",
+      "answerType": "choice",
+      "prompt": "Kto objavil Ameriku v roku 1492?",
+      "category": "facts",
+      "options": [
+        "James Cook",
+        "Vasco da Gama",
+        "Krištof Kolumbus",
+        "Ferdinand Magellan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Plavil sa pod španielskou vlajkou.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk106",
+      "answerType": "choice",
+      "prompt": "Ktorý ocean leží medzi Európou a Amerikou?",
+      "category": "facts",
+      "options": [
+        "Severný ľadový",
+        "Tichý",
+        "Atlantický",
+        "Indický"
+      ],
+      "correctIndex": 2,
+      "explanation": "Druhý najväčší oceán.",
       "timeLimitSec": 30
     }
   ]

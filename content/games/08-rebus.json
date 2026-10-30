@@ -15,7 +15,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Slnko + kvet = slnečnica.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb02",
@@ -29,7 +30,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Dážď (pršať) + plášť = pršiplášť.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb03",
@@ -43,7 +45,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Studený sladký dezert.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb04",
@@ -57,7 +60,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Dvere + zvonenie = zvonček.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb05",
@@ -71,7 +75,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Knižný červ je vášnivý čitateľ.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb06",
@@ -85,7 +90,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Noha + lopta = futbal.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb07",
@@ -99,7 +105,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Čím viac zeminy odoberieš z jamy, tým je väčšia.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb08",
@@ -113,7 +120,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Klavír má klávesy (kľúče).",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb09",
@@ -127,7 +135,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Otvorí sa nad hlavou.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb10",
@@ -141,7 +150,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Ručičky hodín.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb11",
@@ -155,7 +165,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Uterák sa pri sušení namočí.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb12",
@@ -169,7 +180,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Zadržať dych vydržíš len krátko.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb13",
@@ -183,7 +195,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Na mape sú len symboly.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb14",
@@ -197,7 +210,8 @@
       ],
       "correctIndex": 0,
       "explanation": "V slove „minúta\" je M raz, v „moment\" dvakrát a v „tisíc rokov\" vôbec.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb15",
@@ -211,7 +225,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Budúcnosť ešte nenastala.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "rb16",
@@ -225,7 +240,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Hash map: kľúč → hodnota.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb17",
@@ -239,7 +255,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Bez zastavovacej podmienky skončí pretečením zásobníka.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb18",
@@ -253,7 +270,8 @@
       ],
       "correctIndex": 0,
       "explanation": "LIFO: Last In, First Out.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb19",
@@ -267,7 +285,8 @@
       ],
       "correctIndex": 1,
       "explanation": "FIFO: First In, First Out.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb20",
@@ -281,7 +300,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Názov podľa Heisenbergovho princípu neurčitosti.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb21",
@@ -295,7 +315,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Vzájomné zablokovanie.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb22",
@@ -309,7 +330,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Slúži len pre ľudí.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb23",
@@ -323,7 +345,8 @@
       ],
       "correctIndex": 0,
       "explanation": "Push posiela, pull sťahuje.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb24",
@@ -337,7 +360,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Indexovanie začína od nuly.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb25",
@@ -351,7 +375,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Pamäť rastie, až kým nedôjde.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb26",
@@ -365,7 +390,8 @@
       ],
       "correctIndex": 1,
       "explanation": "Klasické pravidlo: v piatok nenasadzuj.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb27",
@@ -379,7 +405,8 @@
       ],
       "correctIndex": 3,
       "explanation": "Kontajner zabezpečí rovnaké prostredie všade.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb28",
@@ -393,7 +420,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Branche a commity.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb29",
@@ -407,7 +435,8 @@
       ],
       "correctIndex": 2,
       "explanation": "Don't Repeat Yourself.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "rb30",
@@ -421,6 +450,742 @@
       ],
       "correctIndex": 0,
       "explanation": "You Aren't Gonna Need It.",
+      "timeLimitSec": 40,
+      "category": "programming"
+    },
+    {
+      "id": "rb31",
+      "answerType": "choice",
+      "prompt": "Som zelený, žijem v bažine a mám osla za kamaráta. Kto som?",
+      "category": "film",
+      "options": [
+        "Shrek",
+        "Hulk",
+        "Grinch",
+        "Yoda"
+      ],
+      "correctIndex": 0,
+      "explanation": "Postava z DreamWorks.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb32",
+      "answerType": "choice",
+      "prompt": "Som drevený chlapec a keď klamem, rastie mi nos. Kto som?",
+      "category": "film",
+      "options": [
+        "Pinocchio",
+        "Peter Pan",
+        "Buratino",
+        "Hviezdička"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rozprávka z Talianska.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb33",
+      "answerType": "choice",
+      "prompt": "Som robot, ktorý upratuje opustenú Zem a zamiloval sa do Evy. Kto som?",
+      "category": "film",
+      "options": [
+        "C-3PO",
+        "WALL-E",
+        "R2-D2",
+        "Terminátor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Film od Pixaru.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb34",
+      "answerType": "choice",
+      "prompt": "Som čarodejník so sivou bradou a hovorím „Nepreideš!\" Kto som?",
+      "category": "film",
+      "options": [
+        "Saruman",
+        "Dumbledore",
+        "Gandalf",
+        "Merlin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Pán prsteňov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb35",
+      "answerType": "choice",
+      "prompt": "Som žltý, nosím okuliare a milujem banány. Kto som?",
+      "category": "film",
+      "options": [
+        "Tweety",
+        "Pikachu",
+        "Mimoň",
+        "Simpson"
+      ],
+      "correctIndex": 2,
+      "explanation": "Minions.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb36",
+      "answerType": "choice",
+      "prompt": "Som netopier bez superschopností, ale mám bohatstvo a Batmobil. Kto som?",
+      "category": "film",
+      "options": [
+        "Iron Man",
+        "Spider-Man",
+        "Superman",
+        "Batman"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bruce Wayne.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb37",
+      "answerType": "choice",
+      "prompt": "Som lev, ktorého otca zabil strýko Scar. Kto som?",
+      "category": "film",
+      "options": [
+        "Alex",
+        "Aslan",
+        "Mufasa",
+        "Simba"
+      ],
+      "correctIndex": 3,
+      "explanation": "Leví kráľ.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb38",
+      "answerType": "choice",
+      "prompt": "Som červený oblek v tvare pavúka a mám sieť. Kto som?",
+      "category": "film",
+      "options": [
+        "Venom",
+        "Spider-Man",
+        "Deadpool",
+        "Daredevil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter Parker.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb39",
+      "answerType": "choice",
+      "prompt": "Zbieram žlté bodky a utekám pred duchmi. Kto som?",
+      "category": "games",
+      "options": [
+        "Kirby",
+        "Pac-Man",
+        "Sonic",
+        "Mario"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arkádová klasika.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb40",
+      "answerType": "choice",
+      "prompt": "Som modrý ježko, behám rýchlo a zbieram prstene. Kto som?",
+      "category": "games",
+      "options": [
+        "Crash",
+        "Rayman",
+        "Sonic",
+        "Knuckles"
+      ],
+      "correctIndex": 2,
+      "explanation": "Maskot Segy.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb41",
+      "answerType": "choice",
+      "prompt": "Padajú kocky a ja ich skladám do riadkov. Čo je to za hru?",
+      "category": "games",
+      "options": [
+        "Jenga",
+        "Tetris",
+        "Minecraft",
+        "Bejeweled"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hra z roku 1984.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb42",
+      "answerType": "choice",
+      "prompt": "Ťažím bloky, stavám domy a bojím sa Creepera. Čo je to za hru?",
+      "category": "games",
+      "options": [
+        "Minecraft",
+        "Roblox",
+        "Lego",
+        "Terraria"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vytvoril ju Notch.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb43",
+      "answerType": "choice",
+      "prompt": "Hádžem vtákov z praku do zelených prasiat. Čo je to za hru?",
+      "category": "games",
+      "options": [
+        "Candy Crush",
+        "Pou",
+        "Angry Birds",
+        "Flappy Bird"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hra z Fínska.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb44",
+      "answerType": "choice",
+      "prompt": "Hrám za kráľa, kráľovnú, vežu a pešiakov na šachovnici. Čo je to za hru?",
+      "category": "games",
+      "options": [
+        "Dáma",
+        "Monopoly",
+        "Mlyn",
+        "Šach"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kráľovská hra.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb45",
+      "answerType": "choice",
+      "prompt": "V ktorej hre strieľaš portály do stien a riešiš testy?",
+      "category": "games",
+      "options": [
+        "Quake",
+        "Halo",
+        "Portal",
+        "Doom"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hra od Valve.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb46",
+      "answerType": "choice",
+      "prompt": "V hre Among Us je medzi nami...",
+      "category": "games",
+      "options": [
+        "Vlkolak",
+        "Impostor",
+        "Špión",
+        "Trpaslík"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sabotuje a zabíja členov posádky.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb47",
+      "answerType": "choice",
+      "prompt": "Zabalí aplikáciu aj s jej závislosťami do prenosnej škatule. Čo je to?",
+      "category": "programming",
+      "options": [
+        "Kompilátor",
+        "Kontajner",
+        "Archív",
+        "Cache"
+      ],
+      "correctIndex": 1,
+      "explanation": "Napríklad Docker.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb48",
+      "answerType": "choice",
+      "prompt": "Vráti vždy rovnaký výsledok pre rovnaký vstup a nič nemení navôkol. Čo je to?",
+      "category": "programming",
+      "options": [
+        "Konštruktor",
+        "Čistá funkcia",
+        "Globálna premenná",
+        "Callback"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pure function.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb49",
+      "answerType": "choice",
+      "prompt": "Viditeľná je v celom programe a ľahko spôsobí zmätok. Čo je to?",
+      "category": "programming",
+      "options": [
+        "Lokálna premenná",
+        "Globálna premenná",
+        "Konštanta",
+        "Parameter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dá sa meniť odkiaľkoľvek.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb50",
+      "answerType": "choice",
+      "prompt": "Dátová štruktúra, ktorá vyzerá ako obrátený strom s koreňom. Čo je to?",
+      "category": "programming",
+      "options": [
+        "Pole",
+        "Strom",
+        "Zásobník",
+        "Fronta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Má uzly a hrany.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb51",
+      "answerType": "choice",
+      "prompt": "Súbor, ktorý opisuje, ako zostaviť obraz kontajnera. Ako sa volá?",
+      "category": "programming",
+      "options": [
+        "Makefile",
+        "README",
+        "Dockerfile",
+        "package.json"
+      ],
+      "correctIndex": 2,
+      "explanation": "Zoznam krokov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb52",
+      "answerType": "choice",
+      "prompt": "Číslo ako 2.4.1 vyjadruje zmenu verzie. Ako sa tento systém volá?",
+      "category": "programming",
+      "options": [
+        "Semantic versioning",
+        "Binary versioning",
+        "Git tagging",
+        "Release lottery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hlavná.vedľajšia.záplata.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb53",
+      "answerType": "choice",
+      "prompt": "Odkazuje na miesto v pamäti, nie na samotnú hodnotu. Čo je to?",
+      "category": "programming",
+      "options": [
+        "Konštanta",
+        "Ukazovateľ",
+        "Cyklus",
+        "Trieda"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pointer.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb54",
+      "answerType": "choice",
+      "prompt": "Aplikácia rozdelená na veľa malých samostatných služieb sa označuje ako...",
+      "category": "programming",
+      "options": [
+        "Microservices",
+        "Bloatware",
+        "Monolit",
+        "Špagetový kód"
+      ],
+      "correctIndex": 0,
+      "explanation": "Každá služba robí jednu vec.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb55",
+      "answerType": "choice",
+      "prompt": "Vyskúša všetky možnosti, kým nenájde správnu. Ako sa volá tento prístup?",
+      "category": "programming",
+      "options": [
+        "Heuristika",
+        "Cache",
+        "Rekurzia",
+        "Brute force"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hrubá sila.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb56",
+      "answerType": "choice",
+      "prompt": "Súbor, ktorý väčšinou nájdeš ako prvý v repozitári a vysvetľuje projekt, je...",
+      "category": "programming",
+      "options": [
+        "Makefile",
+        "LICENSE",
+        "README",
+        ".gitignore"
+      ],
+      "correctIndex": 2,
+      "explanation": "Návod pre čitateľa.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb57",
+      "answerType": "choice",
+      "prompt": "Hrá sa 11 na 11, brankár smie rukami. Aký šport to je?",
+      "category": "sport",
+      "options": [
+        "Rugby",
+        "Pozemný hokej",
+        "Hádzaná",
+        "Futbal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Najpopulárnejší šport sveta.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb58",
+      "answerType": "choice",
+      "prompt": "Palica, puk a ľad. Aký šport to je?",
+      "category": "sport",
+      "options": [
+        "Golf",
+        "Curling",
+        "Hokej",
+        "Pétanque"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hokej.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb59",
+      "answerType": "choice",
+      "prompt": "Som najrýchlejší človek na svete a mám prezývku Lightning Bolt. Kto som?",
+      "category": "sport",
+      "options": [
+        "Usain Bolt",
+        "Mo Farah",
+        "Justin Gatlin",
+        "Carl Lewis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jamajka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb60",
+      "answerType": "choice",
+      "prompt": "Žltý dres nosí lídri slávnych pretekov vo Francúzsku. Čo je to za preteky?",
+      "category": "sport",
+      "options": [
+        "Giro d'Italia",
+        "Tour de France",
+        "Vuelta",
+        "Okolo Slovenska"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cyklistika.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb61",
+      "answerType": "choice",
+      "prompt": "Loptička, jamka, palice a zelený trávnik. Aký šport to je?",
+      "category": "sport",
+      "options": [
+        "Golf",
+        "Bowling",
+        "Kriket",
+        "Biliard"
+      ],
+      "correctIndex": 0,
+      "explanation": "Golf.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb62",
+      "answerType": "choice",
+      "prompt": "Slovenský cyklista, ktorý je trikrát majster sveta a rád robí kolesá na jednom kolese. Kto je to?",
+      "category": "sport",
+      "options": [
+        "Juraj Sagan",
+        "Peter Sagan",
+        "Martin Kalaš",
+        "Marcel Hirscher"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veľká osobnosť cyklistiky.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb63",
+      "answerType": "choice",
+      "prompt": "Ľad, metly a kameň. Aký šport to je?",
+      "category": "sport",
+      "options": [
+        "Bandy",
+        "Curling",
+        "Hokej",
+        "Bobovanie"
+      ],
+      "correctIndex": 1,
+      "explanation": "Šach na ľade.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb64",
+      "answerType": "choice",
+      "prompt": "Hádžeš lopty cez sieť a boduješ, ak dopadne na zem súperovho poľa. Aký šport to je?",
+      "category": "sport",
+      "options": [
+        "Hádzaná",
+        "Bedminton",
+        "Volejbal",
+        "Basketbal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Šesť hráčov na tím.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb65",
+      "answerType": "choice",
+      "prompt": "Ovčí syr, ktorý patrí do halušiek. Ako sa volá?",
+      "category": "slovakia",
+      "options": [
+        "Bryndza",
+        "Tvaroh",
+        "Parenica",
+        "Oštiepok"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slovenská špecialita.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb66",
+      "answerType": "choice",
+      "prompt": "Pastierska píšťala dlhá okolo 160 cm, zapísaná v UNESCO. Čo je to?",
+      "category": "slovakia",
+      "options": [
+        "Gajdy",
+        "Fujara",
+        "Koncovka",
+        "Trombita"
+      ],
+      "correctIndex": 1,
+      "explanation": "Symbol slovenskej hudby.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb67",
+      "answerType": "choice",
+      "prompt": "Slovenský zbojník, ktorý bol obesený na hák. Kto to bol?",
+      "category": "slovakia",
+      "options": [
+        "Juraj Jánošík",
+        "Ľudovít Štúr",
+        "Matej Korvín",
+        "Pavol Dobšinský"
+      ],
+      "correctIndex": 0,
+      "explanation": "Legenda.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb68",
+      "answerType": "choice",
+      "prompt": "Hrad s najväčším areálom na Slovensku, nad mestom Spišské Podhradie, je...",
+      "category": "slovakia",
+      "options": [
+        "Devín",
+        "Oravský hrad",
+        "Spišský hrad",
+        "Trenčiansky hrad"
+      ],
+      "correctIndex": 2,
+      "explanation": "UNESCO.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb69",
+      "answerType": "choice",
+      "prompt": "Rieka, na ktorej leží Bratislava, je...",
+      "category": "slovakia",
+      "options": [
+        "Váh",
+        "Dunaj",
+        "Morava",
+        "Hron"
+      ],
+      "correctIndex": 1,
+      "explanation": "Druhá najdlhšia rieka Európy.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb70",
+      "answerType": "choice",
+      "prompt": "Pálenka zo sliviek je...",
+      "category": "slovakia",
+      "options": [
+        "Hruškovica",
+        "Borovička",
+        "Slivovica",
+        "Marhuľovica"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tradičný slovenský nápoj.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb71",
+      "answerType": "choice",
+      "prompt": "Na našom znaku je dvojkríž na troch...",
+      "category": "slovakia",
+      "options": [
+        "Vrchoch",
+        "Riekach",
+        "Hradoch",
+        "Poliach"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tatra, Fatra, Matra.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb72",
+      "answerType": "choice",
+      "prompt": "Zasneženým pohorím na severe, kde je Gerlach, sú...",
+      "category": "slovakia",
+      "options": [
+        "Nízke Tatry",
+        "Slanské vrchy",
+        "Vysoké Tatry",
+        "Malé Karpaty"
+      ],
+      "correctIndex": 2,
+      "explanation": "Najvyššie pohorie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb73",
+      "answerType": "choice",
+      "prompt": "Čo má krk, ale nemá hlavu?",
+      "category": "facts",
+      "options": [
+        "Žirafa",
+        "Košeľa",
+        "Fľaša",
+        "Husle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Má hrdlo a krk.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb74",
+      "answerType": "choice",
+      "prompt": "Čo má zuby, ale nehryzie?",
+      "category": "facts",
+      "options": [
+        "Zips",
+        "Hrebeň",
+        "Ozubené koleso",
+        "Píla"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hrebeň česať.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb75",
+      "answerType": "choice",
+      "prompt": "Čo má štyri nohy a nechodí?",
+      "category": "facts",
+      "options": [
+        "Stôl",
+        "Posteľ",
+        "Pes",
+        "Stolička"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nôžky stola.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb76",
+      "answerType": "choice",
+      "prompt": "Nevidíš ma, ale cítiš ma a viem rozhýbať stromy. Čo som?",
+      "category": "facts",
+      "options": [
+        "Vietor",
+        "Dážď",
+        "Svetlo",
+        "Hmla"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vzduch v pohybe.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb77",
+      "answerType": "choice",
+      "prompt": "Čo sa zväčšuje, keď to zdieľaš?",
+      "category": "facts",
+      "options": [
+        "Dlh",
+        "Peniaze",
+        "Radosť",
+        "Pizza"
+      ],
+      "correctIndex": 2,
+      "explanation": "Poetické riešenie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb78",
+      "answerType": "choice",
+      "prompt": "Čo sa dá chytiť, ale nedá sa to hodiť?",
+      "category": "facts",
+      "options": [
+        "Lopta",
+        "Nádcha",
+        "Frisbee",
+        "Ryba"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chytíš nádchu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "rb79",
+      "answerType": "choice",
+      "prompt": "Čo stúpa a klesá, ale nehýbe sa z miesta?",
+      "category": "facts",
+      "options": [
+        "Výťah",
+        "Lietadlo",
+        "Teplota",
+        "Plť"
+      ],
+      "correctIndex": 2,
+      "explanation": "Teplomer.",
       "timeLimitSec": 40
     }
   ]

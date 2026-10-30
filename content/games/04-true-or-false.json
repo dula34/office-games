@@ -9,7 +9,8 @@
       "prompt": "Veľký čínsky múr je voľným okom viditeľný z Mesiaca.",
       "correct": false,
       "explanation": "Mýtus. Z Mesiaca nie je viditeľný, ani z obežnej dráhy ho nie je ľahké vidieť.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf02",
@@ -17,7 +18,8 @@
       "prompt": "Chobotnice majú tri srdcia.",
       "correct": true,
       "explanation": "Dve srdcia pumpujú krv do žiabier a jedno do tela.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf03",
@@ -25,7 +27,8 @@
       "prompt": "Blesk nikdy neudrie dvakrát do toho istého miesta.",
       "correct": false,
       "explanation": "Udrie aj opakovane, napríklad do Empire State Building viackrát za rok.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf04",
@@ -33,7 +36,8 @@
       "prompt": "Banán je botanicky bobuľa.",
       "correct": true,
       "explanation": "Banán spĺňa botanickú definíciu bobule, jahoda nie.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf05",
@@ -41,7 +45,8 @@
       "prompt": "Slnko je najväčšia hviezda vo vesmíre.",
       "correct": false,
       "explanation": "Slnko je pomerne malá hviezda, existujú hviezdy státisíckrát objemnejšie.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf06",
@@ -49,7 +54,8 @@
       "prompt": "Človek využíva len 10 % svojho mozgu.",
       "correct": false,
       "explanation": "Mýtus. Zobrazovacie metódy ukazujú aktivitu vo všetkých oblastiach mozgu.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf07",
@@ -57,7 +63,8 @@
       "prompt": "Med sa pri správnom skladovaní prakticky nekazí.",
       "correct": true,
       "explanation": "Je veľmi sladký a má málo vody, preto sa baktériám nedarí.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf08",
@@ -65,7 +72,8 @@
       "prompt": "Sahara je najväčšia púšť na svete.",
       "correct": false,
       "explanation": "Najväčšia je Antarktída, Sahara je najväčšia horúca púšť.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf09",
@@ -73,7 +81,8 @@
       "prompt": "Netopiere sú slepé.",
       "correct": false,
       "explanation": "Vidia, a navyše sa orientujú aj pomocou echolokácie.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf10",
@@ -81,7 +90,8 @@
       "prompt": "Voda vrie pri 100 °C na úrovni mora.",
       "correct": true,
       "explanation": "S rastúcou nadmorskou výškou teplota varu klesá.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf11",
@@ -89,7 +99,8 @@
       "prompt": "Diamant je tvorený čistým uhlíkom.",
       "correct": true,
       "explanation": "Rovnako ako grafit, len s inou kryštalickou mriežkou.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf12",
@@ -97,7 +108,8 @@
       "prompt": "Zlatá rybka má pamäť len na tri sekundy.",
       "correct": false,
       "explanation": "Mýtus. Vedia sa naučiť úlohy a pamätajú si ich mesiace.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf13",
@@ -105,7 +117,8 @@
       "prompt": "Bratislava leží na Dunaji.",
       "correct": true,
       "explanation": "Je jediné hlavné mesto, ktoré hraničí až s dvoma štátmi.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "slovakia"
     },
     {
       "id": "tf14",
@@ -113,7 +126,8 @@
       "prompt": "Tučniaky prirodzene žijú na severnom póle.",
       "correct": false,
       "explanation": "Žijú takmer výhradne na južnej pologuli.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf15",
@@ -121,7 +135,8 @@
       "prompt": "Zvuk sa vo vode šíri rýchlejšie ako vo vzduchu.",
       "correct": true,
       "explanation": "Vo vode približne 1 500 m/s, vo vzduchu približne 343 m/s.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "facts"
     },
     {
       "id": "tf16",
@@ -129,7 +144,8 @@
       "prompt": "Prvý počítačový „bug\" bola skutočná mora uviaznutá v reléi počítača Harvard Mark II.",
       "correct": true,
       "explanation": "Rok 1947, mora bola nalepená do záznamu. Slovo bug sa však používalo už skôr.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf17",
@@ -137,7 +153,8 @@
       "prompt": "Java a JavaScript sú ten istý programovací jazyk.",
       "correct": false,
       "explanation": "Spája ich len podobný názov a marketing z 90. rokov.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf18",
@@ -145,7 +162,8 @@
       "prompt": "Binárna sústava používa iba číslice 0 a 1.",
       "correct": true,
       "explanation": "Základ binárnej sústavy je 2.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf19",
@@ -153,7 +171,8 @@
       "prompt": "Git vytvoril Linus Torvalds.",
       "correct": true,
       "explanation": "Vznikol v roku 2005 pre správu zdrojového kódu Linuxu.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf20",
@@ -161,7 +180,8 @@
       "prompt": "HTTP kód 404 znamená, že na serveri nastala vnútorná chyba.",
       "correct": false,
       "explanation": "404 znamená Not Found, vnútorná chyba je 500.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf21",
@@ -169,7 +189,8 @@
       "prompt": "Programovací jazyk Python je pomenovaný podľa hada.",
       "correct": false,
       "explanation": "Je pomenovaný podľa komediálnej skupiny Monty Python.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf22",
@@ -177,7 +198,8 @@
       "prompt": "Vyhľadávač Google vznikol ešte pred rokom 2000.",
       "correct": true,
       "explanation": "Larry Page a Sergey Brin ho založili v roku 1998.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf23",
@@ -185,7 +207,8 @@
       "prompt": "Bit je väčšia jednotka informácie ako bajt.",
       "correct": false,
       "explanation": "Bajt má 8 bitov.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf24",
@@ -193,7 +216,8 @@
       "prompt": "SQL je jazyk na štýlovanie webových stránok.",
       "correct": false,
       "explanation": "Na štýlovanie slúži CSS, SQL je jazyk na dotazovanie databáz.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf25",
@@ -201,7 +225,8 @@
       "prompt": "Jadro Linuxu je open-source.",
       "correct": true,
       "explanation": "Je šírené pod licenciou GPL v2.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf26",
@@ -209,7 +234,8 @@
       "prompt": "Skratka CSS znamená Cascading Style Sheets.",
       "correct": true,
       "explanation": "Kaskádové štýly.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf27",
@@ -217,7 +243,8 @@
       "prompt": "Chyba „off-by-one\" vzniká, keď cyklus prebehne o jedno opakovanie viac alebo menej, než mal.",
       "correct": true,
       "explanation": "Typicky pri použití < namiesto <= alebo naopak.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf28",
@@ -225,7 +252,8 @@
       "prompt": "Každý rekurzívny algoritmus sa dá prepísať aj bez rekurzie pomocou cyklu a zásobníka.",
       "correct": true,
       "explanation": "Rekurziu simuluje vlastný zásobník.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf29",
@@ -233,7 +261,8 @@
       "prompt": "Wi-Fi je oficiálna skratka pre Wireless Fidelity.",
       "correct": false,
       "explanation": "Wi-Fi Alliance uvádza, že ide len o obchodný názov, nie skratku.",
-      "timeLimitSec": 20
+      "timeLimitSec": 20,
+      "category": "programming"
     },
     {
       "id": "tf30",
@@ -241,6 +270,538 @@
       "prompt": "Prvý e-mail bol odoslaný pred vznikom World Wide Webu.",
       "correct": true,
       "explanation": "E-mail vznikol v roku 1971, web až okolo roku 1991.",
+      "timeLimitSec": 20,
+      "category": "programming"
+    },
+    {
+      "id": "tf31",
+      "answerType": "boolean",
+      "prompt": "Film Titanic získal 11 Oscarov.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Rovnako ako Ben-Hur a Návrat kráľa.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf32",
+      "answerType": "boolean",
+      "prompt": "Darth Vader je Lukov otec.",
+      "category": "film",
+      "correct": true,
+      "explanation": "„Ja som tvoj otec.\"",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf33",
+      "answerType": "boolean",
+      "prompt": "Film Avatar (2009) režíroval James Cameron.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Rovnaký režisér ako Titanic.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf34",
+      "answerType": "boolean",
+      "prompt": "Jokera v Temnom rytierovi (2008) hral Joaquin Phoenix.",
+      "category": "film",
+      "correct": false,
+      "explanation": "Hral ho Heath Ledger, Phoenix hral Jokera až v samostatnom filme.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf35",
+      "answerType": "boolean",
+      "prompt": "Film Shrek vytvorilo štúdio Pixar.",
+      "category": "film",
+      "correct": false,
+      "explanation": "Shrek je od DreamWorks.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf36",
+      "answerType": "boolean",
+      "prompt": "Film Matrix vyšiel v roku 1999.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Sci-fi s červenou a modrou tabletkou.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf37",
+      "answerType": "boolean",
+      "prompt": "Gandalfa v Pánovi prsteňov hral Ian McKellen.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Čarodejník s bielou bradou.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf38",
+      "answerType": "boolean",
+      "prompt": "Slovenský film Slnko v sieti režíroval Štefan Uher.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Film z roku 1962.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf39",
+      "answerType": "boolean",
+      "prompt": "V Harry Potterovi sa Harry narodil 31. júla.",
+      "category": "film",
+      "correct": true,
+      "explanation": "Rovnaký dátum ako autorka J. K. Rowling.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf40",
+      "answerType": "boolean",
+      "prompt": "Super Mario sa pôvodne volal Jumpman.",
+      "category": "games",
+      "correct": true,
+      "explanation": "Objavil sa v hre Donkey Kong.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf41",
+      "answerType": "boolean",
+      "prompt": "Pac-Man sa pôvodne volal Puck Man.",
+      "category": "games",
+      "correct": true,
+      "explanation": "Názov sa zmenil pre zahraničný trh.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf42",
+      "answerType": "boolean",
+      "prompt": "Minecraft vytvoril Markus „Notch\" Persson.",
+      "category": "games",
+      "correct": true,
+      "explanation": "Neskôr hru kúpil Microsoft.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf43",
+      "answerType": "boolean",
+      "prompt": "Tetris vznikol v Japonsku.",
+      "category": "games",
+      "correct": false,
+      "explanation": "Vznikol v Sovietskom zväze, autor Alexej Pažitnov.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf44",
+      "answerType": "boolean",
+      "prompt": "Sonic je maskot spoločnosti Nintendo.",
+      "category": "games",
+      "correct": false,
+      "explanation": "Je to maskot Segy.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf45",
+      "answerType": "boolean",
+      "prompt": "Hrdina série The Legend of Zelda sa volá Zelda.",
+      "category": "games",
+      "correct": false,
+      "explanation": "Hrdina je Link, Zelda je princezná.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf46",
+      "answerType": "boolean",
+      "prompt": "V hre Among Us je cieľom nájsť impostora.",
+      "category": "games",
+      "correct": true,
+      "explanation": "Impostori sabotujú loď.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf47",
+      "answerType": "boolean",
+      "prompt": "Konzola PlayStation prvýkrát vyšla v 90. rokoch.",
+      "category": "games",
+      "correct": true,
+      "explanation": "V Japonsku koncom roka 1994.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf48",
+      "answerType": "boolean",
+      "prompt": "Chyba „null pointer exception\" súvisí s prázdnou referenciou.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Program sa pokúša použiť niečo, čo neexistuje.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf49",
+      "answerType": "boolean",
+      "prompt": "HTTPS šifruje komunikáciu medzi prehliadačom a serverom.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Používa TLS.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf50",
+      "answerType": "boolean",
+      "prompt": "Jazyk C je starší než Python.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "C vznikol okolo 1972, Python 1991.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf51",
+      "answerType": "boolean",
+      "prompt": "Git a GitHub sú to isté.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Git je nástroj, GitHub služba, ktorá ho hostuje.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf52",
+      "answerType": "boolean",
+      "prompt": "Kubernetes pôvodne vyvinul Google.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Neskôr ho odovzdal nadácii CNCF.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf53",
+      "answerType": "boolean",
+      "prompt": "Rekurzívna funkcia bez zastavovacej podmienky sa nikdy nezastaví.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Skončí pretečením zásobníka.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf54",
+      "answerType": "boolean",
+      "prompt": "V JavaScripte robia == a === presne to isté.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "=== porovnáva aj typ, == robí konverziu.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf55",
+      "answerType": "boolean",
+      "prompt": "Windows je open-source operačný systém.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Zdrojový kód Windows nie je verejný.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf56",
+      "answerType": "boolean",
+      "prompt": "SQL injection je útok cez nevalidovaný vstup.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Útočník vloží SQL kód do vstupu.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf57",
+      "answerType": "boolean",
+      "prompt": "Docker kontajner je to isté ako virtuálny stroj.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Kontajnery zdieľajú jadro hostiteľa.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf58",
+      "answerType": "boolean",
+      "prompt": "Binárne vyhľadávanie vyžaduje utriedené pole.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Inak by delenie na polovice nedávalo zmysel.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf59",
+      "answerType": "boolean",
+      "prompt": "JavaScript vznikol za približne 10 dní.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Brendan Eich ho prototypoval v roku 1995.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf60",
+      "answerType": "boolean",
+      "prompt": "Každé číslo portu TCP je z rozsahu 0 až 65535.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Je to 16-bitové číslo.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf61",
+      "answerType": "boolean",
+      "prompt": "Prvý počítačový vírus „Creeper\" vypisoval správu „I'm the creeper, catch me if you can\".",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Vznikol na začiatku 70. rokov.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf62",
+      "answerType": "boolean",
+      "prompt": "Maratón má 42,195 kilometra.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "Dĺžka sa ustálila v roku 1921.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf63",
+      "answerType": "boolean",
+      "prompt": "Peter Sagan je trojnásobný majster sveta v cestnej cyklistike.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "2015, 2016, 2017.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf64",
+      "answerType": "boolean",
+      "prompt": "Petra Vlhová vyhrala celkové poradie Svetového pohára v zjazdovom lyžovaní.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "V sezóne 2020/21.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf65",
+      "answerType": "boolean",
+      "prompt": "Slovensko vyhralo majstrovstvá sveta v hokeji v roku 2002.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "Zlato v Göteborgu.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf66",
+      "answerType": "boolean",
+      "prompt": "Olympijské hry sa konajú každé tri roky.",
+      "category": "sport",
+      "correct": false,
+      "explanation": "Každé štyri roky.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf67",
+      "answerType": "boolean",
+      "prompt": "V bowlingu je najvyššie skóre jednej hry 300.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "Dvanásť strikeov za sebou.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf68",
+      "answerType": "boolean",
+      "prompt": "Šachový kôň sa pohybuje v tvare písmena L.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "Dve políčka a jedno do strany.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf69",
+      "answerType": "boolean",
+      "prompt": "Usain Bolt reprezentoval Jamajku.",
+      "category": "sport",
+      "correct": true,
+      "explanation": "Rekord 9,58 s na 100 m.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf70",
+      "answerType": "boolean",
+      "prompt": "Hokejová hra trvá 90 minút.",
+      "category": "sport",
+      "correct": false,
+      "explanation": "Tri periódy po 20 minút čistého času.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf71",
+      "answerType": "boolean",
+      "prompt": "Pavúky majú šesť nôh.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Majú osem nôh, hmyz má šesť.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf72",
+      "answerType": "boolean",
+      "prompt": "Žirafy majú rovnaký počet krčných stavcov ako človek.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Sedem, len sú oveľa dlhšie.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf73",
+      "answerType": "boolean",
+      "prompt": "Veľryby sú ryby.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Sú to cicavce.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf74",
+      "answerType": "boolean",
+      "prompt": "Rajčina je botanicky ovocie.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Presnejšie bobuľa.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf75",
+      "answerType": "boolean",
+      "prompt": "Svetlo zo Slnka k nám letí približne 8 minút.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Okolo 8 minút a 20 sekúnd.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf76",
+      "answerType": "boolean",
+      "prompt": "Ľadový medveď má čiernu kožu.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Srsť je priesvitná a len sa javí biela.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf77",
+      "answerType": "boolean",
+      "prompt": "Kosatky patria medzi delfíny.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Sú to najväčšie delfíny.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf78",
+      "answerType": "boolean",
+      "prompt": "Zem sa okolo Slnka obehne za 365 dní presne.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Približne 365,25 dňa, preto máme priestupné roky.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf79",
+      "answerType": "boolean",
+      "prompt": "Everest je najvyššia hora sveta nad morom.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Meria 8 849 m.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf80",
+      "answerType": "boolean",
+      "prompt": "Slovensko má osem krajov.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Od bratislavského po košický.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf81",
+      "answerType": "boolean",
+      "prompt": "Slovensko vstúpilo do Európskej únie v roku 2004.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Spolu s ďalšími deviatimi krajinami.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf82",
+      "answerType": "boolean",
+      "prompt": "Euro máme na Slovensku od roku 2009.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Od 1. januára 2009.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf83",
+      "answerType": "boolean",
+      "prompt": "Dunaj preteká cez Košice.",
+      "category": "slovakia",
+      "correct": false,
+      "explanation": "Košicami preteká Hornád.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf84",
+      "answerType": "boolean",
+      "prompt": "Štefan Banič vynašiel padák.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Prakticky ho vyskúšal v roku 1913.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf85",
+      "answerType": "boolean",
+      "prompt": "Slovenský znak tvorí dvojkríž na troch vrchoch.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Tatra, Fatra a Matra.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf86",
+      "answerType": "boolean",
+      "prompt": "Spišský hrad je zapísaný v zozname UNESCO.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Je jedným z najväčších hradných komplexov v Európe.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf87",
+      "answerType": "boolean",
+      "prompt": "Slovensko hraničí s piatimi štátmi.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "Česko, Poľsko, Ukrajina, Maďarsko a Rakúsko.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf88",
+      "answerType": "boolean",
+      "prompt": "Bratislava je jediné hlavné mesto, ktoré hraničí s dvoma štátmi.",
+      "category": "slovakia",
+      "correct": true,
+      "explanation": "S Rakúskom a Maďarskom.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf89",
+      "answerType": "boolean",
+      "prompt": "Najvyšší vrch Slovenska je Kriváň.",
+      "category": "slovakia",
+      "correct": false,
+      "explanation": "Najvyšší je Gerlachovský štít, Kriváň je symbol.",
       "timeLimitSec": 20
     }
   ]

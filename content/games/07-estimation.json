@@ -9,7 +9,8 @@
       "prompt": "Aká vysoká je Eiffelova veža v metroch (s anténami)?",
       "correct": 330,
       "explanation": "Dnes meria približne 330 m.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es02",
@@ -17,7 +18,8 @@
       "prompt": "Koľko kostí má dospelý človek?",
       "correct": 206,
       "explanation": "Deti sa rodia s vyše 270 kosťami, ktoré neskôr zrastajú.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es03",
@@ -25,7 +27,8 @@
       "prompt": "Aká dlhá je rieka Dunaj v kilometroch?",
       "correct": 2850,
       "explanation": "Preteká desiatimi štátmi.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es04",
@@ -33,7 +36,8 @@
       "prompt": "Koľko miliónov obyvateľov má Slovensko?",
       "correct": 5.4,
       "explanation": "Približne 5,4 milióna.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "slovakia"
     },
     {
       "id": "es05",
@@ -41,7 +45,8 @@
       "prompt": "Aká vysoká je Gerlachovský štít v metroch?",
       "correct": 2655,
       "explanation": "Najvyšší vrch Slovenska aj Karpát.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "slovakia"
     },
     {
       "id": "es06",
@@ -49,7 +54,8 @@
       "prompt": "Koľko klávesov má štandardný klavír?",
       "correct": 88,
       "explanation": "52 bielych a 36 čiernych.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es07",
@@ -57,7 +63,8 @@
       "prompt": "Akou rýchlosťou sa šíri svetlo vo vákuu (v tisícoch km/s)?",
       "correct": 300,
       "explanation": "Presne 299 792 458 m/s.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es08",
@@ -65,7 +72,8 @@
       "prompt": "Aká hlboká je Mariánska priekopa v metroch?",
       "correct": 10935,
       "explanation": "Najhlbšie miesto oceánov, okolo 11 km.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es09",
@@ -73,7 +81,8 @@
       "prompt": "Koľko členských štátov má OSN?",
       "correct": 193,
       "explanation": "K tomu pristupujú dva pozorovateľské štáty.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es10",
@@ -81,7 +90,8 @@
       "prompt": "Aká je priemerná vzdialenosť Zeme od Mesiaca (v tisícoch km)?",
       "correct": 384,
       "explanation": "Približne 384 400 km.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es11",
@@ -89,7 +99,8 @@
       "prompt": "Aká vysoká je Mount Everest v metroch?",
       "correct": 8849,
       "explanation": "Najvyššia hora sveta.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es12",
@@ -97,7 +108,8 @@
       "prompt": "Koľko zubov má dospelý človek (aj so zubami múdrosti)?",
       "correct": 32,
       "explanation": "Mliečny chrup má 20 zubov.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es13",
@@ -105,7 +117,8 @@
       "prompt": "Aká dlhá je maratónska trať v kilometroch?",
       "correct": 42.195,
       "explanation": "Dĺžka bola štandardizovaná v roku 1921.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es14",
@@ -113,7 +126,8 @@
       "prompt": "Koľko sekúnd má jeden deň?",
       "correct": 86400,
       "explanation": "24 × 60 × 60.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es15",
@@ -121,7 +135,8 @@
       "prompt": "Aká je teplota povrchu Slnka v stupňoch Celzia?",
       "correct": 5500,
       "explanation": "Približne 5 500 °C, jadro má približne 15 miliónov stupňov.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "facts"
     },
     {
       "id": "es16",
@@ -129,7 +144,8 @@
       "prompt": "Koľko bajtov má jeden kibibajt (KiB)?",
       "correct": 1024,
       "explanation": "2 na desiatu.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es17",
@@ -137,7 +153,8 @@
       "prompt": "Koľko bitov má adresa IPv4?",
       "correct": 32,
       "explanation": "Štyri oktety po 8 bitov.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es18",
@@ -145,7 +162,8 @@
       "prompt": "Koľko bitov má adresa IPv6?",
       "correct": 128,
       "explanation": "Dosť na prakticky neobmedzený počet zariadení.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es19",
@@ -153,7 +171,8 @@
       "prompt": "Najvyššie číslo portu TCP je približne...?",
       "correct": 65535,
       "explanation": "16-bitové číslo.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es20",
@@ -161,7 +180,8 @@
       "prompt": "Koľko miliónov farieb má 24-bitový RGB (true color)?",
       "correct": 16.7,
       "explanation": "2 na 24 je 16 777 216.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es21",
@@ -169,7 +189,8 @@
       "prompt": "Koľko znakov má rozšírená ASCII tabuľka (8 bitov)?",
       "correct": 256,
       "explanation": "Základné ASCII má 128 znakov.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es22",
@@ -177,7 +198,8 @@
       "prompt": "Aká je hodnota hexadecimálneho čísla 0xFF v desiatkovej sústave?",
       "correct": 255,
       "explanation": "15 × 16 + 15.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es23",
@@ -185,7 +207,8 @@
       "prompt": "Akou teoretickou rýchlosťou prenáša USB 3.0 v Gbit/s?",
       "correct": 5,
       "explanation": "USB 3.0 (SuperSpeed) má 5 Gbit/s.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es24",
@@ -193,7 +216,8 @@
       "prompt": "Aká je šírka obrazu Full HD v pixeloch?",
       "correct": 1920,
       "explanation": "Rozlíšenie 1920 × 1080.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es25",
@@ -201,7 +225,8 @@
       "prompt": "Aká je šírka obrazu 4K UHD v pixeloch?",
       "correct": 3840,
       "explanation": "Rozlíšenie 3840 × 2160.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es26",
@@ -209,7 +234,8 @@
       "prompt": "Koľko megabajtov údajov sa zmestí na štandardné CD?",
       "correct": 700,
       "explanation": "Približne 650 až 700 MB.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es27",
@@ -217,7 +243,8 @@
       "prompt": "Koľko znakov sa zmestí do jednej SMS (kódovanie GSM-7)?",
       "correct": 160,
       "explanation": "S diakritikou len 70.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es28",
@@ -225,7 +252,8 @@
       "prompt": "Aký bol pôvodný limit znakov v jednom tweete?",
       "correct": 140,
       "explanation": "Neskôr bol zvýšený na 280.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es29",
@@ -233,7 +261,8 @@
       "prompt": "Koľko sekúnd má jedna hodina?",
       "correct": 3600,
       "explanation": "60 × 60.",
-      "timeLimitSec": 40
+      "timeLimitSec": 40,
+      "category": "programming"
     },
     {
       "id": "es30",
@@ -241,6 +270,529 @@
       "prompt": "Koľko bajtov má jeden mebibajt (MiB)?",
       "correct": 1048576,
       "explanation": "1024 × 1024.",
+      "timeLimitSec": 40,
+      "category": "programming"
+    },
+    {
+      "id": "es31",
+      "answerType": "number",
+      "prompt": "Koľko Oscarov získal film Titanic?",
+      "category": "film",
+      "correct": 11,
+      "explanation": "Zhodou okolností rovnako ako Ben-Hur a Návrat kráľa.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es32",
+      "answerType": "number",
+      "prompt": "Koľko filmov má séria o Harrym Potterovi?",
+      "category": "film",
+      "correct": 8,
+      "explanation": "Od Kameňa mudrcov po Dary smrti 2.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es33",
+      "answerType": "number",
+      "prompt": "Koľko filmov tvorí Skywalkerovskú ságu Star Wars?",
+      "category": "film",
+      "correct": 9,
+      "explanation": "Tri trilógie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es34",
+      "answerType": "number",
+      "prompt": "Koľko sezón má seriál Hra o tróny?",
+      "category": "film",
+      "correct": 8,
+      "explanation": "Od 2011 do 2019.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es35",
+      "answerType": "number",
+      "prompt": "Približne koľko minút trvá film Titanic?",
+      "category": "film",
+      "correct": 195,
+      "explanation": "Tri a štvrť hodiny.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es36",
+      "answerType": "number",
+      "prompt": "Koľko filmov má pôvodná filmová trilógia Pán prsteňov a Hobit spolu?",
+      "category": "film",
+      "correct": 6,
+      "explanation": "Tri plus tri.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es37",
+      "answerType": "number",
+      "prompt": "Koľko polí má šachovnica?",
+      "category": "games",
+      "correct": 64,
+      "explanation": "Osem krát osem.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es38",
+      "answerType": "number",
+      "prompt": "Koľko figúrok má jeden hráč v šachu na začiatku?",
+      "category": "games",
+      "correct": 16,
+      "explanation": "Osem pešiakov a osem figúr.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es39",
+      "answerType": "number",
+      "prompt": "Koľko duchov naháňa Pac-Mana (Blinky, Pinky, Inky, Clyde)?",
+      "category": "games",
+      "correct": 4,
+      "explanation": "Štyria farební duchovia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es40",
+      "answerType": "number",
+      "prompt": "Koľko kariet má štandardný balíček na poker (bez žolíkov)?",
+      "category": "games",
+      "correct": 52,
+      "explanation": "Štyri farby po trinásť kariet.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es41",
+      "answerType": "number",
+      "prompt": "Koľko pokémonov bolo v prvej generácii?",
+      "category": "games",
+      "correct": 151,
+      "explanation": "Červená a Modrá edícia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es42",
+      "answerType": "number",
+      "prompt": "Koľko levelov má pôvodná hra Super Mario Bros.?",
+      "category": "games",
+      "correct": 32,
+      "explanation": "Osem svetov po štyri úrovne.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es43",
+      "answerType": "number",
+      "prompt": "Koľko vonkajších kociek je viditeľných na Rubikovej kocke 3×3×3?",
+      "category": "games",
+      "correct": 26,
+      "explanation": "27 mínus skrytý stred.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es44",
+      "answerType": "number",
+      "prompt": "Koľko riadkov treba vyčistiť na zvýšenie úrovne v klasickom Tetrise?",
+      "category": "games",
+      "correct": 10,
+      "explanation": "Po každých 10 riadkoch.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es45",
+      "answerType": "number",
+      "prompt": "Koľko rôznych hodnôt sa zmestí do jedného bajtu?",
+      "category": "programming",
+      "correct": 256,
+      "explanation": "2 na 8.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es46",
+      "answerType": "number",
+      "prompt": "Koľko bitov má hash SHA-256?",
+      "category": "programming",
+      "correct": 256,
+      "explanation": "Názov to prezrádza.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es47",
+      "answerType": "number",
+      "prompt": "Koľko bajtov má UUID?",
+      "category": "programming",
+      "correct": 16,
+      "explanation": "128 bitov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es48",
+      "answerType": "number",
+      "prompt": "Koľko znakov má UUID zapísané s pomlčkami (8-4-4-4-12)?",
+      "category": "programming",
+      "correct": 36,
+      "explanation": "32 hexa číslic plus štyri pomlčky.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es49",
+      "answerType": "number",
+      "prompt": "Koľko bitov má MAC adresa?",
+      "category": "programming",
+      "correct": 48,
+      "explanation": "Šesť bajtov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es50",
+      "answerType": "number",
+      "prompt": "Koľko bajtov má 32-bitové celé číslo?",
+      "category": "programming",
+      "correct": 4,
+      "explanation": "32 delené 8.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es51",
+      "answerType": "number",
+      "prompt": "Aké je číslo portu protokolu SSH?",
+      "category": "programming",
+      "correct": 22,
+      "explanation": "Bezpečný vzdialený prístup.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es52",
+      "answerType": "number",
+      "prompt": "Aké je číslo portu protokolu HTTP?",
+      "category": "programming",
+      "correct": 80,
+      "explanation": "Nešifrovaný web.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es53",
+      "answerType": "number",
+      "prompt": "Aké je číslo portu DNS?",
+      "category": "programming",
+      "correct": 53,
+      "explanation": "Preklad doménových mien.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es54",
+      "answerType": "number",
+      "prompt": "Aký HTTP stavový kód znamená „Som čajník\"?",
+      "category": "programming",
+      "correct": 418,
+      "explanation": "Aprílový vtip z roku 1998.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es55",
+      "answerType": "number",
+      "prompt": "Koľko rôznych hodnôt sa zmestí do 16 bitov?",
+      "category": "programming",
+      "correct": 65536,
+      "explanation": "2 na 16.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es56",
+      "answerType": "number",
+      "prompt": "Koľko miliárd adries má priestor IPv4?",
+      "category": "programming",
+      "correct": 4.3,
+      "explanation": "2 na 32.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es57",
+      "answerType": "number",
+      "prompt": "Aká je desiatková hodnota hexadecimálneho čísla 0x10?",
+      "category": "programming",
+      "correct": 16,
+      "explanation": "1 × 16 + 0.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es58",
+      "answerType": "number",
+      "prompt": "Koľko hráčov má jeden volejbalový tím na ihrisku?",
+      "category": "sport",
+      "correct": 6,
+      "explanation": "Traja vpredu, traja vzadu.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es59",
+      "answerType": "number",
+      "prompt": "Akú výšku má basketbalový kôš v metroch?",
+      "category": "sport",
+      "correct": 3.05,
+      "explanation": "Desať stôp.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es60",
+      "answerType": "number",
+      "prompt": "Aký je svetový rekord Usaina Bolta na 100 m (v sekundách)?",
+      "category": "sport",
+      "correct": 9.58,
+      "explanation": "Berlín 2009.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es61",
+      "answerType": "number",
+      "prompt": "Koľko etáp má Tour de France?",
+      "category": "sport",
+      "correct": 21,
+      "explanation": "Bežne 21 etáp.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es62",
+      "answerType": "number",
+      "prompt": "Koľko jamiek má štandardné golfové ihrisko?",
+      "category": "sport",
+      "correct": 18,
+      "explanation": "Dva okruhy po deväť.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es63",
+      "answerType": "number",
+      "prompt": "Aká dlhá je futbalová hra bez predĺženia (v minútach)?",
+      "category": "sport",
+      "correct": 90,
+      "explanation": "Dva polčasy po 45.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es64",
+      "answerType": "number",
+      "prompt": "Aká dlhá je štandardná dráha na 400 m (kolo) v metroch?",
+      "category": "sport",
+      "correct": 400,
+      "explanation": "Atletický ovál.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es65",
+      "answerType": "number",
+      "prompt": "Koľko kruhov je na olympijskej vlajke?",
+      "category": "sport",
+      "correct": 5,
+      "explanation": "Päť kontinentov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es66",
+      "answerType": "number",
+      "prompt": "Koľko hráčov má jeden basketbalový tím na ihrisku?",
+      "category": "sport",
+      "correct": 5,
+      "explanation": "Päť hráčov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es67",
+      "answerType": "number",
+      "prompt": "Koľko kontinentov je na Zemi?",
+      "category": "facts",
+      "correct": 7,
+      "explanation": "Podľa bežného delenia.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es68",
+      "answerType": "number",
+      "prompt": "Koľko oceánov je na Zemi?",
+      "category": "facts",
+      "correct": 5,
+      "explanation": "Tichý, Atlantický, Indický, Južný a Severný ľadový.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es69",
+      "answerType": "number",
+      "prompt": "Koľko hodín má rok (bez priestupného)?",
+      "category": "facts",
+      "correct": 8760,
+      "explanation": "365 × 24.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es70",
+      "answerType": "number",
+      "prompt": "Koľko chromozómov má človek?",
+      "category": "facts",
+      "correct": 46,
+      "explanation": "23 párov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es71",
+      "answerType": "number",
+      "prompt": "Akou rýchlosťou sa šíri zvuk vo vzduchu (m/s)?",
+      "category": "facts",
+      "correct": 343,
+      "explanation": "Pri 20 °C.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es72",
+      "answerType": "number",
+      "prompt": "Aký je obvod Zeme na rovníku (v km)?",
+      "category": "facts",
+      "correct": 40075,
+      "explanation": "Približne 40 000 km.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es73",
+      "answerType": "number",
+      "prompt": "Aká je vzdialenosť Zeme od Slnka (v miliónoch km)?",
+      "category": "facts",
+      "correct": 150,
+      "explanation": "Jedna astronomická jednotka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es74",
+      "answerType": "number",
+      "prompt": "Koľko krajín má Európska únia?",
+      "category": "facts",
+      "correct": 27,
+      "explanation": "Po odchode Británie.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es75",
+      "answerType": "number",
+      "prompt": "Koľko písmen má základná latinská abeceda?",
+      "category": "facts",
+      "correct": 26,
+      "explanation": "Od A po Z.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es76",
+      "answerType": "number",
+      "prompt": "Pri akej teplote vrie voda vo Fahrenheitoch?",
+      "category": "facts",
+      "correct": 212,
+      "explanation": "100 °C.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es77",
+      "answerType": "number",
+      "prompt": "Koľko strún má husle?",
+      "category": "facts",
+      "correct": 4,
+      "explanation": "G, D, A, E.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es78",
+      "answerType": "number",
+      "prompt": "Koľko farieb má dúha (podľa tradície)?",
+      "category": "facts",
+      "correct": 7,
+      "explanation": "Od červenej po fialovú.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es79",
+      "answerType": "number",
+      "prompt": "Koľko krajov má Slovensko?",
+      "category": "slovakia",
+      "correct": 8,
+      "explanation": "Od Bratislavského po Košický.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es80",
+      "answerType": "number",
+      "prompt": "Koľko okresov má Slovensko?",
+      "category": "slovakia",
+      "correct": 79,
+      "explanation": "Po poslednom rozdelení.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es81",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Lomnický štít (v metroch)?",
+      "category": "slovakia",
+      "correct": 2634,
+      "explanation": "Druhý najvyšší štít Tatier.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es82",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Kriváň (v metroch)?",
+      "category": "slovakia",
+      "correct": 2494,
+      "explanation": "Symbol Slovenska.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es83",
+      "answerType": "number",
+      "prompt": "Koľko tisíc obyvateľov má Bratislava?",
+      "category": "slovakia",
+      "correct": 475,
+      "explanation": "Podľa sčítania 2021.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es84",
+      "answerType": "number",
+      "prompt": "Aká je rozloha Slovenska v km²?",
+      "category": "slovakia",
+      "correct": 49035,
+      "explanation": "Približne 49 tisíc km².",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es85",
+      "answerType": "number",
+      "prompt": "Koľko národných parkov je na Slovensku?",
+      "category": "slovakia",
+      "correct": 9,
+      "explanation": "Napríklad TANAP, Slovenský raj, Poloniny.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es86",
+      "answerType": "number",
+      "prompt": "Aká dlhá je rieka Váh v km?",
+      "category": "slovakia",
+      "correct": 406,
+      "explanation": "Najdlhšia slovenská rieka.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es87",
+      "answerType": "number",
+      "prompt": "Koľko pamiatok UNESCO je na Slovensku?",
+      "category": "slovakia",
+      "correct": 8,
+      "explanation": "Pamiatky a prírodné lokality.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es88",
+      "answerType": "number",
+      "prompt": "Koľko mestských častí má Bratislava?",
+      "category": "slovakia",
+      "correct": 17,
+      "explanation": "Od Starého Mesta po Záhorskú Bystricu.",
       "timeLimitSec": 40
     }
   ]
