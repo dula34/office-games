@@ -89,6 +89,7 @@ describe('HostPage', () => {
       questionLimit: 20,
       gameLimits: {},
       bonusAttempts: 10,
+      joinQrVisible: true,
     });
   });
 
@@ -127,6 +128,7 @@ describe('HostPage', () => {
       questionLimit: null,
       gameLimits: {},
       bonusAttempts: 10,
+      joinQrVisible: true,
     });
   });
 
@@ -149,6 +151,7 @@ describe('HostPage', () => {
       questionLimit: 20,
       gameLimits: { music: 10 },
       bonusAttempts: 10,
+      joinQrVisible: true,
     });
   });
 
@@ -247,8 +250,9 @@ describe('HostPage', () => {
     expect(vi.mocked(hostApi.create).mock.calls[0]?.[1]).not.toHaveProperty('gameIds');
   });
 
-  it('can keep the join QR code on the big screen during the game', async () => {
+  it('keeps the join QR code on the big screen by default and lets the host turn it off', async () => {
     await signIn();
+    expect(screen.getByLabelText(/Nechať QR kód na veľkej obrazovke/)).toBeChecked();
 
     fireEvent.click(screen.getByLabelText(/Nechať QR kód na veľkej obrazovke/));
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
@@ -256,7 +260,7 @@ describe('HostPage', () => {
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith(
       'tok',
-      expect.objectContaining({ joinQrVisible: true }),
+      expect.objectContaining({ joinQrVisible: false }),
     );
   });
 });

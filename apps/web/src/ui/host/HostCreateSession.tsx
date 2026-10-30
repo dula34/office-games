@@ -39,7 +39,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const [mode, setMode] = useState<TeamSelection>('PLAYERS');
   const [enabled, setEnabled] = useState<string[] | null>(null);
   const [topics, setTopics] = useState<QuestionCategory[]>([...QUESTION_CATEGORIES]);
-  const [keepQr, setKeepQr] = useState(false);
+  const [keepQr, setKeepQr] = useState(true);
   const [bonusAttempts, setBonusAttempts] = useState(String(BONUS_ATTEMPTS_DEFAULT));
   const [allQuestions, setAllQuestions] = useState(false);
   const [questions, setQuestions] = useState(String(DEFAULT_QUESTIONS_PER_GAME));
@@ -93,7 +93,7 @@ export function HostCreateSession({ token }: { token: string }) {
         bonusAttempts: Number(bonusAttempts),
         ...(topics.length < QUESTION_CATEGORIES.length && { categories: topics }),
         ...(enabled !== null && enabled.length < games.length && { gameIds: enabled }),
-        ...(keepQr && { joinQrVisible: true }),
+        joinQrVisible: keepQr,
       });
       if (startNow) {
         // If starting fails the host still lands on the lobby, where "start" can be pressed again.

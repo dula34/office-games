@@ -90,7 +90,7 @@ When creating a game the host chooses:
 - **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
   elapsed time up, and the time cannot be extended).
 - **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
-- **Join QR code during the game**: keep the QR code and PIN on the big screen while the game runs, so
+- **Join QR code during the game** (on by default): keep the QR code and PIN on the big screen while the game runs, so
   people can still join a game in progress (late joiners are placed into a team automatically). It can
   also be switched on or off at any time from the host dashboard.
 - **Start without players**: the host may start the game before anyone has joined (for example with the QR
