@@ -43,7 +43,7 @@ before first paint. Tokens live in `apps/web/src/styles/tokens.css` (source: `de
 
 ## Status
 
-Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) are done. Next: M4, content.
+Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) and M4 (content) are done. Next: M5, player UI.
 
 ## API overview
 
@@ -52,3 +52,17 @@ Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and
   for host and big screen). The server pushes `session.changed` and `progress.changed`; clients then
   refetch state over REST. Responses carry `serverTimeMs` for clock correction.
 - A sweeper applies question deadlines and the session end every second.
+
+## Content
+
+All content is Slovak and lives in `content/`:
+
+- `content/games/*.json`: 8 games with 30 questions each (240 in total), about half of them developer/IT themed.
+- `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
+  geometric approximations, not official brand assets.
+- `content/media/melodies`: public-domain or traditional melodies as note sequences, played by the
+  browser synth (`apps/web/src/audio`). No copyrighted recordings are used.
+- Media files have opaque names (`l01.svg`, `m07.json`) so file names never give an answer away.
+
+To add questions, append to a game JSON file. The server validates packs and media references at
+startup and `npm test` validates the shipped content.
