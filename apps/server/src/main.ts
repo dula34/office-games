@@ -1,8 +1,12 @@
-import { buildApp } from './adapters/http/app.js';
 import { loadConfig } from './config.js';
+import { createServer } from './server.js';
 
 const config = loadConfig();
-const app = buildApp();
+const server = await createServer(config);
 
-await app.listen({ port: config.port, host: '0.0.0.0' });
+await server.start();
 console.log(`Office Games server listening on port ${config.port}`);
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+  process.once(signal, () => void server.stop().then(() => process.exit(0)));
+}
