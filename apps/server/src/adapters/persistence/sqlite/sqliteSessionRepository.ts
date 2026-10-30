@@ -1,0 +1,182 @@
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname } from 'node:path';
+import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
+import type { SessionStatus } from '@office-games/shared';
+import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
+import type { SessionRepository } from '../../../domain/ports.js';
+import type { Player, Session, Team } from '../../../domain/session.js';
+import { runMigrations } from './migrations.js';
+
+// Loaded via require: Vite strips the `node:` prefix of static imports, which breaks `node:sqlite`.
+const { DatabaseSync } = createRequire(import.meta.url)(
+  'node:sqlite',
+) as typeof import('node:sqlite');
+type DatabaseSync = DatabaseSyncType;
+
+interface SessionRow {
+  id: string;
+  pin: string;
+  status: SessionStatus;
+  duration_ms: number;
+  elapsed_before_run_ms: number;
+  running_since: number | null;
+}
+
+interface ProgressRow {
+  team_id: string;
+  game_id: string;
+  question_ids: string;
+  opened_at_active_ms: number | null;
+  records: string;
+}
+
+export class SqliteSessionRepository implements SessionRepository {
+  private readonly db: DatabaseSync;
+
+  constructor(file: string) {
+    if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
+    this.db = new DatabaseSync(file);
+    this.db.exec('PRAGMA journal_mode = WAL');
+    this.db.exec('PRAGMA foreign_keys = ON');
+    runMigrations(this.db);
+  }
+
+  close(): void {
+    this.db.close();
+  }
+
+  async findById(id: string): Promise<Session | null> {
+    const row = this.db.prepare('SELECT * FROM sessions WHERE id = ?').get(id) as
+      SessionRow | undefined;
+    return row ? this.hydrate(row) : null;
+  }
+
+  async findByPin(pin: string): Promise<Session | null> {
+    const row = this.db.prepare('SELECT * FROM sessions WHERE pin = ?').get(pin) as
+      SessionRow | undefined;
+    return row ? this.hydrate(row) : null;
+  }
+
+  async save(session: Session): Promise<void> {
+    this.transaction(() => {
+      this.db
+        .prepare(
+          `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since)
+           VALUES (?, ?, ?, ?, ?, ?)
+           ON CONFLICT(id) DO UPDATE SET
+             pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
+             elapsed_before_run_ms = excluded.elapsed_before_run_ms,
+             running_since = excluded.running_since`,
+        )
+        .run(
+          session.id,
+          session.pin,
+          session.status,
+          session.durationMs,
+          session.elapsedBeforeRunMs,
+          session.runningSince,
+        );
+
+      this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
+      this.db.prepare('DELETE FROM players WHERE session_id = ?').run(session.id);
+
+      const insertTeam = this.db.prepare(
+        'INSERT INTO teams (session_id, id, name, position) VALUES (?, ?, ?, ?)',
+      );
+      session.teams.forEach((team, position) =>
+        insertTeam.run(session.id, team.id, team.name, position),
+      );
+
+      const insertPlayer = this.db.prepare(
+        'INSERT INTO players (session_id, id, name, team_id, position) VALUES (?, ?, ?, ?, ?)',
+      );
+      session.players.forEach((player, position) =>
+        insertPlayer.run(session.id, player.id, player.name, player.teamId, position),
+      );
+    });
+  }
+
+  async findProgress(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+  ): Promise<GameProgress | null> {
+    const row = this.db
+      .prepare('SELECT * FROM progress WHERE session_id = ? AND team_id = ? AND game_id = ?')
+      .get(sessionId, teamId, gameId) as ProgressRow | undefined;
+    return row ? toProgress(row) : null;
+  }
+
+  async listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]> {
+    const rows = (teamId === undefined
+      ? this.db.prepare('SELECT * FROM progress WHERE session_id = ?').all(sessionId)
+      : this.db
+          .prepare('SELECT * FROM progress WHERE session_id = ? AND team_id = ?')
+          .all(sessionId, teamId)) as unknown as ProgressRow[];
+    return rows.map(toProgress);
+  }
+
+  async saveProgress(sessionId: string, progress: GameProgress): Promise<void> {
+    this.db
+      .prepare(
+        `INSERT INTO progress (session_id, team_id, game_id, question_ids, opened_at_active_ms, records)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(session_id, team_id, game_id) DO UPDATE SET
+           question_ids = excluded.question_ids,
+           opened_at_active_ms = excluded.opened_at_active_ms,
+           records = excluded.records`,
+      )
+      .run(
+        sessionId,
+        progress.teamId,
+        progress.gameId,
+        JSON.stringify(progress.questionIds),
+        progress.openedAtActiveMs,
+        JSON.stringify(progress.records),
+      );
+  }
+
+  private hydrate(row: SessionRow): Session {
+    const teams = this.db
+      .prepare('SELECT id, name FROM teams WHERE session_id = ? ORDER BY position')
+      .all(row.id) as unknown as Team[];
+    const players = (
+      this.db
+        .prepare('SELECT id, name, team_id FROM players WHERE session_id = ? ORDER BY position')
+        .all(row.id) as unknown as { id: string; name: string; team_id: string | null }[]
+    ).map((player): Player => ({ id: player.id, name: player.name, teamId: player.team_id }));
+
+    return {
+      id: row.id,
+      pin: row.pin,
+      status: row.status,
+      durationMs: row.duration_ms,
+      elapsedBeforeRunMs: row.elapsed_before_run_ms,
+      runningSince: row.running_since,
+      teams: teams.map((team) => ({ id: team.id, name: team.name })),
+      players,
+    };
+  }
+
+  private transaction(work: () => void): void {
+    this.db.exec('BEGIN');
+    try {
+      work();
+      this.db.exec('COMMIT');
+    } catch (error) {
+      this.db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+}
+
+function toProgress(row: ProgressRow): GameProgress {
+  return {
+    teamId: row.team_id,
+    gameId: row.game_id,
+    questionIds: JSON.parse(row.question_ids) as string[],
+    openedAtActiveMs: row.opened_at_active_ms,
+    records: JSON.parse(row.records) as AnswerRecord[],
+  };
+}

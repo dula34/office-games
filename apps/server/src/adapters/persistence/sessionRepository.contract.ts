@@ -1,0 +1,99 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createProgress, openQuestion, submitAnswer } from '../../domain/gameProgress.js';
+import type { SessionRepository } from '../../domain/ports.js';
+import type { Game } from '../../domain/question.js';
+import { createSession, joinPlayer, startSession } from '../../domain/session.js';
+
+const game: Game = {
+  id: 'g1',
+  type: 'general-knowledge',
+  title: 'Quiz',
+  questions: [
+    {
+      id: 'q1',
+      answerType: 'choice',
+      prompt: 'Pick B',
+      options: ['A', 'B'],
+      correctIndex: 1,
+      explanation: 'B is right',
+      timeLimitSec: 30,
+    },
+  ],
+};
+
+function sampleSession() {
+  let session = createSession({
+    id: 's1',
+    pin: '111111',
+    durationMs: 3_600_000,
+    teams: [
+      { id: 't1', name: 'Foxes' },
+      { id: 't2', name: 'Wolves' },
+    ],
+  });
+  session = joinPlayer(session, { id: 'p1', name: 'Marek', teamId: 't1' });
+  session = joinPlayer(session, { id: 'p2', name: 'Jana', teamId: null });
+  return startSession(session, 1_000);
+}
+
+/** Shared behaviour every SessionRepository implementation must satisfy. */
+export function sessionRepositoryContract(name: string, create: () => SessionRepository): void {
+  describe(`${name} SessionRepository`, () => {
+    let repository: SessionRepository;
+
+    beforeEach(() => {
+      repository = create();
+    });
+
+    it('returns null for unknown sessions', async () => {
+      expect(await repository.findById('nope')).toBeNull();
+      expect(await repository.findByPin('000000')).toBeNull();
+    });
+
+    it('round-trips a session with teams and players', async () => {
+      const session = sampleSession();
+      await repository.save(session);
+
+      expect(await repository.findById('s1')).toEqual(session);
+      expect(await repository.findByPin('111111')).toEqual(session);
+    });
+
+    it('overwrites an existing session on save', async () => {
+      const session = sampleSession();
+      await repository.save(session);
+      const updated = joinPlayer(session, { id: 'p3', name: 'Peter', teamId: 't2' });
+      await repository.save(updated);
+
+      const loaded = await repository.findById('s1');
+      expect(loaded?.players.map((p) => p.id)).toEqual(['p1', 'p2', 'p3']);
+    });
+
+    it('stores and lists progress per session and team', async () => {
+      await repository.save(sampleSession());
+      const opened = openQuestion(createProgress('t1', game), 5_000);
+      const answered = submitAnswer(
+        opened,
+        game.questions[0]!,
+        { type: 'choice', index: 1 },
+        'p1',
+        9_000,
+      );
+      await repository.saveProgress('s1', answered.progress);
+      await repository.saveProgress('s1', createProgress('t2', game));
+
+      expect(await repository.findProgress('s1', 't1', 'g1')).toEqual(answered.progress);
+      expect(await repository.findProgress('s1', 't1', 'other')).toBeNull();
+      expect(await repository.listProgress('s1')).toHaveLength(2);
+      expect((await repository.listProgress('s1', 't2')).map((p) => p.teamId)).toEqual(['t2']);
+      expect(await repository.listProgress('other-session')).toEqual([]);
+    });
+
+    it('does not share state between a stored value and the caller', async () => {
+      await repository.save(sampleSession());
+      const loaded = await repository.findById('s1');
+      loaded?.players.push({ id: 'ghost', name: 'Ghost', teamId: null });
+
+      expect((await repository.findById('s1'))?.players).toHaveLength(2);
+    });
+  });
+}

@@ -1,0 +1,54 @@
+import type { DatabaseSync } from 'node:sqlite';
+
+/** Each entry upgrades the schema by one version; never edit an entry that has shipped. */
+const MIGRATIONS: readonly string[] = [
+  `
+  CREATE TABLE sessions (
+    id TEXT PRIMARY KEY,
+    pin TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    elapsed_before_run_ms INTEGER NOT NULL,
+    running_since INTEGER
+  );
+  CREATE TABLE teams (
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (session_id, id)
+  );
+  CREATE TABLE players (
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    team_id TEXT,
+    position INTEGER NOT NULL,
+    PRIMARY KEY (session_id, id)
+  );
+  CREATE TABLE progress (
+    session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+    team_id TEXT NOT NULL,
+    game_id TEXT NOT NULL,
+    question_ids TEXT NOT NULL,
+    opened_at_active_ms INTEGER,
+    records TEXT NOT NULL,
+    PRIMARY KEY (session_id, team_id, game_id)
+  );
+  `,
+];
+
+export function runMigrations(db: DatabaseSync): void {
+  const row = db.prepare('PRAGMA user_version').get() as { user_version: number };
+  for (let version = row.user_version; version < MIGRATIONS.length; version++) {
+    db.exec('BEGIN');
+    try {
+      db.exec(MIGRATIONS[version] as string);
+      db.exec(`PRAGMA user_version = ${version + 1}`);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+}
