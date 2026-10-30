@@ -18,6 +18,11 @@ export interface PublicQuestionView {
 
 export interface RevealView {
   questionId: string;
+  /** The answered question, so clients can show it next to the correct answer. */
+  prompt: string;
+  media?: string;
+  answerType: 'choice' | 'boolean' | 'number';
+  options?: string[];
   outcome: 'ANSWERED' | 'EXPIRED';
   isCorrect: boolean;
   basePoints: number;

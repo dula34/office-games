@@ -233,6 +233,10 @@ function correctAnswerOf(question: Question): Answer {
 function reveal(question: Question, record: AnswerRecord): RevealView {
   return {
     questionId: question.id,
+    prompt: question.prompt,
+    ...(question.media !== undefined && { media: question.media }),
+    answerType: question.answerType,
+    ...(question.answerType === 'choice' && { options: question.options }),
     outcome: record.outcome,
     isCorrect: record.isCorrect,
     basePoints: record.basePoints,

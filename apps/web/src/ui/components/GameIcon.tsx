@@ -1,0 +1,32 @@
+import type { GameType } from '@office-games/shared';
+
+const PATHS: Record<GameType, string> = {
+  'emoji-quiz':
+    'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01',
+  'guess-the-logo': 'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z',
+  'general-knowledge': 'M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 17h.01',
+  'true-or-false': 'M5 12.5l4.5 4.5L19 7.5',
+  'guess-the-picture': 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01',
+  'music-quiz':
+    'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z',
+  estimation: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  rebus: 'M5 5h5a2 2 0 1 1 4 0h5v5a2 2 0 1 0 0 4v5H5z',
+};
+
+export function GameIcon({ type, size = 22 }: { type: GameType; size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={PATHS[type]} />
+    </svg>
+  );
+}

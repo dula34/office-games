@@ -1,0 +1,59 @@
+import type {
+  AnswerDto,
+  GameStateView,
+  JoinResponse,
+  RevealView,
+  SessionDto,
+  SessionOverviewView,
+  TeamDashboardView,
+  WithServerTime,
+} from '@office-games/shared';
+import { request } from './client';
+
+const teamPath = (sessionId: string, teamId: string) =>
+  `/api/sessions/${sessionId}/teams/${teamId}`;
+const gamePath = (sessionId: string, teamId: string, gameId: string) =>
+  `${teamPath(sessionId, teamId)}/games/${gameId}`;
+
+export const playerApi = {
+  /** Public overview by PIN; used by the join screen to list teams. */
+  lobby: (pin: string) =>
+    request<WithServerTime<SessionOverviewView>>('GET', `/api/display/${pin}`),
+
+  join: (body: { pin: string; name: string; playerId?: string; teamId?: string }) =>
+    request<JoinResponse>('POST', '/api/join', body),
+
+  chooseTeam: (sessionId: string, playerId: string, teamId: string) =>
+    request<SessionDto>('POST', `/api/sessions/${sessionId}/team`, { playerId, teamId }),
+
+  dashboard: (sessionId: string, teamId: string) =>
+    request<WithServerTime<TeamDashboardView>>('GET', `${teamPath(sessionId, teamId)}/dashboard`),
+
+  game: (sessionId: string, teamId: string, gameId: string) =>
+    request<WithServerTime<GameStateView>>('GET', gamePath(sessionId, teamId, gameId)),
+
+  openGame: (sessionId: string, teamId: string, gameId: string) =>
+    request<WithServerTime<GameStateView>>('POST', `${gamePath(sessionId, teamId, gameId)}/open`),
+
+  openQuestion: (sessionId: string, teamId: string, gameId: string, questionId: string) =>
+    request<WithServerTime<GameStateView>>(
+      'POST',
+      `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/open`,
+    ),
+
+  answer: (
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    questionId: string,
+    playerId: string,
+    answer: AnswerDto,
+  ) =>
+    request<WithServerTime<RevealView>>(
+      'POST',
+      `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/answer`,
+      { playerId, answer },
+    ),
+};
+
+export const mediaUrl = (media: string) => `/api/media/${media}`;
