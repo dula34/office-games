@@ -6,7 +6,7 @@ import { useHostStore } from '../../host/hostStore';
 import { HostPage } from './HostPage';
 
 vi.mock('../../api/hostApi', () => ({
-  hostApi: { login: vi.fn(), create: vi.fn(), view: vi.fn(), games: vi.fn() },
+  hostApi: { login: vi.fn(), create: vi.fn(), view: vi.fn(), games: vi.fn(), action: vi.fn() },
 }));
 vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 
@@ -79,7 +79,7 @@ describe('HostPage', () => {
   it('creates a session with the defaults: 20 questions per game, limited teams and a timer', async () => {
     await signIn();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
@@ -92,13 +92,32 @@ describe('HostPage', () => {
     });
   });
 
+  it('creates and starts the game in one step', async () => {
+    vi.mocked(hostApi.action).mockResolvedValue(sessionDto);
+    await signIn();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a hneď spustiť' }));
+
+    await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
+    expect(hostApi.action).toHaveBeenCalledWith('tok', 's1', 'start');
+  });
+
+  it('does not start the game when only creating it', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
+
+    await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
+    expect(hostApi.action).not.toHaveBeenCalled();
+  });
+
   it('can create a game without a timer, without a team limit and with all questions', async () => {
     await signIn();
 
     fireEvent.click(screen.getByLabelText('Bez časomiery (hru ukončíš ručne)'));
     fireEvent.click(screen.getByLabelText('Neobmedzovať veľkosť tímu'));
     fireEvent.click(screen.getByLabelText('Použiť všetky otázky'));
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
@@ -120,7 +139,7 @@ describe('HostPage', () => {
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Hudba' }), {
       target: { value: '10' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
@@ -140,7 +159,7 @@ describe('HostPage', () => {
       target: { value: '61' },
     });
     expect(await screen.findByRole('alert')).toHaveTextContent('Zadaj číslo od 1 do 60.');
-    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
       target: { value: '20' },
@@ -148,7 +167,7 @@ describe('HostPage', () => {
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Hudba' }), {
       target: { value: '31' },
     });
-    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
   });
 
   it('keeps a team limit for automatic teams', async () => {
@@ -167,12 +186,12 @@ describe('HostPage', () => {
     fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
       target: { value: '41' },
     });
-    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
       target: { value: '20' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith(
@@ -190,7 +209,7 @@ describe('HostPage', () => {
       fireEvent.click(screen.getByLabelText(topic));
     }
     expect(screen.getByText('Vyber aspoň jeden okruh.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
 
     fireEvent.click(screen.getByLabelText('Film'));
     expect(screen.getByText('bez otázok')).toBeInTheDocument();
@@ -203,7 +222,7 @@ describe('HostPage', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
     expect(screen.getByRole('spinbutton', { name: 'Hudba' })).toBeDisabled();
     expect(screen.getByText('vypnutá')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith(
@@ -218,11 +237,11 @@ describe('HostPage', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Emoji' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
     expect(screen.getByText('Vyber aspoň jednu hru.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Emoji' }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'Hudba' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(vi.mocked(hostApi.create).mock.calls[0]?.[1]).not.toHaveProperty('gameIds');
@@ -232,7 +251,7 @@ describe('HostPage', () => {
     await signIn();
 
     fireEvent.click(screen.getByLabelText(/Nechať QR kód na veľkej obrazovke/));
-    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(hostApi.create).toHaveBeenCalledWith(

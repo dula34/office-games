@@ -3,6 +3,16 @@
   margin: 0 auto;
 }
 
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.submitRow > * {
+  flex: 1 1 240px;
+}
+
 .wide {
   width: min(100%, 1040px);
   margin: 0 auto;

@@ -72,7 +72,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const gamesOk = games.some(isEnabled);
   const valid = minutesOk && teamSizeOk && globalOk && perGameOk && topicsOk && gamesOk && bonusOk;
 
-  const submit = async (event: FormEvent) => {
+  const submit = async (event: FormEvent, startNow = false) => {
     event.preventDefault();
     setBusy(true);
     try {
@@ -95,6 +95,10 @@ export function HostCreateSession({ token }: { token: string }) {
         ...(enabled !== null && enabled.length < games.length && { gameIds: enabled }),
         ...(keepQr && { joinQrVisible: true }),
       });
+      if (startNow) {
+        // If starting fails the host still lands on the lobby, where "start" can be pressed again.
+        await hostApi.action(token, session.id, 'start').catch(() => undefined);
+      }
       setSessionId(session.id);
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 401) return setToken(null);
@@ -334,9 +338,15 @@ export function HostCreateSession({ token }: { token: string }) {
             {error}
           </p>
         )}
-        <Button type="submit" disabled={busy || !valid}>
-          {sk.host.create}
-        </Button>
+        <div className={styles.submitRow}>
+          <Button type="submit" variant="secondary" disabled={busy || !valid}>
+            {sk.host.create}
+          </Button>
+          <Button type="button" disabled={busy || !valid} onClick={(event) => submit(event, true)}>
+            {sk.host.createAndStart}
+          </Button>
+        </div>
+        <p className={styles.muted}>{sk.host.createHint}</p>
       </form>
     </Card>
   );

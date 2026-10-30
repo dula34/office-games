@@ -177,7 +177,10 @@ export const sk = {
     teamName: (n: number) => `Tím ${n}`,
     addTeam: 'Pridať tím',
     removeTeam: 'Odstrániť tím',
-    create: 'Vytvoriť hru',
+    create: 'Vytvoriť a počkať na hráčov',
+    createAndStart: 'Vytvoriť a hneď spustiť',
+    createHint:
+      'Počkať na hráčov: hráči sa najprv pripoja a hru spustíš ty. Hneď spustiť: časomiera začne bežať ihneď, ostatní sa pripájajú za behu.',
     status: { LOBBY: 'Lobby', RUNNING: 'Beží', PAUSED: 'Pozastavená', FINISHED: 'Skončila' },
     remaining: 'Zostáva',
     elapsed: 'Uplynulo',
