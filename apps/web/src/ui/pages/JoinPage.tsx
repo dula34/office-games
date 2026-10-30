@@ -15,7 +15,11 @@ type TeamChoice = { kind: 'team'; teamId: string } | { kind: 'new' } | { kind: '
 
 export function JoinPage() {
   const identity = usePlayerStore((state) => state.identity);
-  return identity ? <Navigate to="/play" replace /> : <JoinForm />;
+  const [params] = useSearchParams();
+  const scannedPin = params.get('pin');
+  // A scanned QR code for another game must not resume the stored (older) game.
+  const isOtherGame = scannedPin !== null && scannedPin !== identity?.pin;
+  return identity && !isOtherGame ? <Navigate to="/play" replace /> : <JoinForm />;
 }
 
 function JoinForm() {

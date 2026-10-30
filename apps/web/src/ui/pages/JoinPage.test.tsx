@@ -159,4 +159,23 @@ describe('JoinPage', () => {
 
     expect(screen.getByText('dashboard')).toBeInTheDocument();
   });
+
+  it('shows the join form when the scanned PIN belongs to another game than the stored one', async () => {
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    renderJoin('/?pin=654321');
+
+    expect(screen.queryByText('dashboard')).not.toBeInTheDocument();
+    expect(await screen.findByLabelText(/pin/i)).toHaveValue('654321');
+  });
+
+  it('keeps resuming when the scanned PIN is the stored game', () => {
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    renderJoin('/?pin=123456');
+
+    expect(screen.getByText('dashboard')).toBeInTheDocument();
+  });
 });
