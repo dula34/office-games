@@ -16,19 +16,21 @@ interface HintPanelProps {
 export function HintPanel({ hints, total, disabled, onReveal }: HintPanelProps) {
   const cost = Math.round(BASE_POINTS / total);
   const list = useRef<HTMLOListElement>(null);
-  // The list can be squeezed on a small phone; keep the newest hint in view.
+  // The newest hint is on top; on a small phone the list is squeezed, so scroll back to it.
   useEffect(() => {
-    if (list.current) list.current.scrollTop = list.current.scrollHeight;
+    if (list.current) list.current.scrollTop = 0;
   }, [hints.length]);
   return (
     <div className={styles.panel}>
       <ol ref={list} className={styles.list} aria-label={sk.game.hintsTitle}>
-        {hints.map((hint, index) => (
-          <li key={index} className={styles.hint}>
-            <span className={styles.label}>{sk.game.hintOf(index + 1, total)}</span>
-            <span>{hint}</span>
-          </li>
-        ))}
+        {hints
+          .map((hint, index) => (
+            <li key={index} className={styles.hint}>
+              <span className={styles.label}>{sk.game.hintOf(index + 1, total)}</span>
+              <span>{hint}</span>
+            </li>
+          ))
+          .reverse()}
       </ol>
       {hints.length < total && (
         <Button variant="secondary" disabled={disabled} onClick={onReveal}>

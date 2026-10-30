@@ -11,6 +11,23 @@ describe('HintPanel', () => {
     expect(screen.getByRole('button', { name: 'Ďalšia nápoveda (−25 b)' })).toBeInTheDocument();
   });
 
+  it('lists the newest hint first', () => {
+    render(
+      <HintPanel
+        hints={['Prvá', 'Druhá', 'Tretia']}
+        total={4}
+        disabled={false}
+        onReveal={vi.fn()}
+      />,
+    );
+
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      'Nápoveda 3 z 4Tretia',
+      'Nápoveda 2 z 4Druhá',
+      'Nápoveda 1 z 4Prvá',
+    ]);
+  });
+
   it('asks for the next hint', () => {
     const onReveal = vi.fn();
     render(<HintPanel hints={['Prvá']} total={3} disabled={false} onReveal={onReveal} />);
