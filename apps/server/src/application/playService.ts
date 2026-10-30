@@ -1,0 +1,246 @@
+import { DomainError } from '../domain/errors.js';
+import {
+  createProgress,
+  currentQuestionId,
+  isCompleted,
+  openQuestion,
+  progressPoints,
+  progressStatus,
+  questionDeadlineMs,
+  submitAnswer,
+  type AnswerRecord,
+  type GameProgress,
+} from '../domain/gameProgress.js';
+import type { Answer, Game, Question } from '../domain/question.js';
+import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
+import { computeLeaderboard } from './standings.js';
+import type { SessionLifecycle } from './sessionLifecycle.js';
+import type {
+  GameStateView,
+  GameSummaryView,
+  PublicQuestionView,
+  RevealView,
+  TeamDashboardView,
+} from './views.js';
+
+export class PlayService {
+  constructor(private readonly lifecycle: SessionLifecycle) {}
+
+  private get deps() {
+    return this.lifecycle.deps;
+  }
+
+  getTeamDashboard(sessionId: string, teamId: string): Promise<TeamDashboardView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      const team = requireTeam(session, teamId);
+      await this.lifecycle.sweepExpiredQuestions(session, teamId);
+
+      const [games, allProgress] = await Promise.all([
+        this.deps.content.listGames(),
+        this.deps.sessions.listProgress(session.id),
+      ]);
+      const own = allProgress.filter((progress) => progress.teamId === teamId);
+      const ranking = computeLeaderboard(session, allProgress).find((r) => r.teamId === teamId);
+
+      return {
+        teamId,
+        teamName: team.name,
+        score: ranking?.score ?? 0,
+        rank: ranking?.rank ?? session.teams.length,
+        sessionStatus: session.status,
+        remainingMs: remainingMs(session, this.deps.clock.now()),
+        games: games.map((game) =>
+          summarize(game, own.find((progress) => progress.gameId === game.id) ?? null),
+        ),
+      };
+    });
+  }
+
+  getGameState(sessionId: string, teamId: string, gameId: string): Promise<GameStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      await this.lifecycle.sweepExpiredQuestions(session, teamId);
+      const game = await this.requireGame(gameId);
+      const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      return this.buildGameState(session, game, progress);
+    });
+  }
+
+  /** Creates the team's progress for a game on first entry. Does not start any question timer. */
+  openGame(sessionId: string, teamId: string, gameId: string): Promise<GameStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      requireRunning(session);
+      const game = await this.requireGame(gameId);
+      const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      if (existing) return this.buildGameState(session, game, existing);
+
+      const created = createProgress(teamId, game);
+      await this.lifecycle.saveProgress(session.id, created);
+      return this.buildGameState(session, game, created);
+    });
+  }
+
+  /** Starts the timer of the current question; `questionId` guards against double-advancing. */
+  openQuestion(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    questionId: string,
+  ): Promise<GameStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      requireRunning(session);
+      await this.lifecycle.sweepExpiredQuestions(session, teamId);
+      const game = await this.requireGame(gameId);
+      const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      const progress = existing ?? createProgress(teamId, game);
+
+      if (currentQuestionId(progress) !== questionId) {
+        throw new DomainError(
+          'QUESTION_MISMATCH',
+          `Question ${questionId} is not the current question`,
+        );
+      }
+      const opened = openQuestion(progress, elapsedActiveMs(session, this.deps.clock.now()));
+      if (opened !== existing) await this.lifecycle.saveProgress(session.id, opened);
+      return this.buildGameState(session, game, opened);
+    });
+  }
+
+  /** The first submission of a team wins; later ones fail because the question has moved on. */
+  submitAnswer(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    playerId: string,
+    questionId: string,
+    answer: Answer,
+  ): Promise<RevealView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      if (!session.players.some((p) => p.id === playerId && p.teamId === teamId)) {
+        throw new DomainError('PLAYER_NOT_IN_TEAM', `Player ${playerId} is not in team ${teamId}`);
+      }
+      requireRunning(session);
+
+      const game = await this.requireGame(gameId);
+      const question = game.questions.find((q) => q.id === questionId);
+      if (!question)
+        throw new DomainError('QUESTION_NOT_FOUND', `Question ${questionId} not found`);
+      const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      if (!progress)
+        throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has not been started`);
+
+      const activeMs = elapsedActiveMs(session, this.deps.clock.now());
+      const resolution = submitAnswer(progress, question, answer, playerId, activeMs);
+      await this.lifecycle.saveProgress(session.id, resolution.progress);
+      return reveal(question, resolution.record);
+    });
+  }
+
+  private async requireGame(gameId: string): Promise<Game> {
+    const game = await this.deps.content.findGame(gameId);
+    if (!game) throw new DomainError('GAME_NOT_FOUND', `Game ${gameId} not found`);
+    return game;
+  }
+
+  private buildGameState(
+    session: Session,
+    game: Game,
+    progress: GameProgress | null,
+  ): GameStateView {
+    const activeMs = elapsedActiveMs(session, this.deps.clock.now());
+    const records = progress?.records ?? [];
+    const lastRecord = records[records.length - 1];
+    const lastQuestion = game.questions.find((q) => q.id === lastRecord?.questionId);
+    const index = records.length;
+    const current = game.questions[index];
+
+    return {
+      gameId: game.id,
+      status: progress ? progressStatus(progress) : 'NOT_STARTED',
+      answered: records.length,
+      total: game.questions.length,
+      points: progress ? progressPoints(progress) : 0,
+      question:
+        current && (!progress || !isCompleted(progress))
+          ? publicQuestion(current, index, progress, activeMs)
+          : null,
+      lastResult: lastRecord && lastQuestion ? reveal(lastQuestion, lastRecord) : null,
+    };
+  }
+}
+
+function requireTeam(session: Session, teamId: string) {
+  const team = session.teams.find((t) => t.id === teamId);
+  if (!team) throw new DomainError('TEAM_NOT_FOUND', `Team ${teamId} not found`);
+  return team;
+}
+
+function requireRunning(session: Session): void {
+  if (session.status !== 'RUNNING') {
+    throw new DomainError(
+      'SESSION_NOT_ACCEPTING_ANSWERS',
+      `Session is ${session.status}, play is not possible`,
+    );
+  }
+}
+
+function summarize(game: Game, progress: GameProgress | null): GameSummaryView {
+  return {
+    gameId: game.id,
+    type: game.type,
+    title: game.title,
+    status: progress ? progressStatus(progress) : 'NOT_STARTED',
+    answered: progress?.records.length ?? 0,
+    total: game.questions.length,
+    points: progress ? progressPoints(progress) : 0,
+  };
+}
+
+function publicQuestion(
+  question: Question,
+  index: number,
+  progress: GameProgress | null,
+  activeMs: number,
+): PublicQuestionView {
+  const deadline = progress ? questionDeadlineMs(progress, question) : null;
+  return {
+    id: question.id,
+    index,
+    prompt: question.prompt,
+    ...(question.media !== undefined && { media: question.media }),
+    answerType: question.answerType,
+    ...(question.answerType === 'choice' && { options: question.options }),
+    timeLimitSec: question.timeLimitSec,
+    opened: deadline !== null,
+    remainingMs: deadline === null ? null : Math.max(0, deadline - activeMs),
+  };
+}
+
+function correctAnswerOf(question: Question): Answer {
+  switch (question.answerType) {
+    case 'choice':
+      return { type: 'choice', index: question.correctIndex };
+    case 'boolean':
+      return { type: 'boolean', value: question.correct };
+    case 'number':
+      return { type: 'number', value: question.correct };
+  }
+}
+
+function reveal(question: Question, record: AnswerRecord): RevealView {
+  return {
+    questionId: question.id,
+    outcome: record.outcome,
+    isCorrect: record.isCorrect,
+    basePoints: record.basePoints,
+    bonusPoints: record.bonusPoints,
+    points: record.points,
+    givenAnswer: record.answer,
+    correctAnswer: correctAnswerOf(question),
+    explanation: question.explanation,
+    submittedBy: record.submittedBy,
+  };
+}
