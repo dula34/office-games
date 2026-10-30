@@ -43,7 +43,14 @@ before first paint. Tokens live in `apps/web/src/styles/tokens.css` (source: `de
 
 ## Status
 
-Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) and M4 (content) are done. Next: M5, player UI.
+Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) M4 (content) and M5 (player UI) are done. Next: M6, host dashboard and big screen.
+
+## Player UI
+
+Mobile-first screens: join (`/`, supports `/?pin=123456` from the QR code), team dashboard (`/play`) and
+game screen (`/play/:gameId`). The player identity is kept in localStorage, so a reload or a lost
+connection resumes exactly where the team was. In Claude Code, `.claude/launch.json` defines the
+`server` and `web` dev servers for the preview pane.
 
 ## API overview
 

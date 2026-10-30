@@ -122,7 +122,14 @@ function GameView({ identity, gameId }: { identity: PlayerIdentity; gameId: stri
 
       <div className={styles.gameLine}>
         <strong>{dashboard.data.games.find((g) => g.gameId === gameId)?.title}</strong>
-        {question && <span>{sk.dashboard.questionOf(question.index + 1, state.total)}</span>}
+        {question && (
+          <span>
+            {sk.dashboard.questionOf(
+              !question.opened && lastResult ? question.index : question.index + 1,
+              state.total,
+            )}
+          </span>
+        )}
       </div>
 
       {sessionStatus !== 'RUNNING' && (

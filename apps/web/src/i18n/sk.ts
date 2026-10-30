@@ -13,7 +13,7 @@ export const sk = {
     name: 'Tvoja prezývka',
     pickTeam: 'Vyber si tím',
     members: (count: number) =>
-      count === 1 ? '1 hráč' : count < 5 ? `${count} hráči` : `${count} hráčov`,
+      count === 1 ? '1 hráč' : count >= 2 && count < 5 ? `${count} hráči` : `${count} hráčov`,
     submit: 'Pripojiť sa',
     sessionNotFound: 'Hru s týmto PIN-om sme nenašli.',
     sessionFinished: 'Táto hra už skončila.',
