@@ -47,6 +47,7 @@ interface ProgressRow {
   game_id: string;
   question_ids: string;
   opened_at_active_ms: number | null;
+  extra_hints: number;
   records: string;
 }
 
@@ -168,11 +169,12 @@ export class SqliteSessionRepository implements SessionRepository {
   async saveProgress(sessionId: string, progress: GameProgress): Promise<void> {
     this.db
       .prepare(
-        `INSERT INTO progress (session_id, team_id, game_id, question_ids, opened_at_active_ms, records)
-         VALUES (?, ?, ?, ?, ?, ?)
+        `INSERT INTO progress (session_id, team_id, game_id, question_ids, opened_at_active_ms, extra_hints, records)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(session_id, team_id, game_id) DO UPDATE SET
            question_ids = excluded.question_ids,
            opened_at_active_ms = excluded.opened_at_active_ms,
+           extra_hints = excluded.extra_hints,
            records = excluded.records`,
       )
       .run(
@@ -181,6 +183,7 @@ export class SqliteSessionRepository implements SessionRepository {
         progress.gameId,
         JSON.stringify(progress.questionIds),
         progress.openedAtActiveMs,
+        progress.extraHints,
         JSON.stringify(progress.records),
       );
   }
@@ -260,6 +263,7 @@ function toProgress(row: ProgressRow): GameProgress {
     gameId: row.game_id,
     questionIds: JSON.parse(row.question_ids) as string[],
     openedAtActiveMs: row.opened_at_active_ms,
+    extraHints: row.extra_hints,
     records: JSON.parse(row.records) as AnswerRecord[],
   };
 }

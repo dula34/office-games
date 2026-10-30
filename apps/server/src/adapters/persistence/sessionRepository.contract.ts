@@ -152,6 +152,14 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect(await repository.listProgress('other-session')).toEqual([]);
     });
 
+    it('keeps the hints revealed on the open question', async () => {
+      await repository.save(sampleSession());
+      const hinted = { ...openQuestion(createProgress('t1', game), 5_000), extraHints: 2 };
+      await repository.saveProgress('s1', hinted);
+
+      expect((await repository.findProgress('s1', 't1', 'g1'))?.extraHints).toBe(2);
+    });
+
     it('does not share state between a stored value and the caller', async () => {
       await repository.save(sampleSession());
       const loaded = await repository.findById('s1');

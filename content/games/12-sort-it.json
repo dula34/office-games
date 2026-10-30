@@ -1,0 +1,344 @@
+{
+  "id": "sort-it",
+  "type": "sort-it",
+  "title": "Zoraď to",
+  "questions": [
+    {
+      "id": "so01",
+      "answerType": "order",
+      "prompt": "Zoraď filmy od najstaršieho po najnovší.",
+      "category": "film",
+      "items": [
+        "Star Wars (Nová nádej)",
+        "Titanic",
+        "Avatar",
+        "Oppenheimer"
+      ],
+      "explanation": "Rok vydania: 1977, 1997, 2009 a 2023.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so02",
+      "answerType": "order",
+      "prompt": "Zoraď planéty podľa vzdialenosti od Slnka, od najbližšej.",
+      "category": "facts",
+      "items": [
+        "Merkúr",
+        "Venuša",
+        "Zem",
+        "Mars",
+        "Jupiter"
+      ],
+      "explanation": "Poradie od Slnka: Merkúr, Venuša, Zem, Mars, Jupiter.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so03",
+      "answerType": "order",
+      "prompt": "Zoraď planéty od najmenšej po najväčšiu.",
+      "category": "facts",
+      "items": [
+        "Merkúr",
+        "Mars",
+        "Zem",
+        "Saturn",
+        "Jupiter"
+      ],
+      "explanation": "Jupiter je najväčšia planéta, Merkúr najmenšia.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so04",
+      "answerType": "order",
+      "prompt": "Zoraď programovacie jazyky podľa vzniku, od najstaršieho.",
+      "category": "programming",
+      "items": [
+        "C",
+        "Python",
+        "Java",
+        "Swift"
+      ],
+      "explanation": "C vzniklo okolo roku 1972, Python 1991, Java 1995 a Swift 2014.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so05",
+      "answerType": "order",
+      "prompt": "Zoraď herné konzoly podľa roku vydania, od najstaršej.",
+      "category": "games",
+      "items": [
+        "PlayStation",
+        "Xbox",
+        "Wii",
+        "Switch"
+      ],
+      "explanation": "PlayStation 1994, Xbox 2001, Wii 2006, Switch 2017.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so06",
+      "answerType": "order",
+      "prompt": "Zoraď olympijské hry chronologicky podľa miesta konania.",
+      "category": "sport",
+      "items": [
+        "Atlanta",
+        "Sydney",
+        "Atény",
+        "Peking",
+        "Londýn"
+      ],
+      "explanation": "Atlanta 1996, Sydney 2000, Atény 2004, Peking 2008, Londýn 2012.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so07",
+      "answerType": "order",
+      "prompt": "Zoraď živočíchy od najmenšieho po najväčšieho.",
+      "category": "facts",
+      "items": [
+        "Mravec",
+        "Mačka",
+        "Kôň",
+        "Slon",
+        "Modrá veloryba"
+      ],
+      "explanation": "Modrá veloryba je najväčšie zviera, aké kedy žilo.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so08",
+      "answerType": "order",
+      "prompt": "Zoraď jednotky dĺžky od najmenšej po najväčšiu.",
+      "category": "facts",
+      "items": [
+        "Milimeter",
+        "Centimeter",
+        "Decimeter",
+        "Meter",
+        "Kilometer"
+      ],
+      "explanation": "Každá ďalšia jednotka je desaťkrát väčšia, kilometer má tisíc metrov.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so09",
+      "answerType": "order",
+      "prompt": "Zoraď slovenské mestá podľa počtu obyvateľov, od najväčšieho.",
+      "category": "slovakia",
+      "items": [
+        "Bratislava",
+        "Košice",
+        "Trnava",
+        "Poprad"
+      ],
+      "explanation": "Bratislava má okolo 475 000 obyvateľov, Košice okolo 230 000, Trnava okolo 62 000 a Poprad okolo 50 000.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so10",
+      "answerType": "order",
+      "prompt": "Zoraď udalosti slovenských dejín od najstaršej.",
+      "category": "slovakia",
+      "items": [
+        "Vznik Česko-Slovenska",
+        "Nežná revolúcia",
+        "Vznik samostatnej SR",
+        "Vstup do EÚ",
+        "Zavedenie eura"
+      ],
+      "explanation": "Roky: 1918, 1989, 1993, 2004 a 2009.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so11",
+      "answerType": "order",
+      "prompt": "Zoraď udalosti od najstaršej.",
+      "category": "facts",
+      "items": [
+        "Vynález kníhtlače",
+        "Objavenie Ameriky",
+        "Francúzska revolúcia",
+        "Pristátie na Mesiaci"
+      ],
+      "explanation": "Roky: okolo 1450, 1492, 1789 a 1969.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so12",
+      "answerType": "order",
+      "prompt": "Zoraď vynálezy od najstaršieho.",
+      "category": "facts",
+      "items": [
+        "Telefón",
+        "Žiarovka",
+        "Prvý let bratov Wrightovcov",
+        "World Wide Web"
+      ],
+      "explanation": "Roky: 1876, 1879, 1903 a 1989.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so13",
+      "answerType": "order",
+      "prompt": "Zoraď dátové jednotky od najmenšej po najväčšiu.",
+      "category": "programming",
+      "items": [
+        "Bit",
+        "Bajt",
+        "Kilobajt",
+        "Megabajt",
+        "Gigabajt"
+      ],
+      "explanation": "Bajt má 8 bitov, ďalšie jednotky sú vždy približne tisíckrát väčšie.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so14",
+      "answerType": "order",
+      "prompt": "Zoraď HTTP stavové kódy vzostupne.",
+      "category": "programming",
+      "items": [
+        "200 – OK",
+        "301 – Presunuté",
+        "404 – Nenájdené",
+        "500 – Chyba servera"
+      ],
+      "explanation": "Kódy sa zoraďujú podľa čísla: 200, 301, 404, 500.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so15",
+      "answerType": "order",
+      "prompt": "Zoraď fázy vývoja softvéru v logickom poradí.",
+      "category": "programming",
+      "items": [
+        "Analýza",
+        "Návrh",
+        "Implementácia",
+        "Testovanie",
+        "Nasadenie"
+      ],
+      "explanation": "Najprv treba vedieť, čo sa má vytvoriť, a až potom to programovať a testovať.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so16",
+      "answerType": "order",
+      "prompt": "Zoraď verzie Windowsu podľa vydania, od najstaršej.",
+      "category": "programming",
+      "items": [
+        "Windows 95",
+        "Windows XP",
+        "Windows Vista",
+        "Windows 7",
+        "Windows 10"
+      ],
+      "explanation": "Roky: 1995, 2001, 2007, 2009 a 2015.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so17",
+      "answerType": "order",
+      "prompt": "Zoraď filmy zo ságy Star Wars podľa roku vydania (nie podľa čísla dielu).",
+      "category": "film",
+      "items": [
+        "Epizóda IV",
+        "Epizóda VI",
+        "Epizóda I",
+        "Epizóda VII"
+      ],
+      "explanation": "Epizódy IV a VI vyšli v rokoch 1977 a 1983, epizóda I v roku 1999 a epizóda VII v roku 2015.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so18",
+      "answerType": "order",
+      "prompt": "Zoraď hry podľa roku vydania, od najstaršej.",
+      "category": "games",
+      "items": [
+        "Pac-Man",
+        "Tetris",
+        "Super Mario Bros.",
+        "Minecraft",
+        "Fortnite"
+      ],
+      "explanation": "Roky: 1980, 1984, 1985, 2011 a 2017.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so19",
+      "answerType": "order",
+      "prompt": "Zoraď majstrovstvá sveta vo futbale podľa hostiteľskej krajiny, od najstarších.",
+      "category": "sport",
+      "items": [
+        "Nemecko",
+        "Južná Afrika",
+        "Brazília",
+        "Rusko",
+        "Katar"
+      ],
+      "explanation": "Roky: 2006, 2010, 2014, 2018 a 2022.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so20",
+      "answerType": "order",
+      "prompt": "Zoraď farby dúhy tak, ako idú za sebou od vonkajšieho okraja.",
+      "category": "facts",
+      "items": [
+        "Červená",
+        "Oranžová",
+        "Žltá",
+        "Zelená",
+        "Modrá",
+        "Fialová"
+      ],
+      "explanation": "Poradie farieb dúhy: červená, oranžová, žltá, zelená, modrá, fialová.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so21",
+      "answerType": "order",
+      "prompt": "Zoraď štáty podľa rozlohy, od najmenšieho.",
+      "category": "facts",
+      "items": [
+        "Monako",
+        "Slovensko",
+        "Nemecko",
+        "Kanada",
+        "Rusko"
+      ],
+      "explanation": "Rusko je najväčší štát sveta, Monako je jedným z najmenších.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so22",
+      "answerType": "order",
+      "prompt": "Zoraď slovenské mestá od západu na východ.",
+      "category": "slovakia",
+      "items": [
+        "Bratislava",
+        "Trnava",
+        "Žilina",
+        "Poprad",
+        "Košice"
+      ],
+      "explanation": "Bratislava je úplne na západe, Košice na východe.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "so23",
+      "answerType": "order",
+      "prompt": "Zoraď kroky pri práci s Gitom v správnom poradí.",
+      "category": "programming",
+      "items": [
+        "Úprava súboru",
+        "git add",
+        "git commit",
+        "git push"
+      ],
+      "explanation": "Zmeny sa najprv pripravia, potom uložia do histórie a nakoniec odošlú na server.",
+      "timeLimitSec": 45
+    }
+  ]
+}

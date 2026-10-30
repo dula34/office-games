@@ -1,0 +1,469 @@
+{
+  "id": "hint-quiz",
+  "type": "hint-quiz",
+  "title": "Kto alebo čo som?",
+  "questions": [
+    {
+      "id": "hq01",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "facts",
+      "hints": [
+        "Narodil som sa v Nemecku v roku 1879.",
+        "Získal som Nobelovu cenu za fyziku.",
+        "Môj najslávnejší vzorec je E = mc².",
+        "Na jednej slávnej fotke vyplazujem jazyk."
+      ],
+      "options": [
+        "Isaac Newton",
+        "Nikola Tesla",
+        "Stephen Hawking",
+        "Albert Einstein"
+      ],
+      "correctIndex": 3,
+      "explanation": "Einstein dostal Nobelovu cenu v roku 1921 a vzorec E = mc² je zo špeciálnej teórie relativity.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq02",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "facts",
+      "hints": [
+        "Som štvrtá planéta od Slnka.",
+        "Môj deň trvá o niečo viac ako 24 hodín.",
+        "Mám dva malé mesiace, Phobos a Deimos.",
+        "Volajú ma červená planéta."
+      ],
+      "options": [
+        "Venuša",
+        "Jupiter",
+        "Mars",
+        "Merkúr"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mars je červený kvôli oxidu železa na povrchu.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq03",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "facts",
+      "hints": [
+        "Žil som v období renesancie v Taliansku.",
+        "Bol som maliar, vynálezca aj vedec.",
+        "Načrtol som lietajúce stroje a vrtuľník.",
+        "Namaľoval som Monu Lisu."
+      ],
+      "options": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Rafael",
+        "Galileo Galilei"
+      ],
+      "correctIndex": 1,
+      "explanation": "Leonardo namaľoval Monu Lisu zhruba v rokoch 1503 až 1519.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq04",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "slovakia",
+      "hints": [
+        "Ležím na rieke Dunaj.",
+        "Som hlavné mesto.",
+        "Nad mestom stojí hrad so štyrmi vežami.",
+        "Neďaleko mňa sa stretávajú hranice s Rakúskom a Maďarskom."
+      ],
+      "options": [
+        "Bratislava",
+        "Košice",
+        "Nitra",
+        "Trnava"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bratislava je jediné hlavné mesto na svete, ktoré hraničí hneď s dvoma štátmi.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq05",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "slovakia",
+      "hints": [
+        "Narodil som sa v roku 1870 na území dnešného Slovenska.",
+        "Za prácou som odišiel do USA.",
+        "Vynašiel som zariadenie, ktoré zachraňuje životy pri páde z výšky.",
+        "Môj vynález je padák."
+      ],
+      "options": [
+        "Aurel Stodola",
+        "Jozef Murgaš",
+        "Milan Rastislav Štefánik",
+        "Štefan Banič"
+      ],
+      "correctIndex": 3,
+      "explanation": "Banič si padák nechal patentovať v roku 1914 a daroval ho americkej armáde.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq06",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "slovakia",
+      "hints": [
+        "Som pohorie na severe Slovenska.",
+        "Patrím medzi najvyššie pohoria Karpát.",
+        "Môj najvyšší štít má 2 655 metrov.",
+        "Najvyšší vrch sa volá Gerlachovský štít."
+      ],
+      "options": [
+        "Malá Fatra",
+        "Nízke Tatry",
+        "Vysoké Tatry",
+        "Slovenský raj"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gerlachovský štít je najvyšším vrchom Slovenska aj celých Karpát.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq07",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "film",
+      "hints": [
+        "Som záporná postava slávnej sci-fi ságy.",
+        "Nosím čiernu masku a ťažko dýcham.",
+        "Mám hlboký hlas a poznám temnú stranu sily.",
+        "Raz som povedal: Luke, ja som tvoj otec."
+      ],
+      "options": [
+        "Kylo Ren",
+        "Darth Vader",
+        "Lord Voldemort",
+        "Sauron"
+      ],
+      "correctIndex": 1,
+      "explanation": "Darth Vader bol predtým Anakin Skywalker.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq08",
+      "answerType": "choice",
+      "prompt": "Aký som film?",
+      "category": "film",
+      "hints": [
+        "Vyšiel som v roku 1994.",
+        "Hlavný hrdina čaká na lavičke a rozpráva svoj príbeh.",
+        "Hlavnú rolu hrá Tom Hanks.",
+        "Slávna veta: Život je ako krabica čokolády."
+      ],
+      "options": [
+        "Forrest Gump",
+        "Pulp Fiction",
+        "Leví kráľ",
+        "Vykúpenie z väznice Shawshank"
+      ],
+      "correctIndex": 0,
+      "explanation": "Všetky štyri filmy vyšli v roku 1994, Forrest Gump z nich získal najviac Oscarov.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq09",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "film",
+      "hints": [
+        "Som animovaná postava.",
+        "Žijem v močiari.",
+        "Mojím kamarátom je somár.",
+        "Som zelený zlostný obor, ktorý miluje ticho."
+      ],
+      "options": [
+        "Hulk",
+        "Grinch",
+        "Yoda",
+        "Shrek"
+      ],
+      "correctIndex": 3,
+      "explanation": "Shrek vyšiel v roku 2001 a získal prvý Oscar za animovaný film.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq10",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "games",
+      "hints": [
+        "Vznikla som ako hra jedného vývojára zo Švédska.",
+        "Môj svet je z kociek.",
+        "Bojím sa creeperov.",
+        "Dnes ma vlastní Microsoft."
+      ],
+      "options": [
+        "Roblox",
+        "Terraria",
+        "Minecraft",
+        "Fortnite"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hru vytvoril Markus Persson, známy ako Notch, a Microsoft ju kúpil v roku 2014.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq11",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "games",
+      "hints": [
+        "Som hra z roku 1984.",
+        "Vymyslel ma ruský programátor.",
+        "Padajú zo mňa farebné tvary.",
+        "Hráč nimi zapĺňa riadky."
+      ],
+      "options": [
+        "Pac-Man",
+        "Tetris",
+        "Snake",
+        "Space Invaders"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tetris vytvoril Alexej Pažitnov v roku 1984 v Moskve.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq12",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "games",
+      "hints": [
+        "Moja farba je žltá.",
+        "Pochádzam z Japonska.",
+        "Mám chvost v tvare blesku.",
+        "Môj majiteľ sa volá Ash."
+      ],
+      "options": [
+        "Pikachu",
+        "Pac-Man",
+        "Sonic",
+        "Mario"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pikachu je najznámejší pokémon a maskot celej značky.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq13",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "sport",
+      "hints": [
+        "Som Slovenka a športujem na snehu.",
+        "V roku 2021 som vyhrala celkové poradie Svetového pohára.",
+        "Mojou špecialitou sú slalom a obrovský slalom.",
+        "V roku 2022 som získala olympijské zlato v slalome."
+      ],
+      "options": [
+        "Anastasiya Kuzmina",
+        "Dominika Cibulková",
+        "Mikaela Shiffrin",
+        "Petra Vlhová"
+      ],
+      "correctIndex": 3,
+      "explanation": "Petra Vlhová získala olympijské zlato v Pekingu 2022.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq14",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "sport",
+      "hints": [
+        "Som tenisový turnaj.",
+        "Hrám sa na tráve.",
+        "Hráči musia byť oblečení takmer celí v bielom.",
+        "Hrám sa v Londýne."
+      ],
+      "options": [
+        "Roland Garros",
+        "US Open",
+        "Wimbledon",
+        "Australian Open"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wimbledon je najstarší tenisový turnaj sveta a jediný z veľkej štvorky sa stále hrá na tráve.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq15",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "sport",
+      "hints": [
+        "Pochádzam z Jamajky.",
+        "Mojím športom je šprint.",
+        "Svetový rekord na 100 metrov mám 9,58 sekundy.",
+        "Po víťazstve robím gesto blesku."
+      ],
+      "options": [
+        "Carl Lewis",
+        "Usain Bolt",
+        "Mo Farah",
+        "Michael Johnson"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bolt vytvoril rekord na MS v Berlíne v roku 2009.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq16",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "programming",
+      "hints": [
+        "Som nástroj, ktorý používa takmer každý vývojár.",
+        "Vytvoril ma Linus Torvalds.",
+        "Ukladám históriu zmien v zdrojovom kóde.",
+        "Mám príkazy commit, push a pull."
+      ],
+      "options": [
+        "Git",
+        "Docker",
+        "Jenkins",
+        "Maven"
+      ],
+      "correctIndex": 0,
+      "explanation": "Linus Torvalds vytvoril Git v roku 2005 pre vývoj jadra Linuxu.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq17",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "programming",
+      "hints": [
+        "Som programovací jazyk.",
+        "Pomenoval ma tvorca podľa britskej komediálnej skupiny.",
+        "Bloky kódu odlišujem odsadením.",
+        "Moje meno je rovnaké ako meno veľkého plaza."
+      ],
+      "options": [
+        "Java",
+        "Ruby",
+        "Go",
+        "Python"
+      ],
+      "correctIndex": 3,
+      "explanation": "Guido van Rossum jazyk pomenoval podľa skupiny Monty Python.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq18",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "programming",
+      "hints": [
+        "Som číslo, ktoré poznáš z prehliadača.",
+        "Patrím do skupiny štyristo.",
+        "Znamenám chybu na strane klienta.",
+        "Hovorím, že stránka sa nenašla."
+      ],
+      "options": [
+        "200",
+        "500",
+        "404",
+        "301"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kód 404 Not Found znamená, že server o takej adrese nič nevie.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq19",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "programming",
+      "hints": [
+        "Som operačný systém.",
+        "Vytvoril ma Fín.",
+        "Moje logo je tučniak.",
+        "Moje jadro nesie meno svojho tvorcu Linusa."
+      ],
+      "options": [
+        "Windows",
+        "Linux",
+        "macOS",
+        "DOS"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maskot Linuxu sa volá Tux.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq20",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "facts",
+      "hints": [
+        "Som rieka.",
+        "Pretekám desiatimi štátmi.",
+        "Pretekám cez Viedeň, Bratislavu aj Budapešť.",
+        "Vlievam sa do Čierneho mora."
+      ],
+      "options": [
+        "Dunaj",
+        "Rýn",
+        "Seina",
+        "Visla"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dunaj je s 2 850 km druhou najdlhšou riekou Európy.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq21",
+      "answerType": "choice",
+      "prompt": "Kto som?",
+      "category": "facts",
+      "hints": [
+        "Narodil som sa na ostrove Korzika.",
+        "Bol som francúzsky cisár.",
+        "Prehral som bitku pri Waterloo.",
+        "Zomrel som na ostrove Svätá Helena."
+      ],
+      "options": [
+        "Julius Caesar",
+        "Ľudovít XIV.",
+        "Alexander Veľký",
+        "Napoleon Bonaparte"
+      ],
+      "correctIndex": 3,
+      "explanation": "Napoleon zomrel v exile na ostrove Svätá Helena v roku 1821.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "hq22",
+      "answerType": "choice",
+      "prompt": "Čo som?",
+      "category": "facts",
+      "hints": [
+        "Som hora v Ázii.",
+        "Ležím v Himalájach.",
+        "Ležím na hranici Nepálu a Tibetu.",
+        "Prvýkrát ma zdolali Hillary a Tenzing v roku 1953."
+      ],
+      "options": [
+        "K2",
+        "Kilimandžáro",
+        "Mount Everest",
+        "Mont Blanc"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mount Everest je s 8 849 metrami najvyššou horou sveta.",
+      "timeLimitSec": 50
+    }
+  ]
+}

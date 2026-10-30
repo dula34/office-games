@@ -2,6 +2,7 @@ import type { QuestionCategory } from '@office-games/shared';
 import { DomainError } from './errors.js';
 import type { Randomizer } from './ports.js';
 import type { Session } from './session.js';
+import { seededShuffle } from './seededShuffle.js';
 
 export interface GameSize {
   id: string;
@@ -82,33 +83,7 @@ export function inCategories<T extends QuestionRef>(
 
 /** The same deck in a stable, team-specific order: seeded, so it can be recomputed at any time. */
 export function teamQuestionOrder(deck: readonly string[], seed: string): string[] {
-  const next = mulberry32(fnv1a(seed));
-  const order = [...deck];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(next() * (i + 1));
-    [order[i], order[j]] = [order[j] as string, order[i] as string];
-  }
-  return order;
-}
-
-function fnv1a(text: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return hash;
-}
-
-function mulberry32(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  return seededShuffle(deck, seed);
 }
 
 /** False for a game that has no question in the topics chosen for a started session. */

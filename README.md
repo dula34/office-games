@@ -9,9 +9,10 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 
 ## Features
 
-- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 11 game types
+- **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 16 game types
   (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus, weird facts,
-  code quiz, proverbs and Czech vs Slovak words), each with 20+ questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
+  code quiz, proverbs, sorting, matching pairs, finding the buggy line of code, progressive-hint riddles and
+  "more or less" duels), each with 20+ questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
 - **Bonus game**: once a team has completed every game, a hard Flappy-style game unlocks (tap to flap). The host sets the
   attempts per team (default 10, 0 = off); the best attempt adds 5 points per obstacle to the team score.
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
@@ -148,8 +149,9 @@ is always safe.
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 11 games with 836 questions in total (emoji, logos, general knowledge, true or
-  false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz and proverbs).
+- `content/games/*.json`: 16 games with 953 questions in total (emoji, logos, general knowledge, true or
+  false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz, proverbs, "Zoraď to",
+  "Spoj páry", "Nájdi chybu", "Kto alebo čo som?" and "Viac alebo menej").
   A prompt may contain a fenced code block (```js ... ```), shown in a monospace box. Every question has a topic:
   film, games, programming, sport, facts or Slovensko (`"category"` in the JSON).
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
@@ -157,6 +159,16 @@ All content is Slovak and lives in `content/`:
 - `content/media/melodies`: public-domain or traditional melodies in RTTTL format (`m01.rtttl`), played by
   the browser synth. They were transcribed by hand, so a few notes may be off.
 - Media files have opaque names (`l01.svg`, `m07.rtttl`) so file names never give an answer away.
+
+Besides `choice`, `boolean` and `number` questions there are four more shapes (examples in
+`content/games/12-*.json` to `16-*.json`):
+
+- `order`: `items` listed in their correct order. The server scrambles them (the same way for every team).
+  Every item must be in place to score.
+- `pairs`: `pairs` as `{ left, right }` objects. The right column is scrambled; every pair must be right.
+- `line`: `lines` of code and `correctLine` (0-based index of the buggy line); players tap a line.
+- `choice` with `hints`: 2–6 hints, weakest first. The team sees the first one and may reveal the next
+  ones, each taking an equal share of the 100 base points (the speed bonus stays).
 
 To add questions, append to a game JSON file. The server validates packs and media references at startup
 and `npm test` validates the shipped content.

@@ -216,6 +216,14 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   );
 
   app.post<{ Params: QuestionParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/hint',
+    async (request) => {
+      const { sessionId, teamId, gameId, questionId } = request.params;
+      return timed(await playService.revealHint(sessionId, teamId, gameId, questionId));
+    },
+  );
+
+  app.post<{ Params: QuestionParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/answer',
     async (request) => {
       const { sessionId, teamId, gameId, questionId } = request.params;

@@ -1,6 +1,9 @@
 export const SESSION_STATUSES = ['LOBBY', 'RUNNING', 'PAUSED', 'FINISHED'] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
+/** Points for a correct answer, before the speed bonus. */
+export const BASE_POINTS = 100;
+
 /** Bonus game: attempts a team gets after completing every game (0 turns the bonus off). */
 export const BONUS_ATTEMPTS_DEFAULT = 10;
 export const BONUS_ATTEMPTS_MAX = 50;
@@ -35,5 +38,10 @@ export const GAME_TYPES = [
   'weird-facts',
   'code-quiz',
   'proverbs',
+  'sort-it',
+  'match-pairs',
+  'find-the-bug',
+  'hint-quiz',
+  'higher-lower',
 ] as const;
 export type GameType = (typeof GAME_TYPES)[number];

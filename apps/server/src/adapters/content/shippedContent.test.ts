@@ -53,6 +53,34 @@ describe('shipped content', () => {
     }
   });
 
+  it('ships well-formed puzzles, riddles and duels', async () => {
+    const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
+
+    for (const game of games) {
+      for (const question of game.questions) {
+        const label = `${game.id}/${question.id}`;
+        if (question.answerType === 'order') {
+          expect(question.options.length, label).toBe(question.correctOrder.length);
+          expect(new Set(question.correctOrder).size, label).toBe(question.options.length);
+        }
+        if (question.answerType === 'pairs') {
+          expect(question.right.length, label).toBe(question.left.length);
+          expect(new Set(question.correctMatches).size, label).toBe(question.left.length);
+        }
+        if (question.answerType === 'line') {
+          expect(question.correctLine, label).toBeLessThan(question.lines.length);
+        }
+        if (question.answerType === 'choice' && question.hints) {
+          expect(question.hints.length, label).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+    const duels = games.find((game) => game.type === 'higher-lower');
+    for (const question of duels?.questions ?? []) {
+      if (question.answerType === 'choice') expect(question.options, question.id).toHaveLength(2);
+    }
+  });
+
   it('ships valid melodies for every music question', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
     const music = games.find((game) => game.type === 'music-quiz');
@@ -64,7 +92,7 @@ describe('shipped content', () => {
     }
   });
 
-  it('contains all eight games', async () => {
+  it('contains a game of every type', async () => {
     const games = await (await JsonContentRepository.load(config.contentDirectory)).listGames();
 
     expect(games.map((game) => game.type).sort()).toEqual([...GAME_TYPES].sort());

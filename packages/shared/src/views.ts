@@ -9,14 +9,29 @@ import type { AnswerDto } from './protocol.js';
 
 /** Read models returned by the REST API. They never contain a correct answer before reveal. */
 
+export type AnswerType = 'choice' | 'boolean' | 'number' | 'order' | 'pairs' | 'line';
+
+/** The two columns of a matching question; the right column is already shuffled. */
+export interface PairsView {
+  left: string[];
+  right: string[];
+}
+
 export interface PublicQuestionView {
   id: string;
   index: number;
   category: QuestionCategory | null;
   prompt: string;
   media?: string;
-  answerType: 'choice' | 'boolean' | 'number';
+  answerType: AnswerType;
+  /** Choices of a choice question, or the items of an ordering question in display order. */
   options?: string[];
+  /** Code lines of a "find the line" question. */
+  lines?: string[];
+  pairs?: PairsView;
+  /** Hints revealed so far (progressive-hint questions only). */
+  hints?: string[];
+  hintsTotal?: number;
   timeLimitSec: number;
   opened: boolean;
   /** Remaining question time in session active time; null until the question is opened. */
@@ -29,8 +44,12 @@ export interface RevealView {
   /** The answered question, so clients can show it next to the correct answer. */
   prompt: string;
   media?: string;
-  answerType: 'choice' | 'boolean' | 'number';
+  answerType: AnswerType;
   options?: string[];
+  lines?: string[];
+  pairs?: PairsView;
+  /** Every hint of a progressive-hint question, shown after the question is resolved. */
+  hints?: string[];
   outcome: 'ANSWERED' | 'EXPIRED';
   isCorrect: boolean;
   basePoints: number;

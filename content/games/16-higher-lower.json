@@ -1,0 +1,358 @@
+{
+  "id": "higher-lower",
+  "type": "higher-lower",
+  "title": "Viac alebo menej",
+  "questions": [
+    {
+      "id": "hl01",
+      "answerType": "choice",
+      "prompt": "Čo má viac obyvateľov?",
+      "category": "slovakia",
+      "options": [
+        "Bratislava",
+        "Košice"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bratislava má okolo 475 000 obyvateľov, Košice okolo 230 000.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl02",
+      "answerType": "choice",
+      "prompt": "Čo je vyššie?",
+      "category": "slovakia",
+      "options": [
+        "Kriváň",
+        "Gerlachovský štít"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gerlachovský štít má 2 655 m, Kriváň 2 494 m.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl03",
+      "answerType": "choice",
+      "prompt": "Čo je dlhšie?",
+      "category": "facts",
+      "options": [
+        "Dunaj",
+        "Rýn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dunaj má okolo 2 850 km, Rýn okolo 1 230 km.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl04",
+      "answerType": "choice",
+      "prompt": "Kto má viac obyvateľov?",
+      "category": "facts",
+      "options": [
+        "Francúzsko",
+        "Nemecko"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nemecko má okolo 84 miliónov obyvateľov, Francúzsko okolo 68 miliónov.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl05",
+      "answerType": "choice",
+      "prompt": "Ktorý film zarobil v kinách viac?",
+      "category": "film",
+      "options": [
+        "Avatar",
+        "Titanic"
+      ],
+      "correctIndex": 0,
+      "explanation": "Avatar zarobil približne 2,9 miliardy dolárov, Titanic približne 2,3 miliardy.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl06",
+      "answerType": "choice",
+      "prompt": "Čo je ťažšie?",
+      "category": "facts",
+      "options": [
+        "Hroch",
+        "Slon africký"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slon africký váži približne 6 000 kg, hroch okolo 1 500 kg.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl07",
+      "answerType": "choice",
+      "prompt": "Čo je ďalej od Slnka?",
+      "category": "facts",
+      "options": [
+        "Urán",
+        "Saturn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Saturn je vzdialený okolo 1,4 miliardy km, Urán okolo 2,9 miliardy km.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl08",
+      "answerType": "choice",
+      "prompt": "Čo vzniklo skôr?",
+      "category": "facts",
+      "options": [
+        "Koloseum v Ríme",
+        "Pyramídy v Gíze"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pyramídy vznikli okolo roku 2500 pred n. l., Koloseum bolo dokončené v roku 80 n. l.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl09",
+      "answerType": "choice",
+      "prompt": "Ktorá hra vyšla skôr?",
+      "category": "games",
+      "options": [
+        "Minecraft",
+        "Fortnite"
+      ],
+      "correctIndex": 0,
+      "explanation": "Minecraft vyšiel v roku 2011, Fortnite v roku 2017.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl10",
+      "answerType": "choice",
+      "prompt": "Ktorý jazyk vznikol skôr?",
+      "category": "programming",
+      "options": [
+        "Java",
+        "Python"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python vznikol v roku 1991, Java v roku 1995.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl11",
+      "answerType": "choice",
+      "prompt": "Ktorý šport má v tíme na ihrisku viac hráčov?",
+      "category": "sport",
+      "options": [
+        "Futbal",
+        "Basketbal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Futbalový tím má na ihrisku 11 hráčov, basketbalový 5.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl12",
+      "answerType": "choice",
+      "prompt": "Kto vyhral viac titulov vo dvojhre na Wimbledone?",
+      "category": "sport",
+      "options": [
+        "Rafael Nadal",
+        "Roger Federer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Federer má 8 titulov, Nadal 2.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl13",
+      "answerType": "choice",
+      "prompt": "Ktorá hora je vyššia?",
+      "category": "facts",
+      "options": [
+        "Mount Everest",
+        "K2"
+      ],
+      "correctIndex": 0,
+      "explanation": "Everest má 8 849 m, K2 má 8 611 m.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl14",
+      "answerType": "choice",
+      "prompt": "Čo má väčšiu rozlohu?",
+      "category": "slovakia",
+      "options": [
+        "Slovensko",
+        "Maďarsko"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maďarsko má približne 93 000 km², Slovensko približne 49 000 km².",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl15",
+      "answerType": "choice",
+      "prompt": "Ktorý protokol je novší?",
+      "category": "programming",
+      "options": [
+        "HTTP/3",
+        "HTTP/2"
+      ],
+      "correctIndex": 0,
+      "explanation": "HTTP/2 bol štandardizovaný v roku 2015, HTTP/3 v roku 2022.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl16",
+      "answerType": "choice",
+      "prompt": "Ktorá firma vznikla skôr?",
+      "category": "programming",
+      "options": [
+        "Facebook",
+        "Google"
+      ],
+      "correctIndex": 1,
+      "explanation": "Google vznikol v roku 1998, Facebook v roku 2004.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl17",
+      "answerType": "choice",
+      "prompt": "Čo je dlhšie?",
+      "category": "slovakia",
+      "options": [
+        "Váh",
+        "Hron"
+      ],
+      "correctIndex": 0,
+      "explanation": "Váh má 406 km, Hron 298 km.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl18",
+      "answerType": "choice",
+      "prompt": "Čo je vyššie?",
+      "category": "facts",
+      "options": [
+        "Eiffelova veža",
+        "Empire State Building"
+      ],
+      "correctIndex": 1,
+      "explanation": "Empire State Building má s anténou 443 m, Eiffelova veža 330 m.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl19",
+      "answerType": "choice",
+      "prompt": "Ktorý film vyšiel skôr?",
+      "category": "film",
+      "options": [
+        "Matrix",
+        "Gladiátor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Matrix vyšiel v roku 1999, Gladiátor v roku 2000.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl20",
+      "answerType": "choice",
+      "prompt": "Ktorý film získal viac Oscarov?",
+      "category": "film",
+      "options": [
+        "Avatar",
+        "Titanic"
+      ],
+      "correctIndex": 1,
+      "explanation": "Titanic získal 11 sôch Oscar, Avatar 3.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl21",
+      "answerType": "choice",
+      "prompt": "Ktorá konzola vyšla skôr?",
+      "category": "games",
+      "options": [
+        "PlayStation 2",
+        "Xbox"
+      ],
+      "correctIndex": 0,
+      "explanation": "PlayStation 2 vyšla v roku 2000, prvý Xbox v roku 2001.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl22",
+      "answerType": "choice",
+      "prompt": "Ktorý herný hrdina vznikol skôr?",
+      "category": "games",
+      "options": [
+        "Sonic",
+        "Mario"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mario sa prvýkrát objavil v roku 1981, Sonic v roku 1991.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl23",
+      "answerType": "choice",
+      "prompt": "Čo sa konalo skôr?",
+      "category": "sport",
+      "options": [
+        "Prvé moderné olympijské hry",
+        "Prvé majstrovstvá sveta vo futbale"
+      ],
+      "correctIndex": 0,
+      "explanation": "Olympijské hry v Aténach boli v roku 1896, prvé MS vo futbale v roku 1930.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl24",
+      "answerType": "choice",
+      "prompt": "Kto sa narodil skôr?",
+      "category": "sport",
+      "options": [
+        "Petra Vlhová",
+        "Dominika Cibulková"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cibulková sa narodila v roku 1989, Vlhová v roku 1995.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl25",
+      "answerType": "choice",
+      "prompt": "Čo je väčšie?",
+      "category": "facts",
+      "options": [
+        "Atlantický oceán",
+        "Indický oceán"
+      ],
+      "correctIndex": 0,
+      "explanation": "Atlantický oceán má okolo 106 miliónov km², Indický okolo 70 miliónov km².",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl26",
+      "answerType": "choice",
+      "prompt": "Čo žije dlhšie?",
+      "category": "facts",
+      "options": [
+        "Slon",
+        "Korytnačka obrovská"
+      ],
+      "correctIndex": 1,
+      "explanation": "Korytnačky obrovské sa dožívajú aj vyše 150 rokov, sloni okolo 60 až 70.",
+      "timeLimitSec": 15
+    },
+    {
+      "id": "hl27",
+      "answerType": "choice",
+      "prompt": "Ktoré mesto leží vyššie nad morom?",
+      "category": "slovakia",
+      "options": [
+        "Poprad",
+        "Žilina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Poprad leží približne 670 m nad morom, Žilina približne 340 m.",
+      "timeLimitSec": 15
+    }
+  ]
+}

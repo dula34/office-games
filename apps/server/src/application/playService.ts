@@ -8,6 +8,7 @@ import {
   progressPoints,
   progressStatus,
   questionDeadlineMs,
+  revealHint,
   submitAnswer,
   type AnswerRecord,
   type GameProgress,
@@ -152,6 +153,31 @@ export class PlayService {
       const opened = openQuestion(progress, elapsedActiveMs(session, this.deps.clock.now()));
       if (opened !== existing) await this.lifecycle.saveProgress(session.id, opened);
       return this.buildGameState(session, game, opened, teamId);
+    });
+  }
+
+  /** Shows the team the next hint of the open question; every hint lowers the base points. */
+  revealHint(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    questionId: string,
+  ): Promise<GameStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      requireRunning(session);
+      await this.lifecycle.sweepExpiredQuestions(session, teamId);
+      const game = await this.requireGame(session, gameId);
+      const question = game.questions.find((q) => q.id === questionId);
+      if (!question)
+        throw new DomainError('QUESTION_NOT_FOUND', `Question ${questionId} not found`);
+      const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+      if (!progress)
+        throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has not been started`);
+
+      const updated = revealHint(progress, question);
+      if (updated !== progress) await this.lifecycle.saveProgress(session.id, updated);
+      return this.buildGameState(session, game, updated, teamId);
     });
   }
 
@@ -327,11 +353,37 @@ function publicQuestion(
     prompt: question.prompt,
     ...(question.media !== undefined && { media: question.media }),
     answerType: question.answerType,
-    ...(question.answerType === 'choice' && { options: question.options }),
+    ...questionShape(question),
+    ...(deadline !== null && hintsOf(question, 1 + (progress?.extraHints ?? 0))),
+    ...(question.answerType === 'choice' &&
+      question.hints && { hintsTotal: question.hints.length }),
     timeLimitSec: question.timeLimitSec,
     opened: deadline !== null,
     remainingMs: deadline === null ? null : Math.max(0, deadline - activeMs),
   };
+}
+
+/** What a player needs to see to answer (and later to review) a question, without the solution. */
+function questionShape(
+  question: Question,
+): Pick<PublicQuestionView, 'options' | 'lines' | 'pairs'> {
+  switch (question.answerType) {
+    case 'choice':
+    case 'order':
+      return { options: question.options };
+    case 'pairs':
+      return { pairs: { left: question.left, right: question.right } };
+    case 'line':
+      return { lines: question.lines };
+    default:
+      return {};
+  }
+}
+
+function hintsOf(question: Question, shown: number): Pick<PublicQuestionView, 'hints'> {
+  return question.answerType === 'choice' && question.hints
+    ? { hints: question.hints.slice(0, shown) }
+    : {};
 }
 
 function correctAnswerOf(question: Question): Answer {
@@ -342,6 +394,12 @@ function correctAnswerOf(question: Question): Answer {
       return { type: 'boolean', value: question.correct };
     case 'number':
       return { type: 'number', value: question.correct };
+    case 'order':
+      return { type: 'order', order: question.correctOrder };
+    case 'pairs':
+      return { type: 'pairs', matches: question.correctMatches };
+    case 'line':
+      return { type: 'line', index: question.correctLine };
   }
 }
 
@@ -352,7 +410,8 @@ function reveal(question: Question, record: AnswerRecord): RevealView {
     prompt: question.prompt,
     ...(question.media !== undefined && { media: question.media }),
     answerType: question.answerType,
-    ...(question.answerType === 'choice' && { options: question.options }),
+    ...questionShape(question),
+    ...(question.answerType === 'choice' && question.hints && { hints: question.hints }),
     outcome: record.outcome,
     isCorrect: record.isCorrect,
     basePoints: record.basePoints,

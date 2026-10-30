@@ -5,6 +5,17 @@ export const answerSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('choice'), index: z.number().int().nonnegative() }),
   z.object({ type: z.literal('boolean'), value: z.boolean() }),
   z.object({ type: z.literal('number'), value: z.number().finite() }),
+  /** order[k] is the index of the option the team put at position k. */
+  z.object({
+    type: z.literal('order'),
+    order: z.array(z.number().int().nonnegative()).min(2).max(10),
+  }),
+  /** matches[i] is the index of the right-hand item the team paired with left-hand item i. */
+  z.object({
+    type: z.literal('pairs'),
+    matches: z.array(z.number().int().nonnegative()).min(2).max(10),
+  }),
+  z.object({ type: z.literal('line'), index: z.number().int().nonnegative() }),
 ]);
 export type AnswerDto = z.infer<typeof answerSchema>;
 

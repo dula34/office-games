@@ -1,0 +1,693 @@
+{
+  "id": "match-pairs",
+  "type": "match-pairs",
+  "title": "Spoj páry",
+  "questions": [
+    {
+      "id": "mp01",
+      "answerType": "pairs",
+      "prompt": "Spoj krajinu s jej hlavným mestom.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Slovensko",
+          "right": "Bratislava"
+        },
+        {
+          "left": "Rakúsko",
+          "right": "Viedeň"
+        },
+        {
+          "left": "Maďarsko",
+          "right": "Budapešť"
+        },
+        {
+          "left": "Poľsko",
+          "right": "Varšava"
+        },
+        {
+          "left": "Česko",
+          "right": "Praha"
+        }
+      ],
+      "explanation": "Okolité štáty Slovenska a ich hlavné mestá.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp02",
+      "answerType": "pairs",
+      "prompt": "Spoj krajinu s jej hlavným mestom.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Francúzsko",
+          "right": "Paríž"
+        },
+        {
+          "left": "Španielsko",
+          "right": "Madrid"
+        },
+        {
+          "left": "Taliansko",
+          "right": "Rím"
+        },
+        {
+          "left": "Portugalsko",
+          "right": "Lisabon"
+        },
+        {
+          "left": "Grécko",
+          "right": "Atény"
+        }
+      ],
+      "explanation": "Hlavné mestá južnej a západnej Európy.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp03",
+      "answerType": "pairs",
+      "prompt": "Spoj programovací jazyk s jeho tvorcom.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "Python",
+          "right": "Guido van Rossum"
+        },
+        {
+          "left": "C",
+          "right": "Dennis Ritchie"
+        },
+        {
+          "left": "JavaScript",
+          "right": "Brendan Eich"
+        },
+        {
+          "left": "Java",
+          "right": "James Gosling"
+        },
+        {
+          "left": "PHP",
+          "right": "Rasmus Lerdorf"
+        }
+      ],
+      "explanation": "Brendan Eich napísal prvý JavaScript za pár dní v roku 1995.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp04",
+      "answerType": "pairs",
+      "prompt": "Spoj skratku s tým, na čo slúži.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "HTML",
+          "right": "Štruktúra webovej stránky"
+        },
+        {
+          "left": "CSS",
+          "right": "Vzhľad webovej stránky"
+        },
+        {
+          "left": "SQL",
+          "right": "Dotazy do databázy"
+        },
+        {
+          "left": "HTTP",
+          "right": "Prenos dát na webe"
+        },
+        {
+          "left": "JSON",
+          "right": "Formát výmeny dát"
+        }
+      ],
+      "explanation": "Základné skratky, s ktorými sa vývojári stretávajú denne.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp05",
+      "answerType": "pairs",
+      "prompt": "Spoj príkaz Gitu s tým, čo robí.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "git clone",
+          "right": "Skopíruje repozitár"
+        },
+        {
+          "left": "git commit",
+          "right": "Uloží zmeny do histórie"
+        },
+        {
+          "left": "git push",
+          "right": "Pošle zmeny na server"
+        },
+        {
+          "left": "git pull",
+          "right": "Stiahne a zlúči zmeny"
+        },
+        {
+          "left": "git branch",
+          "right": "Vytvorí novú vetvu"
+        }
+      ],
+      "explanation": "Najčastejšie príkazy pri práci v tíme.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp06",
+      "answerType": "pairs",
+      "prompt": "Spoj produkt s firmou, ktorá ho vyrába.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "Windows",
+          "right": "Microsoft"
+        },
+        {
+          "left": "iPhone",
+          "right": "Apple"
+        },
+        {
+          "left": "Android",
+          "right": "Google"
+        },
+        {
+          "left": "PlayStation",
+          "right": "Sony"
+        },
+        {
+          "left": "Instagram",
+          "right": "Meta"
+        }
+      ],
+      "explanation": "Instagram patrí od roku 2012 firme Facebook, dnes Meta.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp07",
+      "answerType": "pairs",
+      "prompt": "Spoj film s jeho režisérom.",
+      "category": "film",
+      "pairs": [
+        {
+          "left": "Pulp Fiction",
+          "right": "Quentin Tarantino"
+        },
+        {
+          "left": "Titanic",
+          "right": "James Cameron"
+        },
+        {
+          "left": "Jurský park",
+          "right": "Steven Spielberg"
+        },
+        {
+          "left": "Inception",
+          "right": "Christopher Nolan"
+        },
+        {
+          "left": "Pán prsteňov",
+          "right": "Peter Jackson"
+        }
+      ],
+      "explanation": "Slávni režiséri a ich najznámejšie filmy.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp08",
+      "answerType": "pairs",
+      "prompt": "Spoj postavu s filmom, v ktorom sa objavuje.",
+      "category": "film",
+      "pairs": [
+        {
+          "left": "Simba",
+          "right": "Leví kráľ"
+        },
+        {
+          "left": "Woody",
+          "right": "Toy Story"
+        },
+        {
+          "left": "Nemo",
+          "right": "Hľadá sa Nemo"
+        },
+        {
+          "left": "Elsa",
+          "right": "Ľadové kráľovstvo"
+        },
+        {
+          "left": "Mowgli",
+          "right": "Kniha džunglí"
+        }
+      ],
+      "explanation": "Animované postavy, ktoré pozná každý.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp09",
+      "answerType": "pairs",
+      "prompt": "Spoj hernú postavu s jej hrou.",
+      "category": "games",
+      "pairs": [
+        {
+          "left": "Mario",
+          "right": "Super Mario Bros."
+        },
+        {
+          "left": "Link",
+          "right": "The Legend of Zelda"
+        },
+        {
+          "left": "Lara Croft",
+          "right": "Tomb Raider"
+        },
+        {
+          "left": "Master Chief",
+          "right": "Halo"
+        },
+        {
+          "left": "Kratos",
+          "right": "God of War"
+        }
+      ],
+      "explanation": "Hrdinovia známych herných sérií.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp10",
+      "answerType": "pairs",
+      "prompt": "Spoj herné štúdio s hrou, ktorú vytvorilo.",
+      "category": "games",
+      "pairs": [
+        {
+          "left": "Mojang",
+          "right": "Minecraft"
+        },
+        {
+          "left": "Valve",
+          "right": "Half-Life"
+        },
+        {
+          "left": "Epic Games",
+          "right": "Fortnite"
+        },
+        {
+          "left": "CD Projekt RED",
+          "right": "Zaklínač"
+        },
+        {
+          "left": "Rockstar Games",
+          "right": "Grand Theft Auto"
+        }
+      ],
+      "explanation": "Každé štúdio je známe jednou slávnou hrou.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp11",
+      "answerType": "pairs",
+      "prompt": "Spoj športovca s jeho športom.",
+      "category": "sport",
+      "pairs": [
+        {
+          "left": "Petra Vlhová",
+          "right": "Lyžovanie"
+        },
+        {
+          "left": "Roger Federer",
+          "right": "Tenis"
+        },
+        {
+          "left": "Usain Bolt",
+          "right": "Šprint"
+        },
+        {
+          "left": "Michael Phelps",
+          "right": "Plávanie"
+        },
+        {
+          "left": "Lionel Messi",
+          "right": "Futbal"
+        }
+      ],
+      "explanation": "Slávni športovci a ich disciplíny.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp12",
+      "answerType": "pairs",
+      "prompt": "Spoj šport s miestom, kde sa hrá alebo súťaží.",
+      "category": "sport",
+      "pairs": [
+        {
+          "left": "Futbal",
+          "right": "Ihrisko"
+        },
+        {
+          "left": "Tenis",
+          "right": "Kurt"
+        },
+        {
+          "left": "Box",
+          "right": "Ring"
+        },
+        {
+          "left": "Lyžovanie",
+          "right": "Zjazdovka"
+        },
+        {
+          "left": "Plávanie",
+          "right": "Bazén"
+        }
+      ],
+      "explanation": "Každý šport má svoje typické miesto.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp13",
+      "answerType": "pairs",
+      "prompt": "Spoj slovenské mesto s riekou, na ktorej leží.",
+      "category": "slovakia",
+      "pairs": [
+        {
+          "left": "Bratislava",
+          "right": "Dunaj"
+        },
+        {
+          "left": "Trenčín",
+          "right": "Váh"
+        },
+        {
+          "left": "Banská Bystrica",
+          "right": "Hron"
+        },
+        {
+          "left": "Košice",
+          "right": "Hornád"
+        },
+        {
+          "left": "Prešov",
+          "right": "Torysa"
+        }
+      ],
+      "explanation": "Slovenské rieky pretekajú celou krajinou.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp14",
+      "answerType": "pairs",
+      "prompt": "Spoj slovenský hrad alebo zámok s obcou, pod ktorou stojí.",
+      "category": "slovakia",
+      "pairs": [
+        {
+          "left": "Spišský hrad",
+          "right": "Spišské Podhradie"
+        },
+        {
+          "left": "Oravský hrad",
+          "right": "Oravský Podzámok"
+        },
+        {
+          "left": "Krásna Hôrka",
+          "right": "Krásnohorské Podhradie"
+        },
+        {
+          "left": "Bojnický zámok",
+          "right": "Bojnice"
+        }
+      ],
+      "explanation": "Spišský hrad patrí do svetového dedičstva UNESCO.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp15",
+      "answerType": "pairs",
+      "prompt": "Spoj slovenskú osobnosť s tým, čo vymyslela.",
+      "category": "slovakia",
+      "pairs": [
+        {
+          "left": "Štefan Banič",
+          "right": "Padák"
+        },
+        {
+          "left": "Jozef Murgaš",
+          "right": "Bezdrôtový telegraf"
+        },
+        {
+          "left": "Aurel Stodola",
+          "right": "Parné turbíny"
+        },
+        {
+          "left": "Ján Andrej Segner",
+          "right": "Segnerovo koleso"
+        },
+        {
+          "left": "Jozef Maximilián Petzval",
+          "right": "Fotografický objektív"
+        }
+      ],
+      "explanation": "Slovenskí vynálezcovia, ktorých meno poznal celý svet.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp16",
+      "answerType": "pairs",
+      "prompt": "Spoj dospelé zviera s názvom jeho mláďaťa.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Kôň",
+          "right": "Žriebä"
+        },
+        {
+          "left": "Krava",
+          "right": "Teľa"
+        },
+        {
+          "left": "Ovca",
+          "right": "Jahňa"
+        },
+        {
+          "left": "Sliepka",
+          "right": "Kurča"
+        },
+        {
+          "left": "Hus",
+          "right": "Húsa"
+        }
+      ],
+      "explanation": "Mláďatá domácich zvierat.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp17",
+      "answerType": "pairs",
+      "prompt": "Spoj chemický prvok s jeho značkou.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Zlato",
+          "right": "Au"
+        },
+        {
+          "left": "Striebro",
+          "right": "Ag"
+        },
+        {
+          "left": "Železo",
+          "right": "Fe"
+        },
+        {
+          "left": "Sodík",
+          "right": "Na"
+        },
+        {
+          "left": "Olovo",
+          "right": "Pb"
+        }
+      ],
+      "explanation": "Značky pochádzajú často z latinských názvov, napríklad aurum a argentum.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp18",
+      "answerType": "pairs",
+      "prompt": "Spoj vedca s jeho objavom.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Isaac Newton",
+          "right": "Zákon gravitácie"
+        },
+        {
+          "left": "Albert Einstein",
+          "right": "Teória relativity"
+        },
+        {
+          "left": "Marie Curie",
+          "right": "Rádioaktivita"
+        },
+        {
+          "left": "Charles Darwin",
+          "right": "Teória evolúcie"
+        },
+        {
+          "left": "Alexander Fleming",
+          "right": "Penicilín"
+        }
+      ],
+      "explanation": "Päť vedcov, ktorí zmenili svet.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp19",
+      "answerType": "pairs",
+      "prompt": "Spoj mesto s krajinou, v ktorej leží.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Barcelona",
+          "right": "Španielsko"
+        },
+        {
+          "left": "Miláno",
+          "right": "Taliansko"
+        },
+        {
+          "left": "Krakov",
+          "right": "Poľsko"
+        },
+        {
+          "left": "Salzburg",
+          "right": "Rakúsko"
+        },
+        {
+          "left": "Marseille",
+          "right": "Francúzsko"
+        }
+      ],
+      "explanation": "Populárne cieľové mestá európskych výletov.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp20",
+      "answerType": "pairs",
+      "prompt": "Spoj pozdrav s jazykom, z ktorého pochádza.",
+      "category": "facts",
+      "pairs": [
+        {
+          "left": "Bonjour",
+          "right": "Francúzština"
+        },
+        {
+          "left": "Hola",
+          "right": "Španielčina"
+        },
+        {
+          "left": "Ciao",
+          "right": "Taliančina"
+        },
+        {
+          "left": "Guten Tag",
+          "right": "Nemčina"
+        },
+        {
+          "left": "Obrigado",
+          "right": "Portugalčina"
+        }
+      ],
+      "explanation": "Bonjour a hola znamenajú dobrý deň, obrigado je ďakujem.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp21",
+      "answerType": "pairs",
+      "prompt": "Spoj herca s postavou, ktorú hral.",
+      "category": "film",
+      "pairs": [
+        {
+          "left": "Daniel Radcliffe",
+          "right": "Harry Potter"
+        },
+        {
+          "left": "Robert Downey Jr.",
+          "right": "Iron Man"
+        },
+        {
+          "left": "Keanu Reeves",
+          "right": "Neo"
+        },
+        {
+          "left": "Tom Hanks",
+          "right": "Forrest Gump"
+        },
+        {
+          "left": "Johnny Depp",
+          "right": "Jack Sparrow"
+        }
+      ],
+      "explanation": "Role, ktoré sa stali ikonami.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp22",
+      "answerType": "pairs",
+      "prompt": "Spoj nástroj s jeho účelom.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "Docker",
+          "right": "Balenie aplikácie do kontajnera"
+        },
+        {
+          "left": "Git",
+          "right": "Verzie zdrojového kódu"
+        },
+        {
+          "left": "Jira",
+          "right": "Sledovanie úloh"
+        },
+        {
+          "left": "Postman",
+          "right": "Testovanie API"
+        },
+        {
+          "left": "Figma",
+          "right": "Návrh rozhraní"
+        }
+      ],
+      "explanation": "Nástroje, ktoré denne používajú vývojárske tímy.",
+      "timeLimitSec": 50
+    },
+    {
+      "id": "mp23",
+      "answerType": "pairs",
+      "prompt": "Spoj dátový typ s príkladom hodnoty.",
+      "category": "programming",
+      "pairs": [
+        {
+          "left": "int",
+          "right": "42"
+        },
+        {
+          "left": "string",
+          "right": "\"ahoj\""
+        },
+        {
+          "left": "boolean",
+          "right": "true"
+        },
+        {
+          "left": "float",
+          "right": "3.14"
+        },
+        {
+          "left": "array",
+          "right": "[1, 2, 3]"
+        }
+      ],
+      "explanation": "Základné dátové typy väčšiny jazykov.",
+      "timeLimitSec": 50
+    }
+  ]
+}

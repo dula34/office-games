@@ -9,6 +9,7 @@ import {
   openQuestion,
   progressPoints,
   progressStatus,
+  revealHint,
   submitAnswer,
 } from './gameProgress.js';
 import type { ChoiceQuestion, Game } from './question.js';
@@ -158,5 +159,42 @@ describe('lastScoredAtActiveMs', () => {
     progress = submitAnswer(progress, q2, wrong, 'p1', 9_000).progress;
 
     expect(lastScoredAtActiveMs(progress)).toBe(4_000);
+  });
+});
+
+describe('hints', () => {
+  const riddle: ChoiceQuestion = { ...question('r1'), hints: ['one', 'two', 'three'] };
+  const riddleGame: Game = {
+    id: 'g2',
+    type: 'hint-quiz',
+    title: 'Riddles',
+    questions: [riddle, question('r2')],
+  };
+
+  it('counts revealed hints but never more than the question has', () => {
+    let progress = openQuestion(createProgress('t1', riddleGame), 0);
+    progress = revealHint(progress, riddle);
+    progress = revealHint(progress, riddle);
+    progress = revealHint(progress, riddle);
+
+    expect(progress.extraHints).toBe(2);
+  });
+
+  it('lowers the points of the answer and starts the next question without hints', () => {
+    let progress = openQuestion(createProgress('t1', riddleGame), 0);
+    progress = revealHint(progress, riddle);
+
+    const resolution = submitAnswer(progress, riddle, correct, 'p1', 1_000);
+
+    expect(resolution.record.basePoints).toBe(67);
+    expect(resolution.progress.extraHints).toBe(0);
+  });
+
+  it('needs an open question that has hints', () => {
+    const closed = createProgress('t1', riddleGame);
+    expect(() => revealHint(closed, riddle)).toThrow(DomainError);
+
+    const plain = openQuestion(createProgress('t1', game), 0);
+    expect(() => revealHint(plain, q1)).toThrow(DomainError);
   });
 });

@@ -1,0 +1,352 @@
+{
+  "id": "find-the-bug",
+  "type": "find-the-bug",
+  "title": "Nájdi chybu",
+  "questions": [
+    {
+      "id": "fb01",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má sčítať všetky čísla v poli.",
+      "category": "programming",
+      "lines": [
+        "function sum(numbers) {",
+        "  let total = 0;",
+        "  for (let i = 0; i <= numbers.length; i++) {",
+        "    total += numbers[i];",
+        "  }",
+        "  return total;",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Cyklus ide o jeden prvok navyše: numbers[numbers.length] je undefined a výsledok je NaN. Má byť i < numbers.length.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb02",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má zistiť, či má človek aspoň 18 rokov.",
+      "category": "programming",
+      "lines": [
+        "function isAdult(age) {",
+        "  if (age = 18) {",
+        "    return true;",
+        "  }",
+        "  return false;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Jedno rovná sa je priradenie, nie porovnanie. Má tam byť age >= 18.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb03",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vždy vrátiť nový zoznam obsahujúci iba zadanú položku.",
+      "category": "programming",
+      "lines": [
+        "def add_item(item, items=[]):",
+        "    items.append(item)",
+        "    return items"
+      ],
+      "correctLine": 0,
+      "explanation": "Predvolený prázdny zoznam sa vytvorí iba raz a zdieľa sa medzi volaniami. Použi items=None a zoznam vytvor vo vnútri.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb04",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať číslo 8.",
+      "category": "programming",
+      "lines": [
+        "const double = (x) => {",
+        "  x * 2;",
+        "};",
+        "console.log(double(4));"
+      ],
+      "correctLine": 1,
+      "explanation": "Funkcia so zloženými zátvorkami musí hodnotu vrátiť cez return, inak vráti undefined.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb05",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať súčet cien, teda číslo 60.",
+      "category": "programming",
+      "lines": [
+        "const prices = [10, 20, 30];",
+        "let total = '';",
+        "for (const price of prices) {",
+        "  total += price;",
+        "}",
+        "console.log(total);"
+      ],
+      "correctLine": 1,
+      "explanation": "Prázdny reťazec na začiatku spôsobí spájanie textu, vypíše sa \"102030\". Súčet má začínať od 0.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb06",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať čísla usporiadané vzostupne podľa hodnoty.",
+      "category": "programming",
+      "lines": [
+        "const numbers = [10, 9, 1, 100];",
+        "numbers.sort();",
+        "console.log(numbers);"
+      ],
+      "correctLine": 1,
+      "explanation": "Predvolené sort() radí ako text, výsledok je [1, 10, 100, 9]. Treba zadať porovnávaciu funkciu (a, b) => a - b.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb07",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť meno používateľa zo servera.",
+      "category": "programming",
+      "lines": [
+        "async function loadUser(id) {",
+        "  const response = await fetch('/api/users/' + id);",
+        "  const user = response.json();",
+        "  return user.name;",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Metóda json() vracia Promise. Bez await je user iba sľub a user.name je undefined.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb08",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má pustiť používateľa dnu, ak je heslo správne.",
+      "category": "programming",
+      "lines": [
+        "String password = readPassword();",
+        "if (password == \"tajne\") {",
+        "  grantAccess();",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "V Jave == porovnáva odkazy, nie obsah reťazcov. Má byť password.equals(\"tajne\").",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb09",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má spočítať párne čísla v zozname.",
+      "category": "programming",
+      "lines": [
+        "def count_even(numbers):",
+        "    count = 0",
+        "    for n in numbers:",
+        "        if n % 2 == 1:",
+        "            count += 1",
+        "    return count"
+      ],
+      "correctLine": 3,
+      "explanation": "Zvyšok 1 po delení dvoma majú nepárne čísla. Párne majú zvyšok 0.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb10",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Dotaz má vypísať zákazníkov, ktorí majú viac ako 5 objednávok.",
+      "category": "programming",
+      "lines": [
+        "SELECT name, COUNT(*)",
+        "FROM orders",
+        "WHERE COUNT(*) > 5",
+        "GROUP BY name;"
+      ],
+      "correctLine": 2,
+      "explanation": "Agregačnú funkciu nemožno použiť vo WHERE. Podmienka na skupiny patrí do HAVING COUNT(*) > 5 za GROUP BY.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb11",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má po sebe vypísať čísla 0, 1 a 2.",
+      "category": "programming",
+      "lines": [
+        "for (var i = 0; i < 3; i++) {",
+        "  setTimeout(() => console.log(i), 0);",
+        "}"
+      ],
+      "correctLine": 0,
+      "explanation": "Premenná var je zdieľaná celým cyklom, preto sa trikrát vypíše 3. S let má každý prechod vlastné i.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb12",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať Rovnaké, lebo oba objekty majú rovnaký obsah.",
+      "category": "programming",
+      "lines": [
+        "const a = { id: 1 };",
+        "const b = { id: 1 };",
+        "if (a === b) {",
+        "  console.log('Rovnaké');",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Objekty sa porovnávajú podľa odkazu, nie podľa obsahu, takže a === b je false.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb13",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má odpočítavať od 10 do 1 a potom skončiť.",
+      "category": "programming",
+      "lines": [
+        "let i = 10;",
+        "while (i > 0) {",
+        "  console.log(i);",
+        "  i++;",
+        "}"
+      ],
+      "correctLine": 3,
+      "explanation": "Hodnota i rastie, takže podmienka i > 0 platí navždy. Má byť i--.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb14",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Štýl má urobiť tlačidlo modré s bielym textom.",
+      "category": "programming",
+      "lines": [
+        ".button {",
+        "  color: white;",
+        "  background-color: #0a84ff",
+        "  padding: 8px 16px;",
+        "  border-radius: 6px;",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Chýba bodkočiarka na konci riadku, preto prehliadač ignoruje aj nasledujúce pravidlo padding.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb15",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Tento súbor package.json má byť platný JSON.",
+      "category": "programming",
+      "lines": [
+        "{",
+        "  \"name\": \"office-games\",",
+        "  \"version\": \"1.0.0\",",
+        "  \"private\": true,",
+        "}"
+      ],
+      "correctLine": 3,
+      "explanation": "JSON nepovoľuje čiarku za posledným prvkom.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb16",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať dvojnásobok každého čísla.",
+      "category": "programming",
+      "lines": [
+        "numbers = [1, 2, 3]",
+        "for n in numbers",
+        "    print(n * 2)"
+      ],
+      "correctLine": 1,
+      "explanation": "Za hlavičkou cyklu for v Pythone chýba dvojbodka.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb17",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má pozdraviť, a ak meno chýba, pozdraví hosťa.",
+      "category": "programming",
+      "lines": [
+        "function greet(name) {",
+        "  if (!name) {",
+        "    let name = 'hosť';",
+        "  }",
+        "  return 'Ahoj ' + name;",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Let vytvorí novú premennú platnú len vo vnútri bloku if. Vonkajšie name zostane prázdne, treba iba priradiť name = \"hosť\".",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb18",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program v C má sčítať všetky tri čísla v poli.",
+      "category": "programming",
+      "lines": [
+        "int numbers[3] = {1, 2, 3};",
+        "int sum = 0;",
+        "for (int i = 1; i <= 3; i++) {",
+        "  sum += numbers[i];",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "Polia sa indexujú od nuly. Cyklus vynechá prvý prvok a siahne za koniec poľa. Má byť i = 0; i < 3.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb19",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť najväčšie číslo v poli, aj keď sú všetky záporné.",
+      "category": "programming",
+      "lines": [
+        "function max(numbers) {",
+        "  let best = 0;",
+        "  for (const n of numbers) {",
+        "    if (n > best) best = n;",
+        "  }",
+        "  return best;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Pre samé záporné čísla by vyšla 0. Začínať treba prvým prvkom poľa (alebo -Infinity).",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb20",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať slovo Ahoj s veľkým A.",
+      "category": "programming",
+      "lines": [
+        "let word = 'ahoj';",
+        "word[0] = 'A';",
+        "console.log(word);"
+      ],
+      "correctLine": 1,
+      "explanation": "Reťazce sú v JavaScripte nemenné, priradenie do word[0] sa ticho ignoruje. Treba zložiť nový reťazec.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb21",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť podiel v percentách, napríklad percent(1, 4) je 25.",
+      "category": "programming",
+      "lines": [
+        "def percent(part, total):",
+        "    # percent(1, 4) má vrátiť 25.0",
+        "    return part // total * 100"
+      ],
+      "correctLine": 2,
+      "explanation": "Celočíselné delenie // dá pre 1 // 4 nulu. Treba použiť obyčajné delenie: part / total * 100.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb22",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Kópia objektu user má zostať nezávislá, pôvodné meno má zostať Eva.",
+      "category": "programming",
+      "lines": [
+        "const user = { name: 'Eva', tags: ['qa', 'dev'] };",
+        "const copy = user;",
+        "copy.name = 'Adam';",
+        "console.log(user.name);"
+      ],
+      "correctLine": 1,
+      "explanation": "Priradenie neskopíruje objekt, len druhý odkaz na ten istý objekt. Kópiu vytvorí napríklad { ...user }.",
+      "timeLimitSec": 45
+    }
+  ]
+}

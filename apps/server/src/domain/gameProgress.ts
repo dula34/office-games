@@ -21,6 +21,8 @@ export interface GameProgress {
   gameId: string;
   questionIds: string[];
   openedAtActiveMs: number | null;
+  /** Hints revealed beyond the first one on the open question (progressive-hint questions). */
+  extraHints: number;
   records: AnswerRecord[];
 }
 
@@ -40,6 +42,7 @@ export function createProgress(
     gameId: game.id,
     questionIds,
     openedAtActiveMs: null,
+    extraHints: 0,
     records: [],
   };
 }
@@ -84,6 +87,17 @@ export function openQuestion(progress: GameProgress, activeMs: number): GameProg
   return { ...progress, openedAtActiveMs: activeMs };
 }
 
+/** Reveals the next hint of the open question; the team earns less for it. */
+export function revealHint(progress: GameProgress, question: Question): GameProgress {
+  requireOpenQuestion(progress, question);
+  const total = question.answerType === 'choice' ? (question.hints?.length ?? 0) : 0;
+  if (total < 2) {
+    throw new DomainError('INVALID_ARGUMENT', `Question ${question.id} has no hints`);
+  }
+  if (progress.extraHints >= total - 1) return progress;
+  return { ...progress, extraHints: progress.extraHints + 1 };
+}
+
 export function submitAnswer(
   progress: GameProgress,
   question: Question,
@@ -95,7 +109,7 @@ export function submitAnswer(
   const deadline = questionDeadlineMs(progress, question) as number;
   if (activeMs >= deadline) return expire(progress, activeMs);
 
-  const score = scoreAnswer(question, answer, deadline - activeMs);
+  const score = scoreAnswer(question, answer, deadline - activeMs, progress.extraHints);
   return append(progress, {
     questionId: question.id,
     outcome: 'ANSWERED',
@@ -144,7 +158,12 @@ function expire(progress: GameProgress, activeMs: number): Resolution {
 function append(progress: GameProgress, record: AnswerRecord): Resolution {
   return {
     record,
-    progress: { ...progress, openedAtActiveMs: null, records: [...progress.records, record] },
+    progress: {
+      ...progress,
+      openedAtActiveMs: null,
+      extraHints: 0,
+      records: [...progress.records, record],
+    },
   };
 }
 

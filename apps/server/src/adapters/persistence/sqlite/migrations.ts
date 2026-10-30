@@ -63,6 +63,7 @@ const MIGRATIONS: readonly string[] = [
   );
   CREATE INDEX bonus_runs_session ON bonus_runs (session_id, team_id);
   `,
+  `ALTER TABLE progress ADD COLUMN extra_hints INTEGER NOT NULL DEFAULT 0;`,
 ];
 
 export function runMigrations(db: DatabaseSync): void {
