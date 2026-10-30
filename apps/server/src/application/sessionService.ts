@@ -6,6 +6,7 @@ import {
   extendSession,
   joinPlayer,
   pauseSession,
+  elapsedActiveMs,
   remainingMs,
   removePlayer,
   resumeSession,
@@ -22,22 +23,33 @@ import { isCompleted, type GameProgress } from '../domain/gameProgress.js';
 import type { Game } from '../domain/question.js';
 import type {
   ActivityItemView,
+  GameInfoView,
   HostSessionView,
   PlayerStateView,
   SessionOverviewView,
   TeamSelection,
 } from './views.js';
 import { createTeamForPlayer, formTeams, removeEmptyTeams } from '../domain/teamFormation.js';
+import {
+  effectiveQuestionCount,
+  selectDecks,
+  validateQuestionLimits,
+} from '../domain/questionSelection.js';
 
 const MINUTE_MS = 60_000;
 const MAX_NAME_LENGTH = 30;
 const MAX_PIN_ATTEMPTS = 10;
 
 export interface CreateSessionCommand {
-  durationMinutes: number;
+  /** Null creates a game without a time limit; the host ends it. */
+  durationMinutes: number | null;
   /** Optional pre-made teams; normally players create teams or the server forms them. */
   teamNames?: string[];
-  maxTeamSize?: number;
+  /** Undefined: default size; null: no limit. */
+  maxTeamSize?: number | null;
+  /** Questions per game (null or undefined: all) and per-game overrides. */
+  questionLimit?: number | null;
+  gameLimits?: Record<string, number>;
   teamSelection?: TeamSelection;
 }
 
@@ -63,12 +75,21 @@ export class SessionService {
 
   async createSession(command: CreateSessionCommand): Promise<Session> {
     const { ids, sessions } = this.deps;
+    const games = await this.deps.content.listGames();
+    const questionLimit = command.questionLimit ?? null;
+    const gameLimits = command.gameLimits ?? {};
+    validateQuestionLimits(
+      { questionLimit, gameLimits },
+      games.map((game) => ({ id: game.id, title: game.title, count: game.questions.length })),
+    );
     const session = createSession({
       id: ids.newId(),
       pin: await this.newUniquePin(),
-      durationMs: command.durationMinutes * MINUTE_MS,
+      durationMs: command.durationMinutes === null ? null : command.durationMinutes * MINUTE_MS,
       teams: (command.teamNames ?? []).map((name) => ({ id: ids.newId(), name: cleanName(name) })),
       ...(command.maxTeamSize !== undefined && { maxTeamSize: command.maxTeamSize }),
+      questionLimit,
+      gameLimits,
       ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
@@ -134,13 +155,31 @@ export class SessionService {
 
   /** Forms the teams (balanced in AUTO mode), then starts the clock. */
   start(sessionId: string): Promise<Session> {
-    return this.update(sessionId, (session, now) => {
+    return this.update(sessionId, async (session, now) => {
       const formed = this.placeWaitingPlayers(session, true);
       if (formed.players.length === 0) {
         throw new DomainError('NO_PLAYERS', 'Nobody has joined yet, the game cannot start');
       }
-      return startSession(formed, now);
+      // The questions of every game are fixed now, so all teams play exactly the same set.
+      const games = await this.deps.content.listGames();
+      const decked = selectDecks(
+        formed,
+        games.map((game) => ({ id: game.id, questionIds: game.questions.map((q) => q.id) })),
+        this.deps.random,
+      );
+      return startSession(decked, now);
     });
+  }
+
+  /** The games the host can configure, with the number of questions each one has. */
+  async getGamesInfo(): Promise<GameInfoView[]> {
+    const games = await this.deps.content.listGames();
+    return games.map((game) => ({
+      id: game.id,
+      type: game.type,
+      title: game.title,
+      questionCount: game.questions.length,
+    }));
   }
 
   getPlayerState(sessionId: string, playerId: string): Promise<PlayerStateView> {
@@ -229,6 +268,14 @@ export class SessionService {
       const { overview, progress, games } = await this.build(session);
       return {
         ...overview,
+        questionPlan: games.map((game) => ({
+          gameId: game.id,
+          title: game.title,
+          available: game.questions.length,
+          selected:
+            session.decks?.[game.id]?.length ??
+            effectiveQuestionCount(session, game.id, game.questions.length),
+        })),
         players: session.players,
         teamProgress: session.teams.map((team) => {
           const own = progress.filter((p) => p.teamId === team.id);
@@ -263,10 +310,10 @@ export class SessionService {
 
   private update(
     sessionId: string,
-    change: (session: Session, now: number) => Session,
+    change: (session: Session, now: number) => Session | Promise<Session>,
   ): Promise<Session> {
     return this.lifecycle.withSession(sessionId, async (session) => {
-      const updated = change(session, this.deps.clock.now());
+      const updated = await change(session, this.deps.clock.now());
       await this.lifecycle.saveSession(updated);
       return updated;
     });
@@ -299,6 +346,7 @@ export class SessionService {
       status: session.status,
       durationMs: session.durationMs,
       remainingMs: remainingMs(session, this.deps.clock.now()),
+      elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
       gameCount: games.length,
       answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
       leaderboardHidden: false,

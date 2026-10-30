@@ -29,11 +29,16 @@ export interface Resolution {
   record: AnswerRecord;
 }
 
-export function createProgress(teamId: string, game: Game): GameProgress {
+/** Starts a team's run through a game; `questionIds` is the team's own order (default: game order). */
+export function createProgress(
+  teamId: string,
+  game: Game,
+  questionIds: string[] = game.questions.map((question) => question.id),
+): GameProgress {
   return {
     teamId,
     gameId: game.id,
-    questionIds: game.questions.map((question) => question.id),
+    questionIds,
     openedAtActiveMs: null,
     records: [],
   };

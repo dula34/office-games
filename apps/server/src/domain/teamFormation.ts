@@ -60,7 +60,12 @@ export function formTeams(
   const waiting = deps.random.shuffle(session.players.filter((player) => player.teamId === null));
   let current = session;
 
-  if (session.teamSelection === 'AUTO' && session.teams.length === 0 && waiting.length > 0) {
+  if (
+    session.teamSelection === 'AUTO' &&
+    session.maxTeamSize !== null &&
+    session.teams.length === 0 &&
+    waiting.length > 0
+  ) {
     const count = Math.ceil(waiting.length / session.maxTeamSize);
     for (let i = 0; i < count; i++) current = addTeam(current, newTeam(current, deps));
   }

@@ -24,6 +24,9 @@ interface SessionRow {
   leaderboard_hidden: number;
   max_team_size: number;
   team_selection: TeamSelection;
+  question_limit: number;
+  game_limits: string;
+  decks: string | null;
 }
 
 interface ProgressRow {
@@ -73,26 +76,32 @@ export class SqliteSessionRepository implements SessionRepository {
       this.db
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
-             max_team_size, team_selection)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             max_team_size, team_selection, question_limit, game_limits, decks)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
              running_since = excluded.running_since,
              leaderboard_hidden = excluded.leaderboard_hidden,
              max_team_size = excluded.max_team_size,
-             team_selection = excluded.team_selection`,
+             team_selection = excluded.team_selection,
+             question_limit = excluded.question_limit,
+             game_limits = excluded.game_limits,
+             decks = excluded.decks`,
         )
         .run(
           session.id,
           session.pin,
           session.status,
-          session.durationMs,
+          session.durationMs ?? 0,
           session.elapsedBeforeRunMs,
           session.runningSince,
           session.leaderboardHidden ? 1 : 0,
-          session.maxTeamSize,
+          session.maxTeamSize ?? 0,
           session.teamSelection,
+          session.questionLimit ?? 0,
+          JSON.stringify(session.gameLimits),
+          session.decks === null ? null : JSON.stringify(session.decks),
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -168,12 +177,15 @@ export class SqliteSessionRepository implements SessionRepository {
       id: row.id,
       pin: row.pin,
       status: row.status,
-      durationMs: row.duration_ms,
+      durationMs: row.duration_ms === 0 ? null : row.duration_ms,
       elapsedBeforeRunMs: row.elapsed_before_run_ms,
       runningSince: row.running_since,
       leaderboardHidden: row.leaderboard_hidden === 1,
-      maxTeamSize: row.max_team_size,
+      maxTeamSize: row.max_team_size === 0 ? null : row.max_team_size,
       teamSelection: row.team_selection,
+      questionLimit: row.question_limit === 0 ? null : row.question_limit,
+      gameLimits: JSON.parse(row.game_limits) as Record<string, number>,
+      decks: row.decks === null ? null : (JSON.parse(row.decks) as Record<string, string[]>),
       teams: teams.map((team) => ({ id: team.id, name: team.name })),
       players,
     };

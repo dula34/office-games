@@ -1,0 +1,190 @@
+import { describe, expect, it } from 'vitest';
+import { MINUTE, createTestApp, guessGame, quizGame } from '../testing/testKit.js';
+import type { Game } from '../domain/question.js';
+
+const bigGame: Game = {
+  id: 'big',
+  type: 'general-knowledge',
+  title: 'Big',
+  questions: Array.from({ length: 10 }, (_, i) => ({
+    id: `b${i + 1}`,
+    answerType: 'boolean' as const,
+    prompt: `Statement ${i + 1}`,
+    correct: true,
+    explanation: '',
+    timeLimitSec: 20,
+  })),
+};
+
+async function setup(
+  options: Parameters<ReturnType<typeof createTestApp>['sessionService']['createSession']>[0],
+) {
+  const app = createTestApp([bigGame, quizGame, guessGame]);
+  const session = await app.sessionService.createSession(options);
+  const join = (name: string, createTeam = true) =>
+    app.sessionService.joinSession({
+      pin: session.pin,
+      name,
+      ...(createTeam && { createTeam: { name } }),
+    });
+  return { app, session, join };
+}
+
+describe('question limits', () => {
+  it('rejects limits above the available questions', async () => {
+    const app = createTestApp([bigGame]);
+
+    await expect(
+      app.sessionService.createSession({ durationMinutes: 60, questionLimit: 11 }),
+    ).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    });
+    await expect(
+      app.sessionService.createSession({ durationMinutes: 60, gameLimits: { big: 11 } }),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+  });
+
+  it('shows the host what each game will use', async () => {
+    const { app, session, join } = await setup({
+      durationMinutes: 60,
+      questionLimit: 4,
+      gameLimits: { quiz: 1 },
+    });
+    await join('A');
+
+    const host = await app.sessionService.getHostView(session.id);
+
+    expect(host.questionPlan).toEqual([
+      { gameId: 'big', title: 'Big', available: 10, selected: 4 },
+      { gameId: 'quiz', title: 'Quiz', available: 2, selected: 1 },
+      { gameId: 'guess', title: 'Estimation', available: 1, selected: 1 },
+    ]);
+  });
+
+  it('gives every team the same questions in a different order, and the totals match the limit', async () => {
+    const { app, session, join } = await setup({ durationMinutes: 60, questionLimit: 6 });
+    const a = await join('Anna');
+    const b = await join('Boris');
+    await app.sessionService.start(session.id);
+    const teamA = a.player.teamId as string;
+    const teamB = b.player.teamId as string;
+
+    const order = async (teamId: string) => {
+      const ids: string[] = [];
+      let state = await app.playService.openGame(session.id, teamId, 'big');
+      expect(state.total).toBe(6);
+      while (state.question) {
+        ids.push(state.question.id);
+        const player = (await app.sessionService.getHostView(session.id)).players.find(
+          (p) => p.teamId === teamId,
+        )!;
+        await app.playService.openQuestion(session.id, teamId, 'big', state.question.id);
+        await app.playService.submitAnswer(
+          session.id,
+          teamId,
+          'big',
+          player.id,
+          state.question.id,
+          {
+            type: 'boolean',
+            value: true,
+          },
+        );
+        state = await app.playService.getGameState(session.id, teamId, 'big');
+        app.clock.advance(1000);
+      }
+      return ids;
+    };
+
+    const first = await order(teamA);
+    const second = await order(teamB);
+
+    expect(first).toHaveLength(6);
+    expect([...first].sort()).toEqual([...second].sort());
+    expect(first).not.toEqual(second);
+    const dashboard = await app.playService.getTeamDashboard(session.id, teamA);
+    expect(dashboard.games.find((g) => g.gameId === 'big')).toMatchObject({
+      total: 6,
+      answered: 6,
+      status: 'COMPLETED',
+    });
+    expect(dashboard.games.find((g) => g.gameId === 'quiz')?.total).toBe(2);
+  });
+
+  it('shows the question a team will get before it starts, and that is the one that opens', async () => {
+    const { app, session, join } = await setup({ durationMinutes: 60 });
+    const { player } = await join('Anna');
+    await app.sessionService.start(session.id);
+    const teamId = player.teamId as string;
+
+    const preview = await app.playService.getGameState(session.id, teamId, 'big');
+    const opened = await app.playService.openQuestion(
+      session.id,
+      teamId,
+      'big',
+      preview.question!.id,
+    );
+
+    expect(opened.question).toMatchObject({ id: preview.question!.id, opened: true });
+  });
+});
+
+describe('game without a time limit', () => {
+  it('has no countdown, never expires and counts elapsed time', async () => {
+    const { app, session, join } = await setup({ durationMinutes: null });
+    await join('Anna');
+    await app.sessionService.start(session.id);
+
+    app.clock.advance(500 * MINUTE);
+    const overview = await app.sessionService.getOverview(session.id);
+
+    expect(overview).toMatchObject({ status: 'RUNNING', durationMs: null, remainingMs: null });
+    expect(overview.elapsedMs).toBe(500 * MINUTE);
+  });
+
+  it('can be paused and ended by the host, but not extended', async () => {
+    const { app, session, join } = await setup({ durationMinutes: null });
+    await join('Anna');
+    await app.sessionService.start(session.id);
+    app.clock.advance(10 * MINUTE);
+
+    await expect(app.sessionService.extend(session.id, 5)).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    });
+    await app.sessionService.pause(session.id);
+    app.clock.advance(60 * MINUTE);
+    expect((await app.sessionService.getOverview(session.id)).elapsedMs).toBe(10 * MINUTE);
+    await app.sessionService.resume(session.id);
+    expect((await app.sessionService.end(session.id)).status).toBe('FINISHED');
+  });
+});
+
+describe('unlimited team size', () => {
+  it('lets a team grow without a limit', async () => {
+    const { app, session, join } = await setup({ durationMinutes: 60, maxTeamSize: null });
+    const first = await join('P0');
+    for (let i = 1; i <= 12; i++) {
+      await app.sessionService.joinSession({
+        pin: session.pin,
+        name: `P${i}`,
+        teamId: first.player.teamId as string,
+      });
+    }
+
+    const host = await app.sessionService.getHostView(session.id);
+    expect(host.teams[0]?.memberCount).toBe(13);
+    expect(host.maxTeamSize).toBeNull();
+  });
+
+  it('is not allowed together with automatic teams', async () => {
+    const app = createTestApp();
+
+    await expect(
+      app.sessionService.createSession({
+        durationMinutes: 60,
+        maxTeamSize: null,
+        teamSelection: 'AUTO',
+      }),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+  });
+});

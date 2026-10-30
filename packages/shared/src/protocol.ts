@@ -11,8 +11,14 @@ export type AnswerDto = z.infer<typeof answerSchema>;
 export const hostLoginRequestSchema = z.object({ password: z.string().min(1) });
 
 export const createSessionRequestSchema = z.object({
-  durationMinutes: z.number().int().min(1).max(480),
-  maxTeamSize: z.number().int().min(1).max(20).optional(),
+  /** Null: no time limit, the host ends the game. */
+  durationMinutes: z.number().int().min(1).max(480).nullable(),
+  /** Null: no limit on team size. */
+  maxTeamSize: z.number().int().min(1).max(20).nullable().optional(),
+  /** Questions per game; null or omitted: all. */
+  questionLimit: z.number().int().min(1).max(1000).nullable().optional(),
+  /** Per-game overrides of questionLimit, keyed by game id. */
+  gameLimits: z.record(z.string(), z.number().int().min(1).max(1000)).optional(),
   teamSelection: z.enum(TEAM_SELECTIONS).optional(),
   /** Optional pre-made teams; normally players create teams themselves. */
   teamNames: z.array(z.string().min(1).max(30)).max(30).optional(),

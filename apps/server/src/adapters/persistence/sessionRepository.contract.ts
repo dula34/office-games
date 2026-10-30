@@ -63,6 +63,24 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect(await repository.findByPin('111111')).toEqual(session);
     });
 
+    it('round-trips sessions without limits and with question plans', async () => {
+      const unlimited = createSession({
+        id: 'u1',
+        pin: '333333',
+        durationMs: null,
+        maxTeamSize: null,
+        questionLimit: 20,
+        gameLimits: { g1: 5 },
+      });
+      const decked = { ...unlimited, id: 'u2', pin: '444444', decks: { g1: ['q1', 'q3'] } };
+      await repository.save(unlimited);
+      await repository.save(decked);
+
+      expect(await repository.findById('u1')).toEqual(unlimited);
+      expect(await repository.findById('u2')).toEqual(decked);
+      expect((await repository.findById('u1'))?.durationMs).toBeNull();
+    });
+
     it('persists the hidden leaderboard flag', async () => {
       await repository.save(setLeaderboardHidden(sampleSession(), true));
 

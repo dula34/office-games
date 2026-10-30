@@ -25,38 +25,54 @@ export interface Session {
   id: string;
   pin: string;
   status: SessionStatus;
-  durationMs: number;
+  /** Total session time; null means the session has no time limit and ends when the host ends it. */
+  durationMs: number | null;
   elapsedBeforeRunMs: number;
   runningSince: number | null;
   teams: Team[];
   players: Player[];
-  /** Most players allowed in one team. */
-  maxTeamSize: number;
+  /** Most players allowed in one team; null means no limit. */
+  maxTeamSize: number | null;
   /** PLAYERS: players create and pick teams. AUTO: the server forms teams at the start. */
   teamSelection: TeamSelection;
   /** When set, the public big screen hides scores and order until the session finishes. */
   leaderboardHidden: boolean;
+  /** Questions per game for every game without its own limit; null means all of them. */
+  questionLimit: number | null;
+  /** Per-game overrides of questionLimit, keyed by game id. */
+  gameLimits: Record<string, number>;
+  /** Questions chosen for each game when the session started (null before the start). */
+  decks: Record<string, string[]> | null;
 }
 
 export interface CreateSessionInput {
   id: string;
   pin: string;
-  durationMs: number;
+  durationMs: number | null;
   teams?: Team[];
-  maxTeamSize?: number;
+  /** Undefined: the default size; null: no limit. */
+  maxTeamSize?: number | null;
   teamSelection?: TeamSelection;
+  questionLimit?: number | null;
+  gameLimits?: Record<string, number>;
 }
 
 export function createSession(input: CreateSessionInput): Session {
-  if (input.durationMs <= 0) {
+  if (input.durationMs !== null && input.durationMs <= 0) {
     throw new DomainError('INVALID_ARGUMENT', 'Session duration must be positive');
   }
-  const maxTeamSize = input.maxTeamSize ?? DEFAULT_TEAM_SIZE;
-  if (!Number.isInteger(maxTeamSize) || maxTeamSize < 1 || maxTeamSize > MAX_TEAM_SIZE_LIMIT) {
+  const maxTeamSize = input.maxTeamSize === undefined ? DEFAULT_TEAM_SIZE : input.maxTeamSize;
+  if (
+    maxTeamSize !== null &&
+    (!Number.isInteger(maxTeamSize) || maxTeamSize < 1 || maxTeamSize > MAX_TEAM_SIZE_LIMIT)
+  ) {
     throw new DomainError(
       'INVALID_ARGUMENT',
       `Team size must be between 1 and ${MAX_TEAM_SIZE_LIMIT}`,
     );
+  }
+  if (input.teamSelection === 'AUTO' && maxTeamSize === null) {
+    throw new DomainError('INVALID_ARGUMENT', 'Automatic teams need a maximum team size');
   }
   return {
     id: input.id,
@@ -70,25 +86,31 @@ export function createSession(input: CreateSessionInput): Session {
     maxTeamSize,
     teamSelection: input.teamSelection ?? 'PLAYERS',
     leaderboardHidden: false,
+    questionLimit: input.questionLimit ?? null,
+    gameLimits: input.gameLimits ?? {},
+    decks: null,
   };
 }
 
 export function elapsedActiveMs(session: Session, now: number): number {
   const running = session.runningSince === null ? 0 : Math.max(0, now - session.runningSince);
-  return Math.min(session.durationMs, session.elapsedBeforeRunMs + running);
+  const elapsed = session.elapsedBeforeRunMs + running;
+  return session.durationMs === null ? elapsed : Math.min(session.durationMs, elapsed);
 }
 
-export function remainingMs(session: Session, now: number): number {
-  return session.durationMs - elapsedActiveMs(session, now);
+/** Time left, or null when the session has no time limit. */
+export function remainingMs(session: Session, now: number): number | null {
+  return session.durationMs === null ? null : session.durationMs - elapsedActiveMs(session, now);
 }
 
 /** Moves a RUNNING session to FINISHED once its time is up. */
 export function syncSession(session: Session, now: number): Session {
-  if (session.status !== 'RUNNING' || remainingMs(session, now) > 0) return session;
+  const left = remainingMs(session, now);
+  if (session.status !== 'RUNNING' || left === null || left > 0) return session;
   return {
     ...session,
     status: 'FINISHED',
-    elapsedBeforeRunMs: session.durationMs,
+    elapsedBeforeRunMs: session.durationMs as number,
     runningSince: null,
   };
 }
@@ -124,6 +146,9 @@ export function extendSession(session: Session, extraMs: number, now: number): S
   }
   const current = syncSession(session, now);
   requireStatus(current, ['LOBBY', 'RUNNING', 'PAUSED'], 'extend');
+  if (current.durationMs === null) {
+    throw new DomainError('INVALID_ARGUMENT', 'A session without a time limit cannot be extended');
+  }
   return { ...current, durationMs: current.durationMs + extraMs };
 }
 
@@ -184,7 +209,7 @@ function requireStatus(session: Session, allowed: SessionStatus[], action: strin
 }
 
 export function teamHasRoom(session: Session, teamId: string): boolean {
-  return teamMembers(session, teamId).length < session.maxTeamSize;
+  return session.maxTeamSize === null || teamMembers(session, teamId).length < session.maxTeamSize;
 }
 
 function requireCapacity(session: Session, teamId: string): void {

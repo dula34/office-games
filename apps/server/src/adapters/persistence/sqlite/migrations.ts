@@ -41,6 +41,12 @@ const MIGRATIONS: readonly string[] = [
   ALTER TABLE sessions ADD COLUMN max_team_size INTEGER NOT NULL DEFAULT 4;
   ALTER TABLE sessions ADD COLUMN team_selection TEXT NOT NULL DEFAULT 'PLAYERS';
   `,
+  // 0 in duration_ms, max_team_size and question_limit means "no limit".
+  `
+  ALTER TABLE sessions ADD COLUMN question_limit INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE sessions ADD COLUMN game_limits TEXT NOT NULL DEFAULT '{}';
+  ALTER TABLE sessions ADD COLUMN decks TEXT;
+  `,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

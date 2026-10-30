@@ -89,6 +89,8 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     timed(await sessionService.getOverview(request.params.sessionId)),
   );
 
+  app.get('/api/games', host, async () => sessionService.getGamesInfo());
+
   app.get<{ Params: SessionParams }>('/api/sessions/:sessionId/host', host, async (request) =>
     timed(await sessionService.getHostView(request.params.sessionId)),
   );

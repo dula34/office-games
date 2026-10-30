@@ -13,6 +13,7 @@ import {
 } from '../domain/gameProgress.js';
 import type { Answer, Game, Question } from '../domain/question.js';
 import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
+import { teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import type {
@@ -53,8 +54,13 @@ export class PlayService {
         sessionStatus: session.status,
         durationMs: session.durationMs,
         remainingMs: remainingMs(session, this.deps.clock.now()),
+        elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
         games: games.map((game) =>
-          summarize(game, own.find((progress) => progress.gameId === game.id) ?? null),
+          summarize(
+            game,
+            own.find((progress) => progress.gameId === game.id) ?? null,
+            questionOrder(session, game, teamId).length,
+          ),
         ),
       };
     });
@@ -66,7 +72,7 @@ export class PlayService {
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
       const game = await this.requireGame(gameId);
       const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
-      return this.buildGameState(session, game, progress);
+      return this.buildGameState(session, game, progress, teamId);
     });
   }
 
@@ -77,11 +83,11 @@ export class PlayService {
       requireRunning(session);
       const game = await this.requireGame(gameId);
       const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
-      if (existing) return this.buildGameState(session, game, existing);
+      if (existing) return this.buildGameState(session, game, existing, teamId);
 
-      const created = createProgress(teamId, game);
+      const created = createProgress(teamId, game, questionOrder(session, game, teamId));
       await this.lifecycle.saveProgress(session.id, created);
-      return this.buildGameState(session, game, created);
+      return this.buildGameState(session, game, created, teamId);
     });
   }
 
@@ -98,7 +104,8 @@ export class PlayService {
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
       const game = await this.requireGame(gameId);
       const existing = await this.deps.sessions.findProgress(session.id, teamId, gameId);
-      const progress = existing ?? createProgress(teamId, game);
+      const progress =
+        existing ?? createProgress(teamId, game, questionOrder(session, game, teamId));
 
       if (currentQuestionId(progress) !== questionId) {
         throw new DomainError(
@@ -108,7 +115,7 @@ export class PlayService {
       }
       const opened = openQuestion(progress, elapsedActiveMs(session, this.deps.clock.now()));
       if (opened !== existing) await this.lifecycle.saveProgress(session.id, opened);
-      return this.buildGameState(session, game, opened);
+      return this.buildGameState(session, game, opened, teamId);
     });
   }
 
@@ -153,19 +160,21 @@ export class PlayService {
     session: Session,
     game: Game,
     progress: GameProgress | null,
+    teamId: string,
   ): GameStateView {
     const activeMs = elapsedActiveMs(session, this.deps.clock.now());
     const records = progress?.records ?? [];
     const lastRecord = records[records.length - 1];
     const lastQuestion = game.questions.find((q) => q.id === lastRecord?.questionId);
+    const order = progress?.questionIds ?? questionOrder(session, game, teamId);
     const index = records.length;
-    const current = game.questions[index];
+    const current = game.questions.find((q) => q.id === order[index]);
 
     return {
       gameId: game.id,
       status: progress ? progressStatus(progress) : 'NOT_STARTED',
       answered: records.length,
-      total: game.questions.length,
+      total: order.length,
       points: progress ? progressPoints(progress) : 0,
       question:
         current && (!progress || !isCompleted(progress))
@@ -191,14 +200,20 @@ function requireRunning(session: Session): void {
   }
 }
 
-function summarize(game: Game, progress: GameProgress | null): GameSummaryView {
+/** The questions a team plays in a game, in its own order (the session's deck, or all questions). */
+function questionOrder(session: Session, game: Game, teamId: string): string[] {
+  const deck = session.decks?.[game.id] ?? game.questions.map((question) => question.id);
+  return teamQuestionOrder(deck, `${session.id}:${teamId}:${game.id}`);
+}
+
+function summarize(game: Game, progress: GameProgress | null, total: number): GameSummaryView {
   return {
     gameId: game.id,
     type: game.type,
     title: game.title,
     status: progress ? progressStatus(progress) : 'NOT_STARTED',
     answered: progress?.records.length ?? 0,
-    total: game.questions.length,
+    total: progress?.questionIds.length ?? total,
     points: progress ? progressPoints(progress) : 0,
   };
 }

@@ -28,7 +28,7 @@ const quickGame = {
       prompt: 'True?',
       correct: true,
       explanation: '',
-      timeLimitSec: 30,
+      timeLimitSec: 1,
     },
   ],
 };
@@ -131,11 +131,16 @@ describe('server end to end', () => {
     const bigScreen = await subscribe(ctx.sessionId);
 
     const teamBase = `/api/sessions/${ctx.sessionId}/teams/${ctx.foxesId}/games/quick`;
-    await api('POST', `${teamBase}/open`);
-    await api('POST', `${teamBase}/questions/k1/open`);
-    const reveal = await api('POST', `${teamBase}/questions/k1/answer`, {
+    const opened = await api('POST', `${teamBase}/open`);
+    // Every team gets the questions in its own order, so take whichever comes first.
+    const first = opened.question as { id: string; answerType: string };
+    await api('POST', `${teamBase}/questions/${first.id}/open`);
+    const reveal = await api('POST', `${teamBase}/questions/${first.id}/answer`, {
       playerId: ctx.playerId,
-      answer: { type: 'choice', index: 1 },
+      answer:
+        first.answerType === 'choice'
+          ? { type: 'choice', index: 1 }
+          : { type: 'boolean', value: true },
     });
 
     expect(reveal.isCorrect).toBe(true);
@@ -148,15 +153,17 @@ describe('server end to end', () => {
     const ctx = await startSession();
     const device = await subscribe(ctx.sessionId, ctx.foxesId);
     const teamBase = `/api/sessions/${ctx.sessionId}/teams/${ctx.foxesId}/games/quick`;
-    await api('POST', `${teamBase}/open`);
-    await api('POST', `${teamBase}/questions/k1/open`);
+    const opened = await api('POST', `${teamBase}/open`);
+    const first = opened.question.id as string;
+    await api('POST', `${teamBase}/questions/${first}/open`);
     device.length = 0;
 
     await waitFor(() => device.some((m) => m.type === 'progress.changed'), 4000);
     const state = await api('GET', teamBase);
 
-    expect(state.lastResult).toMatchObject({ questionId: 'k1', outcome: 'EXPIRED', points: 0 });
-    expect(state.question).toMatchObject({ id: 'k2', opened: false });
+    const other = first === 'k1' ? 'k2' : 'k1';
+    expect(state.lastResult).toMatchObject({ questionId: first, outcome: 'EXPIRED', points: 0 });
+    expect(state.question).toMatchObject({ id: other, opened: false });
   });
 
   it('notifies session changes and rejects malformed subscriptions', async () => {

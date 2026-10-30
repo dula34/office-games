@@ -62,8 +62,11 @@ export interface TeamDashboardView {
   score: number;
   rank: number;
   sessionStatus: SessionStatus;
-  durationMs: number;
-  remainingMs: number;
+  /** Null when the session has no time limit. */
+  durationMs: number | null;
+  remainingMs: number | null;
+  /** Active time since the start, for sessions without a limit. */
+  elapsedMs: number;
   games: GameSummaryView[];
 }
 
@@ -91,13 +94,15 @@ export interface SessionOverviewView {
   pin: string;
   /** Absolute URL players open (or scan) to join this session. */
   joinUrl: string;
-  maxTeamSize: number;
+  /** Null when teams have no size limit. */
+  maxTeamSize: number | null;
   teamSelection: TeamSelection;
   /** Players who joined but have no team yet (teams are formed when the game starts). */
   unassignedCount: number;
   status: SessionStatus;
-  durationMs: number;
-  remainingMs: number;
+  durationMs: number | null;
+  remainingMs: number | null;
+  elapsedMs: number;
   gameCount: number;
   answeredTotal: number;
   /** True while the big screen hides scores and order (public view only). */
@@ -118,7 +123,24 @@ export interface HostTeamView {
   currentGameTitle: string | null;
 }
 
+/** What the host can choose from: every game and how many questions it has. */
+export interface GameInfoView {
+  id: string;
+  type: GameType;
+  title: string;
+  questionCount: number;
+}
+
+export interface QuestionPlanView {
+  gameId: string;
+  title: string;
+  available: number;
+  /** How many questions each team plays in this game. */
+  selected: number;
+}
+
 export interface HostSessionView extends SessionOverviewView {
+  questionPlan: QuestionPlanView[];
   players: PlayerDto[];
   teamProgress: HostTeamView[];
 }
@@ -133,8 +155,8 @@ export interface SessionDto {
   id: string;
   pin: string;
   status: SessionStatus;
-  durationMs: number;
-  maxTeamSize: number;
+  durationMs: number | null;
+  maxTeamSize: number | null;
   teamSelection: TeamSelection;
   teams: { id: string; name: string }[];
   players: PlayerDto[];
@@ -144,7 +166,7 @@ export interface SessionDto {
 export interface PlayerStateView {
   player: PlayerDto;
   status: SessionStatus;
-  maxTeamSize: number;
+  maxTeamSize: number | null;
   teamSelection: TeamSelection;
   teams: { id: string; name: string; memberCount: number }[];
 }
