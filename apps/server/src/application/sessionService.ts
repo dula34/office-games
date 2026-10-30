@@ -20,7 +20,14 @@ import { computeLeaderboard } from './standings.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import { isCompleted, type GameProgress } from '../domain/gameProgress.js';
 import type { Game } from '../domain/question.js';
-import type { ActivityItemView, HostSessionView, SessionOverviewView } from './views.js';
+import type {
+  ActivityItemView,
+  HostSessionView,
+  PlayerStateView,
+  SessionOverviewView,
+  TeamSelection,
+} from './views.js';
+import { createTeamForPlayer, formTeams, removeEmptyTeams } from '../domain/teamFormation.js';
 
 const MINUTE_MS = 60_000;
 const MAX_NAME_LENGTH = 30;
@@ -28,7 +35,10 @@ const MAX_PIN_ATTEMPTS = 10;
 
 export interface CreateSessionCommand {
   durationMinutes: number;
-  teamNames: string[];
+  /** Optional pre-made teams; normally players create teams or the server forms them. */
+  teamNames?: string[];
+  maxTeamSize?: number;
+  teamSelection?: TeamSelection;
 }
 
 export interface JoinSessionCommand {
@@ -37,6 +47,8 @@ export interface JoinSessionCommand {
   /** Device token from an earlier join; lets a player rejoin without creating a duplicate. */
   playerId?: string;
   teamId?: string;
+  /** Create a new team for this player (name optional: the server picks a fun one). */
+  createTeam?: { name?: string };
 }
 
 export class SessionService {
@@ -55,7 +67,9 @@ export class SessionService {
       id: ids.newId(),
       pin: await this.newUniquePin(),
       durationMs: command.durationMinutes * MINUTE_MS,
-      teams: command.teamNames.map((name) => ({ id: ids.newId(), name: cleanName(name) })),
+      teams: (command.teamNames ?? []).map((name) => ({ id: ids.newId(), name: cleanName(name) })),
+      ...(command.maxTeamSize !== undefined && { maxTeamSize: command.maxTeamSize }),
+      ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
     return session;
@@ -72,25 +86,79 @@ export class SessionService {
       const player: Player = {
         id: this.deps.ids.newId(),
         name: cleanName(command.name),
-        teamId: command.teamId ?? null,
+        teamId: null,
       };
-      const updated = joinPlayer(session, player);
+      let updated = joinPlayer(session, player);
+      if (command.createTeam) {
+        updated = this.withNewTeam(updated, player.id, command.createTeam.name);
+      } else if (command.teamId) {
+        requirePlayerChoice(updated);
+        updated = assignPlayerToTeam(updated, player.id, command.teamId);
+      }
+      // Once the game runs there is no "wait for the start": late joiners are placed right away.
+      if (updated.status !== 'LOBBY') updated = this.placeWaitingPlayers(updated, false);
       await this.lifecycle.saveSession(updated);
-      return { session: updated, player };
+      return {
+        session: updated,
+        player: updated.players.find((p) => p.id === player.id) ?? player,
+      };
     });
   }
 
   /** A player leaves (or the host removes them); the team's member count drops immediately. */
   leave(sessionId: string, playerId: string): Promise<Session> {
-    return this.update(sessionId, (session) => removePlayer(session, playerId));
+    return this.update(sessionId, (session) => {
+      const left = removePlayer(session, playerId);
+      // Before the start, a team nobody is in anymore simply disappears from the lobby.
+      return left.status === 'LOBBY' ? removeEmptyTeams(left) : left;
+    });
   }
 
-  chooseTeam(sessionId: string, playerId: string, teamId: string): Promise<Session> {
-    return this.update(sessionId, (session) => assignPlayerToTeam(session, playerId, teamId));
+  /** Players pick a team themselves (not in AUTO mode); the host can always move players. */
+  chooseTeam(
+    sessionId: string,
+    playerId: string,
+    teamId: string,
+    asHost = false,
+  ): Promise<Session> {
+    return this.update(sessionId, (session) => {
+      if (!asHost) requirePlayerChoice(session);
+      return assignPlayerToTeam(session, playerId, teamId);
+    });
   }
 
+  /** A player who has no team yet (or wants another) starts a new one. */
+  createTeam(sessionId: string, playerId: string, name?: string): Promise<Session> {
+    return this.update(sessionId, (session) => this.withNewTeam(session, playerId, name));
+  }
+
+  /** Forms the teams (balanced in AUTO mode), then starts the clock. */
   start(sessionId: string): Promise<Session> {
-    return this.update(sessionId, (session, now) => startSession(session, now));
+    return this.update(sessionId, (session, now) => {
+      const formed = this.placeWaitingPlayers(session, true);
+      if (formed.players.length === 0) {
+        throw new DomainError('NO_PLAYERS', 'Nobody has joined yet, the game cannot start');
+      }
+      return startSession(formed, now);
+    });
+  }
+
+  getPlayerState(sessionId: string, playerId: string): Promise<PlayerStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      const player = session.players.find((candidate) => candidate.id === playerId);
+      if (!player) throw new DomainError('PLAYER_NOT_FOUND', `Player ${playerId} not found`);
+      return {
+        player,
+        status: session.status,
+        maxTeamSize: session.maxTeamSize,
+        teamSelection: session.teamSelection,
+        teams: session.teams.map((team) => ({
+          id: team.id,
+          name: team.name,
+          memberCount: teamMembers(session, team.id).length,
+        })),
+      };
+    });
   }
 
   pause(sessionId: string): Promise<Session> {
@@ -204,6 +272,18 @@ export class SessionService {
     });
   }
 
+  private withNewTeam(session: Session, playerId: string, name?: string): Session {
+    requirePlayerChoice(session);
+    const teamName = name?.trim()
+      ? cleanName(name)
+      : this.deps.random.teamName(session.teams.map((team) => team.name));
+    return createTeamForPlayer(session, playerId, { id: this.deps.ids.newId(), name: teamName });
+  }
+
+  private placeWaitingPlayers(session: Session, pruneEmpty: boolean): Session {
+    return formTeams(session, { random: this.deps.random, ids: this.deps.ids }, { pruneEmpty });
+  }
+
   private async build(session: Session) {
     const [progress, games] = await Promise.all([
       this.deps.sessions.listProgress(session.id),
@@ -213,6 +293,9 @@ export class SessionService {
       sessionId: session.id,
       pin: session.pin,
       joinUrl: `${this.options.publicUrl ?? 'http://localhost:5173'}/?pin=${session.pin}`,
+      maxTeamSize: session.maxTeamSize,
+      teamSelection: session.teamSelection,
+      unassignedCount: session.players.filter((player) => player.teamId === null).length,
       status: session.status,
       durationMs: session.durationMs,
       remainingMs: remainingMs(session, this.deps.clock.now()),
@@ -272,4 +355,13 @@ function recentActivity(
     )
     .sort((a, b) => b.atActiveMs - a.atActiveMs)
     .slice(0, ACTIVITY_LIMIT);
+}
+
+function requirePlayerChoice(session: Session): void {
+  if (session.teamSelection === 'AUTO') {
+    throw new DomainError(
+      'TEAM_SELECTION_DISABLED',
+      'Teams are formed automatically when the game starts',
+    );
+  }
 }

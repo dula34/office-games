@@ -5,7 +5,7 @@ import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import type { SessionStatus } from '@office-games/shared';
 import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
 import type { SessionRepository } from '../../../domain/ports.js';
-import type { Player, Session, Team } from '../../../domain/session.js';
+import type { Player, Session, Team, TeamSelection } from '../../../domain/session.js';
 import { runMigrations } from './migrations.js';
 
 // Loaded via require: Vite strips the `node:` prefix of static imports, which breaks `node:sqlite`.
@@ -22,6 +22,8 @@ interface SessionRow {
   elapsed_before_run_ms: number;
   running_since: number | null;
   leaderboard_hidden: number;
+  max_team_size: number;
+  team_selection: TeamSelection;
 }
 
 interface ProgressRow {
@@ -70,13 +72,16 @@ export class SqliteSessionRepository implements SessionRepository {
     this.transaction(() => {
       this.db
         .prepare(
-          `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden)
-           VALUES (?, ?, ?, ?, ?, ?, ?)
+          `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
+             max_team_size, team_selection)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
              running_since = excluded.running_since,
-             leaderboard_hidden = excluded.leaderboard_hidden`,
+             leaderboard_hidden = excluded.leaderboard_hidden,
+             max_team_size = excluded.max_team_size,
+             team_selection = excluded.team_selection`,
         )
         .run(
           session.id,
@@ -86,6 +91,8 @@ export class SqliteSessionRepository implements SessionRepository {
           session.elapsedBeforeRunMs,
           session.runningSince,
           session.leaderboardHidden ? 1 : 0,
+          session.maxTeamSize,
+          session.teamSelection,
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -165,6 +172,8 @@ export class SqliteSessionRepository implements SessionRepository {
       elapsedBeforeRunMs: row.elapsed_before_run_ms,
       runningSince: row.running_since,
       leaderboardHidden: row.leaderboard_hidden === 1,
+      maxTeamSize: row.max_team_size,
+      teamSelection: row.team_selection,
       teams: teams.map((team) => ({ id: team.id, name: team.name })),
       players,
     };

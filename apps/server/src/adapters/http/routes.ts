@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   answerRequestSchema,
   chooseTeamRequestSchema,
+  createTeamRequestSchema,
   createSessionRequestSchema,
   extendRequestSchema,
   healthResponseSchema,
@@ -122,7 +123,7 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     async (request) => {
       const { teamId } = moveTeamRequestSchema.parse(request.body);
       const { sessionId, playerId } = request.params;
-      return sessionDto(await sessionService.chooseTeam(sessionId, playerId, teamId));
+      return sessionDto(await sessionService.chooseTeam(sessionId, playerId, teamId, true));
     },
   );
 
@@ -145,6 +146,17 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     host,
     async (request) =>
       sessionDto(await sessionService.leave(request.params.sessionId, request.params.playerId)),
+  );
+
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/teams', async (request) => {
+    const { playerId, name } = createTeamRequestSchema.parse(request.body);
+    return sessionDto(await sessionService.createTeam(request.params.sessionId, playerId, name));
+  });
+
+  app.get<{ Params: SessionParams & { playerId: string } }>(
+    '/api/sessions/:sessionId/players/:playerId',
+    async (request) =>
+      timed(await sessionService.getPlayerState(request.params.sessionId, request.params.playerId)),
   );
 
   app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/team', async (request) => {
@@ -211,6 +223,8 @@ function sessionDto(session: Session) {
     pin: session.pin,
     status: session.status,
     durationMs: session.durationMs,
+    maxTeamSize: session.maxTeamSize,
+    teamSelection: session.teamSelection,
     teams: session.teams,
     players: session.players,
   };

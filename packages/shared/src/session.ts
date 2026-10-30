@@ -1,6 +1,9 @@
 export const SESSION_STATUSES = ['LOBBY', 'RUNNING', 'PAUSED', 'FINISHED'] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
+export const TEAM_SELECTIONS = ['PLAYERS', 'AUTO'] as const;
+export type TeamSelection = (typeof TEAM_SELECTIONS)[number];
+
 export const GAME_PROGRESS_STATUSES = ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'] as const;
 export type GameProgressStatus = (typeof GAME_PROGRESS_STATUSES)[number];
 

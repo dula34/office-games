@@ -37,6 +37,10 @@ const MIGRATIONS: readonly string[] = [
   );
   `,
   `ALTER TABLE sessions ADD COLUMN leaderboard_hidden INTEGER NOT NULL DEFAULT 0;`,
+  `
+  ALTER TABLE sessions ADD COLUMN max_team_size INTEGER NOT NULL DEFAULT 4;
+  ALTER TABLE sessions ADD COLUMN team_selection TEXT NOT NULL DEFAULT 'PLAYERS';
+  `,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

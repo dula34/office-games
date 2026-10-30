@@ -43,9 +43,20 @@ describe('createSession', () => {
     expect(() =>
       createSession({ id: 's', pin: '1', durationMs: 0, teams: [{ id: 't', name: 'T' }] }),
     ).toThrow(DomainError);
-    expect(() => createSession({ id: 's', pin: '1', durationMs: MINUTE, teams: [] })).toThrow(
+    expect(() => createSession({ id: 's', pin: '1', durationMs: MINUTE, maxTeamSize: 0 })).toThrow(
       DomainError,
     );
+    expect(() => createSession({ id: 's', pin: '1', durationMs: MINUTE, maxTeamSize: 21 })).toThrow(
+      DomainError,
+    );
+  });
+
+  it('starts with an empty lobby: teams are created by the players later', () => {
+    const session = createSession({ id: 's', pin: '1', durationMs: MINUTE });
+
+    expect(session.teams).toEqual([]);
+    expect(session.maxTeamSize).toBe(4);
+    expect(session.teamSelection).toBe('PLAYERS');
   });
 });
 

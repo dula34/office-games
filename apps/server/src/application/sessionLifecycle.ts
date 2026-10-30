@@ -10,6 +10,7 @@ import type {
   ContentRepository,
   EventBus,
   IdGenerator,
+  Randomizer,
   SessionRepository,
 } from '../domain/ports.js';
 import { elapsedActiveMs, syncSession, type Session } from '../domain/session.js';
@@ -21,6 +22,7 @@ export interface AppDeps {
   clock: Clock;
   events: EventBus;
   ids: IdGenerator;
+  random: Randomizer;
 }
 
 /** Loads sessions with expired time applied and keeps open questions consistent with it. */

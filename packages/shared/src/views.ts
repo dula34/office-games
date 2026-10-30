@@ -1,4 +1,4 @@
-import type { GameProgressStatus, GameType, SessionStatus } from './session.js';
+import type { GameProgressStatus, GameType, SessionStatus, TeamSelection } from './session.js';
 import type { AnswerDto } from './protocol.js';
 
 /** Read models returned by the REST API. They never contain a correct answer before reveal. */
@@ -91,6 +91,10 @@ export interface SessionOverviewView {
   pin: string;
   /** Absolute URL players open (or scan) to join this session. */
   joinUrl: string;
+  maxTeamSize: number;
+  teamSelection: TeamSelection;
+  /** Players who joined but have no team yet (teams are formed when the game starts). */
+  unassignedCount: number;
   status: SessionStatus;
   durationMs: number;
   remainingMs: number;
@@ -130,8 +134,19 @@ export interface SessionDto {
   pin: string;
   status: SessionStatus;
   durationMs: number;
+  maxTeamSize: number;
+  teamSelection: TeamSelection;
   teams: { id: string; name: string }[];
   players: PlayerDto[];
+}
+
+/** What a single player needs to know before and after the teams are formed. */
+export interface PlayerStateView {
+  player: PlayerDto;
+  status: SessionStatus;
+  maxTeamSize: number;
+  teamSelection: TeamSelection;
+  teams: { id: string; name: string; memberCount: number }[];
 }
 
 export interface JoinResponse {

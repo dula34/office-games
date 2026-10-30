@@ -102,6 +102,7 @@ describe('server resilience', () => {
       { durationMinutes: 60, teamNames: ['A'] },
       token,
     );
+    await api('POST', '/api/join', { pin: created.pin, name: 'Marek', createTeam: {} });
     const wsUrl = base.replace('http', 'ws') + '/ws';
 
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -129,7 +130,11 @@ describe('server resilience', () => {
     const created = await api(
       'POST',
       '/api/sessions',
-      { durationMinutes: 60, teamNames: Array.from({ length: TEAMS }, (_, i) => `Team ${i + 1}`) },
+      {
+        durationMinutes: 60,
+        maxTeamSize: 5,
+        teamNames: Array.from({ length: TEAMS }, (_, i) => `Team ${i + 1}`),
+      },
       token,
     );
     const teams = created.teams as { id: string }[];

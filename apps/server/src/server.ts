@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { CryptoIdGenerator } from './adapters/cryptoIdGenerator.js';
+import { CryptoRandomizer } from './adapters/cryptoRandomizer.js';
 import { JsonContentRepository } from './adapters/content/jsonContentRepository.js';
 import { findMissingMedia } from './adapters/content/mediaValidation.js';
 import { buildApp } from './adapters/http/app.js';
@@ -37,6 +38,7 @@ export async function createServer(config: ServerConfig): Promise<Server> {
     clock,
     events: hub,
     ids: new CryptoIdGenerator(),
+    random: new CryptoRandomizer(),
   });
   const sessionService = new SessionService(lifecycle, { publicUrl: config.publicUrl });
 

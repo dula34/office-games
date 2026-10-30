@@ -11,6 +11,12 @@ export interface IdGenerator {
   newPin(): string;
 }
 
+export interface Randomizer {
+  shuffle<T>(items: readonly T[]): T[];
+  /** A fun team name that is not in `taken`. */
+  teamName(taken: readonly string[]): string;
+}
+
 export interface SessionRepository {
   findById(id: string): Promise<Session | null>;
   findByPin(pin: string): Promise<Session | null>;

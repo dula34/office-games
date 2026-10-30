@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { TEAM_SELECTIONS } from './session.js';
 
 export const answerSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('choice'), index: z.number().int().nonnegative() }),
@@ -11,7 +12,10 @@ export const hostLoginRequestSchema = z.object({ password: z.string().min(1) });
 
 export const createSessionRequestSchema = z.object({
   durationMinutes: z.number().int().min(1).max(480),
-  teamNames: z.array(z.string().min(1).max(30)).min(1).max(20),
+  maxTeamSize: z.number().int().min(1).max(20).optional(),
+  teamSelection: z.enum(TEAM_SELECTIONS).optional(),
+  /** Optional pre-made teams; normally players create teams themselves. */
+  teamNames: z.array(z.string().min(1).max(30)).max(30).optional(),
 });
 
 export const joinRequestSchema = z.object({
@@ -19,6 +23,13 @@ export const joinRequestSchema = z.object({
   name: z.string().min(1).max(30),
   playerId: z.string().min(1).optional(),
   teamId: z.string().min(1).optional(),
+  /** Create a new team for this player; an empty name lets the server pick a fun one. */
+  createTeam: z.object({ name: z.string().max(30).optional() }).optional(),
+});
+
+export const createTeamRequestSchema = z.object({
+  playerId: z.string().min(1),
+  name: z.string().max(30).optional(),
 });
 
 export const chooseTeamRequestSchema = z.object({

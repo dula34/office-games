@@ -8,6 +8,7 @@ import type {
   DomainEvent,
   EventBus,
   IdGenerator,
+  Randomizer,
 } from '../domain/ports.js';
 import type { Game } from '../domain/question.js';
 
@@ -33,6 +34,19 @@ export class SequentialIds implements IdGenerator {
 
   newPin(): string {
     return String(100_000 + ++this.pins);
+  }
+}
+
+/** Deterministic randomness: keeps the order and numbers team names. */
+export class FakeRandomizer implements Randomizer {
+  shuffle<T>(items: readonly T[]): T[] {
+    return [...items];
+  }
+
+  teamName(taken: readonly string[]): string {
+    let number = taken.length + 1;
+    while (taken.includes(`Auto ${number}`)) number++;
+    return `Auto ${number}`;
   }
 }
 
@@ -109,6 +123,7 @@ export function createTestApp(games: Game[] = [quizGame, guessGame]) {
     clock,
     events,
     ids: new SequentialIds(),
+    random: new FakeRandomizer(),
   });
   return {
     clock,

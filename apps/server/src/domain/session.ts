@@ -1,5 +1,10 @@
-import type { SessionStatus } from '@office-games/shared';
+import type { SessionStatus, TeamSelection } from '@office-games/shared';
 import { DomainError } from './errors.js';
+
+export type { TeamSelection };
+
+export const MAX_TEAM_SIZE_LIMIT = 20;
+export const DEFAULT_TEAM_SIZE = 4;
 
 export interface Team {
   id: string;
@@ -25,6 +30,10 @@ export interface Session {
   runningSince: number | null;
   teams: Team[];
   players: Player[];
+  /** Most players allowed in one team. */
+  maxTeamSize: number;
+  /** PLAYERS: players create and pick teams. AUTO: the server forms teams at the start. */
+  teamSelection: TeamSelection;
   /** When set, the public big screen hides scores and order until the session finishes. */
   leaderboardHidden: boolean;
 }
@@ -33,15 +42,21 @@ export interface CreateSessionInput {
   id: string;
   pin: string;
   durationMs: number;
-  teams: Team[];
+  teams?: Team[];
+  maxTeamSize?: number;
+  teamSelection?: TeamSelection;
 }
 
 export function createSession(input: CreateSessionInput): Session {
   if (input.durationMs <= 0) {
     throw new DomainError('INVALID_ARGUMENT', 'Session duration must be positive');
   }
-  if (input.teams.length === 0) {
-    throw new DomainError('INVALID_ARGUMENT', 'Session needs at least one team');
+  const maxTeamSize = input.maxTeamSize ?? DEFAULT_TEAM_SIZE;
+  if (!Number.isInteger(maxTeamSize) || maxTeamSize < 1 || maxTeamSize > MAX_TEAM_SIZE_LIMIT) {
+    throw new DomainError(
+      'INVALID_ARGUMENT',
+      `Team size must be between 1 and ${MAX_TEAM_SIZE_LIMIT}`,
+    );
   }
   return {
     id: input.id,
@@ -50,8 +65,10 @@ export function createSession(input: CreateSessionInput): Session {
     durationMs: input.durationMs,
     elapsedBeforeRunMs: 0,
     runningSince: null,
-    teams: input.teams,
+    teams: input.teams ?? [],
     players: [],
+    maxTeamSize,
+    teamSelection: input.teamSelection ?? 'PLAYERS',
     leaderboardHidden: false,
   };
 }
@@ -127,7 +144,10 @@ export function setLeaderboardHidden(session: Session, hidden: boolean): Session
 
 export function joinPlayer(session: Session, player: Player): Session {
   requireStatus(session, ['LOBBY', 'RUNNING', 'PAUSED'], 'join');
-  if (player.teamId !== null) requireTeam(session, player.teamId);
+  if (player.teamId !== null) {
+    requireTeam(session, player.teamId);
+    requireCapacity(session, player.teamId);
+  }
   return { ...session, players: [...session.players, player] };
 }
 
@@ -139,9 +159,9 @@ export function removePlayer(session: Session, playerId: string): Session {
 export function assignPlayerToTeam(session: Session, playerId: string, teamId: string): Session {
   requireStatus(session, ['LOBBY', 'RUNNING', 'PAUSED'], 'change team');
   requireTeam(session, teamId);
-  if (!session.players.some((player) => player.id === playerId)) {
-    throw new DomainError('PLAYER_NOT_FOUND', `Player ${playerId} not found`);
-  }
+  const mover = session.players.find((player) => player.id === playerId);
+  if (!mover) throw new DomainError('PLAYER_NOT_FOUND', `Player ${playerId} not found`);
+  if (mover.teamId !== teamId) requireCapacity(session, teamId);
   return {
     ...session,
     players: session.players.map((player) =>
@@ -160,6 +180,16 @@ function requireStatus(session: Session, allowed: SessionStatus[], action: strin
       'INVALID_SESSION_STATE',
       `Cannot ${action} a session in state ${session.status}`,
     );
+  }
+}
+
+export function teamHasRoom(session: Session, teamId: string): boolean {
+  return teamMembers(session, teamId).length < session.maxTeamSize;
+}
+
+function requireCapacity(session: Session, teamId: string): void {
+  if (!teamHasRoom(session, teamId)) {
+    throw new DomainError('TEAM_FULL', `Team ${teamId} already has ${session.maxTeamSize} players`);
   }
 }
 
