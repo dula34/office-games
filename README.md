@@ -146,7 +146,7 @@ is always safe.
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 11 games with 766 questions in total (emoji, logos, general knowledge, true or
+- `content/games/*.json`: 11 games with 836 questions in total (emoji, logos, general knowledge, true or
   false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz and proverbs).
   A prompt may contain a fenced code block (```js ... ```), shown in a monospace box. Every question has a topic:
   film, games, programming, sport, facts or Slovensko (`"category"` in the JSON).

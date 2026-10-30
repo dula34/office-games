@@ -803,6 +803,132 @@
       "correct": false,
       "explanation": "Najvyšší je Gerlachovský štít, Kriváň je symbol.",
       "timeLimitSec": 20
+    },
+    {
+      "id": "tf90",
+      "answerType": "boolean",
+      "prompt": "Chobotnica má tri srdcia.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Dve pumpujú krv do žiabier a jedno do tela.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf91",
+      "answerType": "boolean",
+      "prompt": "Blesk nikdy nezasiahne dvakrát to isté miesto.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Mýtus. Napríklad Empire State Building zasiahne blesk niekoľkokrát ročne.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf92",
+      "answerType": "boolean",
+      "prompt": "Zlatá rybka si pamätá len 3 sekundy.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Mýtus. Vedia si zapamätať veci aj na mesiace.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf93",
+      "answerType": "boolean",
+      "prompt": "Banán je botanicky bobuľa, ale jahoda nie.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Banán spĺňa botanickú definíciu bobule, jahoda je súplodie.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf94",
+      "answerType": "boolean",
+      "prompt": "Prvý webový prehliadač a server vytvoril Tim Berners-Lee.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "V roku 1990 v CERN-e.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf95",
+      "answerType": "boolean",
+      "prompt": "Programovací jazyk Python je pomenovaný po hadovi.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Podľa skupiny Monty Python.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf96",
+      "answerType": "boolean",
+      "prompt": "Java a JavaScript sú v podstate ten istý jazyk.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Sú to dva odlišné jazyky, názov je len marketing.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf97",
+      "answerType": "boolean",
+      "prompt": "Jadro Linuxu vytvoril Linus Torvalds.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Prvú verziu zverejnil v roku 1991.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf98",
+      "answerType": "boolean",
+      "prompt": "Včela medonosná po poštípaní človeka zvyčajne zahynie.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Žihadlo s háčikmi sa zasekne v koži a vytrhne sa jej z tela.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf99",
+      "answerType": "boolean",
+      "prompt": "Na vrchole Mount Everestu voda vrie pri nižšej teplote ako 100 °C.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Pri nižšom tlaku vzduchu vrie už okolo 70 °C.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf100",
+      "answerType": "boolean",
+      "prompt": "Mesiac sa od Zeme pomaly vzďaľuje.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Asi o 3,8 cm za rok.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf101",
+      "answerType": "boolean",
+      "prompt": "Prvý e-mail bol odoslaný v 90. rokoch.",
+      "category": "programming",
+      "correct": false,
+      "explanation": "Prvý e-mail medzi dvoma počítačmi poslal Ray Tomlinson v roku 1971.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf102",
+      "answerType": "boolean",
+      "prompt": "Netopier je vták.",
+      "category": "facts",
+      "correct": false,
+      "explanation": "Je to cicavec, jediný, ktorý vie naozaj lietať.",
+      "timeLimitSec": 20
+    },
+    {
+      "id": "tf103",
+      "answerType": "boolean",
+      "prompt": "Žraloky nemajú v tele žiadne kosti.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Kostru majú z chrupavky.",
+      "timeLimitSec": 20
     }
   ]
 }

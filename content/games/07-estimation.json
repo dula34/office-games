@@ -794,6 +794,96 @@
       "correct": 17,
       "explanation": "Od Starého Mesta po Záhorskú Bystricu.",
       "timeLimitSec": 40
+    },
+    {
+      "id": "es89",
+      "answerType": "number",
+      "prompt": "Koľko dní trvá bežný rok?",
+      "category": "facts",
+      "correct": 365,
+      "explanation": "Priestupný rok má 366 dní.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "es90",
+      "answerType": "number",
+      "prompt": "Aká vysoká je Gerlachovský štít v metroch nad morom?",
+      "category": "slovakia",
+      "correct": 2655,
+      "explanation": "Najvyšší vrch Slovenska aj Tatier.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es91",
+      "answerType": "number",
+      "prompt": "V ktorom roku vznikol Google?",
+      "category": "programming",
+      "correct": 1998,
+      "explanation": "Založili ho Larry Page a Sergey Brin.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es92",
+      "answerType": "number",
+      "prompt": "Koľko štátov majú Spojené štáty americké?",
+      "category": "facts",
+      "correct": 50,
+      "explanation": "Posledné dva, Aljaška a Havaj, pribudli v roku 1959.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "es93",
+      "answerType": "number",
+      "prompt": "Koľko prvkov má periodická tabuľka?",
+      "category": "facts",
+      "correct": 118,
+      "explanation": "Posledný, oganesón, má číslo 118.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es94",
+      "answerType": "number",
+      "prompt": "V ktorom roku pristál Apollo 11 na Mesiaci?",
+      "category": "facts",
+      "correct": 1969,
+      "explanation": "Neil Armstrong vystúpil 21. júla 1969 (stredoeurópsky čas).",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es95",
+      "answerType": "number",
+      "prompt": "Koľko minút má jeden deň?",
+      "category": "facts",
+      "correct": 1440,
+      "explanation": "24 hodín krát 60 minút.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "es96",
+      "answerType": "number",
+      "prompt": "Aká je priemerná vzdialenosť Zeme od Mesiaca v tisícoch kilometrov?",
+      "category": "facts",
+      "correct": 384,
+      "explanation": "Približne 384 400 km.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es97",
+      "answerType": "number",
+      "prompt": "Koľko rokov trvala storočná vojna (1337 až 1453)?",
+      "category": "facts",
+      "correct": 116,
+      "explanation": "Napriek názvu to bolo 116 rokov.",
+      "timeLimitSec": 40
+    },
+    {
+      "id": "es98",
+      "answerType": "number",
+      "prompt": "Koľko znakov obsahuje pôvodná tabuľka ASCII?",
+      "category": "programming",
+      "correct": 128,
+      "explanation": "7 bitov, teda 128 znakov.",
+      "timeLimitSec": 40
     }
   ]
 }

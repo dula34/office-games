@@ -845,6 +845,120 @@
       "correct": true,
       "explanation": "Bežal na osciloskope.",
       "timeLimitSec": 25
+    },
+    {
+      "id": "wf62",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Medvedíky vodné (tardigrady) vedia prežiť aj vo vesmírnom vákuu.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "V roku 2007 to dokázali pokusy na obežnej dráhe.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf63",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Med sa pri správnom skladovaní prakticky nikdy nepokazí.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Jedlý med našli aj v starovekých egyptských hrobkách.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf64",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Vombat zanecháva po sebe kockovité exkrementy.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Kocky im pomáhajú vyznačovať územie, lebo sa neodkotúľajú.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf65",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Chobotnice majú modrú krv.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Namiesto železa v hemoglobíne prenáša kyslík meď v hemocyaníne.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf66",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Prvý počítačový bug bol skutočný molík zachytený v relé počítača Harvard Mark II.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Operátori ho v roku 1947 nalepili do denníka s poznámkou o prvom prípade nájdeného bugu.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf67",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Eiffelova veža je v lete vyššia až o 15 centimetrov.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Železo sa teplom rozťahuje.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf68",
+      "answerType": "choice",
+      "prompt": "Ktoré z týchto zvierat nemá mozog?",
+      "category": "facts",
+      "options": [
+        "Medúza",
+        "Žaba",
+        "Chobotnica",
+        "Mravec"
+      ],
+      "correctIndex": 0,
+      "explanation": "Medúza má len nervovú sieť bez mozgu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "wf69",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Heslo 123456 patrí dlhodobo medzi najpoužívanejšie heslá na svete.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Preto sa takým heslám treba vyhýbať.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf70",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Prvé video na YouTube sa volalo Me at the zoo.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Nahral ho spoluzakladateľ Jawed Karim v roku 2005.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf71",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Pevný disk s kapacitou 1 GB z roku 1980 vážil približne 250 kg.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Išlo o IBM 3380 a stál desaťtisíce dolárov.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf72",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Prvé emoji vznikli v Japonsku.",
+      "category": "programming",
+      "correct": true,
+      "explanation": "Shigetaka Kurita ich navrhol v roku 1999.",
+      "timeLimitSec": 25
+    },
+    {
+      "id": "wf73",
+      "answerType": "boolean",
+      "prompt": "Fakt alebo výmysel? Žirafa má v krku rovnaký počet stavcov ako človek, teda sedem.",
+      "category": "facts",
+      "correct": true,
+      "explanation": "Každý stavec má u žirafy dĺžku aj 25 cm.",
+      "timeLimitSec": 25
     }
   ]
 }

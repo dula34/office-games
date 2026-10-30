@@ -1592,6 +1592,171 @@
       "correctIndex": 2,
       "explanation": "Druhý najväčší oceán.",
       "timeLimitSec": 30
+    },
+    {
+      "id": "gk107",
+      "answerType": "choice",
+      "prompt": "Ktorá planéta je v Slnečnej sústave najväčšia?",
+      "category": "facts",
+      "options": [
+        "Saturn",
+        "Jupiter",
+        "Neptún",
+        "Zem"
+      ],
+      "correctIndex": 1,
+      "explanation": "Jupiter je väčší ako všetky ostatné planéty dokopy.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk108",
+      "answerType": "choice",
+      "prompt": "Ktorý hrad je rozlohou najväčší na Slovensku?",
+      "category": "slovakia",
+      "options": [
+        "Bratislavský hrad",
+        "Spišský hrad",
+        "Oravský hrad",
+        "Devín"
+      ],
+      "correctIndex": 1,
+      "explanation": "Spišský hrad je zapísaný aj v zozname UNESCO.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk109",
+      "answerType": "choice",
+      "prompt": "Kto vytvoril programovací jazyk Python?",
+      "category": "programming",
+      "options": [
+        "James Gosling",
+        "Guido van Rossum",
+        "Bjarne Stroustrup",
+        "Brendan Eich"
+      ],
+      "correctIndex": 1,
+      "explanation": "Guido van Rossum ho začal písať koncom 80. rokov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk110",
+      "answerType": "choice",
+      "prompt": "Koľko bitov má jeden bajt?",
+      "category": "programming",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bajt tvorí 8 bitov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk111",
+      "answerType": "choice",
+      "prompt": "Ktorý prvok má chemickú značku Fe?",
+      "category": "facts",
+      "options": [
+        "Fluór",
+        "Železo",
+        "Fosfor",
+        "Francium"
+      ],
+      "correctIndex": 1,
+      "explanation": "Z latinského ferrum.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk112",
+      "answerType": "choice",
+      "prompt": "Ktorá firma vyrába konzoly PlayStation?",
+      "category": "games",
+      "options": [
+        "Microsoft",
+        "Nintendo",
+        "Sony",
+        "Sega"
+      ],
+      "correctIndex": 2,
+      "explanation": "Prvý PlayStation vyšiel v roku 1994.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk113",
+      "answerType": "choice",
+      "prompt": "Ktoré mesto je druhým najväčším mestom Slovenska?",
+      "category": "slovakia",
+      "options": [
+        "Prešov",
+        "Nitra",
+        "Košice",
+        "Žilina"
+      ],
+      "correctIndex": 2,
+      "explanation": "Košice majú okolo 220-tisíc obyvateľov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk114",
+      "answerType": "choice",
+      "prompt": "Ktorá firma vyvíja operačný systém Android?",
+      "category": "programming",
+      "options": [
+        "Apple",
+        "Google",
+        "Microsoft",
+        "Samsung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Google kúpil Android v roku 2005.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk115",
+      "answerType": "choice",
+      "prompt": "Kto namaľoval Monu Lisu?",
+      "category": "facts",
+      "options": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Rafael",
+        "Botticelli"
+      ],
+      "correctIndex": 1,
+      "explanation": "Obraz vznikol začiatkom 16. storočia.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk116",
+      "answerType": "choice",
+      "prompt": "Koľko hráčov má jeden futbalový tím na ihrisku?",
+      "category": "sport",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vrátane brankára.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "gk117",
+      "answerType": "choice",
+      "prompt": "Ktorý režijný pár stojí za filmom Matrix?",
+      "category": "film",
+      "options": [
+        "Bratia Coenovci",
+        "Sestry Wachowské",
+        "Bratia Russovci",
+        "Bratia Farrellovci"
+      ],
+      "correctIndex": 1,
+      "explanation": "Film vyšiel v roku 1999.",
+      "timeLimitSec": 30
     }
   ]
 }

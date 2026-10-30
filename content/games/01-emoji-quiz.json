@@ -1067,6 +1067,141 @@
       "correctIndex": 3,
       "explanation": "Úzkokoľajka v lesoch.",
       "timeLimitSec": 30
+    },
+    {
+      "id": "em72",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🕷️🧑🏙️",
+      "category": "film",
+      "options": [
+        "Batman",
+        "Spider-Man",
+        "Ant-Man",
+        "Superman"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peter Parker a jeho pavúčie schopnosti.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em73",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🍄👨‍🔧🏰",
+      "category": "games",
+      "options": [
+        "Zelda",
+        "Super Mario",
+        "Sonic",
+        "Donkey Kong"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mario zachraňuje princeznú Peach.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em74",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? ⛏️🟩🧟",
+      "category": "games",
+      "options": [
+        "Terraria",
+        "Minecraft",
+        "Roblox",
+        "Fortnite"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kocky, kopanie a zombíci.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em75",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 👻🟡🍒",
+      "category": "games",
+      "options": [
+        "Pac-Man",
+        "Space Invaders",
+        "Tetris",
+        "Frogger"
+      ],
+      "correctIndex": 0,
+      "explanation": "Žltý kruh jedáva bodky a uniká duchom.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em76",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🦀⚙️",
+      "category": "programming",
+      "options": [
+        "Go",
+        "Rust",
+        "Swift",
+        "Kotlin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maskot Rustu sa volá Ferris a je to krab.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em77",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐘🗄️",
+      "category": "programming",
+      "options": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slon je symbolom PostgreSQL.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em78",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐙🐱",
+      "category": "programming",
+      "options": [
+        "GitLab",
+        "GitHub",
+        "Bitbucket",
+        "Jira"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maskot GitHubu sa volá Octocat.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em79",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🐳📦",
+      "category": "programming",
+      "options": [
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "Terraform"
+      ],
+      "correctIndex": 1,
+      "explanation": "Veľryba nesie kontajnery.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "em80",
+      "answerType": "choice",
+      "prompt": "Čo skrývajú emoji? 🏴‍☠️🦜🌊",
+      "category": "film",
+      "options": [
+        "Piráti z Karibiku",
+        "Hook",
+        "Ostrov pokladov",
+        "Peter Pan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kapitán Jack Sparrow.",
+      "timeLimitSec": 30
     }
   ]
 }
