@@ -105,13 +105,19 @@
 
 .intro,
 .done {
+  padding: 12px 14px;
   text-align: center;
+}
+
+.done p,
+.intro p {
+  margin: 0;
 }
 
 .introTitle,
 .doneTitle {
-  margin: 0 0 8px;
-  font-size: 26px;
+  margin: 0 0 6px;
+  font-size: 22px;
 }
 
 .topic {

@@ -145,7 +145,7 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
       )}
 
       {question === null ? (
-        <>
+        <div className={styles.reveal}>
           <Card className={styles.done}>
             <h1 className={styles.doneTitle}>{sk.game.completedTitle}</h1>
             <p>{sk.game.completedText(state.points)}</p>
@@ -153,8 +153,11 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           {lastResult && (
             <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
           )}
-          <ButtonLink to="/play">{sk.game.backToTeam}</ButtonLink>
-        </>
+          {/* Same spot as "next question", so the main button never jumps. */}
+          <div className={styles.actions}>
+            <ButtonLink to="/play">{sk.game.backToTeam}</ButtonLink>
+          </div>
+        </div>
       ) : question.opened ? (
         <div key={question.id} className={styles.question}>
           {questionRemaining !== null && (
@@ -189,20 +192,19 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           </div>
         </div>
       ) : (
-        <>
+        <div className={styles.reveal}>
           <Card className={styles.intro}>
             <h1 className={styles.introTitle}>
               {dashboard.data.games.find((g) => g.gameId === gameId)?.title}
             </h1>
             <p>{sk.game.startHint(question.timeLimitSec)}</p>
           </Card>
-          <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
-            {sk.game.start}
-          </Button>
-          <ButtonLink variant="ghost" to="/play">
-            {sk.game.backToTeam}
-          </ButtonLink>
-        </>
+          <div className={styles.actions}>
+            <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
+              {sk.game.start}
+            </Button>
+          </div>
+        </div>
       )}
     </Screen>
   );
