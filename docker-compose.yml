@@ -2,7 +2,7 @@ services:
   office-games:
     build: .
     ports:
-      - '3000:3000'
+      - '${HOST_PORT:-3000}:3000'
     environment:
       # Required: the host dashboard password (at least 8 characters).
       HOST_PASSWORD: ${HOST_PASSWORD:?Set HOST_PASSWORD in .env}
