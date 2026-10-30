@@ -1,19 +1,23 @@
 # Office Games
 
-Self-paced team competition web app for company events. Teams play quiz games at their own pace
-under one shared session timer. See [SPEC.md](SPEC.md) and [PLAN.md](PLAN.md).
+Self-paced team competition web app for company events (20–30 people). Teams join with a QR code or
+PIN, pick games in any order and play at their own pace. One shared session timer decides when the
+event ends; the team with the most points wins. Content is Slovak and about half of it is
+developer/IT themed.
 
-## Structure
+Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `design/`.
 
-```
-apps/server     Fastify + WebSocket backend (hexagonal: domain, application, adapters)
-apps/web        React + Vite frontend (mobile-first, dark/light/auto theme)
-packages/shared DTOs, event types and zod schemas shared by both apps
-content/        Question packs and media (added in M4)
-design/         Design canvas sources and theme tokens
-```
+## Features
 
-## Getting started
+- **Players** (mobile first): join by PIN or QR, pick a team, see teammates, play 8 game types
+  (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus), each with 30
+  questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
+- **Host** (`/host`): create a session, start, pause, resume, extend or end it, watch team progress,
+  remove players, hide the scoreboard on the big screen until the end.
+- **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.
+- Dark, light and auto theme. Everything survives reloads, lost connections and server restarts.
+
+## Quick start (development)
 
 Requires Node 24+ (uses the built-in `node:sqlite`).
 
@@ -24,61 +28,118 @@ npm run dev
 ```
 
 - Web: http://localhost:5173 (proxies `/api` and `/ws` to the server)
+- Host: http://localhost:5173/host (password from `HOST_PASSWORD`)
 - Server: http://localhost:3000, health check at `/api/health`
 
-## Scripts
+## Running an event
 
-| Command             | Purpose                         |
-| ------------------- | ------------------------------- |
-| `npm run dev`       | Run server and web in watch mode |
-| `npm test`          | Run all unit tests              |
-| `npm run typecheck` | Type-check all workspaces       |
-| `npm run lint`      | Lint the repository             |
-| `npm run build`     | Build the web app               |
+### Docker (recommended)
 
-## Theme
+```bash
+cp .env.example .env     # set HOST_PASSWORD and PUBLIC_URL
+docker compose up --build -d
+```
 
-The UI supports `auto`, `light` and `dark`. The choice is stored in localStorage and applied
-before first paint. Tokens live in `apps/web/src/styles/tokens.css` (source: `design/tokens.css`).
+Open `PUBLIC_URL` on the projector (`/display/<pin>`) and `/host` on the host's laptop. Data lives in
+the `office-games-data` volume.
 
-## Status
+### Without Docker
 
-Milestones M0 (foundation), M1 (domain core), M2 (application layer, SQLite) and M3 (REST, WebSocket, scheduler) M4 (content), M5 (player UI) and M6 (host dashboard, big screen) are done. Next: M7, hardening and release.
+```bash
+npm install
+npm run build
+HOST_PASSWORD='choose-a-password' PUBLIC_URL='http://192.168.1.20:3000' NODE_ENV=production npm start
+```
 
-## Player UI
+The server then also serves the built web app on `PORT` (default 3000).
 
-Mobile-first screens: join (`/`, supports `/?pin=123456` from the QR code), team dashboard (`/play`) and
-game screen (`/play/:gameId`). The player identity is kept in localStorage, so a reload or a lost
-connection resumes exactly where the team was. In Claude Code, `.claude/launch.json` defines the
-`server` and `web` dev servers for the preview pane.
+### Local network or cloud
 
-## Host and big screen
+`PUBLIC_URL` is what the QR code encodes, so it must be reachable from the players' phones:
 
-- `/host`: sign in with `HOST_PASSWORD`, create a session (duration, teams), then start, pause, resume,
-  extend or end it. Shows the join QR code and PIN, live team progress, connected players (with
-  removal) and a toggle that hides scores on the big screen until the game ends.
-- `/display/:pin`: projector view. Lobby with QR code and PIN, then countdown, ranking bars, completed
-  games, an activity feed and the final results. Defaults to the dark theme.
-- The QR code encodes `PUBLIC_URL`; for a local event set it to the host machine's LAN address.
+- **LAN event:** use the host machine's LAN address, e.g. `http://192.168.1.20:3000`, and make sure the
+  firewall allows that port and the Wi-Fi does not isolate clients from each other.
+- **Cloud/VPS:** run the container and put it behind an HTTPS reverse proxy. The proxy must forward
+  WebSocket upgrades for `/ws`. Use the public `https://` address as `PUBLIC_URL`.
+
+In production the server refuses to start with the default or a short `HOST_PASSWORD`.
+
+## Configuration
+
+| Variable                   | Default                              | Purpose                                  |
+| -------------------------- | ------------------------------------ | ---------------------------------------- |
+| `HOST_PASSWORD`            | `change-me`                          | Host dashboard password (strong in prod) |
+| `PUBLIC_URL`               | `http://localhost:5173`              | Address encoded in the join QR code      |
+| `PORT`                     | `3000`                               | HTTP and WebSocket port                  |
+| `DATABASE_FILE`            | `./data/office-games.sqlite`         | SQLite file (`/data/...` in Docker)      |
+| `CONTENT_DIR`, `MEDIA_DIR` | `./content/games`, `./content/media` | Question packs and media                 |
+| `WEB_DIR`                  | `./apps/web/dist`                    | Built web app served by the server       |
+| `LOG_LEVEL`                | `info` (prod) / `warn`               | Server log level                         |
+| `NODE_ENV`                 | unset                                | `production` enables the password guard  |
+
+Backups: copy the SQLite file (and its `-wal`/`-shm` siblings, or stop the server first).
+
+## Structure
+
+```
+apps/server     Fastify + WebSocket backend (hexagonal: domain, application, adapters)
+apps/web        React + Vite frontend (mobile-first, dark/light/auto theme)
+packages/shared DTOs, REST/WS protocol, view models, RTTTL parser
+content/        Question packs (JSON) and media (SVG, RTTTL melodies)
+design/         Design canvas sources and theme tokens
+```
+
+Architecture in short: the **domain** is pure functions over immutable data (session state machine,
+scoring, game progress, leaderboard). The **application** layer wires use cases with a per-session lock.
+**Adapters** provide SQLite persistence, REST, WebSocket, a time sweeper and content loading. Session
+time is tracked as "active time" that only advances while running, so pausing freezes all question
+timers. Realtime messages only say "something changed"; clients refetch over REST, so reconnecting
+is always safe.
 
 ## API overview
 
-- REST under `/api` (host routes need `Authorization: Bearer <token>` from `POST /api/host/login`).
+- REST under `/api` (host routes need `Authorization: Bearer <token>` from `POST /api/host/login`;
+  logins are throttled after 5 failures per minute).
 - Realtime: connect to `/ws`, send `{"type":"subscribe","sessionId":"...","teamId":"..."}` (omit `teamId`
-  for host and big screen). The server pushes `session.changed` and `progress.changed`; clients then
-  refetch state over REST. Responses carry `serverTimeMs` for clock correction.
-- A sweeper applies question deadlines and the session end every second.
+  for host and big screen). The server pushes `session.changed` and `progress.changed`.
+- Responses carry `serverTimeMs`. A sweeper applies question deadlines and the session end every second.
+- Correct answers are never sent before a question is answered or has expired.
 
 ## Content
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 8 games with 30 questions each (240 in total), about half of them developer/IT themed.
+- `content/games/*.json`: 8 games with 30 questions each (240 in total).
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
   geometric approximations, not official brand assets.
-- `content/media/melodies`: public-domain or traditional melodies in RTTTL format (`m01.rtttl`), played by the
-  browser synth (`apps/web/src/audio`). No copyrighted recordings are used.
-- Media files have opaque names (`l01.svg`, `m07.json`) so file names never give an answer away.
+- `content/media/melodies`: public-domain or traditional melodies in RTTTL format (`m01.rtttl`), played by
+  the browser synth. They were transcribed by hand, so a few notes may be off.
+- Media files have opaque names (`l01.svg`, `m07.rtttl`) so file names never give an answer away.
 
-To add questions, append to a game JSON file. The server validates packs and media references at
-startup and `npm test` validates the shipped content.
+To add questions, append to a game JSON file. The server validates packs and media references at startup
+and `npm test` validates the shipped content.
+
+## Development
+
+| Command             | Purpose                                    |
+| ------------------- | ------------------------------------------ |
+| `npm run dev`       | Server and web in watch mode               |
+| `npm test`          | All unit, integration and end-to-end tests |
+| `npm run typecheck` | Type-check all workspaces                  |
+| `npm run lint`      | Lint the repository                        |
+| `npm run build`     | Build the web app                          |
+| `npm start`         | Run the server (serves `apps/web/dist`)    |
+
+In Claude Code, `.claude/launch.json` defines the `server` and `web` dev servers for the preview pane.
+
+## Troubleshooting
+
+- **Phones cannot open the QR link:** `PUBLIC_URL` is wrong or the port is blocked. Open it from a phone first.
+- **Scoreboard does not update behind a proxy:** forward WebSocket upgrades for `/ws`.
+- **Host is locked out:** too many wrong passwords. Wait a minute, or restart the server.
+- **A player closed the app:** they stay in the team until they use "Odísť z hry" or the host removes them.
+
+## Status
+
+All milestones (M0–M7) are done. Known limitations: single host password, no user accounts, free-text
+answers are not supported yet.

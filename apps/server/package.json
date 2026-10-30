@@ -13,12 +13,12 @@
     "@fastify/websocket": "^11.3.4",
     "@office-games/shared": "*",
     "fastify": "^5.0.0",
+    "tsx": "^4.19.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",
     "@types/ws": "^8.18.2",
-    "tsx": "^4.19.1",
     "vitest": "^2.1.2",
     "ws": "^8.22.0"
   }
