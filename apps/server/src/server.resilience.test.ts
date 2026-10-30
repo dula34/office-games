@@ -57,13 +57,14 @@ describe('server resilience', () => {
     const { token } = await api('POST', '/api/host/login', { password: 'secret' });
     const session = await api('POST', '/api/sessions', {
       durationMinutes: 60,
+      questionLimit: 5,
       teamNames: ['Foxes'],
     });
     expect(session.status).toBe(401);
     const created = await api(
       'POST',
       '/api/sessions',
-      { durationMinutes: 60, teamNames: ['Foxes'] },
+      { durationMinutes: 60, questionLimit: 5, teamNames: ['Foxes'] },
       token,
     );
     const teamId = created.teams[0].id as string;
@@ -99,7 +100,7 @@ describe('server resilience', () => {
     const created = await api(
       'POST',
       '/api/sessions',
-      { durationMinutes: 60, teamNames: ['A'] },
+      { durationMinutes: 60, questionLimit: 5, teamNames: ['A'] },
       token,
     );
     await api('POST', '/api/join', { pin: created.pin, name: 'Marek', createTeam: {} });
@@ -132,6 +133,7 @@ describe('server resilience', () => {
       '/api/sessions',
       {
         durationMinutes: 60,
+        questionLimit: 5,
         maxTeamSize: 5,
         teamNames: Array.from({ length: TEAMS }, (_, i) => `Team ${i + 1}`),
       },

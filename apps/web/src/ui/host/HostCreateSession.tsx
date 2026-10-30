@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   BONUS_ATTEMPTS_DEFAULT,
   BONUS_ATTEMPTS_MAX,
+  estimateGameSeconds,
+  requiredMinutes,
   QUESTION_CATEGORIES,
   type GameInfoView,
   type QuestionCategory,
@@ -16,6 +18,8 @@ import { Card } from '../components/Card';
 import styles from './Host.module.css';
 
 const DEFAULT_QUESTIONS_PER_GAME = 20;
+const DEFAULT_MINUTES = 60;
+const MAX_MINUTES = 480;
 
 const MODES: { value: TeamSelection; title: string; hint: string }[] = [
   { value: 'PLAYERS', title: sk.host.modePlayers, hint: sk.host.modePlayersHint },
@@ -32,7 +36,8 @@ export function HostCreateSession({ token }: { token: string }) {
   const setSessionId = useHostStore((state) => state.setSessionId);
   const setToken = useHostStore((state) => state.setToken);
   const [games, setGames] = useState<GameInfoView[]>([]);
-  const [minutes, setMinutes] = useState('60');
+  const [minutes, setMinutes] = useState(String(DEFAULT_MINUTES));
+  const [minutesTouched, setMinutesTouched] = useState(false);
   const [noTimer, setNoTimer] = useState(false);
   const [teamSize, setTeamSize] = useState('4');
   const [noTeamLimit, setNoTeamLimit] = useState(false);
@@ -60,7 +65,26 @@ export function HostCreateSession({ token }: { token: string }) {
   const largest = Math.max(1, ...games.map(available));
   const teamsLimited = mode === 'AUTO' || !noTeamLimit;
 
-  const minutesOk = noTimer || validCount(minutes, 480);
+  const questionsWanted = (game: GameInfoView): number | null => {
+    const own = perGame[game.id] ?? '';
+    if (validCount(own, available(game))) return Number(own);
+    return allQuestions || !validCount(questions, largest) ? null : Number(questions);
+  };
+  const neededMinutes = requiredMinutes(
+    games
+      .filter(isEnabled)
+      .reduce((sum, game) => sum + estimateGameSeconds(game, topics, questionsWanted(game)), 0),
+  );
+
+  // Until the host types a duration, suggest one that fits the chosen questions.
+  useEffect(() => {
+    if (minutesTouched) return;
+    const suggested = Math.ceil(neededMinutes / 5) * 5;
+    setMinutes(String(Math.min(MAX_MINUTES, Math.max(DEFAULT_MINUTES, suggested))));
+  }, [minutesTouched, neededMinutes]);
+
+  const minutesOk =
+    noTimer || (validCount(minutes, MAX_MINUTES) && Number(minutes) >= neededMinutes);
   const teamSizeOk = !teamsLimited || validCount(teamSize, 20);
   const globalOk = allQuestions || validCount(questions, largest);
   const perGameOk = games.every((game) => {
@@ -119,12 +143,23 @@ export function HostCreateSession({ token }: { token: string }) {
               <input
                 type="number"
                 min={1}
-                max={480}
+                max={MAX_MINUTES}
                 disabled={noTimer}
                 value={minutes}
-                onChange={(event) => setMinutes(event.target.value)}
+                onChange={(event) => {
+                  setMinutesTouched(true);
+                  setMinutes(event.target.value);
+                }}
               />
             </label>
+            {!noTimer && (
+              <span
+                role={minutesOk ? undefined : 'alert'}
+                className={minutesOk ? styles.muted : styles.error}
+              >
+                {sk.host.minimumMinutes(neededMinutes)}
+              </span>
+            )}
             <label className={styles.check}>
               <input
                 type="checkbox"

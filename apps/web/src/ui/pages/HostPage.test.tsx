@@ -59,6 +59,7 @@ describe('HostPage', () => {
         title: 'Emoji',
         questionCount: 60,
         categoryCounts: { film: 20, facts: 40 },
+        categorySeconds: { film: 600, facts: 1200 },
       },
       {
         id: 'music',
@@ -66,6 +67,7 @@ describe('HostPage', () => {
         title: 'Hudba',
         questionCount: 30,
         categoryCounts: { facts: 30 },
+        categorySeconds: { facts: 900 },
       },
     ]);
     vi.mocked(hostApi.create).mockResolvedValue(sessionDto);
@@ -91,6 +93,17 @@ describe('HostPage', () => {
       bonusAttempts: 10,
       joinQrVisible: true,
     });
+  });
+
+  it('suggests a duration that fits the questions and refuses a shorter one', async () => {
+    await signIn();
+    // 20 + 20 questions at 30 s, plus 15 %: 23 minutes, so the default 60 minutes is fine.
+    expect(screen.getByText(/Najmenej 23 min/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Dĺžka hry (minúty)'), { target: { value: '10' } });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Najmenej 23 min');
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
   });
 
   it('creates and starts the game in one step', async () => {

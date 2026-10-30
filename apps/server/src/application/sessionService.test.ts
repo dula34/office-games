@@ -15,6 +15,21 @@ describe('SessionService', () => {
     expect(session.teams.map((team) => team.name)).toEqual(['Foxes', 'Wolves']);
   });
 
+  it('refuses a duration shorter than the question time limits plus the reserve', async () => {
+    const app = createTestApp();
+
+    // 30 + 20 + 40 s of limits, plus 15 %: just under 2 minutes.
+    await expect(
+      app.sessionService.createSession({ durationMinutes: 1, teamNames: [] }),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(
+      app.sessionService.createSession({ durationMinutes: 2, teamNames: [] }),
+    ).resolves.toBeDefined();
+    await expect(
+      app.sessionService.createSession({ durationMinutes: null, teamNames: [] }),
+    ).resolves.toBeDefined();
+  });
+
   it('lets players join by PIN and rejoin with their device token', async () => {
     const app = createTestApp();
     const session = await app.sessionService.createSession({

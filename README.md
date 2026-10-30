@@ -89,6 +89,8 @@ When creating a game the host chooses:
 
 - **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
   elapsed time up, and the time cannot be extended).
+  The duration must cover the time limits of the chosen questions plus a 15% reserve; the form suggests
+  a fitting value and the server rejects a shorter one.
 - **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
 - **Join QR code during the game** (on by default): keep the QR code and PIN on the big screen while the game runs, so
   people can still join a game in progress (late joiners are placed into a team automatically). It can

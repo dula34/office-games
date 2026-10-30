@@ -144,6 +144,8 @@ export const sk = {
     wrongPassword: 'Nesprávne heslo.',
     newSession: 'Nová hra',
     duration: 'Dĺžka hry (minúty)',
+    minimumMinutes: (minutes: number) =>
+      `Najmenej ${minutes} min: súčet časových limitov vybraných otázok plus rezerva 15 %.`,
     noTimer: 'Bez časomiery (hru ukončíš ručne)',
     teamSize: 'Najviac hráčov v tíme',
     noTeamLimit: 'Neobmedzovať veľkosť tímu',

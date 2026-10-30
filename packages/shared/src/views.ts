@@ -170,6 +170,8 @@ export interface GameInfoView {
   questionCount: number;
   /** Questions per topic, so the host can see what a topic selection leaves. */
   categoryCounts: Partial<Record<QuestionCategory, number>>;
+  /** Sum of the question time limits per topic, for the minimum session duration. */
+  categorySeconds: Partial<Record<QuestionCategory, number>>;
 }
 
 export interface QuestionPlanView {

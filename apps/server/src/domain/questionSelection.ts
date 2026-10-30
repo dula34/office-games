@@ -127,6 +127,17 @@ export function countByCategory(
   return counts;
 }
 
+export function secondsByCategory(
+  questions: readonly (QuestionRef & { timeLimitSec: number })[],
+): Partial<Record<QuestionCategory, number>> {
+  const seconds: Partial<Record<QuestionCategory, number>> = {};
+  for (const question of questions) {
+    const category = question.category ?? DEFAULT_CATEGORY;
+    seconds[category] = (seconds[category] ?? 0) + question.timeLimitSec;
+  }
+  return seconds;
+}
+
 /** Whether the host picked this game for the session (all games when nothing was chosen). */
 export function isGameEnabled(session: Session, gameId: string): boolean {
   return session.enabledGames === null || session.enabledGames.includes(gameId);
