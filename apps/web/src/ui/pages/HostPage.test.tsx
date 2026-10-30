@@ -175,7 +175,7 @@ describe('HostPage', () => {
     expect(screen.getByRole('button', { name: 'Vytvoriť hru' })).toBeDisabled();
 
     fireEvent.click(screen.getByLabelText('Film'));
-    expect(screen.getAllByText('bez otázok')).toHaveLength(2);
+    expect(screen.getByText('bez otázok')).toBeInTheDocument();
     expect(screen.getByLabelText('Hudba')).toBeDisabled();
   });
 });

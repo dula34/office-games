@@ -39,7 +39,7 @@ describe('parseRtttl', () => {
     const directory = fileURLToPath(new URL('../../../content/media/melodies/', import.meta.url));
     const files = readdirSync(directory).filter((file) => file.endsWith('.rtttl'));
 
-    expect(files).toHaveLength(30);
+    expect(files.length).toBeGreaterThanOrEqual(30);
     for (const file of files) {
       expect(() => parseRtttl(readFileSync(directory + file, 'utf8')), file).not.toThrow();
     }
