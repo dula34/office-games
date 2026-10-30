@@ -15,6 +15,7 @@ const base: SessionOverviewView = {
   sessionId: 's1',
   pin: '123456',
   joinUrl: 'http://localhost/?pin=123456',
+  joinQrVisible: false,
   maxTeamSize: 4,
   teamSelection: 'PLAYERS',
   unassignedCount: 0,
@@ -113,5 +114,21 @@ describe('DisplayPage', () => {
 
     expect(await screen.findByText('Uplynulo')).toBeInTheDocument();
     expect(screen.getByText('5:00')).toBeInTheDocument();
+  });
+
+  it('keeps a join QR card during the game only when the host switched it on', async () => {
+    renderDisplay({ joinQrVisible: true });
+    expect(await screen.findByText('Pridaj sa aj teraz')).toBeInTheDocument();
+  });
+
+  it('shows no join card during the game by default and none after the game finished', async () => {
+    const { unmount } = renderDisplay();
+    await screen.findByText('Poradie tímov');
+    expect(screen.queryByText('Pridaj sa aj teraz')).not.toBeInTheDocument();
+    unmount();
+
+    renderDisplay({ joinQrVisible: true, status: 'FINISHED', remainingMs: 0 });
+    await screen.findByText('Konečné výsledky');
+    expect(screen.queryByText('Pridaj sa aj teraz')).not.toBeInTheDocument();
   });
 });

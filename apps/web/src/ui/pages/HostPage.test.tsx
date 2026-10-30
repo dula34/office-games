@@ -224,4 +224,17 @@ describe('HostPage', () => {
     await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
     expect(vi.mocked(hostApi.create).mock.calls[0]?.[1]).not.toHaveProperty('gameIds');
   });
+
+  it('can keep the join QR code on the big screen during the game', async () => {
+    await signIn();
+
+    fireEvent.click(screen.getByLabelText(/Nechať QR kód na veľkej obrazovke/));
+    fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť hru' }));
+
+    await waitFor(() => expect(hostApi.create).toHaveBeenCalled());
+    expect(hostApi.create).toHaveBeenCalledWith(
+      'tok',
+      expect.objectContaining({ joinQrVisible: true }),
+    );
+  });
 });

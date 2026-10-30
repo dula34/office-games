@@ -15,6 +15,7 @@ const lobby: SessionOverviewView = {
   sessionId: 's1',
   pin: '123456',
   joinUrl: 'http://localhost/?pin=123456',
+  joinQrVisible: false,
   maxTeamSize: 2,
   teamSelection: 'PLAYERS',
   unassignedCount: 0,

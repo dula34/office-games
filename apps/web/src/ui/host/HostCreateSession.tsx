@@ -37,6 +37,7 @@ export function HostCreateSession({ token }: { token: string }) {
   const [mode, setMode] = useState<TeamSelection>('PLAYERS');
   const [enabled, setEnabled] = useState<string[] | null>(null);
   const [topics, setTopics] = useState<QuestionCategory[]>([...QUESTION_CATEGORIES]);
+  const [keepQr, setKeepQr] = useState(false);
   const [allQuestions, setAllQuestions] = useState(false);
   const [questions, setQuestions] = useState(String(DEFAULT_QUESTIONS_PER_GAME));
   const [perGame, setPerGame] = useState<Record<string, string>>({});
@@ -87,6 +88,7 @@ export function HostCreateSession({ token }: { token: string }) {
         gameLimits,
         ...(topics.length < QUESTION_CATEGORIES.length && { categories: topics }),
         ...(enabled !== null && enabled.length < games.length && { gameIds: enabled }),
+        ...(keepQr && { joinQrVisible: true }),
       });
       setSessionId(session.id);
     } catch (failure) {
@@ -157,6 +159,14 @@ export function HostCreateSession({ token }: { token: string }) {
             </button>
           ))}
         </fieldset>
+
+        <label className={styles.check}>
+          <input type="checkbox" checked={keepQr} onChange={(e) => setKeepQr(e.target.checked)} />
+          <span>
+            {sk.host.keepJoinQr}
+            <span className={styles.muted}> · {sk.host.keepJoinQrHint}</span>
+          </span>
+        </label>
 
         <fieldset className={styles.teams}>
           <legend>{sk.host.gamesTitle}</legend>

@@ -155,6 +155,15 @@ function Scoreboard({
 
         {!finished && (
           <aside className={styles.side}>
+            {view.joinQrVisible && (
+              <div className={styles.joinCard}>
+                <QrCode value={view.joinUrl} size={124} />
+                <div className={styles.joinText}>
+                  <span className={styles.statLabel}>{sk.display.joinLate}</span>
+                  <span className={styles.joinPin}>{view.pin}</span>
+                </div>
+              </div>
+            )}
             <div className={styles.stats}>
               <div className={styles.stat}>
                 <span className={styles.statLabel}>{sk.display.gamesDone}</span>

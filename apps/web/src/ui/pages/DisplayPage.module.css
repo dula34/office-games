@@ -295,3 +295,26 @@
 .chipCount {
   color: var(--gold);
 }
+
+.joinCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.joinText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.joinPin {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}

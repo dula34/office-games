@@ -121,6 +121,19 @@ export function HostControl({ token, sessionId }: HostControlProps) {
               {sk.host.extend(minutes)}
             </Button>
           ))}
+        {!finished && (
+          <Button
+            variant="secondary"
+            className={styles.action}
+            disabled={busy}
+            aria-pressed={view.joinQrVisible}
+            onClick={() =>
+              act(() => hostApi.setJoinQrVisible(token, sessionId, !view.joinQrVisible))
+            }
+          >
+            {view.joinQrVisible ? sk.host.hideJoinQr : sk.host.showJoinQr}
+          </Button>
+        )}
         <Button
           variant="secondary"
           className={styles.action}

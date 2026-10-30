@@ -88,6 +88,9 @@ When creating a game the host chooses:
 - **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
   elapsed time up, and the time cannot be extended).
 - **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
+- **Join QR code during the game**: keep the QR code and PIN on the big screen while the game runs, so
+  people can still join a game in progress (late joiners are placed into a team automatically). It can
+  also be switched on or off at any time from the host dashboard.
 - **Games**: tick which games take part; unticked games do not appear for the players.
 - **Topics**: questions are drawn only from the ticked topics. A game with no question in them is left out.
 - **Questions per game**: 20 by default, or all. Each game can have its own number (a game can never get

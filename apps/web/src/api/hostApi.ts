@@ -27,6 +27,8 @@ export const hostApi = {
       categories?: QuestionCategory[];
       /** Omitted means all games. */
       gameIds?: string[];
+      /** Keep the join QR code on the big screen during the game. */
+      joinQrVisible?: boolean;
     },
   ) => request<SessionDto>('POST', '/api/sessions', body, token),
 
@@ -38,6 +40,9 @@ export const hostApi = {
 
   extend: (token: string, sessionId: string, minutes: number) =>
     request<SessionDto>('POST', `${session(sessionId)}/extend`, { minutes }, token),
+
+  setJoinQrVisible: (token: string, sessionId: string, visible: boolean) =>
+    request<SessionDto>('POST', `${session(sessionId)}/join-qr`, { visible }, token),
 
   setLeaderboardHidden: (token: string, sessionId: string, hidden: boolean) =>
     request<SessionDto>('POST', `${session(sessionId)}/leaderboard-visibility`, { hidden }, token),
