@@ -215,4 +215,39 @@ describe('PlayService', () => {
     ]);
     expect(leaderboard[0]?.score).toBe(150);
   });
+
+  it('scores from the question timer only, never from how much session time is left', async () => {
+    const { app, sessionId, foxes, wolves, marek, jana } = await setup();
+    const answer = { type: 'choice', index: 1 } as const;
+
+    // Foxes answer 3 seconds into a question right at the start of the session.
+    await app.playService.openGame(sessionId, foxes.id, 'quiz');
+    await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    app.clock.advance(3 * SECOND);
+    const early = await app.playService.submitAnswer(
+      sessionId,
+      foxes.id,
+      'quiz',
+      marek.id,
+      'qz1',
+      answer,
+    );
+
+    // Wolves do the same 3 seconds after opening, but 40 minutes into the session.
+    app.clock.advance(40 * MINUTE);
+    await app.playService.openGame(sessionId, wolves.id, 'quiz');
+    await app.playService.openQuestion(sessionId, wolves.id, 'quiz', 'qz1');
+    app.clock.advance(3 * SECOND);
+    const late = await app.playService.submitAnswer(
+      sessionId,
+      wolves.id,
+      'quiz',
+      jana.id,
+      'qz1',
+      answer,
+    );
+
+    expect(late.points).toBe(early.points);
+    expect(late.bonusPoints).toBe(early.bonusPoints);
+  });
 });

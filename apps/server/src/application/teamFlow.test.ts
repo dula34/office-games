@@ -76,12 +76,18 @@ describe('starting the game', () => {
     expect(started.teams).toHaveLength(2);
   });
 
-  it('refuses to start without any player', async () => {
-    const { app, session } = await lobbyWith();
+  it('can start without any player, and everyone joining afterwards is placed into a team', async () => {
+    const { app, session, join } = await lobbyWith({ maxTeamSize: 2, teamSelection: 'AUTO' });
 
-    await expect(app.sessionService.start(session.id)).rejects.toMatchObject({
-      code: 'NO_PLAYERS',
-    });
+    const started = await app.sessionService.start(session.id);
+    expect(started).toMatchObject({ status: 'RUNNING', teams: [], players: [] });
+
+    for (const name of ['A', 'B', 'C']) {
+      const joined = await join(name);
+      expect(joined.player.teamId).not.toBeNull();
+    }
+    const host = await app.sessionService.getHostView(session.id);
+    expect(host.teams.map((team) => team.memberCount).sort()).toEqual([1, 2]);
   });
 
   it('places a player who joins after the start into a team immediately', async () => {

@@ -10,7 +10,6 @@ export type DomainErrorCode =
   | 'TEAM_NAME_TAKEN'
   | 'TEAM_LIMIT_REACHED'
   | 'TEAM_SELECTION_DISABLED'
-  | 'NO_PLAYERS'
   | 'TEAM_NOT_FOUND'
   | 'PLAYER_NOT_FOUND'
   | 'GAME_COMPLETED'

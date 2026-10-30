@@ -48,7 +48,7 @@ describe('team routes', () => {
     expect(overfull.body.error).toBe('TEAM_FULL');
   });
 
-  it('refuses to start an empty game', async () => {
+  it('starts an empty game and lets players join it afterwards', async () => {
     const { app, loginHost } = createHttpTestApp();
     const headers = await loginHost();
     const created = await app.inject({
@@ -64,7 +64,15 @@ describe('team routes', () => {
       headers,
     });
 
-    expect(start.statusCode).toBe(409);
-    expect(start.json().error).toBe('NO_PLAYERS');
+    expect(start.statusCode).toBe(200);
+    expect(start.json()).toMatchObject({ status: 'RUNNING', teams: [] });
+
+    const join = await app.inject({
+      method: 'POST',
+      url: '/api/join',
+      payload: { pin: created.json().pin, name: 'Late' },
+    });
+    expect(join.statusCode).toBe(200);
+    expect(join.json().player.teamId).not.toBeNull();
   });
 });

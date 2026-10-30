@@ -192,13 +192,12 @@ export class SessionService {
     return this.update(sessionId, (session) => this.withNewTeam(session, playerId, name));
   }
 
-  /** Forms the teams (balanced in AUTO mode), then starts the clock. */
+  /** Forms the teams (balanced in AUTO mode), then starts the clock. Works without any player too. */
   start(sessionId: string): Promise<Session> {
     return this.update(sessionId, async (session, now) => {
+      // The host may start an empty game (e.g. with the QR code on the big screen); players who join
+      // later are placed into teams as they arrive.
       const formed = this.placeWaitingPlayers(session, true);
-      if (formed.players.length === 0) {
-        throw new DomainError('NO_PLAYERS', 'Nobody has joined yet, the game cannot start');
-      }
       // The questions of every game are fixed now, so all teams play exactly the same set.
       const games = await this.deps.content.listGames();
       const decked = selectDecks(
