@@ -28,6 +28,7 @@ interface SessionRow {
   game_limits: string;
   decks: string | null;
   categories: string | null;
+  enabled_games: string | null;
 }
 
 interface ProgressRow {
@@ -77,8 +78,9 @@ export class SqliteSessionRepository implements SessionRepository {
       this.db
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
-             max_team_size, team_selection, question_limit, game_limits, decks, categories)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             max_team_size, team_selection, question_limit, game_limits, decks, categories,
+             enabled_games)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
@@ -89,7 +91,8 @@ export class SqliteSessionRepository implements SessionRepository {
              question_limit = excluded.question_limit,
              game_limits = excluded.game_limits,
              decks = excluded.decks,
-             categories = excluded.categories`,
+             categories = excluded.categories,
+             enabled_games = excluded.enabled_games`,
         )
         .run(
           session.id,
@@ -105,6 +108,7 @@ export class SqliteSessionRepository implements SessionRepository {
           JSON.stringify(session.gameLimits),
           session.decks === null ? null : JSON.stringify(session.decks),
           session.categories === null ? null : JSON.stringify(session.categories),
+          session.enabledGames === null ? null : JSON.stringify(session.enabledGames),
         );
 
       this.db.prepare('DELETE FROM teams WHERE session_id = ?').run(session.id);
@@ -191,6 +195,7 @@ export class SqliteSessionRepository implements SessionRepository {
       decks: row.decks === null ? null : (JSON.parse(row.decks) as Record<string, string[]>),
       categories:
         row.categories === null ? null : (JSON.parse(row.categories) as QuestionCategory[]),
+      enabledGames: row.enabled_games === null ? null : (JSON.parse(row.enabled_games) as string[]),
       teams: teams.map((team) => ({ id: team.id, name: team.name })),
       players,
     };

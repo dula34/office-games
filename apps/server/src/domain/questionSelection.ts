@@ -51,6 +51,10 @@ export function selectDecks(
 ): Session {
   const decks: Record<string, string[]> = {};
   for (const game of games) {
+    if (!isGameEnabled(session, game.id)) {
+      decks[game.id] = [];
+      continue;
+    }
     const pool = inCategories(game.questions, session.categories).map((question) => question.id);
     // A game with no question in the chosen topics is left out of this session (empty deck).
     const count = pool.length === 0 ? 0 : effectiveQuestionCount(session, game.id, pool.length);
@@ -121,4 +125,9 @@ export function countByCategory(
     counts[category] = (counts[category] ?? 0) + 1;
   }
   return counts;
+}
+
+/** Whether the host picked this game for the session (all games when nothing was chosen). */
+export function isGameEnabled(session: Session, gameId: string): boolean {
+  return session.enabledGames === null || session.enabledGames.includes(gameId);
 }

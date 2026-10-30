@@ -36,6 +36,7 @@ import {
   effectiveQuestionCount,
   inCategories,
   isGameActive,
+  isGameEnabled,
   selectDecks,
   validateQuestionLimits,
 } from '../domain/questionSelection.js';
@@ -56,6 +57,8 @@ export interface CreateSessionCommand {
   gameLimits?: Record<string, number>;
   /** Topics to draw from; undefined or null means all. */
   categories?: QuestionCategory[] | null;
+  /** Ids of the games to use; undefined or null means all of them. */
+  gameIds?: string[] | null;
   teamSelection?: TeamSelection;
 }
 
@@ -88,8 +91,20 @@ export class SessionService {
     if (categories !== null && categories.length === 0) {
       throw new DomainError('INVALID_ARGUMENT', 'Choose at least one topic');
     }
-    // Limits are checked against what the chosen topics actually leave in each game.
+    const enabledGames = command.gameIds ?? null;
+    if (enabledGames !== null) {
+      if (enabledGames.length === 0) {
+        throw new DomainError('INVALID_ARGUMENT', 'Choose at least one game');
+      }
+      for (const id of enabledGames) {
+        if (!games.some((game) => game.id === id)) {
+          throw new DomainError('GAME_NOT_FOUND', `Game ${id} not found`);
+        }
+      }
+    }
+    // Limits are checked against what the chosen games and topics actually leave.
     const sizes = games
+      .filter((game) => enabledGames === null || enabledGames.includes(game.id))
       .map((game) => ({
         id: game.id,
         title: game.title,
@@ -109,6 +124,7 @@ export class SessionService {
       questionLimit,
       gameLimits,
       categories,
+      enabledGames,
       ...(command.teamSelection !== undefined && { teamSelection: command.teamSelection }),
     });
     await sessions.save(session);
@@ -291,14 +307,17 @@ export class SessionService {
         questionPlan: games.map((game) => ({
           gameId: game.id,
           title: game.title,
-          available: inCategories(game.questions, session.categories).length,
-          selected:
-            session.decks?.[game.id]?.length ??
-            effectiveQuestionCount(
-              session,
-              game.id,
-              inCategories(game.questions, session.categories).length,
-            ),
+          available: isGameEnabled(session, game.id)
+            ? inCategories(game.questions, session.categories).length
+            : 0,
+          selected: !isGameEnabled(session, game.id)
+            ? 0
+            : (session.decks?.[game.id]?.length ??
+              effectiveQuestionCount(
+                session,
+                game.id,
+                inCategories(game.questions, session.categories).length,
+              )),
         })),
         players: session.players,
         teamProgress: session.teams.map((team) => {

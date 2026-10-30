@@ -43,6 +43,8 @@ export interface Session {
   gameLimits: Record<string, number>;
   /** Topics questions are drawn from; null means all of them. */
   categories: QuestionCategory[] | null;
+  /** Ids of the games this session uses; null means every game. */
+  enabledGames: string[] | null;
   /** Questions chosen for each game when the session started (null before the start). */
   decks: Record<string, string[]> | null;
 }
@@ -58,6 +60,7 @@ export interface CreateSessionInput {
   questionLimit?: number | null;
   gameLimits?: Record<string, number>;
   categories?: QuestionCategory[] | null;
+  enabledGames?: string[] | null;
 }
 
 export function createSession(input: CreateSessionInput): Session {
@@ -92,6 +95,7 @@ export function createSession(input: CreateSessionInput): Session {
     questionLimit: input.questionLimit ?? null,
     gameLimits: input.gameLimits ?? {},
     categories: input.categories ?? null,
+    enabledGames: input.enabledGames ?? null,
     decks: null,
   };
 }

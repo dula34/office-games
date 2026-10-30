@@ -71,6 +71,8 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
         maxTeamSize: null,
         questionLimit: 20,
         gameLimits: { g1: 5 },
+        categories: ['film', 'facts'],
+        enabledGames: ['g1', 'g3'],
       });
       const decked = { ...unlimited, id: 'u2', pin: '444444', decks: { g1: ['q1', 'q3'] } };
       await repository.save(unlimited);

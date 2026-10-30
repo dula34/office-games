@@ -17,6 +17,8 @@ export const createSessionRequestSchema = z.object({
   maxTeamSize: z.number().int().min(1).max(20).nullable().optional(),
   /** Questions per game; null or omitted: all. */
   questionLimit: z.number().int().min(1).max(1000).nullable().optional(),
+  /** Ids of the games to use; omitted means all of them. */
+  gameIds: z.array(z.string().min(1)).min(1).optional(),
   /** Topics to draw questions from; omitted means all of them. */
   categories: z.array(z.enum(QUESTION_CATEGORIES)).min(1).optional(),
   /** Per-game overrides of questionLimit, keyed by game id. */

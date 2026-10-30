@@ -293,3 +293,100 @@ describe('topics', () => {
     expect(state.question?.category).toBe('film');
   });
 });
+
+describe('choosing the games', () => {
+  const pack = (id: string, count: number): Game => ({
+    id,
+    type: 'general-knowledge',
+    title: id,
+    questions: Array.from({ length: count }, (_, i) => ({
+      id: `${id}${i + 1}`,
+      answerType: 'boolean' as const,
+      prompt: `${id} ${i + 1}`,
+      correct: true,
+      explanation: '',
+      timeLimitSec: 20,
+    })),
+  });
+
+  async function gameApp(gameIds?: string[], questionLimit?: number) {
+    const app = createTestApp([pack('movies', 6), pack('sport', 4), pack('facts', 5)]);
+    const session = await app.sessionService.createSession({
+      durationMinutes: null,
+      ...(gameIds && { gameIds }),
+      ...(questionLimit && { questionLimit }),
+    });
+    const { player } = await app.sessionService.joinSession({
+      pin: session.pin,
+      name: 'Anna',
+      createTeam: { name: 'Orly' },
+    });
+    return { app, session, player };
+  }
+
+  it('plays only the chosen games', async () => {
+    const { app, session, player } = await gameApp(['movies', 'facts']);
+    await app.sessionService.start(session.id);
+
+    const dashboard = await app.playService.getTeamDashboard(session.id, player.teamId as string);
+    const host = await app.sessionService.getHostView(session.id);
+
+    expect(dashboard.games.map((g) => g.gameId)).toEqual(['movies', 'facts']);
+    expect(host.gameCount).toBe(2);
+    expect(host.questionPlan.find((g) => g.gameId === 'sport')).toMatchObject({
+      available: 0,
+      selected: 0,
+    });
+    await expect(
+      app.playService.openGame(session.id, player.teamId as string, 'sport'),
+    ).rejects.toMatchObject({
+      code: 'GAME_NOT_FOUND',
+    });
+  });
+
+  it('shows the plan for the chosen games before the start', async () => {
+    const { app, session } = await gameApp(['sport']);
+
+    const host = await app.sessionService.getHostView(session.id);
+
+    expect(host.questionPlan.map((g) => [g.gameId, g.selected])).toEqual([
+      ['movies', 0],
+      ['sport', 4],
+      ['facts', 0],
+    ]);
+  });
+
+  it('checks limits only against the chosen games', async () => {
+    const app = createTestApp([pack('movies', 6), pack('sport', 4)]);
+
+    await expect(
+      app.sessionService.createSession({
+        durationMinutes: null,
+        gameIds: ['sport'],
+        questionLimit: 5,
+      }),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(
+      app.sessionService.createSession({
+        durationMinutes: null,
+        gameIds: ['movies'],
+        questionLimit: 5,
+      }),
+    ).resolves.toBeDefined();
+  });
+
+  it('rejects an empty or unknown selection', async () => {
+    const app = createTestApp([pack('movies', 6)]);
+
+    await expect(
+      app.sessionService.createSession({ durationMinutes: null, gameIds: [] }),
+    ).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    });
+    await expect(
+      app.sessionService.createSession({ durationMinutes: null, gameIds: ['nope'] }),
+    ).rejects.toMatchObject({
+      code: 'GAME_NOT_FOUND',
+    });
+  });
+});
