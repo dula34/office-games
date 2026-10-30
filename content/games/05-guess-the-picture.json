@@ -1,0 +1,457 @@
+{
+  "id": "guess-the-picture",
+  "type": "guess-the-picture",
+  "title": "Uhádni obrázok",
+  "questions": [
+    {
+      "id": "pc01",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p01.svg",
+      "options": [
+        "Oblak",
+        "Raketa",
+        "Gumená kačička",
+        "Wi-Fi router"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rozosiela bezdrôtový signál.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc02",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p02.svg",
+      "options": [
+        "Veterný mlyn",
+        "Opera v Sydney",
+        "Egyptské pyramídy",
+        "Iglu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Budova s plachtovitou strechou.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc03",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p03.svg",
+      "options": [
+        "Hrnček s kávou",
+        "Klávesnica",
+        "Visací zámok",
+        "Chrobák (bug)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Palivo každého vývojára.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc04",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p04.svg",
+      "options": [
+        "Wi-Fi router",
+        "Notebook",
+        "Oblak",
+        "Klávesnica"
+      ],
+      "correctIndex": 1,
+      "explanation": "Prenosný počítač.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc05",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p05.svg",
+      "options": [
+        "Notebook",
+        "Visací zámok",
+        "Robot",
+        "Pizza"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nepostrádateľná pri hackathone.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc06",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p06.svg",
+      "options": [
+        "Tlačiareň",
+        "Wi-Fi router",
+        "Počítačová myš",
+        "Hrnček s kávou"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ukazovacie zariadenie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc07",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p07.svg",
+      "options": [
+        "Klávesnica",
+        "Tlačiareň",
+        "Hrnček s kávou",
+        "Batéria"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zdroj energie pre mobil aj notebook.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc08",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p08.svg",
+      "options": [
+        "Koloseum",
+        "Šikmá veža v Pise",
+        "Veterný mlyn",
+        "Iglu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Amfiteáter v Ríme.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc09",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p09.svg",
+      "options": [
+        "Procesor (CPU)",
+        "USB kľúč",
+        "Klávesnica",
+        "Chrobák (bug)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chyba v programe sa tiež volá bug.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc10",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p10.svg",
+      "options": [
+        "Eiffelova veža",
+        "Hora Fudži",
+        "Šikmá veža v Pise",
+        "Opera v Sydney"
+      ],
+      "correctIndex": 0,
+      "explanation": "Parížska železná veža z roku 1889.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc11",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p11.svg",
+      "options": [
+        "Klávesnica",
+        "Slúchadlá",
+        "Pizza",
+        "Notebook"
+      ],
+      "correctIndex": 0,
+      "explanation": "Základný vstup pre programátora.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc12",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p12.svg",
+      "options": [
+        "Eiffelova veža",
+        "Iglu",
+        "Maják",
+        "Šikmá veža v Pise"
+      ],
+      "correctIndex": 1,
+      "explanation": "Príbytok zo snehových blokov.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc13",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p13.svg",
+      "options": [
+        "Egyptské pyramídy",
+        "Hora Fudži",
+        "Iglu",
+        "Maják"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pyramídy v Gíze.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc14",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p14.svg",
+      "options": [
+        "Šikmá veža v Pise",
+        "Opera v Sydney",
+        "Maják",
+        "Hora Fudži"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zvonica v Taliansku, ktorá sa nakláňa.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc15",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p15.svg",
+      "options": [
+        "Iglu",
+        "Big Ben",
+        "Hora Fudži",
+        "Koloseum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hodinová veža v Londýne.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc16",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p16.svg",
+      "options": [
+        "Slúchadlá",
+        "Raketa",
+        "Tlačiareň",
+        "Žiarovka"
+      ],
+      "correctIndex": 1,
+      "explanation": "Symbol štartu a nasadenia.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc17",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p17.svg",
+      "options": [
+        "Hora Fudži",
+        "Big Ben",
+        "Koloseum",
+        "Veterný mlyn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Najvyššia hora Japonska.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc18",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p18.svg",
+      "options": [
+        "Slúchadlá",
+        "Disketa",
+        "Gumená kačička",
+        "Tlačiareň"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pomáhajú sústrediť sa pri kódení.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc19",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p19.svg",
+      "options": [
+        "Visací zámok",
+        "Disketa",
+        "Gumená kačička",
+        "Notebook"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dnes už ikona tlačidla Uložiť.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc20",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p20.svg",
+      "options": [
+        "Chrobák (bug)",
+        "USB kľúč",
+        "Žiarovka",
+        "Batéria"
+      ],
+      "correctIndex": 2,
+      "explanation": "Symbol nápadu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc21",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p21.svg",
+      "options": [
+        "Maják",
+        "Šikmá veža v Pise",
+        "Veterný mlyn",
+        "Egyptské pyramídy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Typický pre Holandsko.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc22",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p22.svg",
+      "options": [
+        "Koloseum",
+        "Maják",
+        "Šikmá veža v Pise",
+        "Opera v Sydney"
+      ],
+      "correctIndex": 1,
+      "explanation": "Maják varuje lode pred pobrežím.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc23",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p23.svg",
+      "options": [
+        "Procesor (CPU)",
+        "Notebook",
+        "Oblak",
+        "Tlačiareň"
+      ],
+      "correctIndex": 0,
+      "explanation": "Srdce počítača.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc24",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p24.svg",
+      "options": [
+        "Oblak",
+        "Raketa",
+        "Pizza",
+        "Serverová skriňa"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rack so servermi.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc25",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p25.svg",
+      "options": [
+        "Visací zámok",
+        "Oblak",
+        "Batéria",
+        "Wi-Fi router"
+      ],
+      "correctIndex": 1,
+      "explanation": "Symbol cloudu.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc26",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p26.svg",
+      "options": [
+        "Raketa",
+        "Tlačiareň",
+        "Visací zámok",
+        "Žiarovka"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zariadenie, ktoré nefunguje práve vtedy, keď treba.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc27",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p27.svg",
+      "options": [
+        "USB kľúč",
+        "Wi-Fi router",
+        "Slúchadlá",
+        "Visací zámok"
+      ],
+      "correctIndex": 3,
+      "explanation": "Symbol bezpečnosti.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc28",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p28.svg",
+      "options": [
+        "USB kľúč",
+        "Žiarovka",
+        "Oblak",
+        "Klávesnica"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prenosná pamäť.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc29",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p29.svg",
+      "options": [
+        "Tlačiareň",
+        "Pizza",
+        "USB kľúč",
+        "Robot"
+      ],
+      "correctIndex": 3,
+      "explanation": "Symbol automatizácie.",
+      "timeLimitSec": 30
+    },
+    {
+      "id": "pc30",
+      "answerType": "choice",
+      "prompt": "Čo je na obrázku?",
+      "media": "pictures/p30.svg",
+      "options": [
+        "USB kľúč",
+        "Gumená kačička",
+        "Wi-Fi router",
+        "Chrobák (bug)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kačička na rubber duck debugging.",
+      "timeLimitSec": 30
+    }
+  ]
+}
