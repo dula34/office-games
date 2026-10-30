@@ -17,6 +17,8 @@ export interface ServerConfig {
   webDirectory: string;
   logLevel: string;
   production: boolean;
+  /** Read the client IP from X-Forwarded-For; enable only when a trusted proxy is the sole way in. */
+  trustProxy: boolean;
 }
 
 const HOUR_MS = 3_600_000;
@@ -39,6 +41,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     webDirectory: env.WEB_DIR ?? repoRoot('apps/web/dist'),
     logLevel: env.LOG_LEVEL ?? (env.NODE_ENV === 'production' ? 'info' : 'warn'),
     production: env.NODE_ENV === 'production',
+    trustProxy: env.TRUST_PROXY === 'true',
   };
 }
 

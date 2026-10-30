@@ -71,18 +71,19 @@ In production the server refuses to start with the default or a short `HOST_PASS
 
 ## Configuration
 
-| Variable                   | Default                              | Purpose                                          |
-| -------------------------- | ------------------------------------ | ------------------------------------------------ |
-| `HOST_PASSWORD`            | `change-me`                          | Host dashboard password (strong in prod)         |
-| `PUBLIC_URL`               | `http://localhost:5173`              | Address encoded in the join QR code              |
-| `PORT`                     | `3000`                               | HTTP and WebSocket port                          |
-| `DATABASE_FILE`            | `./data/office-games.sqlite`         | SQLite file (`/data/...` in Docker)              |
-| `CONTENT_DIR`, `MEDIA_DIR` | `./content/games`, `./content/media` | Question packs and media                         |
-| `WEB_DIR`                  | `./apps/web/dist`                    | Built web app served by the server               |
-| `INACTIVE_SESSION_HOURS`   | `12`                                 | End games with no activity this long (0 = off)   |
-| `FINISHED_RETENTION_DAYS`  | `30`                                 | Delete finished games after this long (0 = keep) |
-| `LOG_LEVEL`                | `info` (prod) / `warn`               | Server log level                                 |
-| `NODE_ENV`                 | unset                                | `production` enables the password guard          |
+| Variable                   | Default                              | Purpose                                                                            |
+| -------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------- |
+| `HOST_PASSWORD`            | `change-me`                          | Host dashboard password (strong in prod)                                           |
+| `PUBLIC_URL`               | `http://localhost:5173`              | Address encoded in the join QR code                                                |
+| `PORT`                     | `3000`                               | HTTP and WebSocket port                                                            |
+| `DATABASE_FILE`            | `./data/office-games.sqlite`         | SQLite file (`/data/...` in Docker)                                                |
+| `CONTENT_DIR`, `MEDIA_DIR` | `./content/games`, `./content/media` | Question packs and media                                                           |
+| `WEB_DIR`                  | `./apps/web/dist`                    | Built web app served by the server                                                 |
+| `INACTIVE_SESSION_HOURS`   | `12`                                 | End games with no activity this long (0 = off)                                     |
+| `FINISHED_RETENTION_DAYS`  | `30`                                 | Delete finished games after this long (0 = keep)                                   |
+| `LOG_LEVEL`                | `info` (prod) / `warn`               | Server log level                                                                   |
+| `TRUST_PROXY`              | `false`                              | `true` behind a trusted proxy: client IP from `X-Forwarded-For` (login throttling) |
+| `NODE_ENV`                 | unset                                | `production` enables the password guard                                            |
 
 Cleanup: every 10 minutes (and at startup) the server ends games that saw no activity (a change, an answer
 or a bonus run) for `INACTIVE_SESSION_HOURS`, including games that were never started, paused ones and games

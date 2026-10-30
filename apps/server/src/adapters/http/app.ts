@@ -13,13 +13,18 @@ export interface BuildAppOptions {
   /** Fastify log level; logging is off when omitted. */
   logLevel?: string;
   loginThrottle?: LoginThrottle;
+  /** Use X-Forwarded-For for the client IP (login throttling); only behind a trusted proxy. */
+  trustProxy?: boolean;
 }
 
 export function buildApp(
   deps: Omit<RouteDeps, 'loginThrottle'>,
   options: BuildAppOptions = {},
 ): FastifyInstance {
-  const app = Fastify({ logger: options.logLevel ? { level: options.logLevel } : false });
+  const app = Fastify({
+    logger: options.logLevel ? { level: options.logLevel } : false,
+    trustProxy: options.trustProxy ?? false,
+  });
   app.setErrorHandler(errorHandler);
 
   // Action endpoints (start, open, ...) have no body; accept them even when a client sends a

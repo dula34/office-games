@@ -4,16 +4,19 @@ import { createTestApp } from './testKit.js';
 
 export const HOST_PASSWORD = 'secret';
 
-export function createHttpTestApp() {
+export function createHttpTestApp(options: { trustProxy?: boolean } = {}) {
   const core = createTestApp();
   const hostAuth = new HostAuth(HOST_PASSWORD);
-  const app = buildApp({
-    sessionService: core.sessionService,
-    playService: core.playService,
-    sessions: core.sessions,
-    hostAuth,
-    clock: core.clock,
-  });
+  const app = buildApp(
+    {
+      sessionService: core.sessionService,
+      playService: core.playService,
+      sessions: core.sessions,
+      hostAuth,
+      clock: core.clock,
+    },
+    options,
+  );
 
   async function loginHost(): Promise<Record<string, string>> {
     const response = await app.inject({

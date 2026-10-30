@@ -55,6 +55,7 @@ export async function createServer(config: ServerConfig): Promise<Server> {
     {
       mediaDirectory: config.mediaDirectory,
       logLevel: config.logLevel,
+      trustProxy: config.trustProxy,
       ...(existsSync(config.webDirectory) && { webDirectory: config.webDirectory }),
     },
   );

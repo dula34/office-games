@@ -57,6 +57,7 @@ describe('server end to end', () => {
       webDirectory: join(directory, 'no-web'),
       logLevel: 'silent',
       production: false,
+      trustProxy: false,
     });
     const port = await server.start();
     base = `http://127.0.0.1:${port}`;

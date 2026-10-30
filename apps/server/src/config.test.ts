@@ -37,4 +37,9 @@ describe('assertSafeConfig', () => {
     expect(config.inactiveSessionMs).toBe(0);
     expect(config.finishedRetentionMs).toBe(7 * 24 * 3_600_000);
   });
+
+  it('trusts proxy headers only when asked to', () => {
+    expect(loadConfig({}).trustProxy).toBe(false);
+    expect(loadConfig({ TRUST_PROXY: 'true' }).trustProxy).toBe(true);
+  });
 });

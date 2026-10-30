@@ -46,3 +46,21 @@ describe('health and auth', () => {
     expect(response.json()).toMatchObject({ error: 'INVALID_REQUEST' });
   });
 });
+
+describe('login throttling behind a proxy', () => {
+  const login = (app: ReturnType<typeof createHttpTestApp>['app'], ip: string) =>
+    app.inject({
+      method: 'POST',
+      url: '/api/host/login',
+      headers: { 'x-forwarded-for': ip },
+      payload: { password: 'nope' },
+    });
+
+  it('throttles each real client separately when the proxy is trusted', async () => {
+    const { app } = createHttpTestApp({ trustProxy: true });
+    for (let attempt = 0; attempt < 5; attempt++) await login(app, '1.1.1.1');
+
+    expect((await login(app, '1.1.1.1')).statusCode).toBe(429);
+    expect((await login(app, '2.2.2.2')).statusCode).toBe(401);
+  });
+});
