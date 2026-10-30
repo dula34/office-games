@@ -21,7 +21,8 @@ import {
 import type { RankedTeam } from '../domain/leaderboard.js';
 import { computeLeaderboard } from './standings.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
-import { isCompleted, type GameProgress } from '../domain/gameProgress.js';
+import { isCompleted, progressPoints, type GameProgress } from '../domain/gameProgress.js';
+import type { BonusRun } from '../domain/bonus.js';
 import type { Game } from '../domain/question.js';
 import type {
   ActivityItemView,
@@ -415,7 +416,7 @@ export class SessionService {
         memberCount: teamMembers(session, team.id).length,
       })),
       leaderboard: computeLeaderboard(session, progress, runs),
-      activity: recentActivity(session, progress, games),
+      activity: recentActivity(session, progress, games, runs),
     };
     return { overview, progress, games };
   }
@@ -447,19 +448,40 @@ function recentActivity(
   session: Session,
   progress: GameProgress[],
   games: Game[],
+  runs: BonusRun[],
 ): ActivityItemView[] {
-  return progress
-    .flatMap((entry) =>
-      entry.records.map((record) => ({
-        teamId: entry.teamId,
-        teamName: nameOf(session, entry.teamId),
-        gameTitle: games.find((game) => game.id === entry.gameId)?.title ?? entry.gameId,
-        outcome: record.outcome,
-        isCorrect: record.isCorrect,
-        points: record.points,
-        atActiveMs: record.resolvedAtActiveMs,
-      })),
-    )
+  const titleOf = (gameId: string) => games.find((game) => game.id === gameId)?.title ?? gameId;
+  const answers = progress.flatMap((entry): ActivityItemView[] =>
+    entry.records.map((record) => ({
+      teamId: entry.teamId,
+      teamName: nameOf(session, entry.teamId),
+      gameTitle: titleOf(entry.gameId),
+      outcome: record.outcome,
+      isCorrect: record.isCorrect,
+      points: record.points,
+      atActiveMs: record.resolvedAtActiveMs,
+    })),
+  );
+  const completions = progress.filter(isCompleted).map((entry): ActivityItemView => ({
+    teamId: entry.teamId,
+    teamName: nameOf(session, entry.teamId),
+    gameTitle: titleOf(entry.gameId),
+    outcome: 'GAME_COMPLETED',
+    isCorrect: true,
+    points: progressPoints(entry),
+    // Just after the last answer, so it is listed above it.
+    atActiveMs: Math.max(0, ...entry.records.map((record) => record.resolvedAtActiveMs)) + 1,
+  }));
+  const bonusRuns = runs.map((run): ActivityItemView => ({
+    teamId: run.teamId,
+    teamName: nameOf(session, run.teamId),
+    gameTitle: '',
+    outcome: 'BONUS_RUN',
+    isCorrect: run.score > 0,
+    points: run.score,
+    atActiveMs: run.playedAtActiveMs,
+  }));
+  return [...answers, ...completions, ...bonusRuns]
     .sort((a, b) => b.atActiveMs - a.atActiveMs)
     .slice(0, ACTIVITY_LIMIT);
 }

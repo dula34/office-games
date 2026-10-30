@@ -103,10 +103,11 @@ export interface ActivityItemView {
   teamId: string;
   teamName: string;
   gameTitle: string;
-  outcome: 'ANSWERED' | 'EXPIRED';
+  /** A question result, a finished game (points = game total) or a bonus run (points = its score). */
+  outcome: 'ANSWERED' | 'EXPIRED' | 'GAME_COMPLETED' | 'BONUS_RUN';
   isCorrect: boolean;
   points: number;
-  /** Session active time of the answer; the feed is ordered by it, newest first. */
+  /** Session active time of the event; the feed is ordered by it, newest first. */
   atActiveMs: number;
 }
 

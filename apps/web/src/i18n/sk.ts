@@ -234,6 +234,8 @@ export const sk = {
       correct: (points: number) => `získali +${points} b`,
       wrong: 'odpovedali nesprávne',
       expired: 'nestihli odpovedať',
+      completed: (points: number) => `dokončili hru (${points} b)`,
+      bonus: (obstacles: number) => `v bonusovej hre preleteli ${obstacles} prekážok`,
     },
     notFound: 'Hru s týmto PIN-om sme nenašli.',
   },

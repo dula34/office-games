@@ -92,6 +92,18 @@ describe('bonus game', () => {
     expect(leaderboard[0]).toMatchObject({ teamId: ctx.foxes.id, score: 20 });
   });
 
+  it('shows finished games and bonus runs in the activity feed', async () => {
+    const ctx = await setup();
+    await completeAllGames(ctx);
+    ctx.app.clock.advance(6000);
+    await ctx.app.playService.submitBonusRun(ctx.sessionId, ctx.foxes.id, ctx.marek.id, 3, 5000);
+
+    const { activity } = await ctx.app.sessionService.getOverview(ctx.sessionId);
+
+    expect(activity[0]).toMatchObject({ outcome: 'BONUS_RUN', teamName: 'Foxes', points: 3 });
+    expect(activity.filter((item) => item.outcome === 'GAME_COMPLETED')).toHaveLength(2);
+  });
+
   it('stops after the configured number of attempts', async () => {
     const ctx = await setup(2);
     await completeAllGames(ctx);

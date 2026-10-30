@@ -91,6 +91,34 @@ describe('DisplayPage', () => {
     expect(screen.getByText('13')).toBeInTheDocument();
   });
 
+  it('announces finished games and bonus runs', async () => {
+    renderDisplay({
+      activity: [
+        {
+          teamId: 't2',
+          teamName: 'Wolves',
+          gameTitle: '',
+          outcome: 'BONUS_RUN',
+          isCorrect: true,
+          points: 4,
+          atActiveMs: 90_000,
+        },
+        {
+          teamId: 't2',
+          teamName: 'Wolves',
+          gameTitle: 'Emoji kvíz',
+          outcome: 'GAME_COMPLETED',
+          isCorrect: true,
+          points: 800,
+          atActiveMs: 80_000,
+        },
+      ],
+    });
+
+    expect(await screen.findByText(/dokončili hru \(800 b\)/)).toBeInTheDocument();
+    expect(screen.getByText(/preleteli 4 prekážok/)).toBeInTheDocument();
+  });
+
   it('hides scores when the host hides the leaderboard', async () => {
     renderDisplay({
       leaderboardHidden: true,

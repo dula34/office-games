@@ -91,6 +91,8 @@ function Lobby({ view }: { view: SessionOverviewView }) {
 
 function eventText(item: ActivityItemView): string {
   if (item.outcome === 'EXPIRED') return sk.display.event.expired;
+  if (item.outcome === 'GAME_COMPLETED') return sk.display.event.completed(item.points);
+  if (item.outcome === 'BONUS_RUN') return sk.display.event.bonus(item.points);
   return item.isCorrect
     ? sk.display.event.correct(item.points)
     : item.points > 0
@@ -195,7 +197,8 @@ function Scoreboard({
                   <li key={`${item.atActiveMs}-${index}`} className={styles.feedItem}>
                     <span className={styles.feedTime}>{formatClock(item.atActiveMs)}</span>
                     <span>
-                      <strong>{item.teamName}</strong> {eventText(item)} · {item.gameTitle}
+                      <strong>{item.teamName}</strong> {eventText(item)}
+                      {item.gameTitle && ` · ${item.gameTitle}`}
                     </span>
                   </li>
                 ))}

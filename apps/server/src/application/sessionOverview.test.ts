@@ -52,9 +52,10 @@ describe('session overview', () => {
     const { activity, answeredTotal } = await ctx.app.sessionService.getOverview(ctx.sessionId);
 
     expect(answeredTotal).toBe(2);
-    expect(activity.map((item) => [item.teamName, item.gameTitle, item.isCorrect])).toEqual([
-      ['Foxes', 'Quiz', false],
-      ['Foxes', 'Quiz', true],
+    expect(activity.map((item) => [item.outcome, item.gameTitle, item.isCorrect])).toEqual([
+      ['GAME_COMPLETED', 'Quiz', true],
+      ['ANSWERED', 'Quiz', false],
+      ['ANSWERED', 'Quiz', true],
     ]);
   });
 
