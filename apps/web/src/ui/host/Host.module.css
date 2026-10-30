@@ -400,3 +400,34 @@
   height: 18px;
   accent-color: var(--primary);
 }
+
+.passwordRow {
+  position: relative;
+  display: flex;
+}
+
+.passwordRow input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 52px;
+}
+
+.reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reveal[aria-pressed='true'] {
+  color: var(--primary);
+}

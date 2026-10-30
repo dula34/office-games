@@ -110,6 +110,8 @@ export const sk = {
     title: 'Host',
     login: 'Prihlásenie hosta',
     password: 'Heslo',
+    showPassword: 'Zobraziť heslo',
+    hidePassword: 'Skryť heslo',
     signIn: 'Prihlásiť sa',
     wrongPassword: 'Nesprávne heslo.',
     newSession: 'Nová hra',

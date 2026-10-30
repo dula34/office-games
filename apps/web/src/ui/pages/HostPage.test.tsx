@@ -17,6 +17,17 @@ describe('HostPage', () => {
     useHostStore.setState({ token: null, sessionId: null });
   });
 
+  it('lets the host show and hide the typed password', () => {
+    render(<HostPage />);
+    const field = screen.getByLabelText('Heslo');
+
+    expect(field).toHaveAttribute('type', 'password');
+    fireEvent.click(screen.getByRole('button', { name: 'Zobraziť heslo' }));
+    expect(field).toHaveAttribute('type', 'text');
+    fireEvent.click(screen.getByRole('button', { name: 'Skryť heslo' }));
+    expect(field).toHaveAttribute('type', 'password');
+  });
+
   it('asks for the password and rejects a wrong one', async () => {
     vi.mocked(hostApi.login).mockRejectedValue(new ApiError(401, 'UNAUTHORIZED', 'Wrong password'));
     render(<HostPage />);
