@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { PromptText, splitPrompt } from './PromptText';
+import { PromptText, splitBlocks, splitPrompt } from './PromptText';
 
 describe('splitPrompt', () => {
   it('separates emoji, including multi-part ones, from text', () => {
@@ -32,5 +32,34 @@ describe('PromptText', () => {
     );
 
     expect(screen.getByRole('img', { name: '🦁' })).toBeInTheDocument();
+  });
+});
+
+describe('code blocks', () => {
+  const prompt = 'Čo vypíše tento kód?\n```js\nconsole.log(1 + "2");\n```';
+
+  it('separates the question from fenced code', () => {
+    expect(splitBlocks(prompt)).toEqual([
+      { kind: 'text', text: 'Čo vypíše tento kód?' },
+      { kind: 'code', language: 'js', text: 'console.log(1 + "2");' },
+    ]);
+    expect(splitBlocks('Obyčajná otázka')).toEqual([{ kind: 'text', text: 'Obyčajná otázka' }]);
+  });
+
+  it('renders code in a monospace block and can leave it out', () => {
+    const { container, rerender } = render(
+      <p>
+        <PromptText text={prompt} />
+      </p>,
+    );
+    expect(container.querySelector('pre code')?.textContent).toBe('console.log(1 + "2");');
+
+    rerender(
+      <p>
+        <PromptText text={prompt} withoutCode />
+      </p>,
+    );
+    expect(container.querySelector('pre')).toBeNull();
+    expect(screen.getByText('Čo vypíše tento kód?')).toBeInTheDocument();
   });
 });

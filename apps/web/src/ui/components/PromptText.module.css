@@ -5,3 +5,24 @@
   line-height: 1.2;
   vertical-align: middle;
 }
+
+.text {
+  display: block;
+}
+
+.code {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  max-height: 28dvh;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-align: left;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  tab-size: 2;
+  white-space: pre;
+}

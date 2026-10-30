@@ -44,7 +44,7 @@ export function RevealPanel({ reveal, ownAnswer }: RevealPanelProps) {
 
       {reveal.category && <span className={styles.topic}>{CATEGORY_LABELS[reveal.category]}</span>}
       <p className={styles.prompt}>
-        <PromptText text={reveal.prompt} />
+        <PromptText text={reveal.prompt} withoutCode />
       </p>
 
       {reveal.answerType === 'choice' ? (

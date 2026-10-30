@@ -27,5 +27,7 @@ export const GAME_TYPES = [
   'estimation',
   'rebus',
   'weird-facts',
+  'code-quiz',
+  'proverbs',
 ] as const;
 export type GameType = (typeof GAME_TYPES)[number];
