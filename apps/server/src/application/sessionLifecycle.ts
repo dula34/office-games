@@ -38,6 +38,7 @@ export class SessionLifecycle {
 
   async saveSession(session: Session): Promise<void> {
     await this.deps.sessions.save(session);
+    await this.deps.sessions.touch(session.id, this.deps.clock.now());
     this.deps.events.publish({
       type: 'session.changed',
       sessionId: session.id,
@@ -47,6 +48,7 @@ export class SessionLifecycle {
 
   async saveProgress(sessionId: string, progress: GameProgress): Promise<void> {
     await this.deps.sessions.saveProgress(sessionId, progress);
+    await this.deps.sessions.touch(sessionId, this.deps.clock.now());
     this.deps.events.publish({
       type: 'progress.changed',
       sessionId,
@@ -56,6 +58,7 @@ export class SessionLifecycle {
 
   async saveBonusRun(sessionId: string, run: BonusRun): Promise<void> {
     await this.deps.sessions.saveBonusRun(sessionId, run);
+    await this.deps.sessions.touch(sessionId, this.deps.clock.now());
     this.deps.events.publish({
       type: 'progress.changed',
       sessionId,

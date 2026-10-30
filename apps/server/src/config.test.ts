@@ -23,4 +23,18 @@ describe('assertSafeConfig', () => {
     expect(loadConfig({ NODE_ENV: 'production' }).logLevel).toBe('info');
     expect(loadConfig({}).logLevel).toBe('warn');
   });
+
+  it('ends idle games after 12 hours and deletes finished ones after 30 days by default', () => {
+    const config = loadConfig({});
+
+    expect(config.inactiveSessionMs).toBe(12 * 3_600_000);
+    expect(config.finishedRetentionMs).toBe(30 * 24 * 3_600_000);
+  });
+
+  it('lets the cleanup be tuned or switched off', () => {
+    const config = loadConfig({ INACTIVE_SESSION_HOURS: '0', FINISHED_RETENTION_DAYS: '7' });
+
+    expect(config.inactiveSessionMs).toBe(0);
+    expect(config.finishedRetentionMs).toBe(7 * 24 * 3_600_000);
+  });
 });

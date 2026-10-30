@@ -85,6 +85,25 @@ export class SqliteSessionRepository implements SessionRepository {
     return rows.map((row) => this.hydrate(row));
   }
 
+  async touch(sessionId: string, atMs: number): Promise<void> {
+    this.db.prepare('UPDATE sessions SET last_activity_at = ? WHERE id = ?').run(atMs, sessionId);
+  }
+
+  async listIdleSince(beforeMs: number): Promise<Session[]> {
+    const rows = this.db
+      .prepare("SELECT * FROM sessions WHERE status != 'FINISHED' AND last_activity_at < ?")
+      .all(beforeMs) as unknown as SessionRow[];
+    return rows.map((row) => this.hydrate(row));
+  }
+
+  /** Teams, players, progress and bonus runs go with the session (ON DELETE CASCADE). */
+  async deleteFinishedBefore(beforeMs: number): Promise<number> {
+    const result = this.db
+      .prepare("DELETE FROM sessions WHERE status = 'FINISHED' AND last_activity_at < ?")
+      .run(beforeMs);
+    return Number(result.changes);
+  }
+
   async save(session: Session): Promise<void> {
     this.transaction(() => {
       this.db

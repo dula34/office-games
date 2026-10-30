@@ -24,6 +24,12 @@ export interface SessionRepository {
   /** Sessions in RUNNING state, i.e. the ones whose time-based events must be watched. */
   listRunning(): Promise<Session[]>;
   save(session: Session): Promise<void>;
+  /** Records that something happened in the session (a change, an answer, a bonus run). */
+  touch(sessionId: string, atMs: number): Promise<void>;
+  /** Sessions that are not finished and have seen no activity since `beforeMs`. */
+  listIdleSince(beforeMs: number): Promise<Session[]>;
+  /** Removes finished sessions with all their data when they were last active before `beforeMs`. */
+  deleteFinishedBefore(beforeMs: number): Promise<number>;
   findProgress(sessionId: string, teamId: string, gameId: string): Promise<GameProgress | null>;
   listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]>;
   saveProgress(sessionId: string, progress: GameProgress): Promise<void>;

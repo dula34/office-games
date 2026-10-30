@@ -64,6 +64,12 @@ const MIGRATIONS: readonly string[] = [
   CREATE INDEX bonus_runs_session ON bonus_runs (session_id, team_id);
   `,
   `ALTER TABLE progress ADD COLUMN extra_hints INTEGER NOT NULL DEFAULT 0;`,
+  // Existing sessions start their idle clock at the upgrade, so none is cleaned up by surprise.
+  `
+  ALTER TABLE sessions ADD COLUMN last_activity_at INTEGER NOT NULL DEFAULT 0;
+  UPDATE sessions SET last_activity_at = CAST(strftime('%s', 'now') AS INTEGER) * 1000;
+  CREATE INDEX sessions_activity ON sessions (status, last_activity_at);
+  `,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

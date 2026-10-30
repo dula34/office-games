@@ -71,16 +71,23 @@ In production the server refuses to start with the default or a short `HOST_PASS
 
 ## Configuration
 
-| Variable                   | Default                              | Purpose                                  |
-| -------------------------- | ------------------------------------ | ---------------------------------------- |
-| `HOST_PASSWORD`            | `change-me`                          | Host dashboard password (strong in prod) |
-| `PUBLIC_URL`               | `http://localhost:5173`              | Address encoded in the join QR code      |
-| `PORT`                     | `3000`                               | HTTP and WebSocket port                  |
-| `DATABASE_FILE`            | `./data/office-games.sqlite`         | SQLite file (`/data/...` in Docker)      |
-| `CONTENT_DIR`, `MEDIA_DIR` | `./content/games`, `./content/media` | Question packs and media                 |
-| `WEB_DIR`                  | `./apps/web/dist`                    | Built web app served by the server       |
-| `LOG_LEVEL`                | `info` (prod) / `warn`               | Server log level                         |
-| `NODE_ENV`                 | unset                                | `production` enables the password guard  |
+| Variable                   | Default                              | Purpose                                          |
+| -------------------------- | ------------------------------------ | ------------------------------------------------ |
+| `HOST_PASSWORD`            | `change-me`                          | Host dashboard password (strong in prod)         |
+| `PUBLIC_URL`               | `http://localhost:5173`              | Address encoded in the join QR code              |
+| `PORT`                     | `3000`                               | HTTP and WebSocket port                          |
+| `DATABASE_FILE`            | `./data/office-games.sqlite`         | SQLite file (`/data/...` in Docker)              |
+| `CONTENT_DIR`, `MEDIA_DIR` | `./content/games`, `./content/media` | Question packs and media                         |
+| `WEB_DIR`                  | `./apps/web/dist`                    | Built web app served by the server               |
+| `INACTIVE_SESSION_HOURS`   | `12`                                 | End games with no activity this long (0 = off)   |
+| `FINISHED_RETENTION_DAYS`  | `30`                                 | Delete finished games after this long (0 = keep) |
+| `LOG_LEVEL`                | `info` (prod) / `warn`               | Server log level                                 |
+| `NODE_ENV`                 | unset                                | `production` enables the password guard          |
+
+Cleanup: every 10 minutes (and at startup) the server ends games that saw no activity (a change, an answer
+or a bonus run) for `INACTIVE_SESSION_HOURS`, including games that were never started, paused ones and games
+without a timer. Finished games are deleted with all their data after `FINISHED_RETENTION_DAYS`. There is no
+limit on the number of games running at the same time.
 
 Backups: copy the SQLite file (and its `-wal`/`-shm` siblings, or stop the server first).
 
@@ -152,7 +159,7 @@ All content is Slovak and lives in `content/`:
 - `content/games/*.json`: 16 games with 978 questions in total (emoji, logos, general knowledge, true or
   false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz, proverbs, "Zoraď to",
   "Spoj páry", "Nájdi chybu", "Kto alebo čo som?" and "Viac alebo menej").
-  A prompt may contain a fenced code block (```js ... ```), shown in a monospace box. Every question has a topic:
+  A prompt may contain a fenced code block (`js ... `), shown in a monospace box. Every question has a topic:
   film, games, programming, sport, facts or Slovensko (`"category"` in the JSON).
 - `content/media/logos`, `content/media/pictures`: self-made SVG illustrations. The logos are simplified
   geometric approximations, not official brand assets.

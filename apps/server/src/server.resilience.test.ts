@@ -22,6 +22,9 @@ describe('server resilience', () => {
     hostPassword: 'secret',
     databaseFile: join(directory, 'game.sqlite'),
     sweepIntervalMs: 50,
+    inactiveSessionMs: 0,
+    finishedRetentionMs: 0,
+    cleanupIntervalMs: 60_000,
     logLevel: 'silent',
   });
 

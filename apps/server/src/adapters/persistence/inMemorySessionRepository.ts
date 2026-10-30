@@ -7,6 +7,7 @@ export class InMemorySessionRepository implements SessionRepository {
   private readonly sessions = new Map<string, Session>();
   private readonly progress = new Map<string, GameProgress>();
   private readonly bonusRuns = new Map<string, BonusRun[]>();
+  private readonly activity = new Map<string, number>();
 
   async findById(id: string): Promise<Session | null> {
     return clone(this.sessions.get(id)) ?? null;
@@ -25,6 +26,34 @@ export class InMemorySessionRepository implements SessionRepository {
 
   async save(session: Session): Promise<void> {
     this.sessions.set(session.id, clone(session));
+  }
+
+  async touch(sessionId: string, atMs: number): Promise<void> {
+    if (this.sessions.has(sessionId)) this.activity.set(sessionId, atMs);
+  }
+
+  async listIdleSince(beforeMs: number): Promise<Session[]> {
+    return [...this.sessions.values()]
+      .filter(
+        (session) =>
+          session.status !== 'FINISHED' && (this.activity.get(session.id) ?? 0) < beforeMs,
+      )
+      .map((session) => clone(session));
+  }
+
+  async deleteFinishedBefore(beforeMs: number): Promise<number> {
+    const old = [...this.sessions.values()].filter(
+      (session) => session.status === 'FINISHED' && (this.activity.get(session.id) ?? 0) < beforeMs,
+    );
+    for (const { id } of old) {
+      this.sessions.delete(id);
+      this.activity.delete(id);
+      this.bonusRuns.delete(id);
+      for (const progressKey of this.progress.keys()) {
+        if (progressKey.startsWith(`${id}|`)) this.progress.delete(progressKey);
+      }
+    }
+    return old.length;
   }
 
   async findProgress(

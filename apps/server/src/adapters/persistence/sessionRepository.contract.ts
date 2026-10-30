@@ -4,6 +4,7 @@ import type { SessionRepository } from '../../domain/ports.js';
 import type { Game } from '../../domain/question.js';
 import {
   createSession,
+  endSession,
   joinPlayer,
   setLeaderboardHidden,
   startSession,
@@ -150,6 +151,53 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect(await repository.listProgress('s1')).toHaveLength(2);
       expect((await repository.listProgress('s1', 't2')).map((p) => p.teamId)).toEqual(['t2']);
       expect(await repository.listProgress('other-session')).toEqual([]);
+    });
+
+    it('lists unfinished sessions that were idle for too long', async () => {
+      await repository.save(sampleSession());
+      await repository.touch('s1', 5_000);
+
+      expect((await repository.listIdleSince(5_001)).map((session) => session.id)).toEqual(['s1']);
+      expect(await repository.listIdleSince(5_000)).toEqual([]);
+
+      await repository.touch('s1', 9_000);
+      expect(await repository.listIdleSince(5_001)).toEqual([]);
+    });
+
+    it('does not list finished sessions as idle', async () => {
+      await repository.save(endSession(sampleSession(), 2_000));
+      await repository.touch('s1', 1);
+
+      expect(await repository.listIdleSince(1_000_000)).toEqual([]);
+    });
+
+    it('deletes old finished sessions with their progress and bonus runs', async () => {
+      await repository.save(endSession(sampleSession(), 2_000));
+      await repository.touch('s1', 1_000);
+      await repository.saveProgress('s1', createProgress('t1', game));
+      await repository.saveBonusRun('s1', {
+        teamId: 't1',
+        playerId: 'p1',
+        score: 1,
+        durationMs: 5_000,
+        playedAtActiveMs: 1,
+      });
+
+      expect(await repository.deleteFinishedBefore(1_000)).toBe(0);
+      expect(await repository.deleteFinishedBefore(1_001)).toBe(1);
+
+      expect(await repository.findById('s1')).toBeNull();
+      expect(await repository.findByPin('111111')).toBeNull();
+      expect(await repository.listProgress('s1')).toEqual([]);
+      expect(await repository.listBonusRuns('s1')).toEqual([]);
+    });
+
+    it('never deletes a session that is not finished', async () => {
+      await repository.save(sampleSession());
+      await repository.touch('s1', 1);
+
+      expect(await repository.deleteFinishedBefore(1_000_000)).toBe(0);
+      expect(await repository.findById('s1')).not.toBeNull();
     });
 
     it('keeps the hints revealed on the open question', async () => {
