@@ -1,7 +1,8 @@
 .canvas {
   display: block;
-  height: 100%;
-  max-width: 100%;
+  /* Largest 360:560 box that fits the stage (a size container), never stretched. */
+  width: min(100cqw, calc(100cqh * 360 / 560));
+  height: auto;
   aspect-ratio: 360 / 560;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);

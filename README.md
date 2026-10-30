@@ -12,6 +12,8 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 - **Players** (mobile first): join by PIN or QR, create or pick a team (or let the game place them), see teammates, play 11 game types
   (emoji quiz, logos, general knowledge, true or false, pictures, music, estimation, rebus, weird facts,
   code quiz, proverbs and Czech vs Slovak words), each with 20+ questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
+- **Bonus game**: once a team has completed every game, a hard Flappy-style game unlocks (tap to flap). The host sets the
+  attempts per team (default 10, 0 = off); the best attempt adds 5 points per obstacle to the team score.
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.

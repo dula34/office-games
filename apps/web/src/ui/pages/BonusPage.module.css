@@ -19,6 +19,7 @@
 }
 
 .stage {
+  container-type: size;
   flex: 1;
   min-height: 0;
   display: flex;
