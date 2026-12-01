@@ -1,0 +1,7 @@
+
+# ---- Home Assistant add-on: appended to the project Dockerfile by homeassistant/build-addon.sh.
+# The Supervisor mounts /data owned by root and writes the add-on options to /data/options.json.
+USER root
+COPY addon-run.sh /usr/local/bin/addon-run
+RUN chmod +x /usr/local/bin/addon-run
+ENTRYPOINT ["/usr/local/bin/addon-run"]

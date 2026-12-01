@@ -58,6 +58,11 @@ HOST_PASSWORD='choose-a-password' PUBLIC_URL='http://192.168.1.20:3000' NODE_ENV
 
 The server then also serves the built web app on `PORT` (default 3000).
 
+### Home Assistant add-on
+
+`homeassistant/build-addon.sh` builds a local add-on folder to copy into the Home Assistant `/addons`
+share. See [homeassistant/README.md](homeassistant/README.md).
+
 ### Local network or cloud
 
 `PUBLIC_URL` is what the QR code encodes, so it must be reachable from the players' phones:

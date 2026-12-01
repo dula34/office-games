@@ -1,0 +1,27 @@
+name: Office Games
+version: '__VERSION__'
+slug: office_games
+description: Team quiz games for office events, with a projector screen and phone play
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: Web app and WebSocket (players, host, projector)
+webui: http://[HOST]:[PORT:3000]/host
+watchdog: http://[HOST]:[PORT:3000]/api/health
+options:
+  host_password: ''
+  public_url: http://homeassistant.local:3000
+  trust_proxy: false
+  inactive_session_hours: 12
+  finished_retention_days: 30
+schema:
+  host_password: password
+  public_url: url
+  trust_proxy: bool
+  inactive_session_hours: int(0,)
+  finished_retention_days: int(0,)
