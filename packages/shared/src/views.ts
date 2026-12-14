@@ -236,8 +236,13 @@ export interface PlayerStateView {
   teams: { id: string; name: string; memberCount: number }[];
 }
 
+export interface BonusStartView {
+  runToken: string;
+}
+
 export interface JoinResponse {
   player: PlayerDto;
+  playerToken: string;
   session: SessionDto;
 }
 

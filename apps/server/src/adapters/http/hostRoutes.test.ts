@@ -40,8 +40,14 @@ describe('host routes', () => {
       payload: { hidden: true },
     });
     const display = await kit.app.inject({ method: 'GET', url: `/api/display/${ctx.pin}` });
+    const hostHidden = await kit.app.inject({
+      method: 'GET',
+      url: `/api/sessions/${ctx.sessionId}/host`,
+      headers,
+    });
 
     expect(display.json()).toMatchObject({ leaderboardHidden: true });
+    expect(hostHidden.json()).toMatchObject({ leaderboardHidden: true });
   });
 });
 
@@ -54,6 +60,7 @@ describe('leaving', () => {
     const left = await kit.app.inject({
       method: 'POST',
       url: `/api/sessions/${ctx.sessionId}/leave`,
+      headers: { 'x-player-token': ctx.marek.token as string },
       payload: { playerId: ctx.marek.id },
     });
     expect(left.json().players.map((p: { name: string }) => p.name)).toEqual(['Jana']);

@@ -22,20 +22,27 @@ describe('PlayService', () => {
     ]);
   });
 
-  it('does not leak the correct answer before the question is answered', async () => {
+  it('does not leak the question content or correct answer before the question is opened', async () => {
     const { app, sessionId, foxes } = await setup();
 
     const state = await app.playService.openGame(sessionId, foxes.id, 'quiz');
 
     expect(JSON.stringify(state)).not.toContain('correctIndex');
-    expect(state.question).toMatchObject({ id: 'qz1', opened: false, remainingMs: null });
+    expect(state.question).toMatchObject({
+      id: 'qz1',
+      prompt: '',
+      opened: false,
+      remainingMs: null,
+    });
+    expect(state.question?.options).toBeUndefined();
     expect(state.lastResult).toBeNull();
   });
 
   it('plays a question: open, answer, reveal with speed bonus', async () => {
     const { app, sessionId, foxes, marek } = await setup();
     await app.playService.openGame(sessionId, foxes.id, 'quiz');
-    await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    const opened = await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    const rightIndex = opened.question?.options?.indexOf('Bratislava') ?? -1;
 
     app.clock.advance(6 * SECOND);
     const reveal = await app.playService.submitAnswer(
@@ -46,7 +53,7 @@ describe('PlayService', () => {
       'qz1',
       {
         type: 'choice',
-        index: 1,
+        index: rightIndex,
       },
     );
 
@@ -55,7 +62,7 @@ describe('PlayService', () => {
       basePoints: 100,
       bonusPoints: 40,
       points: 140,
-      correctAnswer: { type: 'choice', index: 1 },
+      correctAnswer: { type: 'choice', index: rightIndex },
       explanation: 'Bratislava is the capital.',
       submittedBy: marek.id,
     });
@@ -195,12 +202,14 @@ describe('PlayService', () => {
 
   it('ranks teams on the leaderboard', async () => {
     const { app, sessionId, foxes, wolves, marek, jana } = await setup();
-    for (const [team, player, index] of [
-      [foxes, marek, 0],
-      [wolves, jana, 1],
+    for (const [team, player, pickCorrect] of [
+      [foxes, marek, false],
+      [wolves, jana, true],
     ] as const) {
       await app.playService.openGame(sessionId, team.id, 'quiz');
-      await app.playService.openQuestion(sessionId, team.id, 'quiz', 'qz1');
+      const opened = await app.playService.openQuestion(sessionId, team.id, 'quiz', 'qz1');
+      const right = opened.question?.options?.indexOf('Bratislava') ?? 0;
+      const index = pickCorrect ? right : 1 - right;
       await app.playService.submitAnswer(sessionId, team.id, 'quiz', player.id, 'qz1', {
         type: 'choice',
         index,
@@ -218,11 +227,14 @@ describe('PlayService', () => {
 
   it('scores from the question timer only, never from how much session time is left', async () => {
     const { app, sessionId, foxes, wolves, marek, jana } = await setup();
-    const answer = { type: 'choice', index: 1 } as const;
 
     // Foxes answer 3 seconds into a question right at the start of the session.
     await app.playService.openGame(sessionId, foxes.id, 'quiz');
-    await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    const opened = await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    const answer = {
+      type: 'choice',
+      index: opened.question?.options?.indexOf('Bratislava') ?? 0,
+    } as const;
     app.clock.advance(3 * SECOND);
     const early = await app.playService.submitAnswer(
       sessionId,

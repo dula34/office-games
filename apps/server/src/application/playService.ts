@@ -14,7 +14,8 @@ import {
   type GameProgress,
 } from '../domain/gameProgress.js';
 import type { Answer, Game, Question } from '../domain/question.js';
-import type { BonusView } from './views.js';
+import { prepareQuestionForSession } from '../domain/questionPresentation.js';
+import type { BonusStartView, BonusView } from './views.js';
 import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
 import { isGameActive, teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
@@ -28,7 +29,16 @@ import type {
   TeamDashboardView,
 } from './views.js';
 
+interface ActiveBonusRun {
+  sessionId: string;
+  teamId: string;
+  playerId: string;
+  startedAtMs: number;
+}
+
 export class PlayService {
+  private readonly activeBonusRuns = new Map<string, ActiveBonusRun>();
+
   constructor(private readonly lifecycle: SessionLifecycle) {}
 
   private get deps() {
@@ -104,8 +114,11 @@ export class PlayService {
         total: progress?.questionIds.length ?? 0,
         points: progress ? progressPoints(progress) : 0,
         items: records.flatMap((record, index) => {
-          const question = game.questions.find((candidate) => candidate.id === record.questionId);
-          if (!question) return [];
+          const rawQuestion = game.questions.find(
+            (candidate) => candidate.id === record.questionId,
+          );
+          if (!rawQuestion) return [];
+          const question = prepareQuestionForSession(rawQuestion, session.id);
           const author = session.players.find((player) => player.id === record.submittedBy);
           return [{ ...reveal(question, record), index, submittedByName: author?.name ?? null }];
         }),
@@ -168,9 +181,10 @@ export class PlayService {
       requireRunning(session);
       await this.lifecycle.sweepExpiredQuestions(session, teamId);
       const game = await this.requireGame(session, gameId);
-      const question = game.questions.find((q) => q.id === questionId);
-      if (!question)
+      const rawQuestion = game.questions.find((q) => q.id === questionId);
+      if (!rawQuestion)
         throw new DomainError('QUESTION_NOT_FOUND', `Question ${questionId} not found`);
+      const question = prepareQuestionForSession(rawQuestion, session.id);
       const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       if (!progress)
         throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has not been started`);
@@ -198,9 +212,10 @@ export class PlayService {
       requireRunning(session);
 
       const game = await this.requireGame(session, gameId);
-      const question = game.questions.find((q) => q.id === questionId);
-      if (!question)
+      const rawQuestion = game.questions.find((q) => q.id === questionId);
+      if (!rawQuestion)
         throw new DomainError('QUESTION_NOT_FOUND', `Question ${questionId} not found`);
+      const question = prepareQuestionForSession(rawQuestion, session.id);
       const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
       if (!progress)
         throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has not been started`);
@@ -212,6 +227,37 @@ export class PlayService {
     });
   }
 
+  /** Issues a one-time token recording the server start time of a bonus attempt. */
+  startBonusRun(sessionId: string, teamId: string, playerId: string): Promise<BonusStartView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      if (!session.players.some((p) => p.id === playerId && p.teamId === teamId)) {
+        throw new DomainError('PLAYER_NOT_IN_TEAM', `Player ${playerId} is not in team ${teamId}`);
+      }
+      requireRunning(session);
+
+      const [games, progress, runs] = await Promise.all([
+        this.deps.content.listGames(),
+        this.deps.sessions.listProgress(session.id, teamId),
+        this.deps.sessions.listBonusRuns(session.id, teamId),
+      ]);
+      const gameIds = games.filter((g) => isGameActive(session, g.id)).map((g) => g.id);
+      const current = bonusView(session, gameIds, progress, runs);
+      if (current.status !== 'AVAILABLE') {
+        throw new DomainError('BONUS_NOT_AVAILABLE', `The bonus game is ${current.status}`);
+      }
+
+      const runToken = this.deps.ids.newToken();
+      this.activeBonusRuns.set(runToken, {
+        sessionId,
+        teamId,
+        playerId,
+        startedAtMs: this.deps.clock.now(),
+      });
+      return { runToken };
+    });
+  }
+
   /** Records one bonus attempt. Only a team that finished every game, with attempts left, can play. */
   submitBonusRun(
     sessionId: string,
@@ -219,6 +265,7 @@ export class PlayService {
     playerId: string,
     score: number,
     durationMs: number,
+    runToken?: string,
   ): Promise<BonusView> {
     return this.lifecycle.withSession(sessionId, async (session) => {
       requireTeam(session, teamId);
@@ -226,7 +273,23 @@ export class PlayService {
         throw new DomainError('PLAYER_NOT_IN_TEAM', `Player ${playerId} is not in team ${teamId}`);
       }
       requireRunning(session);
-      validateRun(score, durationMs);
+
+      let effectiveDurationMs = durationMs;
+      if (runToken !== undefined) {
+        const started = this.activeBonusRuns.get(runToken);
+        if (
+          !started ||
+          started.sessionId !== sessionId ||
+          started.teamId !== teamId ||
+          started.playerId !== playerId
+        ) {
+          throw new DomainError('INVALID_ARGUMENT', 'Invalid or expired bonus run token');
+        }
+        this.activeBonusRuns.delete(runToken);
+        const serverElapsedMs = Math.max(0, this.deps.clock.now() - started.startedAtMs);
+        effectiveDurationMs = Math.min(durationMs, serverElapsedMs);
+      }
+      validateRun(score, effectiveDurationMs);
 
       const [games, progress, runs] = await Promise.all([
         this.deps.content.listGames(),
@@ -269,10 +332,12 @@ export class PlayService {
     const activeMs = elapsedActiveMs(session, this.deps.clock.now());
     const records = progress?.records ?? [];
     const lastRecord = records[records.length - 1];
-    const lastQuestion = game.questions.find((q) => q.id === lastRecord?.questionId);
+    const rawLast = game.questions.find((q) => q.id === lastRecord?.questionId);
+    const lastQuestion = rawLast ? prepareQuestionForSession(rawLast, session.id) : undefined;
     const order = progress?.questionIds ?? questionOrder(session, game, teamId);
     const index = records.length;
-    const current = game.questions.find((q) => q.id === order[index]);
+    const rawCurrent = game.questions.find((q) => q.id === order[index]);
+    const current = rawCurrent ? prepareQuestionForSession(rawCurrent, session.id) : undefined;
 
     return {
       gameId: game.id,
@@ -346,6 +411,21 @@ function publicQuestion(
   activeMs: number,
 ): PublicQuestionView {
   const deadline = progress ? questionDeadlineMs(progress, question) : null;
+  if (deadline === null) {
+    // Never reveal prompt, media or options before the team starts the question timer.
+    return {
+      id: question.id,
+      index,
+      category: null,
+      prompt: '',
+      answerType: question.answerType,
+      ...(question.answerType === 'choice' &&
+        question.hints && { hintsTotal: question.hints.length }),
+      timeLimitSec: question.timeLimitSec,
+      opened: false,
+      remainingMs: null,
+    };
+  }
   return {
     id: question.id,
     index,
@@ -354,12 +434,12 @@ function publicQuestion(
     ...(question.media !== undefined && { media: question.media }),
     answerType: question.answerType,
     ...questionShape(question),
-    ...(deadline !== null && hintsOf(question, 1 + (progress?.extraHints ?? 0))),
+    ...hintsOf(question, 1 + (progress?.extraHints ?? 0)),
     ...(question.answerType === 'choice' &&
       question.hints && { hintsTotal: question.hints.length }),
     timeLimitSec: question.timeLimitSec,
-    opened: deadline !== null,
-    remainingMs: deadline === null ? null : Math.max(0, deadline - activeMs),
+    opened: true,
+    remainingMs: Math.max(0, deadline - activeMs),
   };
 }
 

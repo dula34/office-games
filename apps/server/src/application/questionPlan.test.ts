@@ -287,7 +287,13 @@ describe('topics', () => {
     await app.sessionService.start(session.id);
 
     const info = await app.sessionService.getGamesInfo();
-    const state = await app.playService.openGame(session.id, player.teamId as string, 'movies');
+    const initial = await app.playService.openGame(session.id, player.teamId as string, 'movies');
+    const state = await app.playService.openQuestion(
+      session.id,
+      player.teamId as string,
+      'movies',
+      initial.question!.id,
+    );
 
     expect(info.find((g) => g.id === 'movies')?.categoryCounts).toEqual({ film: 6 });
     expect(state.question?.category).toBe('film');

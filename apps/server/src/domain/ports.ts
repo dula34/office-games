@@ -10,6 +10,7 @@ export interface Clock {
 export interface IdGenerator {
   newId(): string;
   newPin(): string;
+  newToken(): string;
 }
 
 export interface Randomizer {

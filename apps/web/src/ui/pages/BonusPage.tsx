@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { BONUS_POINTS_PER_OBSTACLE } from '@office-games/shared';
 import { ApiError } from '../../api/client';
@@ -28,6 +28,8 @@ function BonusView({ identity }: { identity: TeamMember }) {
   useRealtime(sessionId, teamId, dashboard.reload);
   const [phase, setPhase] = useState<Phase>('intro');
   const [seed, setSeed] = useState(1);
+  const [starting, setStarting] = useState(false);
+  const runTokenRef = useRef<string | null>(null);
   const [last, setLast] = useState<{ result: FlappyResult; record: boolean } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const bonus = dashboard.data?.bonus;
@@ -37,8 +39,11 @@ function BonusView({ identity }: { identity: TeamMember }) {
     async (result: FlappyResult) => {
       setPhase('result');
       setLast({ result, record: result.score > best });
+      const runToken = runTokenRef.current;
+      runTokenRef.current = null;
+      if (!runToken) return;
       try {
-        await playerApi.bonusRun(sessionId, teamId, playerId, result);
+        await playerApi.bonusRun(sessionId, teamId, playerId, { ...result, runToken });
       } catch (failure) {
         setMessage(failure instanceof ApiError ? failure.message : sk.game.error);
       } finally {
@@ -65,10 +70,20 @@ function BonusView({ identity }: { identity: TeamMember }) {
   const running = dashboard.data.sessionStatus === 'RUNNING';
   const canPlay = bonus.status === 'AVAILABLE' && running;
 
-  const start = () => {
+  const start = async () => {
     setMessage(null);
-    setSeed(Math.floor(Math.random() * 2 ** 31));
-    setPhase('playing');
+    setStarting(true);
+    try {
+      const { runToken } = await playerApi.startBonus(sessionId, teamId);
+      runTokenRef.current = runToken;
+      setSeed(Math.floor(Math.random() * 2 ** 31));
+      setPhase('playing');
+    } catch (failure) {
+      setMessage(failure instanceof ApiError ? failure.message : sk.game.error);
+      dashboard.reload();
+    } finally {
+      setStarting(false);
+    }
   };
 
   return (
@@ -102,11 +117,21 @@ function BonusView({ identity }: { identity: TeamMember }) {
             )}
             <p className={styles.best}>{sk.bonus.best(bonus.bestScore, bonus.points)}</p>
             {message && <p role="alert">{message}</p>}
-            {!running && <p role="status">{sk.game.sessionNotRunning.PAUSED}</p>}
+            {!running && (
+              <p role="status">
+                {
+                  sk.game.sessionNotRunning[
+                    dashboard.data.sessionStatus as 'LOBBY' | 'PAUSED' | 'FINISHED'
+                  ]
+                }
+              </p>
+            )}
           </Card>
           <div className={styles.actions}>
             {canPlay ? (
-              <Button onClick={start}>{phase === 'result' ? sk.bonus.again : sk.bonus.play}</Button>
+              <Button disabled={starting} onClick={() => void start()}>
+                {phase === 'result' ? sk.bonus.again : sk.bonus.play}
+              </Button>
             ) : (
               <ButtonLink to="/play">
                 {bonus.status === 'EXHAUSTED' ? sk.bonus.noAttempts : sk.back}

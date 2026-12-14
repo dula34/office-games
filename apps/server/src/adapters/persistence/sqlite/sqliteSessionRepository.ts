@@ -157,10 +157,17 @@ export class SqliteSessionRepository implements SessionRepository {
       );
 
       const insertPlayer = this.db.prepare(
-        'INSERT INTO players (session_id, id, name, team_id, position) VALUES (?, ?, ?, ?, ?)',
+        'INSERT INTO players (session_id, id, name, team_id, position, token) VALUES (?, ?, ?, ?, ?, ?)',
       );
       session.players.forEach((player, position) =>
-        insertPlayer.run(session.id, player.id, player.name, player.teamId, position),
+        insertPlayer.run(
+          session.id,
+          player.id,
+          player.name,
+          player.teamId,
+          position,
+          player.token ?? null,
+        ),
       );
     });
   }
@@ -237,9 +244,21 @@ export class SqliteSessionRepository implements SessionRepository {
       .all(row.id) as unknown as Team[];
     const players = (
       this.db
-        .prepare('SELECT id, name, team_id FROM players WHERE session_id = ? ORDER BY position')
-        .all(row.id) as unknown as { id: string; name: string; team_id: string | null }[]
-    ).map((player): Player => ({ id: player.id, name: player.name, teamId: player.team_id }));
+        .prepare('SELECT id, name, team_id, token FROM players WHERE session_id = ? ORDER BY position')
+        .all(row.id) as unknown as {
+        id: string;
+        name: string;
+        team_id: string | null;
+        token: string | null;
+      }[]
+    ).map(
+      (player): Player => ({
+        id: player.id,
+        name: player.name,
+        teamId: player.team_id,
+        ...(player.token ? { token: player.token } : {}),
+      }),
+    );
 
     return {
       id: row.id,

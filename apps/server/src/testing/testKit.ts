@@ -27,6 +27,7 @@ export class FakeClock implements Clock {
 export class SequentialIds implements IdGenerator {
   private counter = 0;
   private pins = 0;
+  private tokens = 0;
 
   newId(): string {
     return `id-${++this.counter}`;
@@ -34,6 +35,10 @@ export class SequentialIds implements IdGenerator {
 
   newPin(): string {
     return String(100_000 + ++this.pins);
+  }
+
+  newToken(): string {
+    return `tok-${++this.tokens}`;
   }
 }
 

@@ -16,6 +16,8 @@ export interface Player {
   id: string;
   name: string;
   teamId: string | null;
+  /** Secret bearer token issued on join; never exposed in public or host views. */
+  token?: string;
 }
 
 /**

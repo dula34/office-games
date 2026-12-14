@@ -11,8 +11,8 @@ describe('REST game flow', () => {
       const response = await app.inject({ method: 'POST', url, payload, headers });
       return { status: response.statusCode, body: response.json() as Json };
     };
-    const get = async (url: string) => {
-      const response = await app.inject({ method: 'GET', url });
+    const get = async (url: string, headers: Record<string, string> = {}) => {
+      const response = await app.inject({ method: 'GET', url, headers });
       return { status: response.statusCode, body: response.json() as Json };
     };
 
@@ -24,37 +24,61 @@ describe('REST game flow', () => {
     expect(created.status).toBe(201);
     const { id: sessionId, pin } = created.body;
     const foxesId = created.body.teams[0].id as string;
+    const wolvesId = created.body.teams[1].id as string;
 
     const joined = await post('/api/join', { pin, name: 'Marek', teamId: foxesId });
     const playerId = joined.body.player.id as string;
+    const playerHeaders = { 'x-player-token': joined.body.playerToken as string };
+    const rival = await post('/api/join', { pin, name: 'Jana', teamId: wolvesId });
+    const rivalHeaders = { 'x-player-token': rival.body.playerToken as string };
     expect(joined.status).toBe(200);
+    expect(JSON.stringify(joined.body.session)).not.toContain(joined.body.playerToken);
 
     expect((await post(`/api/sessions/${sessionId}/start`, undefined, host)).body.status).toBe(
       'RUNNING',
     );
 
     const base = `/api/sessions/${sessionId}/teams/${foxesId}`;
-    const dashboard = await get(`${base}/dashboard`);
+    // Unauthenticated or rival-team calls are rejected.
+    expect((await get(`${base}/dashboard`)).status).toBe(401);
+    expect((await get(`${base}/dashboard`, rivalHeaders)).status).toBe(403);
+
+    const dashboard = await get(`${base}/dashboard`, playerHeaders);
     expect(dashboard.body.serverTimeMs).toBe(clock.now());
 
     const gameId = dashboard.body.games[0].gameId as string;
-    const opened = await post(`${base}/games/${gameId}/open`);
+    const opened = await post(`${base}/games/${gameId}/open`, undefined, playerHeaders);
     const questionId = opened.body.question.id as string;
+    // Before starting the question timer, prompt and options are withheld.
+    expect(opened.body.question.opened).toBe(false);
+    expect(opened.body.question.prompt).toBe('');
+    expect(opened.body.question.options).toBeUndefined();
     expect(JSON.stringify(opened.body)).not.toContain('correctIndex');
 
-    await post(`${base}/games/${gameId}/questions/${questionId}/open`);
+    const started = await post(
+      `${base}/games/${gameId}/questions/${questionId}/open`,
+      undefined,
+      playerHeaders,
+    );
+    const correctIndex = (started.body.question.options as string[]).indexOf('Bratislava');
     clock.advance(3000);
-    const answered = await post(`${base}/games/${gameId}/questions/${questionId}/answer`, {
-      playerId,
-      answer: { type: 'choice', index: 1 },
-    });
+    const answered = await post(
+      `${base}/games/${gameId}/questions/${questionId}/answer`,
+      { playerId, answer: { type: 'choice', index: correctIndex } },
+      playerHeaders,
+    );
     expect(answered.status).toBe(200);
     expect(answered.body).toMatchObject({ isCorrect: true, points: 145 });
 
-    const second = await post(`${base}/games/${gameId}/questions/${questionId}/answer`, {
-      playerId,
-      answer: { type: 'choice', index: 1 },
-    });
+    // A rival team cannot read Foxes' review to peek at answers.
+    expect((await get(`${base}/games/${gameId}/review`, rivalHeaders)).status).toBe(403);
+    expect((await get(`${base}/games/${gameId}/review`, playerHeaders)).status).toBe(200);
+
+    const second = await post(
+      `${base}/games/${gameId}/questions/${questionId}/answer`,
+      { playerId, answer: { type: 'choice', index: correctIndex } },
+      playerHeaders,
+    );
     expect(second.status).toBe(409);
 
     const display = await get(`/api/display/${pin}`);

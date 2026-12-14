@@ -33,12 +33,19 @@ describe('server resilience', () => {
     base = `http://127.0.0.1:${await server.start()}`;
   }
 
-  async function api(method: string, path: string, body?: object, token?: string): Promise<Json> {
+  async function api(
+    method: string,
+    path: string,
+    body?: object,
+    token?: string,
+    playerToken?: string,
+  ): Promise<Json> {
     const response = await fetch(base + path, {
       method,
       headers: {
         ...(body ? { 'content-type': 'application/json' } : {}),
         ...(token ? { authorization: `Bearer ${token}` } : {}),
+        ...(playerToken ? { 'x-player-token': playerToken } : {}),
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
@@ -72,24 +79,35 @@ describe('server resilience', () => {
     );
     const teamId = created.teams[0].id as string;
     const joined = await api('POST', '/api/join', { pin: created.pin, name: 'Marek', teamId });
+    const playerToken = joined.playerToken as string;
     await api('POST', `/api/sessions/${created.id}/start`, undefined, token);
 
     const gameBase = `/api/sessions/${created.id}/teams/${teamId}/games/emoji-quiz`;
-    const opened = await api('POST', `${gameBase}/open`);
+    const opened = await api('POST', `${gameBase}/open`, undefined, undefined, playerToken);
     const firstId = opened.question.id as string;
-    await api('POST', `${gameBase}/questions/${firstId}/open`);
-    const answered = await api('POST', `${gameBase}/questions/${firstId}/answer`, {
-      playerId: joined.player.id,
-      answer: { type: 'choice', index: 0 },
-    });
-    const secondId = (await api('GET', gameBase)).question.id as string;
-    await api('POST', `${gameBase}/questions/${secondId}/open`);
+    await api('POST', `${gameBase}/questions/${firstId}/open`, undefined, undefined, playerToken);
+    const answered = await api(
+      'POST',
+      `${gameBase}/questions/${firstId}/answer`,
+      { playerId: joined.player.id, answer: { type: 'choice', index: 0 } },
+      undefined,
+      playerToken,
+    );
+    const secondId = (await api('GET', gameBase, undefined, undefined, playerToken)).question
+      .id as string;
+    await api('POST', `${gameBase}/questions/${secondId}/open`, undefined, undefined, playerToken);
 
     await server!.stop();
     await boot();
 
-    const dashboard = await api('GET', `/api/sessions/${created.id}/teams/${teamId}/dashboard`);
-    const game = await api('GET', gameBase);
+    const dashboard = await api(
+      'GET',
+      `/api/sessions/${created.id}/teams/${teamId}/dashboard`,
+      undefined,
+      undefined,
+      playerToken,
+    );
+    const game = await api('GET', gameBase, undefined, undefined, playerToken);
     expect(dashboard.score).toBe(answered.points);
     expect(dashboard.members).toEqual([{ id: joined.player.id, name: 'Marek' }]);
     expect(dashboard.sessionStatus).toBe('RUNNING');
@@ -148,7 +166,11 @@ describe('server resilience', () => {
       Array.from({ length: PLAYERS }, async (_, i) => {
         const teamId = teams[i % TEAMS]!.id;
         const joined = await api('POST', '/api/join', { pin: created.pin, name: `P${i}`, teamId });
-        return { id: joined.player.id as string, teamId };
+        return {
+          id: joined.player.id as string,
+          token: joined.playerToken as string,
+          teamId,
+        };
       }),
     );
     await api('POST', `/api/sessions/${created.id}/start`, undefined, token);
@@ -157,17 +179,27 @@ describe('server resilience', () => {
     const results = await Promise.all(
       teams.map(async (team) => {
         const members = players.filter((player) => player.teamId === team.id);
+        const leadToken = members[0]!.token;
         const gameBase = `/api/sessions/${created.id}/teams/${team.id}/games/general-knowledge`;
-        const state = await api('POST', `${gameBase}/open`);
+        const state = await api('POST', `${gameBase}/open`, undefined, undefined, leadToken);
         const questionId = state.question.id as string;
-        await api('POST', `${gameBase}/questions/${questionId}/open`);
+        await api(
+          'POST',
+          `${gameBase}/questions/${questionId}/open`,
+          undefined,
+          undefined,
+          leadToken,
+        );
         // Every member submits at the same moment; only the first may count.
         return Promise.all(
           members.map((member) =>
-            api('POST', `${gameBase}/questions/${questionId}/answer`, {
-              playerId: member.id,
-              answer: { type: 'choice', index: 1 },
-            }),
+            api(
+              'POST',
+              `${gameBase}/questions/${questionId}/answer`,
+              { playerId: member.id, answer: { type: 'choice', index: 1 } },
+              undefined,
+              member.token,
+            ),
           ),
         );
       }),

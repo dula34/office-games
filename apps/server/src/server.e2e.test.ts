@@ -71,12 +71,19 @@ describe('server end to end', () => {
     await rm(directory, { recursive: true, force: true });
   });
 
-  async function api(method: string, path: string, body?: object, token?: string): Promise<Json> {
+  async function api(
+    method: string,
+    path: string,
+    body?: object,
+    token?: string,
+    playerToken?: string,
+  ): Promise<Json> {
     const response = await fetch(base + path, {
       method,
       headers: {
         'content-type': 'application/json',
         ...(token ? { authorization: `Bearer ${token}` } : {}),
+        ...(playerToken ? { 'x-player-token': playerToken } : {}),
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
@@ -124,6 +131,7 @@ describe('server end to end', () => {
       foxesId: foxes!.id,
       wolvesId: wolves!.id,
       playerId: joined.player.id as string,
+      playerToken: joined.playerToken as string,
       token: token as string,
     };
   }
@@ -135,17 +143,30 @@ describe('server end to end', () => {
     const bigScreen = await subscribe(ctx.sessionId);
 
     const teamBase = `/api/sessions/${ctx.sessionId}/teams/${ctx.foxesId}/games/quick`;
-    const opened = await api('POST', `${teamBase}/open`);
+    const opened = await api('POST', `${teamBase}/open`, undefined, undefined, ctx.playerToken);
     // Every team gets the questions in its own order, so take whichever comes first.
     const first = opened.question as { id: string; answerType: string };
-    await api('POST', `${teamBase}/questions/${first.id}/open`);
-    const reveal = await api('POST', `${teamBase}/questions/${first.id}/answer`, {
-      playerId: ctx.playerId,
-      answer:
-        first.answerType === 'choice'
-          ? { type: 'choice', index: 1 }
-          : { type: 'boolean', value: true },
-    });
+    const started = await api(
+      'POST',
+      `${teamBase}/questions/${first.id}/open`,
+      undefined,
+      undefined,
+      ctx.playerToken,
+    );
+    const bIndex = ((started.question.options as string[] | undefined) ?? []).indexOf('B');
+    const reveal = await api(
+      'POST',
+      `${teamBase}/questions/${first.id}/answer`,
+      {
+        playerId: ctx.playerId,
+        answer:
+          first.answerType === 'choice'
+            ? { type: 'choice', index: bIndex }
+            : { type: 'boolean', value: true },
+      },
+      undefined,
+      ctx.playerToken,
+    );
 
     expect(reveal.isCorrect).toBe(true);
     await waitFor(() => foxesDevice.some((m) => m.type === 'progress.changed'));
@@ -157,13 +178,19 @@ describe('server end to end', () => {
     const ctx = await startSession();
     const device = await subscribe(ctx.sessionId, ctx.foxesId);
     const teamBase = `/api/sessions/${ctx.sessionId}/teams/${ctx.foxesId}/games/quick`;
-    const opened = await api('POST', `${teamBase}/open`);
+    const opened = await api('POST', `${teamBase}/open`, undefined, undefined, ctx.playerToken);
     const first = opened.question.id as string;
-    await api('POST', `${teamBase}/questions/${first}/open`);
+    await api(
+      'POST',
+      `${teamBase}/questions/${first}/open`,
+      undefined,
+      undefined,
+      ctx.playerToken,
+    );
     device.length = 0;
 
     await waitFor(() => device.some((m) => m.type === 'progress.changed'), 4000);
-    const state = await api('GET', teamBase);
+    const state = await api('GET', teamBase, undefined, undefined, ctx.playerToken);
 
     const other = first === 'k1' ? 'k2' : 'k1';
     expect(state.lastResult).toMatchObject({ questionId: first, outcome: 'EXPIRED', points: 0 });

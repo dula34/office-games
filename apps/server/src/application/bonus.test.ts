@@ -42,10 +42,11 @@ async function completeAllGames({ app, sessionId, foxes, marek }: Context): Prom
     let state = await app.playService.openGame(sessionId, foxes.id, gameId);
     while (state.question) {
       const { id, answerType } = state.question;
-      await app.playService.openQuestion(sessionId, foxes.id, gameId, id);
+      const opened = await app.playService.openQuestion(sessionId, foxes.id, gameId, id);
+      const wrongChoice = opened.question?.options?.indexOf('Košice') ?? 0;
       const answer =
         answerType === 'choice'
-          ? ({ type: 'choice', index: 0 } as const)
+          ? ({ type: 'choice', index: wrongChoice } as const)
           : answerType === 'boolean'
             ? ({ type: 'boolean', value: false } as const)
             : ({ type: 'number', value: 0 } as const);
@@ -126,7 +127,7 @@ describe('bonus game', () => {
     expect(dashboard.bonus.status).toBe('DISABLED');
   });
 
-  it('rejects an impossibly fast score and players of other teams', async () => {
+  it('rejects an impossibly fast score, forged timing and players of other teams', async () => {
     const ctx = await setup();
     await completeAllGames(ctx);
 
@@ -136,5 +137,34 @@ describe('bonus game', () => {
     await expect(
       ctx.app.playService.submitBonusRun(ctx.sessionId, ctx.foxes.id, ctx.jana.id, 1, 5000),
     ).rejects.toMatchObject({ code: 'PLAYER_NOT_IN_TEAM' });
+
+    const { runToken } = await ctx.app.playService.startBonusRun(
+      ctx.sessionId,
+      ctx.foxes.id,
+      ctx.marek.id,
+    );
+    ctx.app.clock.advance(1000);
+    // Client claims 50 seconds elapsed, but server clock only saw 1 second.
+    await expect(
+      ctx.app.playService.submitBonusRun(
+        ctx.sessionId,
+        ctx.foxes.id,
+        ctx.marek.id,
+        20,
+        50_000,
+        runToken,
+      ),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    // Token is single-use and cannot be replayed.
+    await expect(
+      ctx.app.playService.submitBonusRun(
+        ctx.sessionId,
+        ctx.foxes.id,
+        ctx.marek.id,
+        0,
+        1000,
+        runToken,
+      ),
+    ).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
   });
 });

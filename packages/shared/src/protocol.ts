@@ -79,6 +79,8 @@ export const answerRequestSchema = z.object({
 
 export const bonusRunRequestSchema = z.object({
   playerId: z.string().min(1),
+  /** Server-issued token from POST .../bonus/start; proves real elapsed time. */
+  runToken: z.string().min(1),
   /** Obstacles passed in the attempt. */
   score: z.number().int().min(0).max(500),
   /** How long the attempt lasted, used to reject impossible scores. */

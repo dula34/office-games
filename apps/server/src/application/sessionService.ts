@@ -182,6 +182,7 @@ export class SessionService {
         id: this.deps.ids.newId(),
         name: cleanName(command.name),
         teamId: null,
+        token: this.deps.ids.newToken(),
       };
       let updated = joinPlayer(session, player);
       if (command.createTeam) {
@@ -262,7 +263,7 @@ export class SessionService {
       const player = session.players.find((candidate) => candidate.id === playerId);
       if (!player) throw new DomainError('PLAYER_NOT_FOUND', `Player ${playerId} not found`);
       return {
-        player,
+        player: publicPlayer(player),
         status: session.status,
         maxTeamSize: session.maxTeamSize,
         teamSelection: session.teamSelection,
@@ -323,7 +324,9 @@ export class SessionService {
     return this.lifecycle.withSession(sessionId, async (session) => {
       await this.lifecycle.sweepExpiredQuestions(session);
       const { overview } = await this.build(session);
-      if (!session.leaderboardHidden || session.status === 'FINISHED') return overview;
+      if (!session.leaderboardHidden || session.status === 'FINISHED') {
+        return { ...overview, leaderboardHidden: false };
+      }
 
       return {
         ...overview,
@@ -362,7 +365,7 @@ export class SessionService {
                 inCategories(game.questions, session.categories).length,
               )),
         })),
-        players: session.players,
+        players: session.players.map(publicPlayer),
         teamProgress: session.teams.map((team) => {
           const own = progress.filter((p) => p.teamId === team.id);
           const open = own.find((p) => p.openedAtActiveMs !== null && !isCompleted(p));
@@ -411,6 +414,12 @@ export class SessionService {
 
   private withNewTeam(session: Session, playerId: string, name?: string): Session {
     requirePlayerChoice(session);
+    if (session.status !== 'LOBBY') {
+      throw new DomainError(
+        'INVALID_SESSION_STATE',
+        'Cannot create a new team after the game has started',
+      );
+    }
     const teamName = name?.trim()
       ? cleanName(name)
       : this.deps.random.teamName(session.teams.map((team) => team.name));
@@ -440,7 +449,7 @@ export class SessionService {
       elapsedMs: elapsedActiveMs(session, this.deps.clock.now()),
       gameCount: games.filter((game) => isGameActive(session, game.id)).length,
       answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
-      leaderboardHidden: false,
+      leaderboardHidden: session.leaderboardHidden,
       joinQrVisible: session.joinQrVisible,
       teams: session.teams.map((team) => ({
         id: team.id,
@@ -516,6 +525,10 @@ function recentActivity(
   return [...answers, ...completions, ...bonusRuns]
     .sort((a, b) => b.atActiveMs - a.atActiveMs)
     .slice(0, ACTIVITY_LIMIT);
+}
+
+function publicPlayer(player: Player): { id: string; name: string; teamId: string | null } {
+  return { id: player.id, name: player.name, teamId: player.teamId };
 }
 
 function requirePlayerChoice(session: Session): void {

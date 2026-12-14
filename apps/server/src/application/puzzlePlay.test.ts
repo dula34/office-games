@@ -96,10 +96,10 @@ describe('puzzle questions', () => {
   it('scores an ordering, then reveals the solution with the items', async () => {
     const ctx = await setup();
     const state = await openQuestion(ctx, 'p1');
-    expect(state.question).toMatchObject({
-      answerType: 'order',
-      options: ['Cat', 'Ant', 'Elephant'],
-    });
+    const options = state.question?.options ?? [];
+    expect(state.question?.answerType).toBe('order');
+    expect([...options].sort()).toEqual(['Ant', 'Cat', 'Elephant']);
+    const expectedOrder = ['Ant', 'Cat', 'Elephant'].map((item) => options.indexOf(item));
 
     const reveal = await ctx.app.playService.submitAnswer(
       ctx.sessionId,
@@ -107,13 +107,13 @@ describe('puzzle questions', () => {
       'puzzles',
       ctx.marek.id,
       'p1',
-      { type: 'order', order: [1, 0, 2] },
+      { type: 'order', order: expectedOrder },
     );
 
     expect(reveal).toMatchObject({
       isCorrect: true,
-      options: ['Cat', 'Ant', 'Elephant'],
-      correctAnswer: { type: 'order', order: [1, 0, 2] },
+      options,
+      correctAnswer: { type: 'order', order: expectedOrder },
     });
   });
 
@@ -121,10 +121,8 @@ describe('puzzle questions', () => {
     const ctx = await setup();
     const state = await openQuestion(ctx, 'p2');
 
-    expect(state.question?.pairs).toEqual({
-      left: ['Slovakia', 'Austria'],
-      right: ['Vienna', 'Bratislava'],
-    });
+    expect(state.question?.pairs?.left).toEqual(['Slovakia', 'Austria']);
+    expect([...(state.question?.pairs?.right ?? [])].sort()).toEqual(['Bratislava', 'Vienna']);
     await expect(
       ctx.app.playService.submitAnswer(ctx.sessionId, ctx.foxes.id, 'puzzles', ctx.marek.id, 'p2', {
         type: 'pairs',
@@ -159,7 +157,8 @@ describe('progressive hints', () => {
 
   it('pays less for the answer after a hint and shows every hint afterwards', async () => {
     const ctx = await setup();
-    await openQuestion(ctx, 'p4');
+    const state = await openQuestion(ctx, 'p4');
+    const marsIndex = state.question?.options?.indexOf('Mars') ?? 0;
     await ctx.app.playService.revealHint(ctx.sessionId, ctx.foxes.id, 'puzzles', 'p4');
 
     const reveal = await ctx.app.playService.submitAnswer(
@@ -168,7 +167,7 @@ describe('progressive hints', () => {
       'puzzles',
       ctx.marek.id,
       'p4',
-      { type: 'choice', index: 0 },
+      { type: 'choice', index: marsIndex },
     );
 
     expect(reveal).toMatchObject({

@@ -20,17 +20,20 @@ describe('team routes', () => {
     expect(first.body.session.teams.map((t: Json) => t.name)).toEqual(['Foxes']);
     const waiting = await post('/api/join', { pin, name: 'Jana' });
     expect(waiting.body.player.teamId).toBeNull();
+    const waitingHeaders = { 'x-player-token': waiting.body.playerToken as string };
 
     const state = await app.inject({
       method: 'GET',
       url: `/api/sessions/${id}/players/${waiting.body.player.id}`,
+      headers: waitingHeaders,
     });
     expect(state.json()).toMatchObject({ status: 'LOBBY', maxTeamSize: 2 });
 
-    const own = await post(`/api/sessions/${id}/teams`, {
-      playerId: waiting.body.player.id,
-      name: 'Wolves',
-    });
+    const own = await post(
+      `/api/sessions/${id}/teams`,
+      { playerId: waiting.body.player.id, name: 'Wolves' },
+      waitingHeaders,
+    );
     expect(own.body.teams.map((t: Json) => t.name)).toEqual(['Foxes', 'Wolves']);
 
     const full = await post('/api/join', {

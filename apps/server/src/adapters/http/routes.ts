@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   answerRequestSchema,
@@ -19,7 +20,7 @@ import type { PlayService } from '../../application/playService.js';
 import type { SessionService } from '../../application/sessionService.js';
 import type { Clock, SessionRepository } from '../../domain/ports.js';
 import { DomainError } from '../../domain/errors.js';
-import type { Session } from '../../domain/session.js';
+import type { Player, Session } from '../../domain/session.js';
 import type { HostAuth } from './hostAuth.js';
 import type { LoginThrottle } from './loginThrottle.js';
 
@@ -57,6 +58,64 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     }
   };
   const host = { preHandler: requireHost };
+
+  const authenticatePlayer = async (
+    sessionId: string,
+    request: FastifyRequest,
+    reply: FastifyReply,
+  ): Promise<Player | null> => {
+    const raw = request.headers['x-player-token'];
+    const token = Array.isArray(raw) ? raw[0] : raw;
+    if (!token) {
+      await reply.status(401).send({ error: 'UNAUTHORIZED', message: 'Player token required' });
+      return null;
+    }
+    const session = await deps.sessions.findById(sessionId);
+    if (!session) {
+      throw new DomainError('SESSION_NOT_FOUND', `Session ${sessionId} not found`);
+    }
+    const player = session.players.find((candidate) => matchesToken(candidate.token, token));
+    if (!player) {
+      await reply.status(401).send({ error: 'UNAUTHORIZED', message: 'Invalid player token' });
+      return null;
+    }
+    return player;
+  };
+
+  const requirePlayer = async (
+    sessionId: string,
+    playerId: string,
+    request: FastifyRequest,
+    reply: FastifyReply,
+  ): Promise<Player | null> => {
+    const player = await authenticatePlayer(sessionId, request, reply);
+    if (!player) return null;
+    if (player.id !== playerId) {
+      await reply
+        .status(403)
+        .send({ error: 'PLAYER_MISMATCH', message: 'Token does not match the requested player' });
+      return null;
+    }
+    return player;
+  };
+
+  const requireTeamMember = async (
+    sessionId: string,
+    teamId: string,
+    request: FastifyRequest,
+    reply: FastifyReply,
+    expectedPlayerId?: string,
+  ): Promise<Player | null> => {
+    const player = await authenticatePlayer(sessionId, request, reply);
+    if (!player) return null;
+    if (player.teamId !== teamId || (expectedPlayerId && player.id !== expectedPlayerId)) {
+      await reply
+        .status(403)
+        .send({ error: 'PLAYER_NOT_IN_TEAM', message: `Player is not in team ${teamId}` });
+      return null;
+    }
+    return player;
+  };
 
   app.get('/api/health', async (): Promise<HealthResponse> =>
     healthResponseSchema.parse({ status: 'ok' }),
@@ -144,11 +203,16 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     const { session, player } = await sessionService.joinSession(
       joinRequestSchema.parse(request.body),
     );
-    return { player, session: sessionDto(session) };
+    return {
+      player: publicPlayer(player),
+      playerToken: player.token ?? '',
+      session: sessionDto(session),
+    };
   });
 
-  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/leave', async (request) => {
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/leave', async (request, reply) => {
     const { playerId } = leaveRequestSchema.parse(request.body);
+    if (!(await requirePlayer(request.params.sessionId, playerId, request, reply))) return;
     return sessionDto(await sessionService.leave(request.params.sessionId, playerId));
   });
 
@@ -159,19 +223,34 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
       sessionDto(await sessionService.leave(request.params.sessionId, request.params.playerId)),
   );
 
-  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/teams', async (request) => {
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/teams', async (request, reply) => {
     const { playerId, name } = createTeamRequestSchema.parse(request.body);
+    if (!(await requirePlayer(request.params.sessionId, playerId, request, reply))) return;
     return sessionDto(await sessionService.createTeam(request.params.sessionId, playerId, name));
   });
 
   app.get<{ Params: SessionParams & { playerId: string } }>(
     '/api/sessions/:sessionId/players/:playerId',
-    async (request) =>
-      timed(await sessionService.getPlayerState(request.params.sessionId, request.params.playerId)),
+    async (request, reply) => {
+      if (
+        !(await requirePlayer(
+          request.params.sessionId,
+          request.params.playerId,
+          request,
+          reply,
+        ))
+      ) {
+        return;
+      }
+      return timed(
+        await sessionService.getPlayerState(request.params.sessionId, request.params.playerId),
+      );
+    },
   );
 
-  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/team', async (request) => {
+  app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/team', async (request, reply) => {
     const { playerId, teamId } = chooseTeamRequestSchema.parse(request.body);
+    if (!(await requirePlayer(request.params.sessionId, playerId, request, reply))) return;
     return sessionDto(await sessionService.chooseTeam(request.params.sessionId, playerId, teamId));
   });
 
@@ -179,55 +258,72 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
 
   app.get<{ Params: TeamParams }>(
     '/api/sessions/:sessionId/teams/:teamId/dashboard',
-    async (request) =>
-      timed(await playService.getTeamDashboard(request.params.sessionId, request.params.teamId)),
+    async (request, reply) => {
+      if (
+        !(await requireTeamMember(
+          request.params.sessionId,
+          request.params.teamId,
+          request,
+          reply,
+        ))
+      ) {
+        return;
+      }
+      return timed(await playService.getTeamDashboard(request.params.sessionId, request.params.teamId));
+    },
   );
 
   app.get<{ Params: GameParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId } = request.params;
+      if (!(await requireTeamMember(sessionId, teamId, request, reply))) return;
       return timed(await playService.getGameState(sessionId, teamId, gameId));
     },
   );
 
   app.get<{ Params: GameParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/review',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId } = request.params;
+      if (!(await requireTeamMember(sessionId, teamId, request, reply))) return;
       return timed(await playService.getGameReview(sessionId, teamId, gameId));
     },
   );
 
   app.post<{ Params: GameParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/open',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId } = request.params;
+      if (!(await requireTeamMember(sessionId, teamId, request, reply))) return;
       return timed(await playService.openGame(sessionId, teamId, gameId));
     },
   );
 
   app.post<{ Params: QuestionParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/open',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId, questionId } = request.params;
+      if (!(await requireTeamMember(sessionId, teamId, request, reply))) return;
       return timed(await playService.openQuestion(sessionId, teamId, gameId, questionId));
     },
   );
 
   app.post<{ Params: QuestionParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/hint',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId, questionId } = request.params;
+      if (!(await requireTeamMember(sessionId, teamId, request, reply))) return;
       return timed(await playService.revealHint(sessionId, teamId, gameId, questionId));
     },
   );
 
   app.post<{ Params: QuestionParams }>(
     '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/answer',
-    async (request) => {
+    async (request, reply) => {
       const { sessionId, teamId, gameId, questionId } = request.params;
       const { playerId, answer } = answerRequestSchema.parse(request.body);
+      if (!(await requireTeamMember(sessionId, teamId, request, reply, playerId))) return;
       return timed(
         await playService.submitAnswer(sessionId, teamId, gameId, playerId, questionId, answer),
       );
@@ -235,12 +331,23 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   );
 
   app.post<{ Params: TeamParams }>(
-    '/api/sessions/:sessionId/teams/:teamId/bonus/runs',
-    async (request) => {
+    '/api/sessions/:sessionId/teams/:teamId/bonus/start',
+    async (request, reply) => {
       const { sessionId, teamId } = request.params;
-      const { playerId, score, durationMs } = bonusRunRequestSchema.parse(request.body);
+      const player = await requireTeamMember(sessionId, teamId, request, reply);
+      if (!player) return;
+      return timed(await playService.startBonusRun(sessionId, teamId, player.id));
+    },
+  );
+
+  app.post<{ Params: TeamParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/bonus/runs',
+    async (request, reply) => {
+      const { sessionId, teamId } = request.params;
+      const { playerId, runToken, score, durationMs } = bonusRunRequestSchema.parse(request.body);
+      if (!(await requireTeamMember(sessionId, teamId, request, reply, playerId))) return;
       return timed(
-        await playService.submitBonusRun(sessionId, teamId, playerId, score, durationMs),
+        await playService.submitBonusRun(sessionId, teamId, playerId, score, durationMs, runToken),
       );
     },
   );
@@ -255,6 +362,17 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   });
 }
 
+function matchesToken(expected: string | undefined, given: string): boolean {
+  if (!expected) return false;
+  const a = Buffer.from(expected);
+  const b = Buffer.from(given);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function publicPlayer(player: Player) {
+  return { id: player.id, name: player.name, teamId: player.teamId };
+}
+
 function sessionDto(session: Session) {
   return {
     id: session.id,
@@ -264,6 +382,6 @@ function sessionDto(session: Session) {
     maxTeamSize: session.maxTeamSize,
     teamSelection: session.teamSelection,
     teams: session.teams,
-    players: session.players,
+    players: session.players.map(publicPlayer),
   };
 }

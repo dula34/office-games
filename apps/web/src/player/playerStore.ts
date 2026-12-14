@@ -5,6 +5,8 @@ export interface PlayerIdentity {
   pin: string;
   playerId: string;
   name: string;
+  /** Secret player token sent in X-Player-Token to authenticate player and team API calls. */
+  token?: string;
   /** Null until the player is placed in a team (at the latest when the game starts). */
   teamId: string | null;
 }

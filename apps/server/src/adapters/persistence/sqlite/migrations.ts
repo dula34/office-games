@@ -70,6 +70,7 @@ const MIGRATIONS: readonly string[] = [
   UPDATE sessions SET last_activity_at = CAST(strftime('%s', 'now') AS INTEGER) * 1000;
   CREATE INDEX sessions_activity ON sessions (status, last_activity_at);
   `,
+  `ALTER TABLE players ADD COLUMN token TEXT;`,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

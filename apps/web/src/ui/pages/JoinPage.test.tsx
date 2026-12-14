@@ -68,6 +68,7 @@ describe('JoinPage', () => {
     vi.mocked(playerApi.lobby).mockResolvedValue({ ...lobby, serverTimeMs: 0 });
     vi.mocked(playerApi.join).mockResolvedValue({
       player: { id: 'p1', name: 'Marek', teamId: 't1' },
+      playerToken: 'tok-p1',
       session,
     });
   });
@@ -83,7 +84,11 @@ describe('JoinPage', () => {
 
     await waitFor(() => expect(screen.getByText('dashboard')).toBeInTheDocument());
     expect(playerApi.join).toHaveBeenCalledWith({ pin: '123456', name: 'Marek', teamId: 't1' });
-    expect(usePlayerStore.getState().identity).toMatchObject({ playerId: 'p1', teamId: 't1' });
+    expect(usePlayerStore.getState().identity).toMatchObject({
+      playerId: 'p1',
+      teamId: 't1',
+      token: 'tok-p1',
+    });
   });
 
   it('disables full teams', async () => {
@@ -113,6 +118,7 @@ describe('JoinPage', () => {
   it('joins without a team by default, to be placed automatically at the start', async () => {
     vi.mocked(playerApi.join).mockResolvedValue({
       player: { id: 'p1', name: 'Marek', teamId: null },
+      playerToken: 'tok-p1',
       session,
     });
     renderJoin('/?pin=123456');

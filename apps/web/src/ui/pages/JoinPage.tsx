@@ -67,7 +67,7 @@ function JoinForm() {
 
     setBusy(true);
     try {
-      const { player, session } = await playerApi.join({
+      const { player, playerToken, session } = await playerApi.join({
         pin,
         name: name.trim(),
         ...(lobby.teamSelection === 'PLAYERS' &&
@@ -80,6 +80,7 @@ function JoinForm() {
         pin: session.pin,
         playerId: player.id,
         name: player.name,
+        token: playerToken,
         teamId: player.teamId,
       });
       navigate('/play');

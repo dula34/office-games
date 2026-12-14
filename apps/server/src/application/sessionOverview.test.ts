@@ -12,12 +12,14 @@ async function answerCorrectly(
   ctx: Awaited<ReturnType<typeof setup>>,
 ) {
   await app.playService.openGame(ctx.sessionId, ctx.foxes.id, 'quiz');
-  await app.playService.openQuestion(ctx.sessionId, ctx.foxes.id, 'quiz', 'qz1');
+  const opened = await app.playService.openQuestion(ctx.sessionId, ctx.foxes.id, 'quiz', 'qz1');
+  const rightIndex = opened.question?.options?.indexOf('Bratislava') ?? 0;
   app.clock.advance(3000);
   await app.playService.submitAnswer(ctx.sessionId, ctx.foxes.id, 'quiz', ctx.marek.id, 'qz1', {
     type: 'choice',
-    index: 1,
+    index: rightIndex,
   });
+  return rightIndex;
 }
 
 describe('session overview', () => {
@@ -61,7 +63,7 @@ describe('session overview', () => {
 
   it('reviews a game with the teammate who answered each question', async () => {
     const ctx = await setup();
-    await answerCorrectly(ctx.app, ctx);
+    const rightIndex = await answerCorrectly(ctx.app, ctx);
 
     const review = await ctx.app.playService.getGameReview(ctx.sessionId, ctx.foxes.id, 'quiz');
 
@@ -71,7 +73,7 @@ describe('session overview', () => {
       index: 0,
       questionId: 'qz1',
       submittedByName: 'Marek',
-      givenAnswer: { type: 'choice', index: 1 },
+      givenAnswer: { type: 'choice', index: rightIndex },
     });
     expect(review.items[0]?.correctAnswer).toBeDefined();
   });
@@ -100,9 +102,10 @@ describe('session overview', () => {
       await ctx.app.sessionService.setLeaderboardHidden(ctx.sessionId, true);
 
       const display = await ctx.app.sessionService.getDisplayOverview(ctx.sessionId);
-      const host = await ctx.app.sessionService.getOverview(ctx.sessionId);
+      const host = await ctx.app.sessionService.getHostView(ctx.sessionId);
 
       expect(display.leaderboardHidden).toBe(true);
+      expect(host.leaderboardHidden).toBe(true);
       expect(display.leaderboard.every((entry) => entry.score === 0)).toBe(true);
       expect(display.leaderboard.map((entry) => entry.teamId)).toEqual(
         [ctx.foxes, ctx.wolves].sort((a, b) => a.name.localeCompare(b.name)).map((team) => team.id),
