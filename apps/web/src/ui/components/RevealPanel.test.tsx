@@ -131,4 +131,15 @@ describe('RevealPanel', () => {
     expect(screen.getByText('Prvá nápoveda')).toBeInTheDocument();
     expect(screen.getByText('Druhá nápoveda')).toBeInTheDocument();
   });
+
+  it('keeps the code snippet visible on reveal for code-quiz questions', () => {
+    const { container } = render(
+      <RevealPanel
+        reveal={{ ...reveal, prompt: 'Čo vypíše tento kód?\n```js\nconsole.log(1 + "2");\n```' }}
+        ownAnswer
+      />,
+    );
+
+    expect(container.querySelector('pre code')?.textContent).toBe('console.log(1 + "2");');
+  });
 });

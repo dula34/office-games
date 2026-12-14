@@ -1,3 +1,4 @@
+import { CodeHighlight } from './CodeHighlight';
 import { LanguageCaption } from './LanguageCaption';
 import styles from './PromptText.module.css';
 
@@ -51,7 +52,9 @@ export function PromptText({ text, withoutCode = false }: PromptTextProps) {
             <span key={blockIndex} className={styles.listing}>
               <LanguageCaption language={block.language} />
               <pre className={styles.code} data-language={block.language}>
-                <code>{block.text}</code>
+                <code>
+                  <CodeHighlight code={block.text} language={block.language} />
+                </code>
               </pre>
             </span>
           )

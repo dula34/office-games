@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import type { BonusView, GameSummaryView } from '@office-games/shared';
 import { ApiError } from '../../api/client';
@@ -66,7 +67,7 @@ export function TeamDashboardPage() {
 }
 
 function Dashboard({ identity }: { identity: TeamMember }) {
-  const leave = usePlayerStore((state) => state.leave);
+  const { setIdentity, leave } = usePlayerStore();
   const confirm = useConfirm();
   const leaveGame = () => {
     // Tell the server first so teammates see the correct member count; leave locally either way.
@@ -88,10 +89,42 @@ function Dashboard({ identity }: { identity: TeamMember }) {
     view?.sessionStatus === 'RUNNING',
   );
 
-  if (dashboard.error instanceof ApiError && dashboard.error.status === 404) {
-    leave();
-    return <Navigate to="/" replace />;
-  }
+  const errStatus = dashboard.error instanceof ApiError ? dashboard.error.status : null;
+  const sessionGone = errStatus === 404 || errStatus === 401;
+  const teamMismatch =
+    errStatus === 403 ||
+    (view !== null && !view.members.some((member) => member.id === identity.playerId));
+
+  useEffect(() => {
+    if (sessionGone) {
+      leave();
+      return;
+    }
+    if (!teamMismatch) return;
+    let cancelled = false;
+    playerApi
+      .me(identity.sessionId, identity.playerId)
+      .then((state) => {
+        if (cancelled) return;
+        if (state.player.teamId !== identity.teamId) {
+          setIdentity({ ...identity, teamId: state.player.teamId });
+        }
+      })
+      .catch((failure: unknown) => {
+        if (
+          !cancelled &&
+          failure instanceof ApiError &&
+          (failure.status === 404 || failure.status === 401)
+        ) {
+          leave();
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionGone, teamMismatch, identity, setIdentity, leave]);
+
+  if (sessionGone) return <Navigate to="/" replace />;
   if (!view) {
     return (
       <Screen>

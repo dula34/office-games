@@ -63,6 +63,19 @@
   line-height: 1.3;
 }
 
+.promptWithCode {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.promptWithCode pre {
+  max-height: 18dvh;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
 .options {
   margin: 0;
   padding: 0;

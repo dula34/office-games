@@ -28,6 +28,11 @@
   --bad: #fb7185;
   --bad-bg: #401a26;
   --on-bad: #2a0a12;
+  --syn-keyword: #c084fc;
+  --syn-string: #4ade80;
+  --syn-number: #fbbf24;
+  --syn-comment: #818cf8;
+  --syn-type: #38bdf8;
 }
 
 :root[data-theme='light'] {
@@ -47,4 +52,9 @@
   --bad: #be123c;
   --bad-bg: #fde2e8;
   --on-bad: #ffffff;
+  --syn-keyword: #7e22ce;
+  --syn-string: #047857;
+  --syn-number: #b45309;
+  --syn-comment: #64748b;
+  --syn-type: #0369a1;
 }

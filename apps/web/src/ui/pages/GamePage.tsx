@@ -92,7 +92,10 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
   const submit = (questionId: string, answer: AnswerDto) =>
     run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
 
-  if (game.error instanceof ApiError && game.error.status === 404)
+  if (
+    game.error instanceof ApiError &&
+    (game.error.status === 404 || game.error.status === 403 || game.error.status === 401)
+  )
     return <Navigate to="/play" replace />;
   if (!state || !dashboard.data) {
     return (
@@ -173,9 +176,9 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             {question.category && (
               <span className={styles.topic}>{CATEGORY_LABELS[question.category]}</span>
             )}
-            <p className={styles.promptText}>
+            <div className={styles.promptText}>
               <PromptText text={question.prompt} />
-            </p>
+            </div>
           </Card>
           {question.media && (
             <div className={styles.media}>

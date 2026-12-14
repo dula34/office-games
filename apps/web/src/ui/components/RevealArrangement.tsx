@@ -1,5 +1,6 @@
 import type { AnswerDto, RevealView } from '@office-games/shared';
 import { sk } from '../../i18n/sk';
+import { CodeHighlight } from './CodeHighlight';
 import { LanguageCaption } from './LanguageCaption';
 import styles from './RevealArrangement.module.css';
 
@@ -58,7 +59,9 @@ export function RevealArrangement({ reveal }: { reveal: RevealView }) {
             }
           >
             <span className={styles.number}>{index + 1}</span>
-            <code className={styles.source}>{line || ' '}</code>
+            <code className={styles.source}>
+              {line ? <CodeHighlight code={line} language={reveal.language} /> : ' '}
+            </code>
           </div>
         ))}
       </div>

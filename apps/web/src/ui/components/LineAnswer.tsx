@@ -1,4 +1,5 @@
 import { sk } from '../../i18n/sk';
+import { CodeHighlight } from './CodeHighlight';
 import { LanguageCaption } from './LanguageCaption';
 import styles from './LineAnswer.module.css';
 
@@ -29,7 +30,9 @@ export function LineAnswer({ lines, language, picked, disabled, onPick }: LineAn
             onClick={() => onPick(index)}
           >
             <span className={styles.number}>{index + 1}</span>
-            <code className={styles.source}>{line || ' '}</code>
+            <code className={styles.source}>
+              {line ? <CodeHighlight code={line} language={language} /> : ' '}
+            </code>
           </button>
         ))}
       </div>

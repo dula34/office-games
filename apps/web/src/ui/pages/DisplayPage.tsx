@@ -128,7 +128,7 @@ function Scoreboard({
           <span className={styles.timerLabel}>
             {finished ? sk.display.finished : limited ? sk.display.remaining : sk.display.elapsed}
           </span>
-          <span className={styles.clock}>{finished ? '0:00' : clock}</span>
+          <span className={styles.clock}>{finished && limited ? '0:00' : clock}</span>
         </div>
       </header>
 

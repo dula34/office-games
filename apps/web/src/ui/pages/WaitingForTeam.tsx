@@ -32,10 +32,13 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
     if (teamId) setIdentity({ ...identity, teamId });
   }, [teamId, identity, setIdentity]);
 
-  if (me.error instanceof ApiError && me.error.status === 404) {
-    leave();
-    return <Navigate to="/" replace />;
-  }
+  const gone =
+    me.error instanceof ApiError && (me.error.status === 404 || me.error.status === 401);
+  useEffect(() => {
+    if (gone) leave();
+  }, [gone, leave]);
+
+  if (gone) return <Navigate to="/" replace />;
 
   const act = async (work: () => Promise<unknown>) => {
     setBusy(true);

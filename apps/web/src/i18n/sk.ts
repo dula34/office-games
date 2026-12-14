@@ -287,7 +287,12 @@ export const sk = {
     elapsed: 'Uplynulo',
     noTimer: 'Hra beží bez časového limitu',
     hidden: 'Poradie je skryté, výsledky odhalíme na konci.',
-    gamesLabel: (done: number) => `${done} hier hotových`,
+    gamesLabel: (done: number) =>
+      done === 1
+        ? '1 hra hotová'
+        : done >= 2 && done < 5
+          ? `${done} hry hotové`
+          : `${done} hier hotových`,
     won: (points: number) => `${points} b`,
     event: {
       correct: (points: number) => `získali +${points} b`,

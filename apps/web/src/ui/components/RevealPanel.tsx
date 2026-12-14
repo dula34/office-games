@@ -51,9 +51,9 @@ export function RevealPanel({ reveal, ownAnswer, answeredByName }: RevealPanelPr
       </Card>
 
       {reveal.category && <span className={styles.topic}>{CATEGORY_LABELS[reveal.category]}</span>}
-      <p className={styles.prompt}>
-        <PromptText text={reveal.prompt} withoutCode />
-      </p>
+      <div className={reveal.prompt.includes('```') ? styles.promptWithCode : styles.prompt}>
+        <PromptText text={reveal.prompt} />
+      </div>
 
       {reveal.hints && (
         <ol className={styles.hints}>

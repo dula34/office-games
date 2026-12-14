@@ -1,0 +1,21 @@
+.keyword {
+  color: var(--syn-keyword);
+  font-weight: 600;
+}
+
+.string {
+  color: var(--syn-string);
+}
+
+.number {
+  color: var(--syn-number);
+}
+
+.comment {
+  color: var(--syn-comment);
+  font-style: italic;
+}
+
+.type {
+  color: var(--syn-type);
+}
