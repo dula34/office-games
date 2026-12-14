@@ -152,17 +152,19 @@ is always safe.
 ## API overview
 
 - REST under `/api` (host routes need `Authorization: Bearer <token>` from `POST /api/host/login`;
-  logins are throttled after 5 failures per minute).
+  logins are throttled after 5 failures per minute; player and team routes require the `X-Player-Token`
+  issued by `POST /api/join`).
 - Realtime: connect to `/ws`, send `{"type":"subscribe","sessionId":"...","teamId":"..."}` (omit `teamId`
   for host and big screen). The server pushes `session.changed` and `progress.changed`.
 - Responses carry `serverTimeMs`. A sweeper applies question deadlines and the session end every second.
-- Correct answers are never sent before a question is answered or has expired.
+- Correct answers are never sent before a question is answered or has expired, and question content
+  is withheld until the team starts the question timer.
 
 ## Content
 
 All content is Slovak and lives in `content/`:
 
-- `content/games/*.json`: 16 games with 978 questions in total (emoji, logos, general knowledge, true or
+- `content/games/*.json`: 16 games with 1,046 questions in total (emoji, logos, general knowledge, true or
   false, pictures, music, estimation, riddles, "Neuveriteľné fakty", a code quiz, proverbs, "Zoraď to",
   "Spoj páry", "Nájdi chybu", "Kto alebo čo som?" and "Viac alebo menej").
   A prompt may contain a fenced code block (`js ... `), shown in a monospace box. Every question has a topic:
