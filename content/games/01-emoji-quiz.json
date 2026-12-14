@@ -1071,76 +1071,76 @@
     {
       "id": "em72",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 🕷️🧑🏙️",
+      "prompt": "Čo skrývajú emoji? 🦇🌃🃏",
       "category": "film",
       "options": [
         "Batman",
-        "Spider-Man",
-        "Ant-Man",
-        "Superman"
+        "Superman",
+        "Iron Man",
+        "Deadpool"
       ],
-      "correctIndex": 1,
-      "explanation": "Peter Parker a jeho pavúčie schopnosti.",
+      "correctIndex": 0,
+      "explanation": "Temný rytier Gotham City a jeho úhlavný nepriateľ Joker.",
       "timeLimitSec": 30
     },
     {
       "id": "em73",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 🍄👨‍🔧🏰",
+      "prompt": "Čo skrývajú emoji? ⚔️🐺🧙‍♂️",
       "category": "games",
       "options": [
-        "Zelda",
-        "Super Mario",
-        "Sonic",
-        "Donkey Kong"
+        "Zaklínač",
+        "Dark Souls",
+        "Diablo",
+        "World of Warcraft"
       ],
-      "correctIndex": 1,
-      "explanation": "Mario zachraňuje princeznú Peach.",
+      "correctIndex": 0,
+      "explanation": "Škola vlka, meče a zaklínačské znamenia – Zaklínač (The Witcher).",
       "timeLimitSec": 30
     },
     {
       "id": "em74",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? ⛏️🟩🧟",
+      "prompt": "Čo skrývajú emoji? 🏛️🗺️⏳",
       "category": "games",
       "options": [
-        "Terraria",
-        "Minecraft",
-        "Roblox",
-        "Fortnite"
+        "Civilization",
+        "Age of Empires",
+        "SimCity",
+        "Anno"
       ],
-      "correctIndex": 1,
-      "explanation": "Kocky, kopanie a zombíci.",
+      "correctIndex": 0,
+      "explanation": "Budovanie ríše od staroveku cez celé dejiny – séria Civilization.",
       "timeLimitSec": 30
     },
     {
       "id": "em75",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 👻🟡🍒",
+      "prompt": "Čo skrývajú emoji? ⚙️🏭🚆",
       "category": "games",
       "options": [
-        "Pac-Man",
-        "Space Invaders",
-        "Tetris",
-        "Frogger"
+        "Factorio",
+        "Transport Tycoon",
+        "SimCity",
+        "RollerCoaster Tycoon"
       ],
       "correctIndex": 0,
-      "explanation": "Žltý kruh jedáva bodky a uniká duchom.",
+      "explanation": "Automatizácia tovární a vlakových sietí na cudzej planéte – Factorio.",
       "timeLimitSec": 30
     },
     {
       "id": "em76",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 🦀⚙️",
+      "prompt": "Čo skrývajú emoji? ☸️🚢📦",
       "category": "programming",
       "options": [
-        "Go",
-        "Rust",
-        "Swift",
-        "Kotlin"
+        "Kubernetes",
+        "Jenkins",
+        "Terraform",
+        "Nginx"
       ],
-      "correctIndex": 1,
-      "explanation": "Maskot Rustu sa volá Ferris a je to krab.",
+      "correctIndex": 0,
+      "explanation": "Kormidlo (gr. kybernetes) riadiace flotilu kontajnerov – Kubernetes.",
       "timeLimitSec": 30
     },
     {
@@ -1176,31 +1176,31 @@
     {
       "id": "em79",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 🐳📦",
+      "prompt": "Čo skrývajú emoji? 🐘🌐💻",
       "category": "programming",
       "options": [
-        "Kubernetes",
-        "Docker",
-        "Jenkins",
-        "Terraform"
+        "PHP",
+        "Python",
+        "Ruby",
+        "Go"
       ],
-      "correctIndex": 1,
-      "explanation": "Veľryba nesie kontajnery.",
+      "correctIndex": 0,
+      "explanation": "Maskotom jazyka PHP je modrý slon elePHPant.",
       "timeLimitSec": 30
     },
     {
       "id": "em80",
       "answerType": "choice",
-      "prompt": "Čo skrývajú emoji? 🏴‍☠️🦜🌊",
+      "prompt": "Čo skrývajú emoji? 🦖🏝️🚙",
       "category": "film",
       "options": [
-        "Piráti z Karibiku",
-        "Hook",
-        "Ostrov pokladov",
-        "Peter Pan"
+        "Jurský park",
+        "King Kong",
+        "Godzilla",
+        "Avatar"
       ],
       "correctIndex": 0,
-      "explanation": "Kapitán Jack Sparrow.",
+      "explanation": "Ostrov s naklonovanými dinosaurami – Jurský park.",
       "timeLimitSec": 30
     }
   ]

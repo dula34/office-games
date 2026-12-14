@@ -353,6 +353,175 @@
       "correctIndex": 0,
       "explanation": "Poprad leží približne 670 m nad morom, Žilina približne 340 m.",
       "timeLimitSec": 15
+    },
+    {
+      "id": "hl28",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 15,
+      "prompt": "Ktorý jazyk vznikol skôr?",
+      "options": [
+        "C",
+        "Java"
+      ],
+      "correctIndex": 0,
+      "explanation": "C vzniklo začiatkom 70. rokov (1972), Java v roku 1995."
+    },
+    {
+      "id": "hl29",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá služba vznikla skôr?",
+      "options": [
+        "GitHub",
+        "Stack Overflow"
+      ],
+      "correctIndex": 0,
+      "explanation": "GitHub spustili v apríli 2008, Stack Overflow v septembri 2008."
+    },
+    {
+      "id": "hl30",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 15,
+      "prompt": "Čo má viac bitov?",
+      "options": [
+        "Adresa IPv6",
+        "Adresa IPv4"
+      ],
+      "correctIndex": 0,
+      "explanation": "IPv6 má 128 bitov, kým IPv4 iba 32 bitov."
+    },
+    {
+      "id": "hl31",
+      "answerType": "choice",
+      "category": "slovakia",
+      "timeLimitSec": 15,
+      "prompt": "Ktoré slovenské mesto má viac obyvateľov?",
+      "options": [
+        "Prešov",
+        "Žilina"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prešov je tretie najväčšie mesto Slovenska (vyše 80-tisíc), Žilina štvrté."
+    },
+    {
+      "id": "hl32",
+      "answerType": "choice",
+      "category": "slovakia",
+      "timeLimitSec": 15,
+      "prompt": "Ktorý štít vo Vysokých Tatrách je vyšší?",
+      "options": [
+        "Lomnický štít",
+        "Kriváň"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lomnický štít má 2 634 m, Kriváň 2 495 m."
+    },
+    {
+      "id": "hl33",
+      "answerType": "choice",
+      "category": "film",
+      "timeLimitSec": 15,
+      "prompt": "Ktorý film vyšiel v kinách skôr?",
+      "options": [
+        "Jurský park",
+        "Forrest Gump"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jurský park mal premiéru v roku 1993, Forrest Gump v roku 1994."
+    },
+    {
+      "id": "hl34",
+      "answerType": "choice",
+      "category": "film",
+      "timeLimitSec": 15,
+      "prompt": "Ktorý film je dlhší?",
+      "options": [
+        "Titanic",
+        "Inception"
+      ],
+      "correctIndex": 0,
+      "explanation": "Titanic trvá 195 minút, Inception 148 minút."
+    },
+    {
+      "id": "hl35",
+      "answerType": "choice",
+      "category": "games",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá hra vyšla skôr?",
+      "options": [
+        "Tetris",
+        "Super Mario Bros."
+      ],
+      "correctIndex": 0,
+      "explanation": "Pôvodný Tetris vznikol v roku 1984, Super Mario Bros. v roku 1985."
+    },
+    {
+      "id": "hl36",
+      "answerType": "choice",
+      "category": "games",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá hra sa predala vo viac kópiách?",
+      "options": [
+        "Minecraft",
+        "Grand Theft Auto V"
+      ],
+      "correctIndex": 0,
+      "explanation": "Minecraft presiahol 300 miliónov predaných kópií, GTA V vyše 200 miliónov."
+    },
+    {
+      "id": "hl37",
+      "answerType": "choice",
+      "category": "sport",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá trať je dlhšia?",
+      "options": [
+        "Maratón",
+        "Polmaratón"
+      ],
+      "correctIndex": 0,
+      "explanation": "Maratón meria 42,195 km, polmaratón presne polovicu (21,0975 km)."
+    },
+    {
+      "id": "hl38",
+      "answerType": "choice",
+      "category": "sport",
+      "timeLimitSec": 15,
+      "prompt": "Ktorý štát vyhral viac titulov majstra sveta vo futbale?",
+      "options": [
+        "Brazília",
+        "Nemecko"
+      ],
+      "correctIndex": 0,
+      "explanation": "Brazília má 5 titulov majstra sveta, Nemecko 4."
+    },
+    {
+      "id": "hl39",
+      "answerType": "choice",
+      "category": "facts",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá planéta má väčší priemer?",
+      "options": [
+        "Zem",
+        "Mars"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zem má priemer vyše 12 700 km, Mars približne polovicu (6 779 km)."
+    },
+    {
+      "id": "hl40",
+      "answerType": "choice",
+      "category": "facts",
+      "timeLimitSec": 15,
+      "prompt": "Ktorá rieka je dlhšia?",
+      "options": [
+        "Níl",
+        "Dunaj"
+      ],
+      "correctIndex": 0,
+      "explanation": "Níl meria okolo 6 650 km, Dunaj približne 2 850 km."
     }
   ]
 }

@@ -42,7 +42,7 @@
     {
       "id": "es05",
       "answerType": "number",
-      "prompt": "Aká vysoká je Gerlachovský štít v metroch?",
+      "prompt": "Aký vysoký je Gerlachovský štít v metroch?",
       "correct": 2655,
       "explanation": "Najvyšší vrch Slovenska aj Karpát.",
       "timeLimitSec": 40,
@@ -726,7 +726,7 @@
     {
       "id": "es81",
       "answerType": "number",
-      "prompt": "Aká vysoká je Lomnický štít (v metroch)?",
+      "prompt": "Aký vysoký je Lomnický štít (v metroch)?",
       "category": "slovakia",
       "correct": 2634,
       "explanation": "Druhý najvyšší štít Tatier.",
@@ -807,10 +807,10 @@
     {
       "id": "es90",
       "answerType": "number",
-      "prompt": "Aká vysoká je Gerlachovský štít v metroch nad morom?",
+      "prompt": "Aká je dĺžka rieky Váh v kilometroch?",
       "category": "slovakia",
-      "correct": 2655,
-      "explanation": "Najvyšší vrch Slovenska aj Tatier.",
+      "correct": 406,
+      "explanation": "Váh je najdlhšia rieka na Slovensku s dĺžkou približne 406 km.",
       "timeLimitSec": 40
     },
     {
@@ -861,10 +861,10 @@
     {
       "id": "es96",
       "answerType": "number",
-      "prompt": "Aká je priemerná vzdialenosť Zeme od Mesiaca v tisícoch kilometrov?",
+      "prompt": "V ktorom roku pristál prvý človek na Mesiaci (Apollo 11)?",
       "category": "facts",
-      "correct": 384,
-      "explanation": "Približne 384 400 km.",
+      "correct": 1969,
+      "explanation": "Neil Armstrong vstúpil na Mesiac 20. júla 1969.",
       "timeLimitSec": 40
     },
     {

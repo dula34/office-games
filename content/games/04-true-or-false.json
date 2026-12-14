@@ -825,10 +825,10 @@
     {
       "id": "tf92",
       "answerType": "boolean",
-      "prompt": "Zlatá rybka si pamätá len 3 sekundy.",
+      "prompt": "Chobotnica má tri srdcia.",
       "category": "facts",
-      "correct": false,
-      "explanation": "Mýtus. Vedia si zapamätať veci aj na mesiace.",
+      "correct": true,
+      "explanation": "Dve srdcia pumpujú krv do žiabier a tretie rozvádza krv do zvyšku tela.",
       "timeLimitSec": 20
     },
     {
@@ -852,19 +852,19 @@
     {
       "id": "tf95",
       "answerType": "boolean",
-      "prompt": "Programovací jazyk Python je pomenovaný po hadovi.",
+      "prompt": "Prvá verzia HTML vznikla až po roku 2000.",
       "category": "programming",
       "correct": false,
-      "explanation": "Podľa skupiny Monty Python.",
+      "explanation": "Tim Berners-Lee navrhol prvú verziu HTML už na začiatku 90. rokov (1991).",
       "timeLimitSec": 20
     },
     {
       "id": "tf96",
       "answerType": "boolean",
-      "prompt": "Java a JavaScript sú v podstate ten istý jazyk.",
+      "prompt": "V protokole HTTPS prebieha prenos dát medzi prehliadačom a serverom šifrovane.",
       "category": "programming",
-      "correct": false,
-      "explanation": "Sú to dva odlišné jazyky, názov je len marketing.",
+      "correct": true,
+      "explanation": "HTTPS používa vrstvu TLS na šifrovanie komunikácie a overenie servera.",
       "timeLimitSec": 20
     },
     {

@@ -43,7 +43,7 @@
     {
       "id": "fb03",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vždy vrátiť nový zoznam obsahujúci iba zadanú položku.",
+      "prompt": "Ktorý riadok obsahuje chybu? Každé volanie add_item('a') bez druhého argumentu má vrátiť nový jednoprvkový zoznam.",
       "category": "programming",
       "language": "python",
       "lines": [
@@ -58,35 +58,36 @@
     {
       "id": "fb04",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať číslo 8.",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť dvojnásobok čísla.",
       "category": "programming",
       "language": "js",
       "lines": [
-        "const double = (x) => {",
-        "  x * 2;",
-        "};",
-        "console.log(double(4));"
+        "function double(x) {",
+        "  const result = x * 2;",
+        "  result;",
+        "}"
       ],
-      "correctLine": 1,
-      "explanation": "Funkcia so zloženými zátvorkami musí hodnotu vrátiť cez return, inak vráti undefined.",
+      "correctLine": 2,
+      "explanation": "Chýba kľúčové slovo return, bez neho funkcia vždy vráti undefined.",
       "timeLimitSec": 45
     },
     {
       "id": "fb05",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať súčet cien, teda číslo 60.",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť číselný súčet cien.",
       "category": "programming",
       "language": "js",
       "lines": [
-        "const prices = [10, 20, 30];",
-        "let total = '';",
-        "for (const price of prices) {",
-        "  total += price;",
-        "}",
-        "console.log(total);"
+        "function totalPrice(prices) {",
+        "  let total = '';",
+        "  for (const price of prices) {",
+        "    total += price;",
+        "  }",
+        "  return total;",
+        "}"
       ],
       "correctLine": 1,
-      "explanation": "Prázdny reťazec na začiatku spôsobí spájanie textu, vypíše sa \"102030\". Súčet má začínať od 0.",
+      "explanation": "Prázdny reťazec na začiatku spôsobí spájanie textu (napr. \"102030\"). Súčet má začínať od 0.",
       "timeLimitSec": 45
     },
     {
@@ -134,7 +135,7 @@
         "}"
       ],
       "correctLine": 1,
-      "explanation": "V Jave == porovnáva odkazy, nie obsah reťazcov. Má byť password.equals(\"tajne\").",
+      "explanation": "V Jave == porovnáva odkazy, nie obsah reťazcov. Má byť \"tajne\".equals(password).",
       "timeLimitSec": 45
     },
     {
@@ -158,7 +159,7 @@
     {
       "id": "fb10",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Dotaz má vypísať zákazníkov, ktorí majú viac ako 5 objednávok.",
+      "prompt": "Ktorý riadok obsahuje chybu? SQL dotaz má vypísať zákazníkov s viac ako 5 objednávkami.",
       "category": "programming",
       "language": "sql",
       "lines": [
@@ -223,7 +224,7 @@
     {
       "id": "fb14",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Štýl má urobiť tlačidlo modré s bielym textom.",
+      "prompt": "Ktorý riadok obsahuje syntaktickú chybu? Štýl má urobiť tlačidlo modré s bielym textom.",
       "category": "programming",
       "language": "css",
       "lines": [
@@ -235,7 +236,7 @@
         "}"
       ],
       "correctLine": 2,
-      "explanation": "Chýba bodkočiarka na konci riadku, preto prehliadač ignoruje aj nasledujúce pravidlo padding.",
+      "explanation": "Chýba bodkočiarka na konci riadku, preto prehliadač zahodí pravidlo background-color aj nasledujúci padding.",
       "timeLimitSec": 45
     },
     {
@@ -252,7 +253,7 @@
         "}"
       ],
       "correctLine": 3,
-      "explanation": "JSON nepovoľuje čiarku za posledným prvkom.",
+      "explanation": "Štandardný JSON nepovoľuje čiarku za posledným prvkom.",
       "timeLimitSec": 45
     },
     {
@@ -285,7 +286,7 @@
         "}"
       ],
       "correctLine": 2,
-      "explanation": "Let vytvorí novú premennú platnú len vo vnútri bloku if. Vonkajšie name zostane prázdne, treba iba priradiť name = \"hosť\".",
+      "explanation": "Let vytvorí novú lokálnu premennú platnú len v bloku if. Vonkajšie name zostane prázdne, treba iba name = 'hosť'.",
       "timeLimitSec": 45
     },
     {
@@ -308,7 +309,7 @@
     {
       "id": "fb19",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť najväčšie číslo v poli, aj keď sú všetky záporné.",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť najväčšie číslo v neprázdnom poli, aj keď sú všetky záporné.",
       "category": "programming",
       "language": "js",
       "lines": [
@@ -321,7 +322,7 @@
         "}"
       ],
       "correctLine": 1,
-      "explanation": "Pre samé záporné čísla by vyšla 0. Začínať treba prvým prvkom poľa (alebo -Infinity).",
+      "explanation": "Pre samé záporné čísla by vyšla 0. Začínať treba prvým prvkom poľa numbers[0] (alebo -Infinity).",
       "timeLimitSec": 45
     },
     {
@@ -336,44 +337,44 @@
         "console.log(word);"
       ],
       "correctLine": 1,
-      "explanation": "Reťazce sú v JavaScripte nemenné, priradenie do word[0] sa ticho ignoruje. Treba zložiť nový reťazec.",
+      "explanation": "Reťazce sú v JavaScripte nemenné, priradenie do word[0] sa ignoruje (v strict mode vyhodí TypeError). Treba zložiť nový reťazec.",
       "timeLimitSec": 45
     },
     {
       "id": "fb21",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť podiel v percentách, napríklad percent(1, 4) je 25.",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť podiel v percentách, napríklad percent(1, 4) = 25.0.",
       "category": "programming",
       "language": "python",
       "lines": [
         "def percent(part, total):",
-        "    # percent(1, 4) má vrátiť 25.0",
-        "    return part // total * 100"
+        "    ratio = part // total",
+        "    return ratio * 100"
       ],
-      "correctLine": 2,
-      "explanation": "Celočíselné delenie // dá pre 1 // 4 nulu. Treba použiť obyčajné delenie: part / total * 100.",
+      "correctLine": 1,
+      "explanation": "Celočíselné delenie // dá pre 1 // 4 nulu. Treba použiť obyčajné delenie part / total.",
       "timeLimitSec": 45
     },
     {
       "id": "fb22",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Kópia objektu user má zostať nezávislá, pôvodné meno má zostať Eva.",
+      "prompt": "Ktorý riadok obsahuje chybu? Kópia objektu user má zostať nezávislá, aby pôvodné meno ostalo Eva.",
       "category": "programming",
       "language": "js",
       "lines": [
-        "const user = { name: 'Eva', tags: ['qa', 'dev'] };",
+        "const user = { name: 'Eva' };",
         "const copy = user;",
         "copy.name = 'Adam';",
         "console.log(user.name);"
       ],
       "correctLine": 1,
-      "explanation": "Priradenie neskopíruje objekt, len druhý odkaz na ten istý objekt. Kópiu vytvorí napríklad { ...user }.",
+      "explanation": "Priradenie neskopíruje objekt, vytvorí len druhý odkaz na ten istý objekt. Kópiu spraví { ...user }.",
       "timeLimitSec": 45
     },
     {
       "id": "fb23",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť dĺžku textu, ktorý však môže byť null.",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia v striktnom TypeScripte má bezpečne vrátiť dĺžku textu, ktorý môže byť null.",
       "category": "programming",
       "language": "ts",
       "lines": [
@@ -382,13 +383,13 @@
         "}"
       ],
       "correctLine": 1,
-      "explanation": "Text môže byť null, preto ho kompilátor v striktnom režime odmietne. Treba ošetriť null, napríklad text?.length ?? 0.",
+      "explanation": "Text môže byť null, preto kompilátor prístup k text.length odmietne. Treba text?.length ?? 0.",
       "timeLimitSec": 45
     },
     {
       "id": "fb24",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Kompilátor TypeScriptu hlási chybu v tomto kóde.",
+      "prompt": "Ktorý riadok označí TypeScript ako chybný? Objekt user má spĺňať všetky povinné polia rozhrania User.",
       "category": "programming",
       "language": "ts",
       "lines": [
@@ -399,13 +400,13 @@
         "const user: User = { name: 'Eva' };"
       ],
       "correctLine": 4,
-      "explanation": "Objektu chýba povinná vlastnosť age, preto nezodpovedá rozhraniu User.",
+      "explanation": "Objektu user chýba povinná vlastnosť age, preto nezodpovedá rozhraniu User.",
       "timeLimitSec": 45
     },
     {
       "id": "fb25",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Kompilátor TypeScriptu hlási chybu v tomto kóde.",
+      "prompt": "Ktorý riadok označí TypeScript ako chybný? Do poľa číselných ID sa má pridať ďalšie číslo.",
       "category": "programming",
       "language": "ts",
       "lines": [
@@ -414,13 +415,13 @@
         "console.log(ids);"
       ],
       "correctLine": 1,
-      "explanation": "Do poľa čísel nemožno vložiť reťazec. Treba push(4).",
+      "explanation": "Do poľa čísel (number[]) nemožno vložiť reťazec '4'. Treba push(4).",
       "timeLimitSec": 45
     },
     {
       "id": "fb26",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Kompilátor TypeScriptu hlási chybu v tomto kóde.",
+      "prompt": "Ktorý riadok označí TypeScript ako chybný? Volanie add má sčítať dve čísla.",
       "category": "programming",
       "language": "ts",
       "lines": [
@@ -430,29 +431,29 @@
         "add(1, '2');"
       ],
       "correctLine": 3,
-      "explanation": "Druhý parameter má byť číslo, nie reťazec.",
+      "explanation": "Druhý argument '2' je reťazec, no funkcia očakáva number.",
       "timeLimitSec": 45
     },
     {
       "id": "fb27",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať 0,25.",
+      "prompt": "Ktorý riadok obsahuje chybu? Metóda má vrátiť desatinný podiel, napríklad Ratio(1, 4) = 0,25.",
       "category": "programming",
       "language": "csharp",
       "lines": [
-        "int a = 1;",
-        "int b = 4;",
-        "double ratio = a / b;",
-        "Console.WriteLine(ratio);"
+        "public double Ratio(int a, int b)",
+        "{",
+        "    return a / b;",
+        "}"
       ],
       "correctLine": 2,
-      "explanation": "Delenie dvoch int je celočíselné a dá 0. Aspoň jeden operand musí byť double, napríklad (double)a / b.",
+      "explanation": "Delenie dvoch int je celočíselné a vráti 0. Aspoň jeden operand musí byť double: (double)a / b.",
       "timeLimitSec": 45
     },
     {
       "id": "fb28",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má odstrániť číslo 2 zo zoznamu.",
+      "prompt": "Ktorý riadok spôsobí výnimku InvalidOperationException počas behu cyklu foreach?",
       "category": "programming",
       "language": "csharp",
       "lines": [
@@ -463,58 +464,58 @@
         "}"
       ],
       "correctLine": 3,
-      "explanation": "Zoznam sa nesmie meniť počas prechádzania cez foreach, program spadne na InvalidOperationException. Použi RemoveAll alebo cyklus for.",
+      "explanation": "Volanie numbers.Remove(n) mení kolekciu počas prechádzania cez foreach, čo vyhodí InvalidOperationException. Použi RemoveAll.",
       "timeLimitSec": 45
     },
     {
       "id": "fb29",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Metóda má asynchrónne stiahnuť text bez blokovania vlákna.",
+      "prompt": "Ktorý riadok obsahuje chybu? Metóda má asynchrónne počkať na odpoveď bez blokovania vlákna.",
       "category": "programming",
       "language": "csharp",
       "lines": [
-        "public async Task<string> LoadAsync()",
+        "public async Task<string> LoadAsync(HttpClient client)",
         "{",
-        "    var client = new HttpClient();",
-        "    return client.GetStringAsync(\"https://example.com\").Result;",
+        "    var task = client.GetStringAsync(\"https://example.com\");",
+        "    return task.Result;",
         "}"
       ],
       "correctLine": 3,
-      "explanation": "Vlastnosť Result blokuje vlákno a môže spôsobiť deadlock. Má sa použiť await.",
+      "explanation": "Vlastnosť Result synchronne blokuje vlákno a môže spôsobiť deadlock. Má sa použiť return await task;.",
       "timeLimitSec": 45
     },
     {
       "id": "fb30",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať meno, ak nie je prázdne.",
+      "prompt": "Ktorý riadok vyhodí NullReferenceException, ak do metódy príde null?",
       "category": "programming",
       "language": "csharp",
       "lines": [
-        "string name = null;",
-        "if (name.Length > 0)",
+        "public void PrintName(string? name)",
         "{",
-        "    Console.WriteLine(name);",
+        "    if (name.Length > 0)",
+        "    {",
+        "        Console.WriteLine(name);",
+        "    }",
         "}"
       ],
-      "correctLine": 1,
-      "explanation": "Premenná je null, takže pristupovať k Length vyhodí NullReferenceException. Treba kontrolu string.IsNullOrEmpty(name).",
+      "correctLine": 2,
+      "explanation": "Prístup k name.Length na null vyhodí NullReferenceException. Použi !string.IsNullOrEmpty(name).",
       "timeLimitSec": 45
     },
     {
       "id": "fb31",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať Rovnaké.",
+      "prompt": "Ktorý riadok obsahuje chybu? Metóda má vrátiť true aj pre hodnoty Integer 1000 a 1000.",
       "category": "programming",
       "language": "java",
       "lines": [
-        "Integer a = 1000;",
-        "Integer b = 1000;",
-        "if (a == b) {",
-        "  System.out.println(\"Rovnaké\");",
+        "boolean sameId(Integer a, Integer b) {",
+        "  return a == b;",
         "}"
       ],
-      "correctLine": 2,
-      "explanation": "Operátor == porovnáva odkazy. Čísla mimo cache (-128 až 127) sú rôzne objekty. Treba a.equals(b).",
+      "correctLine": 1,
+      "explanation": "Operátor == porovnáva odkazy. Čísla mimo cache (-128 až 127) sú rôzne objekty. Použi Objects.equals(a, b).",
       "timeLimitSec": 45
     },
     {
@@ -536,7 +537,7 @@
     {
       "id": "fb33",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať AHOJ.",
+      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať AHOJ veľkými písmenami.",
       "category": "programming",
       "language": "java",
       "lines": [
@@ -545,13 +546,13 @@
         "System.out.println(text);"
       ],
       "correctLine": 1,
-      "explanation": "Reťazce sú nemenné, toUpperCase() vracia nový reťazec, ktorý sa tu zahodil. Treba text = text.toUpperCase().",
+      "explanation": "Reťazce v Jave sú nemenné, toUpperCase() vráti nový reťazec, ktorý sa tu zahodil. Treba text = text.toUpperCase().",
       "timeLimitSec": 45
     },
     {
       "id": "fb34",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má z poľa odstrániť všetky párne čísla.",
+      "prompt": "Ktorý riadok mení zoznam počas jeho prechádzania, takže sa niektoré párne čísla preskočia?",
       "category": "programming",
       "language": "python",
       "lines": [
@@ -561,22 +562,23 @@
         "        numbers.remove(n)"
       ],
       "correctLine": 3,
-      "explanation": "Zoznam sa mení počas prechádzania, a tak sa niektoré prvky preskočia. Správne je vytvoriť nový zoznam: [n for n in numbers if n % 2].",
+      "explanation": "Odstraňovanie prvkov cez numbers.remove(n) posúva indexy počas iterácie. Lepšie je vytvoriť nový zoznam: [n for n in numbers if n % 2].",
       "timeLimitSec": 45
     },
     {
       "id": "fb35",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Program má vypísať Plnoletý, ak používateľ zadá 18 alebo viac.",
+      "prompt": "Ktorý riadok vyhodí TypeError? Parameter age_text prichádza z input() ako reťazec.",
       "category": "programming",
       "language": "python",
       "lines": [
-        "age = input('Zadaj vek: ')",
-        "if age >= 18:",
-        "    print('Plnoletý')"
+        "def is_adult(age_text):",
+        "    if age_text >= 18:",
+        "        return True",
+        "    return False"
       ],
       "correctLine": 1,
-      "explanation": "Funkcia input vracia text, porovnanie textu s číslom vyhodí TypeError. Treba int(age).",
+      "explanation": "Python nedovoľuje porovnať reťazec s číslom cez >=. Treba ho najprv previesť na int(age_text).",
       "timeLimitSec": 45
     },
     {
@@ -586,18 +588,18 @@
       "category": "programming",
       "language": "js",
       "lines": [
-        "// očakávame [1, 2, 3]",
-        "const result = ['1', '2', '3'].map(parseInt);",
+        "const raw = ['1', '2', '3'];",
+        "const result = raw.map(parseInt);",
         "console.log(result);"
       ],
       "correctLine": 1,
-      "explanation": "Metóda map posiela do parseInt aj index ako základ sústavy, výsledok je [1, NaN, NaN]. Treba x => parseInt(x, 10) alebo Number.",
+      "explanation": "Metóda map posiela do parseInt aj index ako základ sústavy, výsledok je [1, NaN, NaN]. Použi raw.map(Number).",
       "timeLimitSec": 45
     },
     {
       "id": "fb37",
       "answerType": "line",
-      "prompt": "Ktorý riadok obsahuje chybu? Počítadlo má po sto milisekundách zvýšiť count o 1.",
+      "prompt": "Ktorý riadok obsahuje chybu? Callback v setTimeout stratí väzbu na objekt counter, takže count sa nezvýši.",
       "category": "programming",
       "language": "js",
       "lines": [
@@ -610,8 +612,293 @@
         "  },",
         "};"
       ],
-      "correctLine": 4,
-      "explanation": "V bežnej funkcii nie je this objekt counter. Treba šípkovú funkciu () => { this.count++; }.",
+      "correctLine": 3,
+      "explanation": "Bežná funkcia function () má vlastné this (nie counter). Treba použiť šípkovú funkciu () => { ... }.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb38",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? SQL dotaz má vrátiť používateľov, ktorí nemajú vyplnený e-mail.",
+      "category": "programming",
+      "language": "sql",
+      "lines": [
+        "SELECT id, name",
+        "FROM users",
+        "WHERE email = NULL;"
+      ],
+      "correctLine": 2,
+      "explanation": "Porovnanie = NULL nikdy nevráti pravdu. Na kontrolu prázdnej hodnoty patrí WHERE email IS NULL.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb39",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? SQL príkaz má zmeniť cenu iba produktu s id = 42.",
+      "category": "programming",
+      "language": "sql",
+      "lines": [
+        "UPDATE products",
+        "SET price = 99;",
+        "WHERE id = 42;"
+      ],
+      "correctLine": 1,
+      "explanation": "Bodkočiarka za SET price = 99; predčasne ukončí príkaz a prepíše cenu všetkým produktom v tabuľke.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb40",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? SQL dotaz má zoradiť produkty od najdrahšieho po najlacnejší.",
+      "category": "programming",
+      "language": "sql",
+      "lines": [
+        "SELECT name, price",
+        "FROM products",
+        "ORDER BY price ASC;"
+      ],
+      "correctLine": 2,
+      "explanation": "ASC radí vzostupne (od najlacnejšieho). Od najdrahšieho treba ORDER BY price DESC.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb41",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má skontrolovať, či je vstupný zoznam prázdny.",
+      "category": "programming",
+      "language": "js",
+      "lines": [
+        "function isEmpty(items) {",
+        "  if (items.length = 0) {",
+        "    return true;",
+        "  }",
+        "  return false;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Priradenie items.length = 0 vymaže obsah poľa a vyhodnotí sa ako 0 (falsy). Má byť items.length === 0.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb42",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má zistiť, či hodnota je NaN.",
+      "category": "programming",
+      "language": "js",
+      "lines": [
+        "function isInvalidNumber(x) {",
+        "  return x === NaN;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "NaN sa nikdy nerovná samo sebe, takže x === NaN je vždy false. Použi Number.isNaN(x).",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb43",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Prepínač má pre hodnotu 1 vrátiť iba 'Pondelok', nie spadnúť do ďalšej vetvy.",
+      "category": "programming",
+      "language": "js",
+      "lines": [
+        "let label = '';",
+        "switch (day) {",
+        "  case 1:",
+        "    label = 'Pondelok';",
+        "  case 2:",
+        "    label = 'Utorok';",
+        "    break;",
+        "}"
+      ],
+      "correctLine": 3,
+      "explanation": "Za vetvou case 1 chýba break;, preto kód pokračuje (fall-through) a prepíše label na 'Utorok'.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb44",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má overiť, či používateľ zadaného mena existuje v objekte scores.",
+      "category": "programming",
+      "language": "python",
+      "lines": [
+        "def has_score(scores, name):",
+        "    if scores[name] is not None:",
+        "        return True",
+        "    return False"
+      ],
+      "correctLine": 1,
+      "explanation": "Ak kľúč name v slovníku nie je, scores[name] vyhodí KeyError. Správne je name in scores alebo scores.get(name).",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb45",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť text rozdelený podľa čiarky.",
+      "category": "programming",
+      "language": "python",
+      "lines": [
+        "def parse_tags(line):",
+        "    cleaned = line.strip()",
+        "    return cleaned.split()"
+      ],
+      "correctLine": 2,
+      "explanation": "Volanie split() bez argumentu delí podľa medzier, nie podľa čiarky. Má byť cleaned.split(',').",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb46",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Konfigurácia má byť platný JSON.",
+      "category": "programming",
+      "language": "json",
+      "lines": [
+        "{",
+        "  'host': 'localhost',",
+        "  \"port\": 3000",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "JSON vyžaduje dvojité úvodzovky pre všetky kľúče aj reťazce, jednoduché apostrofy nie sú platné.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb47",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Pravidlo má vycentrovať položky vo flex kontajneri vodorovne.",
+      "category": "programming",
+      "language": "css",
+      "lines": [
+        ".row {",
+        "  display: block;",
+        "  justify-content: center;",
+        "  gap: 12px;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Vlastnosti justify-content a gap na block elemente nefungujú. Treba display: flex;.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb48",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Skript v Bashi má nastaviť premennú PORT na 8080 a vypísať ju.",
+      "category": "programming",
+      "language": "bash",
+      "lines": [
+        "#!/bin/bash",
+        "PORT = 8080",
+        "echo \"$PORT\""
+      ],
+      "correctLine": 1,
+      "explanation": "Pri priradení v Bashi nesmú byť medzery okolo znaku =. Správne je PORT=8080.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb49",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Skript v Bashi má vypísať hodnotu premennej NAME.",
+      "category": "programming",
+      "language": "bash",
+      "lines": [
+        "NAME=\"Office\"",
+        "echo 'Vitaj $NAME'",
+        "exit 0"
+      ],
+      "correctLine": 1,
+      "explanation": "Jednoduché úvodzovky nerozvíjajú premenné, vypíše sa doslova $NAME. Treba dvojité úvodzovky.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb50",
+      "answerType": "line",
+      "prompt": "Ktorý riadok alokuje príliš malý buffer pre reťazec \"ahoj\" v jazyku C?",
+      "category": "programming",
+      "language": "c",
+      "lines": [
+        "char buf[4];",
+        "strcpy(buf, \"ahoj\");",
+        "printf(\"%s\\n\", buf);"
+      ],
+      "correctLine": 0,
+      "explanation": "Reťazec \"ahoj\" potrebuje 5 bajtov (4 znaky + ukončovací znak \\0). Pole buf[4] je o 1 bajt malé.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb51",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia v C má vrátiť 1, ak je číslo v intervale 1 až 10 vrátane.",
+      "category": "programming",
+      "language": "c",
+      "lines": [
+        "int in_range(int x) {",
+        "  return 1 <= x <= 10;",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "V C sa 1 <= x <= 10 vyhodnotí ako (1 <= x) <= 10, čo je 0 alebo 1 <= 10, teda vždy pravda. Treba x >= 1 && x <= 10.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb52",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Metóda v Jave má vypísať dĺžku mena, len ak nie je null.",
+      "category": "programming",
+      "language": "java",
+      "lines": [
+        "void show(String name) {",
+        "  if (name != null || name.length() > 0) {",
+        "    System.out.println(name.length());",
+        "  }",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Pri operátore || sa pre null vyhodnotí aj pravá strana a vyhodí NullPointerException. Má tam byť &&.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb53",
+      "answerType": "line",
+      "prompt": "Ktorý riadok označí TypeScript ako chybný? Premenná config je označená ako iba na čítanie.",
+      "category": "programming",
+      "language": "ts",
+      "lines": [
+        "const config = { retries: 3 } as const;",
+        "config.retries = 5;",
+        "console.log(config.retries);"
+      ],
+      "correctLine": 1,
+      "explanation": "Modifikátor as const urobí vlastnosť retries iba na čítanie (readonly), takže ju nemožno prepísať.",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb54",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Metóda v C# má vrátiť prvý prvok zoznamu alebo 0, ak je zoznam prázdny.",
+      "category": "programming",
+      "language": "csharp",
+      "lines": [
+        "public int FirstOrZero(List<int> items)",
+        "{",
+        "    return items.First();",
+        "}"
+      ],
+      "correctLine": 2,
+      "explanation": "LINQ metóda First() vyhodí pri prázdnom zozname InvalidOperationException. Treba použiť FirstOrDefault().",
+      "timeLimitSec": 45
+    },
+    {
+      "id": "fb55",
+      "answerType": "line",
+      "prompt": "Ktorý riadok obsahuje chybu? Funkcia má vrátiť nové pole obsahujúce iba kladné čísla.",
+      "category": "programming",
+      "language": "js",
+      "lines": [
+        "function positiveOnly(nums) {",
+        "  return nums.map((n) => n > 0);",
+        "}"
+      ],
+      "correctLine": 1,
+      "explanation": "Metóda map vráti pole hodnôt true/false. Na vyfiltrovanie prvkov treba použiť nums.filter((n) => n > 0).",
       "timeLimitSec": 45
     }
   ]

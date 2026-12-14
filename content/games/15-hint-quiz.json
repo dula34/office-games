@@ -464,6 +464,279 @@
       "correctIndex": 2,
       "explanation": "Mount Everest je s 8 849 metrami najvyššou horou sveta.",
       "timeLimitSec": 50
+    },
+    {
+      "id": "hq23",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Vznikol som v roku 2013 a používam na izoláciu funkcie jadra Linuxu.",
+        "Namiesto celého operačného systému spúšťam ľahké kontajnery.",
+        "Môj recept na zostavenie obrazu sa volá Dockerfile.",
+        "Mojím logom je modrá veľryba, ktorá na chrbte nesie kontajnery."
+      ],
+      "options": [
+        "Docker",
+        "VirtualBox",
+        "Kubernetes",
+        "Ansible"
+      ],
+      "correctIndex": 0,
+      "explanation": "Docker zpopularizoval kontajnerizáciu aplikácií."
+    },
+    {
+      "id": "hq24",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Vznikol som v roku 1995 za približne desať dní v spoločnosti Netscape.",
+        "Napriek názvu nie som príbuzný s jazykom Java.",
+        "Pôvodne som bežal len v prehliadači, dnes vďaka Node.js aj na serveroch.",
+        "Spolu s HTML a CSS tvorím trojicu základných webových technológií."
+      ],
+      "options": [
+        "JavaScript",
+        "PHP",
+        "TypeScript",
+        "Ruby"
+      ],
+      "correctIndex": 0,
+      "explanation": "Brendan Eich vytvoril JavaScript v roku 1995 pre Netscape Navigator."
+    },
+    {
+      "id": "hq25",
+      "answerType": "choice",
+      "category": "programming",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Prvýkrát ma opísal Edgar F. Codd v 70. rokoch pre relačné databázy.",
+        "Nie som klasický procedurálny jazyk, ale deklaratívny dopytovací jazyk.",
+        "Používam príkazy ako SELECT, JOIN, GROUP BY a WHERE.",
+        "Moja trojpísmenová skratka znamená Structured Query Language."
+      ],
+      "options": [
+        "SQL",
+        "XML",
+        "GraphQL",
+        "YAML"
+      ],
+      "correctIndex": 0,
+      "explanation": "SQL je štandardný jazyk na prácu s relačnými databázami."
+    },
+    {
+      "id": "hq26",
+      "answerType": "choice",
+      "category": "slovakia",
+      "timeLimitSec": 45,
+      "prompt": "Kto som?",
+      "hints": [
+        "Narodil som sa v roku 1880 v Košariskách a vyštudoval som astronómiu.",
+        "Pôsobil som vo Francúzsku, cestoval na Tahiti a stal sa generálom.",
+        "Patrím medzi hlavných zakladateľov prvej Česko-Slovenskej republiky.",
+        "Zahynul som pri leteckej nehode neďaleko Ivanky pri Dunaji a je po mne pomenované bratislavské letisko."
+      ],
+      "options": [
+        "Milan Rastislav Štefánik",
+        "Ľudovít Štúr",
+        "Alexander Dubček",
+        "Andrej Hlinka"
+      ],
+      "correctIndex": 0,
+      "explanation": "M. R. Štefánik bol astronóm, diplomat, generál a spoluzakladateľ ČSR."
+    },
+    {
+      "id": "hq27",
+      "answerType": "choice",
+      "category": "slovakia",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Moja história siaha do 12. storočia a stojím na travertínovej skale.",
+        "S rozlohou vyše 4 hektáre patrím k najväčším hradným komplexom v strednej Európe.",
+        "Od roku 1993 som zapísaný na zozname svetového dedičstva UNESCO.",
+        "Nachádzam sa na východnom Slovensku nad mestom Spišské Podhradie."
+      ],
+      "options": [
+        "Spišský hrad",
+        "Oravský hrad",
+        "Trenčiansky hrad",
+        "Bojnický zámok"
+      ],
+      "correctIndex": 0,
+      "explanation": "Spišský hrad je najrozsiahlejšia zrúcanina na Slovensku."
+    },
+    {
+      "id": "hq28",
+      "answerType": "choice",
+      "category": "film",
+      "timeLimitSec": 45,
+      "prompt": "Aký som film?",
+      "hints": [
+        "Mal som premiéru v roku 1999 a režírovali ma súrodenci Wachowskí.",
+        "Spopularizoval som spomalený efekt kamery známy ako bullet time.",
+        "Hlavná postava si musí vybrať medzi modrou a červenou tabletkou.",
+        "Programátor Neo v ňom zistí, že svet okolo neho je počítačová simulácia."
+      ],
+      "options": [
+        "Matrix",
+        "Inception",
+        "Blade Runner",
+        "Tron"
+      ],
+      "correctIndex": 0,
+      "explanation": "Matrix (1999) sa stal ikonou sci-fi kinematografie."
+    },
+    {
+      "id": "hq29",
+      "answerType": "choice",
+      "category": "film",
+      "timeLimitSec": 45,
+      "prompt": "Kto som?",
+      "hints": [
+        "Prvýkrát som sa objavil v knihe v roku 1997 a neskôr v ôsmich filmoch.",
+        "Vyrastal som pod schodmi u svojej tety a strýka.",
+        "Na čele mám jazvu v tvare blesku a hrám metlobal.",
+        "Chodil som na Rokfort a mojím najväčším nepriateľom bol Lord Voldemort."
+      ],
+      "options": [
+        "Harry Potter",
+        "Percy Jackson",
+        "Frodo Bublík",
+        "Luke Skywalker"
+      ],
+      "correctIndex": 0,
+      "explanation": "Harry Potter je hlavný hrdina knižnej a filmovej série od J. K. Rowlingovej."
+    },
+    {
+      "id": "hq30",
+      "answerType": "choice",
+      "category": "games",
+      "timeLimitSec": 45,
+      "prompt": "Kto som?",
+      "hints": [
+        "Moja prvá hra vyšla v roku 1981 pod menom Jumpman.",
+        "Podľa povolania som inštalatér a nosím červenú čiapku s písmenom M.",
+        "Mám brata v zelenom menom Luigi a často zachraňujem princeznú Peach.",
+        "Som najznámejším maskotom spoločnosti Nintendo."
+      ],
+      "options": [
+        "Mario",
+        "Sonic",
+        "Crash Bandicoot",
+        "Link"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mario vytvoril Šigeru Mijamoto a stal sa ikonou videohier."
+    },
+    {
+      "id": "hq31",
+      "answerType": "choice",
+      "category": "games",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Vyšiel som v roku 2015 v poľskom štúdiu CD Projekt RED.",
+        "Vychádzam z knižnej fantasy série od Andrzeja Sapkowského.",
+        "Moja minihra s kartami Gwent sa stala takou populárnou, že dostala vlastnú hru.",
+        "Hráš za lovca príšer Geralta z Rivie, ktorý hľadá Ciri."
+      ],
+      "options": [
+        "Zaklínač 3: Divoký hon",
+        "Skyrim",
+        "Elden Ring",
+        "Gothic"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zaklínač 3 (The Witcher 3: Wild Hunt) získal množstvo ocenení Hra roka."
+    },
+    {
+      "id": "hq32",
+      "answerType": "choice",
+      "category": "sport",
+      "timeLimitSec": 45,
+      "prompt": "Kto som?",
+      "hints": [
+        "Narodil som sa v roku 1990 v Žiline a začínal som na horskom bicykli.",
+        "Sedemkrát som vyhral zelený dres v bodovacej súťaži na Tour de France.",
+        "Tri roky po sebe (2015–2017) som sa stal majstrom sveta v cestnej cyklistike.",
+        "Svojimi víťazstvami a jazdou na zadnom kolese som pobláznil celé Slovensko."
+      ],
+      "options": [
+        "Peter Sagan",
+        "Martin Velits",
+        "Tadej Pogačar",
+        "Chris Froome"
+      ],
+      "correctIndex": 0,
+      "explanation": "Peter Sagan je trojnásobný majster sveta a sedemnásobný držiteľ zeleného dresu na Tour de France."
+    },
+    {
+      "id": "hq33",
+      "answerType": "choice",
+      "category": "sport",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Moja prvá verzia sa konala už v roku 1903 vo Francúzsku.",
+        "Trvám tri týždne a pozostávam z 21 etáp cez roviny aj alpské a pyrenejské priesmyky.",
+        "Líder celkového poradia nosí slávny žltý dres.",
+        "Končím tradične slávnostným dojazdom v Paríži a som najslávnejší cyklistický pretek sveta."
+      ],
+      "options": [
+        "Tour de France",
+        "Giro d'Italia",
+        "Vuelta a España",
+        "Paríž–Roubaix"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tour de France je najprestížnejší etapový cyklistický pretek."
+    },
+    {
+      "id": "hq34",
+      "answerType": "choice",
+      "category": "facts",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Dokončili ma v roku 1889 pri príležitosti Svetovej výstavy.",
+        "Pôvodne som mala stáť len 20 rokov, no zachránilo ma využitie ako rádiového vysielača.",
+        "V lete som vplyvom tepelnej rozťažnosti železa až o 15 centimetrov vyššia.",
+        "Som najznámejším symbolom Paríža a nesiem meno svojho staviteľa."
+      ],
+      "options": [
+        "Eiffelova veža",
+        "Socha slobody",
+        "Big Ben",
+        "Šikmá veža v Pise"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eiffelovu vežu postavil Gustave Eiffel v roku 1889."
+    },
+    {
+      "id": "hq35",
+      "answerType": "choice",
+      "category": "facts",
+      "timeLimitSec": 45,
+      "prompt": "Čo som?",
+      "hints": [
+        "Som šiestou planétou od Slnka a druhým najväčším telesom našej sústavy po Slnku a Jupiteri.",
+        "Moja priemerná hustota je nižšia ako hustota vody.",
+        "Mám viac než sto známych mesiacov vrátane veľkého Titanu.",
+        "Preslávil ma najvýraznejší systém prstencov z ľadu a kamenia."
+      ],
+      "options": [
+        "Saturn",
+        "Jupiter",
+        "Urán",
+        "Neptún"
+      ],
+      "correctIndex": 0,
+      "explanation": "Saturn je známy prstencami a hustotou nižšou než voda."
     }
   ]
 }

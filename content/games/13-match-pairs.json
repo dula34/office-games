@@ -396,27 +396,27 @@
     {
       "id": "mp14",
       "answerType": "pairs",
-      "prompt": "Spoj slovenský hrad alebo zámok s obcou, pod ktorou stojí.",
+      "prompt": "Spoj známu slovenskú pamiatku s mestom, v ktorom sa nachádza.",
       "category": "slovakia",
       "pairs": [
         {
-          "left": "Spišský hrad",
-          "right": "Spišské Podhradie"
+          "left": "Dóm svätej Alžbety",
+          "right": "Košice"
         },
         {
-          "left": "Oravský hrad",
-          "right": "Oravský Podzámok"
+          "left": "Hrad Devín",
+          "right": "Bratislava"
         },
         {
-          "left": "Krásna Hôrka",
-          "right": "Krásnohorské Podhradie"
+          "left": "Múzeum SNP",
+          "right": "Banská Bystrica"
         },
         {
-          "left": "Bojnický zámok",
-          "right": "Bojnice"
+          "left": "Katedrála sv. Emeráma",
+          "right": "Nitra"
         }
       ],
-      "explanation": "Spišský hrad patrí do svetového dedičstva UNESCO.",
+      "explanation": "Dóm sv. Alžbety v Košiciach, Devín v Bratislave, Múzeum SNP v Banskej Bystrici a Katedrála sv. Emeráma v Nitre.",
       "timeLimitSec": 50
     },
     {
@@ -438,15 +438,15 @@
           "right": "Parné turbíny"
         },
         {
-          "left": "Ján Andrej Segner",
-          "right": "Segnerovo koleso"
+          "left": "Ján Bahýľ",
+          "right": "Vrtuľník"
         },
         {
           "left": "Jozef Maximilián Petzval",
           "right": "Fotografický objektív"
         }
       ],
-      "explanation": "Slovenskí vynálezcovia, ktorých meno poznal celý svet.",
+      "explanation": "Banič (padák), Murgaš (bezdrôtový telegraf), Stodola (parné turbíny), Bahýľ (vrtuľník), Petzval (objektív).",
       "timeLimitSec": 50
     },
     {
@@ -592,11 +592,11 @@
           "right": "Nemčina"
         },
         {
-          "left": "Obrigado",
+          "left": "Bom dia",
           "right": "Portugalčina"
         }
       ],
-      "explanation": "Bonjour a hola znamenajú dobrý deň, obrigado je ďakujem.",
+      "explanation": "Bonjour (francúzština), Hola (španielčina), Ciao (taliančina), Guten Tag (nemčina), Bom dia (portugalčina).",
       "timeLimitSec": 50
     },
     {
@@ -688,6 +688,318 @@
       ],
       "explanation": "Základné dátové typy väčšiny jazykov.",
       "timeLimitSec": 50
+    },
+    {
+      "id": "mp24",
+      "answerType": "pairs",
+      "category": "programming",
+      "timeLimitSec": 50,
+      "prompt": "Spoj štandardný sieťový port s protokolom.",
+      "pairs": [
+        {
+          "left": "22",
+          "right": "SSH"
+        },
+        {
+          "left": "80",
+          "right": "HTTP"
+        },
+        {
+          "left": "443",
+          "right": "HTTPS"
+        },
+        {
+          "left": "53",
+          "right": "DNS"
+        }
+      ],
+      "explanation": "SSH používa port 22, DNS 53, HTTP 80 a HTTPS 443."
+    },
+    {
+      "id": "mp25",
+      "answerType": "pairs",
+      "category": "programming",
+      "timeLimitSec": 50,
+      "prompt": "Spoj HTTP metódu s jej typickým významom v REST API.",
+      "pairs": [
+        {
+          "left": "GET",
+          "right": "Načítať údaje"
+        },
+        {
+          "left": "POST",
+          "right": "Vytvoriť záznam"
+        },
+        {
+          "left": "PUT",
+          "right": "Nahradiť záznam"
+        },
+        {
+          "left": "DELETE",
+          "right": "Odstrániť záznam"
+        }
+      ],
+      "explanation": "GET číta, POST vytvára, PUT nahrádza a DELETE maže zdroj."
+    },
+    {
+      "id": "mp26",
+      "answerType": "pairs",
+      "category": "programming",
+      "timeLimitSec": 50,
+      "prompt": "Spoj programovací jazyk s typickým súborovým rozšírením.",
+      "pairs": [
+        {
+          "left": "Python",
+          "right": ".py"
+        },
+        {
+          "left": "TypeScript",
+          "right": ".ts"
+        },
+        {
+          "left": "C#",
+          "right": ".cs"
+        },
+        {
+          "left": "Rust",
+          "right": ".rs"
+        }
+      ],
+      "explanation": "Python (.py), TypeScript (.ts), C# (.cs) a Rust (.rs)."
+    },
+    {
+      "id": "mp27",
+      "answerType": "pairs",
+      "category": "film",
+      "timeLimitSec": 50,
+      "prompt": "Spoj slávnu hlášku s filmom.",
+      "pairs": [
+        {
+          "left": "I'll be back",
+          "right": "Terminátor"
+        },
+        {
+          "left": "May the Force be with you",
+          "right": "Star Wars"
+        },
+        {
+          "left": "Život je ako bonboniéra",
+          "right": "Forrest Gump"
+        },
+        {
+          "left": "Houston, máme problém",
+          "right": "Apollo 13"
+        }
+      ],
+      "explanation": "Kultové hlášky z filmov Terminátor, Star Wars, Forrest Gump a Apollo 13."
+    },
+    {
+      "id": "mp28",
+      "answerType": "pairs",
+      "category": "film",
+      "timeLimitSec": 50,
+      "prompt": "Spoj seriál s fiktívnym miestom alebo prostredím.",
+      "pairs": [
+        {
+          "left": "Stranger Things",
+          "right": "Hawkins"
+        },
+        {
+          "left": "Hra o tróny",
+          "right": "Západozem"
+        },
+        {
+          "left": "Simpsonovci",
+          "right": "Springfield"
+        },
+        {
+          "left": "The Office",
+          "right": "Dunder Mifflin"
+        }
+      ],
+      "explanation": "Hawkins (Stranger Things), Západozem (GoT), Springfield (Simpsonovci), Dunder Mifflin (The Office)."
+    },
+    {
+      "id": "mp29",
+      "answerType": "pairs",
+      "category": "games",
+      "timeLimitSec": 50,
+      "prompt": "Spoj hru s jej hlavným herným žánrom.",
+      "pairs": [
+        {
+          "left": "Counter-Strike",
+          "right": "Taktická strieľačka (FPS)"
+        },
+        {
+          "left": "Civilization",
+          "right": "Ťahová stratégia"
+        },
+        {
+          "left": "FIFA / EA FC",
+          "right": "Športový simulátor"
+        },
+        {
+          "left": "The Sims",
+          "right": "Simulátor života"
+        }
+      ],
+      "explanation": "CS je FPS, Civilization ťahová stratégia, EA FC šport a The Sims simulátor života."
+    },
+    {
+      "id": "mp30",
+      "answerType": "pairs",
+      "category": "games",
+      "timeLimitSec": 50,
+      "prompt": "Spoj herný predmet alebo prvok s hrou, z ktorej pochádza.",
+      "pairs": [
+        {
+          "left": "Creeper",
+          "right": "Minecraft"
+        },
+        {
+          "left": "Pokéball",
+          "right": "Pokémon"
+        },
+        {
+          "left": "Portal Gun",
+          "right": "Portal"
+        },
+        {
+          "left": "Triforce",
+          "right": "The Legend of Zelda"
+        }
+      ],
+      "explanation": "Creeper (Minecraft), Pokéball (Pokémon), Portal Gun (Portal) a Triforce (Zelda)."
+    },
+    {
+      "id": "mp31",
+      "answerType": "pairs",
+      "category": "sport",
+      "timeLimitSec": 50,
+      "prompt": "Spoj slovenského športovca s jeho športom.",
+      "pairs": [
+        {
+          "left": "Peter Sagan",
+          "right": "Cyklistika"
+        },
+        {
+          "left": "Zdeno Chára",
+          "right": "Ľadový hokej"
+        },
+        {
+          "left": "Marek Hamšík",
+          "right": "Futbal"
+        },
+        {
+          "left": "Matej Tóth",
+          "right": "Chôdza"
+        }
+      ],
+      "explanation": "Sagan (cyklistika), Chára (hokej), Hamšík (futbal), Tóth (olympijský víťaz v chôdzi)."
+    },
+    {
+      "id": "mp32",
+      "answerType": "pairs",
+      "category": "sport",
+      "timeLimitSec": 50,
+      "prompt": "Spoj trofej alebo súťaž so športom.",
+      "pairs": [
+        {
+          "left": "Stanley Cup",
+          "right": "Ľadový hokej"
+        },
+        {
+          "left": "Tour de France",
+          "right": "Cyklistika"
+        },
+        {
+          "left": "Liga majstrov UEFA",
+          "right": "Futbal"
+        },
+        {
+          "left": "Davis Cup",
+          "right": "Tenis"
+        }
+      ],
+      "explanation": "Stanley Cup (NHL), Tour de France (cyklistika), Liga majstrov (futbal), Davis Cup (tenis)."
+    },
+    {
+      "id": "mp33",
+      "answerType": "pairs",
+      "category": "slovakia",
+      "timeLimitSec": 50,
+      "prompt": "Spoj slovenský región s jeho typickým mestom.",
+      "pairs": [
+        {
+          "left": "Liptov",
+          "right": "Liptovský Mikuláš"
+        },
+        {
+          "left": "Orava",
+          "right": "Dolný Kubín"
+        },
+        {
+          "left": "Šariš",
+          "right": "Prešov"
+        },
+        {
+          "left": "Zemplín",
+          "right": "Michalovce"
+        }
+      ],
+      "explanation": "Liptovský Mikuláš (Liptov), Dolný Kubín (Orava), Prešov (Šariš), Michalovce (Zemplín)."
+    },
+    {
+      "id": "mp34",
+      "answerType": "pairs",
+      "category": "slovakia",
+      "timeLimitSec": 50,
+      "prompt": "Spoj slovenskú jaskyňu s jej zaujímavosťou alebo druhom.",
+      "pairs": [
+        {
+          "left": "Dobšinská jaskyňa",
+          "right": "Ľadová jaskyňa"
+        },
+        {
+          "left": "Ochtinská jaskyňa",
+          "right": "Aragonitová jaskyňa"
+        },
+        {
+          "left": "Demänovská jaskyňa slobody",
+          "right": "Nízke Tatry"
+        },
+        {
+          "left": "Belianska jaskyňa",
+          "right": "Vysoké Tatry"
+        }
+      ],
+      "explanation": "Dobšinská je ľadová, Ochtinská aragonitová, Demänovská v Nízkych a Belianska vo Vysokých Tatrách."
+    },
+    {
+      "id": "mp35",
+      "answerType": "pairs",
+      "category": "facts",
+      "timeLimitSec": 50,
+      "prompt": "Spoj menu s krajinou, kde sa ňou platí.",
+      "pairs": [
+        {
+          "left": "Jen",
+          "right": "Japonsko"
+        },
+        {
+          "left": "Frank",
+          "right": "Švajčiarsko"
+        },
+        {
+          "left": "Zlotý",
+          "right": "Poľsko"
+        },
+        {
+          "left": "Forint",
+          "right": "Maďarsko"
+        }
+      ],
+      "explanation": "Japonský jen, švajčiarsky frank, poľský zlotý a maďarský forint."
     }
   ]
 }

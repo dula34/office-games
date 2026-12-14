@@ -81,17 +81,17 @@
     {
       "id": "rb06",
       "answerType": "choice",
-      "prompt": "Rebus: 🦵 + ⚽ = ?",
+      "prompt": "Rebus: ⚡ + 🏃 = ?",
       "options": [
-        "Basketbal",
-        "Volejbal",
-        "Futbal",
-        "Hádzaná"
+        "Maratón",
+        "Šprint",
+        "Plávanie",
+        "Skok do výšky"
       ],
-      "correctIndex": 2,
-      "explanation": "Noha + lopta = futbal.",
+      "correctIndex": 1,
+      "explanation": "Rýchly ako blesk + beh = šprint.",
       "timeLimitSec": 40,
-      "category": "facts"
+      "category": "sport"
     },
     {
       "id": "rb07",

@@ -100,7 +100,7 @@
         "Mačka",
         "Kôň",
         "Slon",
-        "Modrá veloryba"
+        "Modrá veľryba"
       ],
       "explanation": "Modrá veloryba je najväčšie zviera, aké kedy žilo.",
       "timeLimitSec": 45
@@ -195,15 +195,15 @@
     {
       "id": "so14",
       "answerType": "order",
-      "prompt": "Zoraď HTTP stavové kódy vzostupne.",
+      "prompt": "Zoraď HTTP stavy podľa ich číselného kódu od najnižšieho po najvyšší.",
       "category": "programming",
       "items": [
-        "200 – OK",
-        "301 – Presunuté",
-        "404 – Nenájdené",
-        "500 – Chyba servera"
+        "OK (úspech)",
+        "Trvalé presmerovanie",
+        "Stránka nenájdená",
+        "Vnútorná chyba servera"
       ],
-      "explanation": "Kódy sa zoraďujú podľa čísla: 200, 301, 404, 500.",
+      "explanation": "200 (OK), 301 (Moved Permanently), 404 (Not Found), 500 (Internal Server Error).",
       "timeLimitSec": 45
     },
     {
@@ -339,6 +339,175 @@
       ],
       "explanation": "Zmeny sa najprv pripravia, potom uložia do histórie a nakoniec odošlú na server.",
       "timeLimitSec": 45
+    },
+    {
+      "id": "so24",
+      "answerType": "order",
+      "category": "programming",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď časové zložitosti algoritmov od najrýchlejšej po najpomalšiu.",
+      "items": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)",
+        "O(2ⁿ)"
+      ],
+      "explanation": "Konštantná, logaritmická, lineárna, kvadratická a exponenciálna zložitosť."
+    },
+    {
+      "id": "so25",
+      "answerType": "order",
+      "category": "programming",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď webové technológie podľa roku vzniku, od najstaršej.",
+      "items": [
+        "HTML",
+        "JavaScript",
+        "Docker",
+        "Kubernetes"
+      ],
+      "explanation": "HTML (1991), JavaScript (1995), Docker (2013), Kubernetes (2014)."
+    },
+    {
+      "id": "so26",
+      "answerType": "order",
+      "category": "film",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď animované filmy od najstaršieho po najnovší.",
+      "items": [
+        "Leví kráľ",
+        "Toy Story",
+        "Shrek",
+        "Ľadové kráľovstvo"
+      ],
+      "explanation": "Leví kráľ (1994), Toy Story (1995), Shrek (2001), Ľadové kráľovstvo (2013)."
+    },
+    {
+      "id": "so27",
+      "answerType": "order",
+      "category": "film",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď diely série Pán prsteňov a Hobit podľa roku premiéry v kinách.",
+      "items": [
+        "Spoločenstvo prsteňa",
+        "Dve veže",
+        "Návrat kráľa",
+        "Hobit: Neočakávaná cesta"
+      ],
+      "explanation": "2001, 2002, 2003 a Hobit v roku 2012."
+    },
+    {
+      "id": "so28",
+      "answerType": "order",
+      "category": "games",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď slávne videoherné série podľa roku prvého dielu, od najstaršej.",
+      "items": [
+        "The Legend of Zelda",
+        "DOOM",
+        "Grand Theft Auto",
+        "Counter-Strike"
+      ],
+      "explanation": "Zelda (1986), DOOM (1993), GTA (1997), Counter-Strike (1999)."
+    },
+    {
+      "id": "so29",
+      "answerType": "order",
+      "category": "games",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď hry podľa roku vydania, od najstaršej.",
+      "items": [
+        "Half-Life",
+        "World of Warcraft",
+        "Skyrim",
+        "Cyberpunk 2077"
+      ],
+      "explanation": "Half-Life (1998), WoW (2004), Skyrim (2011), Cyberpunk 2077 (2020)."
+    },
+    {
+      "id": "so30",
+      "answerType": "order",
+      "category": "sport",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď grandslamové tenisové turnaje v poradí, ako sa hrajú počas kalendárneho roka.",
+      "items": [
+        "Australian Open",
+        "Roland Garros",
+        "Wimbledon",
+        "US Open"
+      ],
+      "explanation": "Január (Melbourne), máj/jún (Paríž), júl (Londýn) a august/september (New York)."
+    },
+    {
+      "id": "so31",
+      "answerType": "order",
+      "category": "sport",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď športy podľa počtu hráčov jedného tímu na ihrisku/ploche, od najmenšieho.",
+      "items": [
+        "Basketbal",
+        "Volejbal",
+        "Hádzaná",
+        "Futbal"
+      ],
+      "explanation": "Basketbal (5), volejbal (6), hádzaná (7) a futbal (11)."
+    },
+    {
+      "id": "so32",
+      "answerType": "order",
+      "category": "slovakia",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď slovenské vrchy podľa nadmorskej výšky, od najnižšieho po najvyšší.",
+      "items": [
+        "Kamzík",
+        "Veľký Rozsutec",
+        "Ďumbier",
+        "Gerlachovský štít"
+      ],
+      "explanation": "Kamzík (439 m), Veľký Rozsutec (1610 m), Ďumbier (2043 m), Gerlachovský štít (2655 m)."
+    },
+    {
+      "id": "so33",
+      "answerType": "order",
+      "category": "slovakia",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď slovenské krajské mestá podľa nadmorskej výšky, od najnižšieho po najvyššie.",
+      "items": [
+        "Bratislava",
+        "Nitra",
+        "Košice",
+        "Žilina"
+      ],
+      "explanation": "Bratislava (~140 m), Nitra (~190 m), Košice (~208 m), Žilina (~342 m)."
+    },
+    {
+      "id": "so34",
+      "answerType": "order",
+      "category": "facts",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď oceány podľa rozlohy, od najmenšieho po najväčší.",
+      "items": [
+        "Severný ľadový oceán",
+        "Indický oceán",
+        "Atlantický oceán",
+        "Tichý oceán"
+      ],
+      "explanation": "Od najmenšieho Severného ľadového až po najväčší Tichý oceán."
+    },
+    {
+      "id": "so35",
+      "answerType": "order",
+      "category": "facts",
+      "timeLimitSec": 45,
+      "prompt": "Zoraď hudobné nosiče podľa toho, kedy sa začali masovo používať, od najstaršieho.",
+      "items": [
+        "Vinylová platňa",
+        "Audiokazeta",
+        "CD",
+        "Streaming"
+      ],
+      "explanation": "Vinyl (40.–50. roky), kazeta (60.–70. roky), CD (80. roky), streaming (2000+)."
     }
   ]
 }

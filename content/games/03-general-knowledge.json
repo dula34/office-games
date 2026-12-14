@@ -1611,16 +1611,16 @@
     {
       "id": "gk108",
       "answerType": "choice",
-      "prompt": "Ktorý hrad je rozlohou najväčší na Slovensku?",
+      "prompt": "Ktorý slovenský národný park je najstarší?",
       "category": "slovakia",
       "options": [
-        "Bratislavský hrad",
-        "Spišský hrad",
-        "Oravský hrad",
-        "Devín"
+        "Tatranský národný park (TANAP)",
+        "Slovenský raj",
+        "Pieninský národný park",
+        "Nízke Tatry"
       ],
-      "correctIndex": 1,
-      "explanation": "Spišský hrad je zapísaný aj v zozname UNESCO.",
+      "correctIndex": 0,
+      "explanation": "TANAP bol vyhlásený už v roku 1949 ako prvý národný park na Slovensku.",
       "timeLimitSec": 30
     },
     {
@@ -1656,46 +1656,46 @@
     {
       "id": "gk111",
       "answerType": "choice",
-      "prompt": "Ktorý prvok má chemickú značku Fe?",
+      "prompt": "Ktorý chemický prvok má značku Au?",
       "category": "facts",
       "options": [
-        "Fluór",
-        "Železo",
-        "Fosfor",
-        "Francium"
+        "Zlato",
+        "Striebro",
+        "Hliník",
+        "Meď"
       ],
-      "correctIndex": 1,
-      "explanation": "Z latinského ferrum.",
+      "correctIndex": 0,
+      "explanation": "Značka Au pochádza z latinského názvu aurum (zlato).",
       "timeLimitSec": 30
     },
     {
       "id": "gk112",
       "answerType": "choice",
-      "prompt": "Ktorá firma vyrába konzoly PlayStation?",
+      "prompt": "Ktorá firma stojí za hernou konzolou Nintendo Switch?",
       "category": "games",
       "options": [
-        "Microsoft",
         "Nintendo",
-        "Sony",
-        "Sega"
+        "Sega",
+        "Valve",
+        "Atari"
       ],
-      "correctIndex": 2,
-      "explanation": "Prvý PlayStation vyšiel v roku 1994.",
+      "correctIndex": 0,
+      "explanation": "Japonská firma Nintendo uviedla Switch v roku 2017.",
       "timeLimitSec": 30
     },
     {
       "id": "gk113",
       "answerType": "choice",
-      "prompt": "Ktoré mesto je druhým najväčším mestom Slovenska?",
+      "prompt": "Ktorá rieka preteká mestom Banská Bystrica?",
       "category": "slovakia",
       "options": [
-        "Prešov",
+        "Hron",
+        "Váh",
         "Nitra",
-        "Košice",
-        "Žilina"
+        "Hornád"
       ],
-      "correctIndex": 2,
-      "explanation": "Košice majú okolo 220-tisíc obyvateľov.",
+      "correctIndex": 0,
+      "explanation": "Hron je druhá najdlhšia rieka Slovenska a preteká priamo Banskou Bystricou.",
       "timeLimitSec": 30
     },
     {
@@ -1716,31 +1716,31 @@
     {
       "id": "gk115",
       "answerType": "choice",
-      "prompt": "Kto namaľoval Monu Lisu?",
+      "prompt": "Kto namaľoval slávny obraz Hviezdna noc?",
       "category": "facts",
       "options": [
-        "Michelangelo",
-        "Leonardo da Vinci",
-        "Rafael",
-        "Botticelli"
+        "Vincent van Gogh",
+        "Pablo Picasso",
+        "Claude Monet",
+        "Salvador Dalí"
       ],
-      "correctIndex": 1,
-      "explanation": "Obraz vznikol začiatkom 16. storočia.",
+      "correctIndex": 0,
+      "explanation": "Holandský maliar Vincent van Gogh namaľoval Hviezdnu noc v roku 1889.",
       "timeLimitSec": 30
     },
     {
       "id": "gk116",
       "answerType": "choice",
-      "prompt": "Koľko hráčov má jeden futbalový tím na ihrisku?",
+      "prompt": "Koľko hráčov jedného tímu je naraz na ľade v hokeji pri plnom počte (vrátane brankára)?",
       "category": "sport",
       "options": [
-        "9",
-        "10",
-        "11",
-        "12"
+        "6",
+        "5",
+        "7",
+        "8"
       ],
-      "correctIndex": 2,
-      "explanation": "Vrátane brankára.",
+      "correctIndex": 0,
+      "explanation": "V ľadovom hokeji hrá za jeden tím 5 korčuliarov a 1 brankár, spolu 6 hráčov.",
       "timeLimitSec": 30
     },
     {
