@@ -62,8 +62,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0;
-  padding: 0;
+  /* Room for focus outlines, which a scrolling box would otherwise cut off. */
+  margin: -4px;
+  padding: 4px;
   border: 0;
 }
 
