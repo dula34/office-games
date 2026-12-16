@@ -20,7 +20,7 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, highlights and awards, final results.
 - Player screens fit a phone without scrolling (checked down to 375x667): compact dashboard grid, a
   picture that shrinks to the free space, pinned answer and next buttons.
-- Dark, light and auto theme. Everything survives reloads, lost connections and server restarts.
+- Dark theme everywhere; players can switch to light or auto in the avatar menu. Everything survives reloads, lost connections and server restarts.
 
 ## Quick start (development)
 
@@ -125,7 +125,7 @@ When creating a game the host chooses:
   teammate contributed (the player who submitted an answer gets the credit).
 - **Ranking** (big screen and host panel): one animated list with the avatar, members, progress in percent,
   correct and wrong answers and the score of every team; rows slide when the order changes.
-- **Theme** follows the device by default; the switch and "leave game" open from the team picture.
+- **Theme** is dark by default; the icon switch and "leave game" open from the team picture.
 - **Team names**: players name the team they create (no generated names); teams placed automatically are
   numbered ("Tím 1").
 - **Big screen highlights**: lead changes, streaks of correct answers, perfect games and bonus runs, plus live
