@@ -9,13 +9,15 @@
 }
 
 .theme {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  opacity: 0.6;
+}
+
+.theme:hover,
+.theme:focus-within {
+  opacity: 1;
 }
 
 @media (max-width: 640px) {

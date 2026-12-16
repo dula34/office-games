@@ -1,5 +1,4 @@
 import { useHostStore } from '../../host/hostStore';
-import { sk } from '../../i18n/sk';
 import { HostControl } from '../host/HostControl';
 import { HostCreateSession } from '../host/HostCreateSession';
 import { HostLogin } from '../host/HostLogin';
@@ -20,7 +19,6 @@ export function HostPage() {
         <HostCreateSession token={token} />
       )}
       <div className={styles.theme}>
-        <span>{sk.theme.appearance}</span>
         <ThemeSwitcher />
       </div>
     </main>

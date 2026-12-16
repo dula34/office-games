@@ -100,8 +100,15 @@
 }
 
 .theme {
-  display: flex;
-  justify-content: flex-end;
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  opacity: 0.6;
+}
+
+.theme:hover,
+.theme:focus-within {
+  opacity: 1;
 }
 
 .lobby {
