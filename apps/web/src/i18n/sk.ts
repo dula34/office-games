@@ -117,6 +117,7 @@ export const sk = {
     finished: 'Hra skončila. Gratulujeme!',
     leave: 'Odísť z hry',
     teammates: 'V tíme',
+    settings: 'Nastavenia',
     you: 'ty',
     points: (n: number) => `${n} b`,
   },
@@ -265,6 +266,15 @@ export const sk = {
     noTeam: 'Bez tímu',
     sessionLost: 'Hru sme nenašli. Vytvor novú.',
     logout: 'Odhlásiť',
+  },
+  stats: {
+    title: 'Štatistika tímu',
+    progress: 'Postup tímu v otázkach',
+    progressHint: (done: number, total: number) => `Vyriešených ${done} z ${total} otázok`,
+    correct: 'Správne',
+    wrong: 'Nesprávne',
+    expired: 'Bez odpovede',
+    points: 'Body',
   },
   standings: {
     progress: 'Postup tímu',

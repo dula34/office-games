@@ -65,6 +65,7 @@ export class PlayService {
       return {
         teamId,
         teamName: team.name,
+        teamAvatar: team.avatar,
         members: session.players
           .filter((player) => player.teamId === teamId)
           .map((player) => ({ id: player.id, name: player.name })),

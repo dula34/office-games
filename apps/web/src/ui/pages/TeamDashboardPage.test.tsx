@@ -14,6 +14,7 @@ vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 const dashboard = {
   teamId: 't1',
   teamName: 'Foxes',
+  teamAvatar: 'fox',
   members: [
     { id: 'p1', name: 'Marek' },
     { id: 'p2', name: 'Jana' },
@@ -97,6 +98,15 @@ describe('TeamDashboardPage', () => {
     expect(usePlayerStore.getState().identity).not.toBeNull();
   });
 
+  it('shows the team statistics with what each teammate contributed', async () => {
+    renderDashboard();
+
+    expect(await screen.findByText('Štatistika tímu')).toBeInTheDocument();
+    expect(screen.getByText('50 %')).toBeInTheDocument();
+    expect(screen.getByRole('row', { name: /Marek \(ty\) 2 1 240/ })).toBeInTheDocument();
+    expect(screen.getByRole('row', { name: /Jana 1 1 110/ })).toBeInTheDocument();
+  });
+
   it('shows elapsed time instead of a countdown when the game has no time limit', async () => {
     vi.mocked(playerApi.dashboard).mockResolvedValue({
       ...dashboard,
@@ -109,7 +119,7 @@ describe('TeamDashboardPage', () => {
 
     expect(await screen.findByText('Uplynulo')).toBeInTheDocument();
     expect(screen.getByText('2:05')).toBeInTheDocument();
-    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Zostávajúci čas session')).not.toBeInTheDocument();
   });
 
   it('offers the bonus game only when it is unlocked', async () => {

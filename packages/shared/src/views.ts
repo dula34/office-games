@@ -136,6 +136,7 @@ export interface TeamStatsView {
 export interface TeamDashboardView {
   teamId: string;
   teamName: string;
+  teamAvatar: string;
   /** Everyone currently in the team, so players can see who they play with. */
   members: { id: string; name: string }[];
   score: number;

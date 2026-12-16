@@ -17,6 +17,8 @@ import { ConnectionBadge } from '../components/ConnectionBadge';
 import { GameIcon } from '../components/GameIcon';
 import { ProgressBar } from '../components/ProgressBar';
 import { Screen } from '../components/Screen';
+import { TeamAvatar } from '../components/TeamAvatar';
+import { TeamStatsCard } from '../components/TeamStatsCard';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './TeamDashboardPage.module.css';
 
@@ -149,6 +151,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
     <Screen fit>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
+        <TeamAvatar avatar={view.teamAvatar} />
         <h1 className={styles.teamName}>{view.teamName}</h1>
         <span className={styles.rank}>
           <span className={styles.label}>{sk.dashboard.rank}</span> {view.rank}.
@@ -173,20 +176,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
         )}
       </Card>
 
-      <div className={styles.members} aria-label={sk.dashboard.teammates}>
-        <span className={styles.label}>{sk.dashboard.teammates}</span>
-        <ul className={styles.memberList}>
-          {view.members.map((member) => (
-            <li
-              key={member.id}
-              className={member.id === identity.playerId ? styles.me : styles.member}
-            >
-              {member.name}
-              {member.id === identity.playerId ? ` (${sk.dashboard.you})` : ''}
-            </li>
-          ))}
-        </ul>
-      </div>
+      <TeamStatsCard stats={view.stats} meId={identity.playerId} />
 
       {banner && (
         <p role="status" className={styles.banner}>
@@ -260,14 +250,19 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       </section>
 
       <footer className={styles.footer}>
-        <ThemeSwitcher />
-        <Button
-          variant="ghost"
-          className={styles.leave}
-          onClick={() => confirm.ask(leaveRequest, leaveGame)}
-        >
-          {sk.dashboard.leave}
-        </Button>
+        <details className={styles.settings}>
+          <summary>{sk.dashboard.settings}</summary>
+          <div className={styles.settingsBody}>
+            <ThemeSwitcher />
+            <Button
+              variant="ghost"
+              className={styles.leave}
+              onClick={() => confirm.ask(leaveRequest, leaveGame)}
+            >
+              {sk.dashboard.leave}
+            </Button>
+          </div>
+        </details>
       </footer>
       {confirm.dialog}
     </Screen>
