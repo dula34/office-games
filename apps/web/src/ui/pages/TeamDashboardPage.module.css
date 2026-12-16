@@ -187,3 +187,12 @@
   grid-column: 1 / -1;
   border-left-color: var(--gold);
 }
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+.tools > :last-child {
+  flex: 1;
+}

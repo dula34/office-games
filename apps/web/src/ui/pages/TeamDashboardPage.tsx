@@ -153,8 +153,10 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
         <AvatarMenu avatar={view.teamAvatar}>
-          <ThemeSwitcher />
-          <SoundToggle />
+          <div className={styles.tools}>
+            <ThemeSwitcher />
+            <SoundToggle />
+          </div>
           <Button
             variant="ghost"
             className={styles.leave}

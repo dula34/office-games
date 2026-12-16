@@ -9,13 +9,19 @@ describe('ThemeSwitcher', () => {
     useThemeStore.setState({ mode: 'auto' });
   });
 
-  it('applies and stores the chosen theme', () => {
+  it('steps through light, dark and back to auto, storing the choice', () => {
     render(<ThemeSwitcher />);
+    const button = () => screen.getByRole('button', { name: /^Téma:/ });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Svetlá' }));
-
+    fireEvent.click(button());
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(localStorage.getItem('office-games-theme')).toBe('light');
-    expect(screen.getByRole('button', { name: 'Svetlá' })).toHaveAttribute('aria-pressed', 'true');
+    expect(button()).toHaveAccessibleName('Téma: Svetlá. Prepnúť na: Tmavá');
+
+    fireEvent.click(button());
+    expect(document.documentElement.dataset.theme).toBe('dark');
+
+    fireEvent.click(button());
+    expect(localStorage.getItem('office-games-theme')).toBe('auto');
   });
 });
