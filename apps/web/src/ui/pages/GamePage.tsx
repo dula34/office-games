@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import type { AnswerDto } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
+import { useResultFeedback } from '../../hooks/useResultFeedback';
 import { useAnswerClaim } from '../../hooks/useAnswerClaim';
 import { formatClock, useCountdown, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
@@ -12,6 +13,7 @@ import { useRealtime } from '../../realtime/useRealtime';
 import { AnswerPanel } from '../components/AnswerPanel';
 import { Button, ButtonLink } from '../components/Button';
 import { Card } from '../components/Card';
+import { Confetti } from '../components/Confetti';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { HintPanel } from '../components/HintPanel';
 import { MediaView } from '../components/MediaView';
@@ -92,6 +94,17 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
     run(() => playerApi.revealHint(sessionId, teamId, gameId, questionId));
   const submit = (questionId: string, answer: AnswerDto) =>
     run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
+
+  useResultFeedback(state?.lastResult ?? null, state?.streak ?? 0);
+
+  // Confetti only for a game that was finished right here, not for one opened again later.
+  const sawQuestion = useRef(false);
+  const [finishedLive, setFinishedLive] = useState(false);
+  useEffect(() => {
+    if (!state) return;
+    if (state.question) sawQuestion.current = true;
+    else if (sawQuestion.current) setFinishedLive(true);
+  }, [state]);
 
   const claimAnswer = useAnswerClaim(
     {
@@ -177,9 +190,18 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           <Card className={styles.done}>
             <h1 className={styles.doneTitle}>{sk.game.completedTitle}</h1>
             <p>{sk.game.completedText(state.points)}</p>
+            {state.total > 0 && state.streak === state.total && (
+              <p className={styles.perfect}>{sk.cheers.perfectGame}</p>
+            )}
           </Card>
+          {finishedLive && state.points > 0 && <Confetti />}
           {lastResult && (
-            <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
+            <RevealPanel
+              reveal={lastResult}
+              ownAnswer={lastResult.submittedBy === playerId}
+              celebrate
+              streak={state.streak}
+            />
           )}
           {/* Same spot as "next question", so the main button never jumps. */}
           <div className={styles.actions}>
@@ -227,7 +249,12 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
         </div>
       ) : lastResult ? (
         <div className={styles.reveal}>
-          <RevealPanel reveal={lastResult} ownAnswer={lastResult.submittedBy === playerId} />
+          <RevealPanel
+            reveal={lastResult}
+            ownAnswer={lastResult.submittedBy === playerId}
+            celebrate
+            streak={state.streak}
+          />
           <div className={styles.actions}>
             <Button disabled={busy || !running} onClick={() => openQuestion(question.id)}>
               {sk.game.next(question.index + 1, state.total)}

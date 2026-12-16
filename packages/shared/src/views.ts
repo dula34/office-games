@@ -87,6 +87,8 @@ export interface GameStateView {
   points: number;
   question: PublicQuestionView | null;
   lastResult: RevealView | null;
+  /** Correct answers in a row at the end of this game, for the celebration. */
+  streak: number;
   /** The teammate who is composing an answer right now; others wait for them. */
   answering: AnsweringView | null;
 }

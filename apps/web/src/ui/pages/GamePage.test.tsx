@@ -40,6 +40,7 @@ const gameState = {
   points: 0,
   question,
   lastResult: null,
+  streak: 0,
   answering: null,
   serverTimeMs: 0,
 };
@@ -136,5 +137,54 @@ describe('GamePage answer lock', () => {
     fireEvent.pointerDown(await screen.findByRole('radio', { name: /Bratislava/ }));
 
     expect(await screen.findByText('Jana práve odpovedá, počkaj chvíľu.')).toBeInTheDocument();
+  });
+});
+
+describe('GamePage result feedback', () => {
+  const revealed = (streak: number, isCorrect = true) => ({
+    ...gameState,
+    streak,
+    question: { ...question, opened: false, remainingMs: null },
+    lastResult: {
+      questionId: 'q0',
+      category: null,
+      prompt: 'Predchádzajúca',
+      answerType: 'choice' as const,
+      options: ['A', 'B'],
+      outcome: 'ANSWERED' as const,
+      isCorrect,
+      basePoints: 100,
+      bonusPoints: 10,
+      points: 110,
+      givenAnswer: { type: 'choice' as const, index: 0 },
+      correctAnswer: { type: 'choice' as const, index: 0 },
+      explanation: '',
+      submittedBy: 'p1',
+    },
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    vi.mocked(playerApi.dashboard).mockResolvedValue(dashboard as never);
+  });
+
+  it('shows a remark and the streak flame for a correct answer', async () => {
+    vi.mocked(playerApi.game).mockResolvedValue(revealed(4) as never);
+    renderGame();
+
+    expect(await screen.findByText('Správne!')).toBeInTheDocument();
+    expect(screen.getByText(/🔥 4 v rade/)).toBeInTheDocument();
+  });
+
+  it('shows no flame for a wrong answer', async () => {
+    vi.mocked(playerApi.game).mockResolvedValue(revealed(0, false) as never);
+    renderGame();
+
+    expect(await screen.findByText('Nesprávne')).toBeInTheDocument();
+    expect(screen.queryByText(/v rade/)).not.toBeInTheDocument();
   });
 });

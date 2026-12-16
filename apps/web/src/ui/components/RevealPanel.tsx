@@ -1,4 +1,7 @@
 import type { AnswerDto, RevealView } from '@office-games/shared';
+import { useEffect, useState } from 'react';
+import { isFastAnswer, pickCheer } from '../../feedback/cheers';
+import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
 import { CATEGORY_LABELS, sk } from '../../i18n/sk';
 import { Card } from './Card';
 import { PromptText } from './PromptText';
@@ -10,6 +13,10 @@ interface RevealPanelProps {
   ownAnswer: boolean;
   /** Teammate who answered; when given it replaces the generic "you or a teammate" line. */
   answeredByName?: string | null;
+  /** Play the result animation and show a remark; the review of old answers stays calm. */
+  celebrate?: boolean;
+  /** Correct answers in a row, shown as a flame from three on. */
+  streak?: number;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -25,17 +32,43 @@ function same(a: AnswerDto | null, b: AnswerDto | null): boolean {
   return a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function RevealPanel({ reveal, ownAnswer, answeredByName }: RevealPanelProps) {
+const STREAK_BADGE_FROM = 3;
+
+export function RevealPanel({
+  reveal,
+  ownAnswer,
+  answeredByName,
+  celebrate = false,
+  streak = 0,
+}: RevealPanelProps) {
+  // Points count up from zero when the result is new.
+  const [target, setTarget] = useState(celebrate ? 0 : reveal.points);
+  useEffect(() => setTarget(reveal.points), [reveal.points]);
+  const shownPoints = useAnimatedNumber(target);
+
   const verdict = reveal.outcome === 'EXPIRED' ? 'expired' : reveal.isCorrect ? 'correct' : 'wrong';
   const title = { correct: sk.game.correct, wrong: sk.game.wrong, expired: sk.game.expired }[
     verdict
   ];
 
+  const cheer = celebrate
+    ? pickCheer(verdict, reveal.questionId, isFastAnswer(reveal.basePoints, reveal.bonusPoints))
+    : null;
+  const motion = celebrate ? (verdict === 'correct' ? styles.pop : styles.shake) : '';
+
   return (
     <div className={styles.panel}>
-      <Card className={`${styles.banner} ${styles[verdict]}`} aria-live="polite">
+      <Card className={`${styles.banner} ${styles[verdict]} ${motion}`} aria-live="polite">
         <span className={styles.title}>{title}</span>
-        <span className={styles.points}>+{reveal.points} b</span>
+        <span className={styles.points}>+{shownPoints} b</span>
+        {cheer && (
+          <span className={styles.cheer}>
+            {cheer}
+            {verdict === 'correct' && streak >= STREAK_BADGE_FROM && (
+              <span className={styles.streak}> · {sk.cheers.streak(streak)}</span>
+            )}
+          </span>
+        )}
         {reveal.points > 0 && (
           <span className={styles.detail}>
             {sk.game.breakdown(reveal.basePoints, reveal.bonusPoints)}

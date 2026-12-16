@@ -11,6 +11,7 @@ import {
   progressStatus,
   revealHint,
   submitAnswer,
+  trailingCorrect,
 } from './gameProgress.js';
 import type { ChoiceQuestion, Game } from './question.js';
 
@@ -196,5 +197,19 @@ describe('hints', () => {
 
     const plain = openQuestion(createProgress('t1', game), 0);
     expect(() => revealHint(plain, q1)).toThrow(DomainError);
+  });
+});
+
+describe('trailingCorrect', () => {
+  it('counts the correct answers at the end and resets on a miss', () => {
+    let progress = openQuestion(createProgress('t1', game), 0);
+    expect(trailingCorrect(progress)).toBe(0);
+
+    progress = submitAnswer(progress, q1, correct, 'p1', 1000).progress;
+    expect(trailingCorrect(progress)).toBe(1);
+
+    progress = openQuestion(progress, 2000);
+    progress = submitAnswer(progress, q2, wrong, 'p1', 3000).progress;
+    expect(trailingCorrect(progress)).toBe(0);
   });
 });

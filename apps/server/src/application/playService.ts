@@ -10,6 +10,7 @@ import {
   questionDeadlineMs,
   revealHint,
   submitAnswer,
+  trailingCorrect,
   type AnswerRecord,
   type GameProgress,
 } from '../domain/gameProgress.js';
@@ -455,6 +456,7 @@ export class PlayService {
           ? publicQuestion(current, index, progress, activeMs)
           : null,
       lastResult: lastRecord && lastQuestion ? reveal(lastQuestion, lastRecord) : null,
+      streak: progress ? trailingCorrect(progress) : 0,
       answering: this.answeringOf(session, teamId, current?.id),
     };
   }

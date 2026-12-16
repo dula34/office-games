@@ -93,6 +93,21 @@ describe('PlayService', () => {
     expect(wolves.id).not.toBe(foxes.id);
   });
 
+  it('reports the streak of correct answers in the game state', async () => {
+    const { app, sessionId, foxes, marek } = await setup();
+    await app.playService.openGame(sessionId, foxes.id, 'quiz');
+    const opened = await app.playService.openQuestion(sessionId, foxes.id, 'quiz', 'qz1');
+    const rightIndex = opened.question?.options?.indexOf('Bratislava') ?? -1;
+
+    await app.playService.submitAnswer(sessionId, foxes.id, 'quiz', marek.id, 'qz1', {
+      type: 'choice',
+      index: rightIndex,
+    });
+    const state = await app.playService.openGame(sessionId, foxes.id, 'quiz');
+
+    expect(state.streak).toBe(1);
+  });
+
   it('rejects answers from players of another team', async () => {
     const { app, sessionId, foxes, jana } = await setup();
     await app.playService.openGame(sessionId, foxes.id, 'quiz');

@@ -130,6 +130,11 @@ When creating a game the host chooses:
   numbered ("Tím 1").
 - **Big screen highlights**: lead changes, streaks of correct answers, perfect games and bonus runs, plus live
   awards (MVP, lightning, streak, accuracy). Everything is derived from the answers.
+- **Result feedback**: a correct answer pops and counts the points up with a short remark ("Bleskovo!" for a
+  big speed bonus); a wrong one shakes. Three or more correct answers in a row show a flame, and a game
+  finished here fires confetti. Animations respect the device's reduced-motion setting.
+- **Sound and vibration** (off by default): synthesized jingles for correct, wrong and streak results plus a
+  short vibration, switched on per device from the menu under the team picture. No audio files are shipped.
 - **Answer lock**: the first teammate to touch the open question is shown to the others ("Jana is answering"),
   who wait; the claim expires after 20 s without a heartbeat and is released when the answer is sent.
 - **Sorting and pairing** questions can be answered by dragging (a handle for sorting, an item onto its

@@ -65,6 +65,13 @@ export function progressPoints(progress: GameProgress): number {
   return progress.records.reduce((sum, record) => sum + record.points, 0);
 }
 
+/** How many of the latest answers in a row were correct (0 after a wrong or missed one). */
+export function trailingCorrect(progress: GameProgress): number {
+  let streak = 0;
+  for (let i = progress.records.length - 1; i >= 0 && progress.records[i]?.isCorrect; i--) streak++;
+  return streak;
+}
+
 export function lastScoredAtActiveMs(progress: GameProgress): number | null {
   const scored = progress.records.filter((record) => record.points > 0);
   return scored.length === 0

@@ -122,6 +122,19 @@ export const sk = {
     you: 'ty',
     points: (n: number) => `${n} b`,
   },
+  cheers: {
+    fast: 'Bleskovo!',
+    correct: ['Skvelé!', 'Presne tak!', 'Bingo!', 'To sedí!', 'Výborne!'],
+    wrong: ['Nabudúce!', 'Skoro!', 'Tentoraz nie.', 'To sa stáva.'],
+    expired: ['Ďalšia bude vaša!', 'Čas ubehol.'],
+    streak: (count: number) => `🔥 ${count} v rade`,
+    perfectGame: 'Bez jedinej chyby!',
+  },
+  sound: {
+    label: 'Zvuk a vibrácie',
+    on: 'Zapnuté',
+    off: 'Vypnuté',
+  },
   game: {
     start: 'Spustiť otázku',
     startHint: (seconds: number) =>

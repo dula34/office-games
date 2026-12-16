@@ -19,6 +19,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { Screen } from '../components/Screen';
 import { AvatarMenu } from '../components/AvatarMenu';
 import { TeamStatsCard } from '../components/TeamStatsCard';
+import { SoundToggle } from '../components/SoundToggle';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './TeamDashboardPage.module.css';
 
@@ -153,6 +154,7 @@ function Dashboard({ identity }: { identity: TeamMember }) {
       <header className={styles.header}>
         <AvatarMenu avatar={view.teamAvatar}>
           <ThemeSwitcher />
+          <SoundToggle />
           <Button
             variant="ghost"
             className={styles.leave}

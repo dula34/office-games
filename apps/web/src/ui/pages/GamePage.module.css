@@ -161,3 +161,9 @@
 .more[open] summary {
   margin-bottom: 8px;
 }
+
+.perfect {
+  margin: 0;
+  font-weight: 700;
+  color: var(--gold);
+}
