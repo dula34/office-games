@@ -111,6 +111,28 @@ export interface BonusView {
   points: number;
 }
 
+export interface MemberStatsView {
+  id: string;
+  name: string;
+  answered: number;
+  correct: number;
+  wrong: number;
+  points: number;
+}
+
+/** How a team is doing: answers by outcome, how far through its questions, and per member. */
+export interface TeamStatsView {
+  answered: number;
+  correct: number;
+  wrong: number;
+  /** Questions that timed out without an answer. */
+  expired: number;
+  totalQuestions: number;
+  /** Resolved questions (answered or expired) as a share of all of the team's questions. */
+  progressPct: number;
+  members: MemberStatsView[];
+}
+
 export interface TeamDashboardView {
   teamId: string;
   teamName: string;
@@ -126,10 +148,12 @@ export interface TeamDashboardView {
   elapsedMs: number;
   games: GameSummaryView[];
   bonus: BonusView;
+  stats: TeamStatsView;
 }
 
 export interface RankedTeamView {
   teamId: string;
+  stats: Omit<TeamStatsView, 'members'>;
   score: number;
   lastScoredAtActiveMs: number | null;
   completedGames: number;

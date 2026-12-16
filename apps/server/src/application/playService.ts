@@ -19,6 +19,7 @@ import type { BonusStartView, BonusView } from './views.js';
 import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js';
 import { isGameActive, teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
+import { teamStats } from './teamStats.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import type {
   GameStateView,
@@ -67,6 +68,7 @@ export class PlayService {
         members: session.players
           .filter((player) => player.teamId === teamId)
           .map((player) => ({ id: player.id, name: player.name })),
+        stats: teamStats(session, teamId, allProgress),
         score: ranking?.score ?? 0,
         rank: ranking?.rank ?? session.teams.length,
         sessionStatus: session.status,

@@ -21,6 +21,7 @@ import {
 } from '../domain/session.js';
 import type { RankedTeam } from '../domain/leaderboard.js';
 import { computeLeaderboard } from './standings.js';
+import { teamStats } from './teamStats.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import { isCompleted, progressPoints, type GameProgress } from '../domain/gameProgress.js';
 import type { BonusRun } from '../domain/bonus.js';
@@ -435,7 +436,10 @@ export class SessionService {
       leaderboardHidden: session.leaderboardHidden,
       joinQrVisible: session.joinQrVisible,
       teams: session.teams.map((team) => teamSummary(session, team)),
-      leaderboard: computeLeaderboard(session, progress, runs),
+      leaderboard: computeLeaderboard(session, progress, runs).map((entry) => {
+        const { members: _members, ...stats } = teamStats(session, entry.teamId, progress);
+        return { ...entry, stats };
+      }),
       activity: recentActivity(session, progress, games, runs),
     };
     return { overview, progress, games };

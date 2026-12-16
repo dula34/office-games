@@ -11,6 +11,15 @@ vi.mock('../../api/playerApi', async (importOriginal) => {
 });
 vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 
+const noStats = {
+  answered: 0,
+  correct: 0,
+  wrong: 0,
+  expired: 0,
+  totalQuestions: 20,
+  progressPct: 0,
+};
+
 const base: SessionOverviewView = {
   sessionId: 's1',
   pin: '123456',
@@ -31,8 +40,22 @@ const base: SessionOverviewView = {
     { id: 't2', name: 'Wolves', avatar: 'wolf', memberCount: 3, members: ['Eva', 'Ivo', 'Jan'] },
   ],
   leaderboard: [
-    { teamId: 't2', score: 300, lastScoredAtActiveMs: 5_000, completedGames: 1, rank: 1 },
-    { teamId: 't1', score: 120, lastScoredAtActiveMs: 9_000, completedGames: 0, rank: 2 },
+    {
+      teamId: 't2',
+      stats: { ...noStats, answered: 8, correct: 6, wrong: 2, progressPct: 40 },
+      score: 300,
+      lastScoredAtActiveMs: 5_000,
+      completedGames: 1,
+      rank: 1,
+    },
+    {
+      teamId: 't1',
+      stats: { ...noStats, answered: 3, correct: 1, wrong: 2, progressPct: 15 },
+      score: 120,
+      lastScoredAtActiveMs: 9_000,
+      completedGames: 0,
+      rank: 2,
+    },
   ],
   activity: [
     {

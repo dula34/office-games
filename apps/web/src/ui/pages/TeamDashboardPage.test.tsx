@@ -18,6 +18,18 @@ const dashboard = {
     { id: 'p1', name: 'Marek' },
     { id: 'p2', name: 'Jana' },
   ],
+  stats: {
+    answered: 5,
+    correct: 3,
+    wrong: 2,
+    expired: 1,
+    totalQuestions: 12,
+    progressPct: 50,
+    members: [
+      { id: 'p1', name: 'Marek', answered: 3, correct: 2, wrong: 1, points: 240 },
+      { id: 'p2', name: 'Jana', answered: 2, correct: 1, wrong: 1, points: 110 },
+    ],
+  },
   score: 120,
   rank: 2,
   sessionStatus: 'RUNNING' as const,
