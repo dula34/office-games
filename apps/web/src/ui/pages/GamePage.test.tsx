@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
 import { usePlayerStore } from '../../player/playerStore';
+import { playEffect } from '../../sound/effects';
+import { useSoundStore } from '../../sound/soundStore';
 import { GamePage } from './GamePage';
 
 vi.mock('../../api/playerApi', async (importOriginal) => {
@@ -19,6 +21,11 @@ vi.mock('../../api/playerApi', async (importOriginal) => {
     },
   };
 });
+vi.mock('../../sound/effects', () => ({
+  playEffect: vi.fn(),
+  vibrate: vi.fn(),
+  unlockAudio: vi.fn(),
+}));
 vi.mock('../../realtime/useRealtime', () => ({ useRealtime: () => 'open' }));
 
 const question = {
@@ -187,6 +194,41 @@ describe('GamePage result feedback', () => {
 
     expect(await screen.findByText('Nesprávne')).toBeInTheDocument();
     expect(screen.queryByText(/v rade/)).not.toBeInTheDocument();
+  });
+});
+
+describe('GamePage sound on opening', () => {
+  it('stays silent for a result that was already there when the screen opened', async () => {
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    useSoundStore.setState({ enabled: true });
+    vi.mocked(playerApi.dashboard).mockResolvedValue(dashboard as never);
+    vi.mocked(playerApi.game).mockResolvedValue({
+      ...gameState,
+      question: { ...question, opened: false, remainingMs: null },
+      lastResult: {
+        questionId: 'q0',
+        category: null,
+        prompt: 'Stará otázka',
+        answerType: 'choice',
+        options: ['A', 'B'],
+        outcome: 'ANSWERED',
+        isCorrect: true,
+        basePoints: 100,
+        bonusPoints: 0,
+        points: 100,
+        givenAnswer: { type: 'choice', index: 0 },
+        correctAnswer: { type: 'choice', index: 0 },
+        explanation: '',
+        submittedBy: 'p1',
+      },
+    } as never);
+    renderGame();
+
+    await screen.findByText('Správne!');
+    expect(playEffect).not.toHaveBeenCalled();
+    useSoundStore.setState({ enabled: false });
   });
 });
 

@@ -96,7 +96,7 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
   const submit = (questionId: string, answer: AnswerDto) =>
     run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
 
-  useResultFeedback(state?.lastResult ?? null, state?.streak ?? 0);
+  useResultFeedback(state?.lastResult ?? null, state?.streak ?? 0, Boolean(state));
 
   // Confetti only for a game that was finished right here, not for one opened again later.
   const sawQuestion = useRef(false);

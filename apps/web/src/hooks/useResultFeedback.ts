@@ -14,14 +14,20 @@ function effectFor(reveal: RevealView, streak: number): EffectKind {
 
 /**
  * Plays a sound and vibrates when a new result shows up while the player is on the screen.
- * A result that was already there when the screen opened stays silent.
+ * A result that was already there when the screen opened stays silent; `loaded` tells the hook
+ * that the first state has arrived, so a result fetched a moment after opening counts as old.
  */
-export function useResultFeedback(reveal: RevealView | null, streak: number): void {
+export function useResultFeedback(
+  reveal: RevealView | null,
+  streak: number,
+  loaded: boolean,
+): void {
   const enabled = useSoundStore((state) => state.enabled);
   const seen = useRef<string | null | undefined>(undefined);
   const id = reveal?.questionId ?? null;
 
   useEffect(() => {
+    if (!loaded) return;
     const previous = seen.current;
     seen.current = id;
     if (previous === undefined || id === null || id === previous || !reveal || !enabled) return;
@@ -29,5 +35,5 @@ export function useResultFeedback(reveal: RevealView | null, streak: number): vo
     playEffect(kind);
     vibrate(kind);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, loaded]);
 }
