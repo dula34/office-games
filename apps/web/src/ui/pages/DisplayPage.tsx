@@ -15,7 +15,6 @@ import { HighlightFeed } from '../components/HighlightFeed';
 import { QrCode } from '../components/QrCode';
 import { Standings } from '../components/Standings';
 import { TeamAvatar } from '../components/TeamAvatar';
-import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './DisplayPage.module.css';
 
 /** The projector defaults to the dark theme unless someone picked a theme on this device. */
@@ -54,9 +53,6 @@ export function DisplayPage() {
   return (
     <main className={styles.screen}>
       <ConnectionBadge state={connection} />
-      <div className={styles.tools}>
-        <ThemeSwitcher />
-      </div>
       {view.status === 'LOBBY' ? (
         <Lobby view={view} />
       ) : (
