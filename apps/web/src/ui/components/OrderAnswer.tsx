@@ -57,8 +57,7 @@ export function OrderAnswer({ items, order, disabled, onChange }: OrderAnswerPro
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.hint}>{sk.game.orderHint}</p>
-      <ol className={styles.list} ref={list}>
+      <ol className={styles.list} ref={list} aria-label={sk.game.orderHint}>
         {order.map((itemIndex, position) => {
           const text = items[itemIndex] as string;
           const dragged = drag?.itemIndex === itemIndex;

@@ -108,9 +108,10 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
 
   const { question, lastResult } = state;
   const sessionStatus = dashboard.data.sessionStatus;
+  const gameTitle = dashboard.data.games.find((g) => g.gameId === gameId)?.title;
 
   return (
-    <Screen fit>
+    <Screen fit dense>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
         <ButtonLink
@@ -121,23 +122,22 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
         >
           ‹ {sk.back}
         </ButtonLink>
+        <div className={styles.gameLine}>
+          <strong>{gameTitle}</strong>
+          {question && (
+            <span>
+              {sk.dashboard.questionOf(
+                !question.opened && lastResult ? question.index : question.index + 1,
+                state.total,
+              )}
+            </span>
+          )}
+        </div>
         <div className={styles.stats}>
           <span className={styles.session}>{formatClock(sessionClock.ms)}</span>
           <span className={styles.score}>{dashboard.data.score} b</span>
         </div>
       </header>
-
-      <div className={styles.gameLine}>
-        <strong>{dashboard.data.games.find((g) => g.gameId === gameId)?.title}</strong>
-        {question && (
-          <span>
-            {sk.dashboard.questionOf(
-              !question.opened && lastResult ? question.index : question.index + 1,
-              state.total,
-            )}
-          </span>
-        )}
-      </div>
 
       {sessionStatus !== 'RUNNING' && (
         <p role="status" className={styles.notice}>
@@ -214,9 +214,7 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
       ) : (
         <div className={styles.reveal}>
           <Card className={styles.intro}>
-            <h1 className={styles.introTitle}>
-              {dashboard.data.games.find((g) => g.gameId === gameId)?.title}
-            </h1>
+            <h1 className={styles.introTitle}>{gameTitle}</h1>
             <p>{sk.game.startHint(question.timeLimitSec)}</p>
           </Card>
           <div className={styles.actions}>

@@ -15,7 +15,6 @@ interface LineAnswerProps {
 export function LineAnswer({ lines, language, picked, disabled, onPick }: LineAnswerProps) {
   return (
     <div className={styles.wrap}>
-      <p className={styles.hint}>{sk.game.lineHint}</p>
       <LanguageCaption language={language} />
       <div className={styles.code} role="radiogroup" aria-label={sk.game.lineHint}>
         {lines.map((line, index) => (

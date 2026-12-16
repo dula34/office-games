@@ -1,9 +1,16 @@
 .badge {
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
+  position: fixed;
+  top: calc(2px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
   background: var(--warn-bg);
   color: var(--warn);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
 }

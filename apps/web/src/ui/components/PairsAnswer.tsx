@@ -85,8 +85,7 @@ export function PairsAnswer({
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.hint}>{sk.game.pairsHint}</p>
-      <div className={styles.columns}>
+      <div className={styles.columns} aria-label={sk.game.pairsHint}>
         <ul className={styles.column} aria-label={sk.game.pairsLeft}>
           {left.map((text, index) => (
             <li key={text}>
