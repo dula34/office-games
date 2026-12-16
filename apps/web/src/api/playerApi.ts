@@ -35,7 +35,7 @@ export const playerApi = {
     name: string;
     playerId?: string;
     teamId?: string;
-    createTeam?: { name?: string };
+    createTeam?: { name?: string; avatar?: string };
   }) => request<JoinResponse>('POST', '/api/join', body),
 
   /** The player's own situation: team (if any), lobby teams and capacity. */
@@ -45,8 +45,12 @@ export const playerApi = {
       `/api/sessions/${sessionId}/players/${playerId}`,
     ),
 
-  createTeam: (sessionId: string, playerId: string, name?: string) =>
-    playerRequest<SessionDto>('POST', `/api/sessions/${sessionId}/teams`, { playerId, name }),
+  createTeam: (sessionId: string, playerId: string, name?: string, avatar?: string) =>
+    playerRequest<SessionDto>('POST', `/api/sessions/${sessionId}/teams`, {
+      playerId,
+      name,
+      avatar,
+    }),
 
   leave: (sessionId: string, playerId: string) =>
     playerRequest<SessionDto>('POST', `/api/sessions/${sessionId}/leave`, { playerId }),

@@ -105,14 +105,25 @@ describe('JoinPage', () => {
     fireEvent.change(screen.getByLabelText('Názov tímu (nepovinný)'), {
       target: { value: 'Orly ' },
     });
+    fireEvent.click(screen.getByRole('radio', { name: 'Sova' }));
     fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
 
     await waitFor(() => expect(playerApi.join).toHaveBeenCalled());
     expect(playerApi.join).toHaveBeenCalledWith({
       pin: '123456',
       name: 'Marek',
-      createTeam: { name: 'Orly' },
+      createTeam: { name: 'Orly', avatar: 'owl' },
     });
+  });
+
+  it('shows who is in each team and blocks avatars that are already worn', async () => {
+    renderJoin('/?pin=123456');
+    fillBasics();
+
+    expect(await screen.findByText('Ben, Eva')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: 'Nový tím' }));
+    expect(screen.getByRole('radio', { name: 'Líška' })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: 'Medveď' })).toBeChecked();
   });
 
   it('joins without a team by default, to be placed automatically at the start', async () => {

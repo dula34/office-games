@@ -74,7 +74,7 @@ describe('player without a team', () => {
       target: { value: ' Orly ' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť tím' }));
-    await waitFor(() => expect(playerApi.createTeam).toHaveBeenCalledWith('s1', 'p1', 'Orly'));
+    await waitFor(() => expect(playerApi.createTeam).toHaveBeenCalledWith('s1', 'p1', 'Orly', 'bear'));
   });
 
   it('only explains the situation in automatic mode', async () => {

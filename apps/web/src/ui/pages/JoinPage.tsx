@@ -5,7 +5,10 @@ import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
 import { sk } from '../../i18n/sk';
 import { usePlayerStore } from '../../player/playerStore';
+import { pickAvatar } from '@office-games/shared';
+import { AvatarPicker } from '../components/AvatarPicker';
 import { Button } from '../components/Button';
+import { TeamLabel } from '../components/TeamRoster';
 import { Screen } from '../components/Screen';
 import styles from './JoinPage.module.css';
 
@@ -30,6 +33,7 @@ function JoinForm() {
   const [name, setName] = useState('');
   const [choice, setChoice] = useState<TeamChoice>({ kind: 'any' });
   const [teamName, setTeamName] = useState('');
+  const [avatar, setAvatar] = useState<string | null>(null);
   const [lobby, setLobby] = useState<SessionOverviewView | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -73,7 +77,9 @@ function JoinForm() {
         ...(lobby.teamSelection === 'PLAYERS' &&
           choice.kind === 'team' && { teamId: choice.teamId }),
         ...(lobby.teamSelection === 'PLAYERS' &&
-          choice.kind === 'new' && { createTeam: { name: teamName.trim() } }),
+          choice.kind === 'new' && {
+            createTeam: { name: teamName.trim(), avatar: freeAvatar },
+          }),
       });
       setIdentity({
         sessionId: session.id,
@@ -89,6 +95,10 @@ function JoinForm() {
       setBusy(false);
     }
   };
+
+  const takenAvatars = lobby?.teams.map((team) => team.avatar) ?? [];
+  const freeAvatar =
+    avatar !== null && !takenAvatars.includes(avatar) ? avatar : pickAvatar(takenAvatars);
 
   const choosing =
     lobby !== null && lobby.status !== 'FINISHED' && lobby.teamSelection === 'PLAYERS';
@@ -144,10 +154,12 @@ function JoinForm() {
                 className={picked ? styles.teamPicked : styles.team}
                 onClick={() => setChoice({ kind: 'team', teamId: team.id })}
               >
-                <span>{team.name}</span>
-                <span className={styles.count}>
-                  {full ? sk.join.teamFull : sk.join.teamCount(team.memberCount, lobby.maxTeamSize)}
-                </span>
+                <TeamLabel
+                  team={team}
+                  detail={
+                    full ? sk.join.teamFull : sk.join.teamCount(team.memberCount, lobby.maxTeamSize)
+                  }
+                />
               </button>
             );
           })}
@@ -161,6 +173,9 @@ function JoinForm() {
           >
             <span>{sk.join.newTeam}</span>
           </button>
+          {choice.kind === 'new' && (
+            <AvatarPicker value={freeAvatar} taken={takenAvatars} onChange={setAvatar} />
+          )}
           {choice.kind === 'new' && (
             <label className={styles.field}>
               <span>{sk.join.newTeamName}</span>

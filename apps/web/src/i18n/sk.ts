@@ -41,6 +41,7 @@ export const sk = {
     pin: 'PIN',
     name: 'Tvoja prezývka',
     pickTeam: 'Vyber si tím',
+    pickAvatar: 'Obrázok tímu',
     members: (count: number) =>
       count === 1 ? '1 hráč' : count >= 2 && count < 5 ? `${count} hráči` : `${count} hráčov`,
     submit: 'Pripojiť sa',

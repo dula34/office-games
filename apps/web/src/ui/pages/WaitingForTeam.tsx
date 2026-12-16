@@ -6,7 +6,10 @@ import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
 import { usePlayerStore, type PlayerIdentity } from '../../player/playerStore';
 import { useRealtime } from '../../realtime/useRealtime';
+import { pickAvatar } from '@office-games/shared';
+import { AvatarPicker } from '../components/AvatarPicker';
 import { Button } from '../components/Button';
+import { TeamLabel } from '../components/TeamRoster';
 import { Card } from '../components/Card';
 import { useConfirm } from '../components/ConfirmDialog';
 import { leaveRequest } from '../components/confirmRequests';
@@ -24,6 +27,7 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
   );
   const connection = useRealtime(identity.sessionId, null, me.reload);
   const [newName, setNewName] = useState('');
+  const [avatar, setAvatar] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,8 +36,7 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
     if (teamId) setIdentity({ ...identity, teamId });
   }, [teamId, identity, setIdentity]);
 
-  const gone =
-    me.error instanceof ApiError && (me.error.status === 404 || me.error.status === 401);
+  const gone = me.error instanceof ApiError && (me.error.status === 404 || me.error.status === 401);
   useEffect(() => {
     if (gone) leave();
   }, [gone, leave]);
@@ -54,6 +57,9 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
   };
 
   const state = me.data;
+  const takenAvatars = state?.teams.map((team) => team.avatar) ?? [];
+  const freeAvatar =
+    avatar !== null && !takenAvatars.includes(avatar) ? avatar : pickAvatar(takenAvatars);
   const canChoose = state?.teamSelection === 'PLAYERS' && state.status === 'LOBBY';
   const message = !state
     ? sk.loading
@@ -89,18 +95,21 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
                     act(() => playerApi.chooseTeam(identity.sessionId, identity.playerId, team.id))
                   }
                 >
-                  <span>{team.name}</span>
-                  <span className={styles.count}>
-                    {full
-                      ? sk.waiting.full
-                      : sk.join.teamCount(team.memberCount, state.maxTeamSize)}
-                  </span>
+                  <TeamLabel
+                    team={team}
+                    detail={
+                      full
+                        ? sk.waiting.full
+                        : sk.join.teamCount(team.memberCount, state.maxTeamSize)
+                    }
+                  />
                 </Button>
               );
             })}
           </section>
 
           <Card className={styles.create}>
+            <AvatarPicker value={freeAvatar} taken={takenAvatars} onChange={setAvatar} />
             <label className={styles.field}>
               <span>{sk.join.newTeamName}</span>
               <input
@@ -114,7 +123,12 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
               disabled={busy}
               onClick={() =>
                 act(() =>
-                  playerApi.createTeam(identity.sessionId, identity.playerId, newName.trim()),
+                  playerApi.createTeam(
+                    identity.sessionId,
+                    identity.playerId,
+                    newName.trim(),
+                    freeAvatar,
+                  ),
                 )
               }
             >
