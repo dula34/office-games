@@ -6,8 +6,8 @@ import { loadConfig } from '../../config.js';
 import { JsonContentRepository } from './jsonContentRepository.js';
 import { findMissingMedia } from './mediaValidation.js';
 
-/** The host form defaults to 20 questions per game, so every game must offer at least that many. */
-const MIN_QUESTIONS_PER_GAME = 20;
+/** The host form defaults to 6 questions per game, so every game must offer at least that many. */
+const MIN_QUESTIONS_PER_GAME = 6;
 const config = loadConfig({});
 
 describe('shipped content', () => {

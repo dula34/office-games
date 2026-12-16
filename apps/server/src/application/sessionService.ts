@@ -1,7 +1,5 @@
 import {
-  estimateGameSeconds,
   QUESTION_CATEGORIES,
-  requiredMinutes,
   type QuestionCategory,
 } from '@office-games/shared';
 import { DomainError } from '../domain/errors.js';
@@ -127,31 +125,6 @@ export class SessionService {
       throw new DomainError('INVALID_ARGUMENT', 'The chosen topics contain no questions');
     }
     validateQuestionLimits({ questionLimit, gameLimits }, sizes);
-    if (command.durationMinutes !== null) {
-      const topics = categories ?? QUESTION_CATEGORIES;
-      const totalSeconds = games
-        .filter((game) => enabledGames === null || enabledGames.includes(game.id))
-        .reduce(
-          (sum, game) =>
-            sum +
-            estimateGameSeconds(
-              {
-                categoryCounts: countByCategory(game.questions),
-                categorySeconds: secondsByCategory(game.questions),
-              },
-              topics,
-              gameLimits[game.id] ?? questionLimit,
-            ),
-          0,
-        );
-      const minimum = requiredMinutes(totalSeconds);
-      if (command.durationMinutes < minimum) {
-        throw new DomainError(
-          'INVALID_ARGUMENT',
-          `The game needs at least ${minimum} minutes for the chosen questions`,
-        );
-      }
-    }
     const session = createSession({
       id: ids.newId(),
       pin: await this.newUniquePin(),

@@ -17,8 +17,8 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import styles from './Host.module.css';
 
-const DEFAULT_QUESTIONS_PER_GAME = 20;
-const DEFAULT_MINUTES = 60;
+const DEFAULT_QUESTIONS_PER_GAME = 6;
+const DEFAULT_MINUTES = 35;
 const MAX_MINUTES = 480;
 
 const MODES: { value: TeamSelection; title: string; hint: string }[] = [
@@ -37,7 +37,6 @@ export function HostCreateSession({ token }: { token: string }) {
   const setToken = useHostStore((state) => state.setToken);
   const [games, setGames] = useState<GameInfoView[]>([]);
   const [minutes, setMinutes] = useState(String(DEFAULT_MINUTES));
-  const [minutesTouched, setMinutesTouched] = useState(false);
   const [noTimer, setNoTimer] = useState(false);
   const [teamSize, setTeamSize] = useState('4');
   const [noTeamLimit, setNoTeamLimit] = useState(false);
@@ -76,15 +75,8 @@ export function HostCreateSession({ token }: { token: string }) {
       .reduce((sum, game) => sum + estimateGameSeconds(game, topics, questionsWanted(game)), 0),
   );
 
-  // Until the host types a duration, suggest one that fits the chosen questions.
-  useEffect(() => {
-    if (minutesTouched) return;
-    const suggested = Math.ceil(neededMinutes / 5) * 5;
-    setMinutes(String(Math.min(MAX_MINUTES, Math.max(DEFAULT_MINUTES, suggested))));
-  }, [minutesTouched, neededMinutes]);
-
-  const minutesOk =
-    noTimer || (validCount(minutes, MAX_MINUTES) && Number(minutes) >= neededMinutes);
+  const minutesOk = noTimer || validCount(minutes, MAX_MINUTES);
+  const shorterThanRecommended = !noTimer && minutesOk && Number(minutes) < neededMinutes;
   const teamSizeOk = !teamsLimited || validCount(teamSize, 20);
   const globalOk = allQuestions || validCount(questions, largest);
   const perGameOk = games.every((game) => {
@@ -147,17 +139,15 @@ export function HostCreateSession({ token }: { token: string }) {
                 disabled={noTimer}
                 value={minutes}
                 onChange={(event) => {
-                  setMinutesTouched(true);
                   setMinutes(event.target.value);
                 }}
               />
             </label>
             {!noTimer && (
-              <span
-                role={minutesOk ? undefined : 'alert'}
-                className={minutesOk ? styles.muted : styles.error}
-              >
-                {sk.host.minimumMinutes(neededMinutes)}
+              <span className={styles.muted}>
+                {shorterThanRecommended
+                  ? sk.host.shorterThanRecommended(neededMinutes)
+                  : sk.host.minimumMinutes(neededMinutes)}
               </span>
             )}
             <label className={styles.check}>

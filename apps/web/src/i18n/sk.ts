@@ -191,7 +191,9 @@ export const sk = {
     newSession: 'Nová hra',
     duration: 'Dĺžka hry (minúty)',
     minimumMinutes: (minutes: number) =>
-      `Najmenej ${minutes} min: súčet časových limitov vybraných otázok plus rezerva 15 %.`,
+      `Odporúčané ${minutes} min: súčet časových limitov vybraných otázok plus rezerva 15 %.`,
+    shorterThanRecommended: (minutes: number) =>
+      `Kratšie než odporúčaných ${minutes} min: tímy nemusia stihnúť všetky otázky.`,
     noTimer: 'Bez časomiery (hru ukončíš ručne)',
     teamSize: 'Najviac hráčov v tíme',
     noTeamLimit: 'Neobmedzovať veľkosť tímu',

@@ -78,32 +78,31 @@ describe('HostPage', () => {
     await screen.findByLabelText('Dĺžka hry (minúty)');
   }
 
-  it('creates a session with the defaults: 20 questions per game, limited teams and a timer', async () => {
+  it('creates a session with the defaults: 6 questions per game, limited teams and a timer', async () => {
     await signIn();
 
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' }));
 
     await waitFor(() => expect(useHostStore.getState().sessionId).toBe('s1'));
     expect(hostApi.create).toHaveBeenCalledWith('tok', {
-      durationMinutes: 60,
+      durationMinutes: 35,
       maxTeamSize: 4,
       teamSelection: 'PLAYERS',
-      questionLimit: 20,
+      questionLimit: 6,
       gameLimits: {},
       bonusAttempts: 10,
       joinQrVisible: true,
     });
   });
 
-  it('suggests a duration that fits the questions and refuses a shorter one', async () => {
+  it('recommends a duration but allows a shorter one with a warning', async () => {
     await signIn();
-    // 20 + 20 questions at 30 s, plus 15 %: 23 minutes, so the default 60 minutes is fine.
-    expect(screen.getByText(/Najmenej 23 min/)).toBeInTheDocument();
+    expect(screen.getByText(/Odporúčané \d+ min/)).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Dĺžka hry (minúty)'), { target: { value: '10' } });
+    fireEvent.change(screen.getByLabelText('Dĺžka hry (minúty)'), { target: { value: '3' } });
 
-    expect(screen.getByRole('alert')).toHaveTextContent('Najmenej 23 min');
-    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeDisabled();
+    expect(screen.getByText(/Kratšie než odporúčaných/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Vytvoriť a počkať na hráčov' })).toBeEnabled();
   });
 
   it('creates and starts the game in one step', async () => {
@@ -161,7 +160,7 @@ describe('HostPage', () => {
       durationMinutes: 45,
       maxTeamSize: 3,
       teamSelection: 'AUTO',
-      questionLimit: 20,
+      questionLimit: 6,
       gameLimits: { music: 10 },
       bonusAttempts: 10,
       joinQrVisible: true,
