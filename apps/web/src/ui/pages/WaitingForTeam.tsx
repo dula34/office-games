@@ -120,7 +120,7 @@ export function WaitingForTeam({ identity }: { identity: PlayerIdentity }) {
               />
             </label>
             <Button
-              disabled={busy}
+              disabled={busy || newName.trim() === ''}
               onClick={() =>
                 act(() =>
                   playerApi.createTeam(

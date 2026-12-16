@@ -68,6 +68,7 @@ function JoinForm() {
   const submit = async () => {
     if (!lobby || lobby.status === 'FINISHED') return;
     if (name.trim() === '') return setError(sk.join.needName);
+    if (choice.kind === 'new' && teamName.trim() === '') return setError(sk.join.needTeamName);
 
     setBusy(true);
     try {

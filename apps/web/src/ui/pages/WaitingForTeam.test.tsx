@@ -70,7 +70,8 @@ describe('player without a team', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Foxes/ }));
     await waitFor(() => expect(playerApi.chooseTeam).toHaveBeenCalledWith('s1', 'p1', 't1'));
 
-    fireEvent.change(screen.getByLabelText('Názov tímu (nepovinný)'), {
+    expect(screen.getByRole('button', { name: 'Vytvoriť tím' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Názov tímu'), {
       target: { value: ' Orly ' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Vytvoriť tím' }));

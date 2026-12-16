@@ -98,12 +98,12 @@ describe('JoinPage', () => {
     expect(await screen.findByRole('radio', { name: /Wolves/ })).toBeDisabled();
   });
 
-  it('creates a new team, optionally with a name', async () => {
+  it('creates a new team with the name the player chose', async () => {
     renderJoin('/?pin=123456');
     fillBasics();
 
     fireEvent.click(await screen.findByRole('radio', { name: 'Nový tím' }));
-    fireEvent.change(screen.getByLabelText('Názov tímu (nepovinný)'), {
+    fireEvent.change(screen.getByLabelText('Názov tímu'), {
       target: { value: 'Orly ' },
     });
     fireEvent.click(screen.getByRole('radio', { name: 'Sova' }));
@@ -115,6 +115,17 @@ describe('JoinPage', () => {
       name: 'Marek',
       createTeam: { name: 'Orly', avatar: 'owl' },
     });
+  });
+
+  it('asks for a team name instead of inventing one', async () => {
+    renderJoin('/?pin=123456');
+    fillBasics();
+
+    fireEvent.click(await screen.findByRole('radio', { name: 'Nový tím' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pripojiť sa' }));
+
+    expect(await screen.findByText('Pomenuj svoj tím.')).toBeInTheDocument();
+    expect(playerApi.join).not.toHaveBeenCalled();
   });
 
   it('shows who is in each team and blocks avatars that are already worn', async () => {
