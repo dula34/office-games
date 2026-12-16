@@ -133,3 +133,15 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+.more summary {
+  cursor: pointer;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.more[open] summary {
+  margin-bottom: 8px;
+}

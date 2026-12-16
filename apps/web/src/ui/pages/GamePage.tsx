@@ -162,9 +162,12 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
           {/* Same spot as "next question", so the main button never jumps. */}
           <div className={styles.actions}>
             <ButtonLink to="/play">{sk.game.backToTeam}</ButtonLink>
-            <ButtonLink variant="secondary" to={`/play/${gameId}/review`}>
-              {sk.review.open}
-            </ButtonLink>
+            <details className={styles.more}>
+              <summary>{sk.game.more}</summary>
+              <ButtonLink variant="secondary" to={`/play/${gameId}/review`}>
+                {sk.review.open}
+              </ButtonLink>
+            </details>
           </div>
         </div>
       ) : question.opened ? (

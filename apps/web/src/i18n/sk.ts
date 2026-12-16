@@ -130,6 +130,7 @@ export const sk = {
     next: (current: number, total: number) => `Ďalšia otázka (${current} z ${total})`,
     finish: 'Dokončiť hru',
     backToTeam: 'Späť na prehľad tímu',
+    more: 'Viac',
     correct: 'Správne!',
     wrong: 'Nesprávne',
     expired: 'Čas vypršal',
