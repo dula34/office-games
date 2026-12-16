@@ -17,7 +17,7 @@ import { ConnectionBadge } from '../components/ConnectionBadge';
 import { GameIcon } from '../components/GameIcon';
 import { ProgressBar } from '../components/ProgressBar';
 import { Screen } from '../components/Screen';
-import { TeamAvatar } from '../components/TeamAvatar';
+import { AvatarMenu } from '../components/AvatarMenu';
 import { TeamStatsCard } from '../components/TeamStatsCard';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './TeamDashboardPage.module.css';
@@ -151,7 +151,16 @@ function Dashboard({ identity }: { identity: TeamMember }) {
     <Screen fit>
       <ConnectionBadge state={connection} />
       <header className={styles.header}>
-        <TeamAvatar avatar={view.teamAvatar} />
+        <AvatarMenu avatar={view.teamAvatar}>
+          <ThemeSwitcher />
+          <Button
+            variant="ghost"
+            className={styles.leave}
+            onClick={() => confirm.ask(leaveRequest, leaveGame)}
+          >
+            {sk.dashboard.leave}
+          </Button>
+        </AvatarMenu>
         <h1 className={styles.teamName}>{view.teamName}</h1>
         <span className={styles.rank}>
           <span className={styles.label}>{sk.dashboard.rank}</span> {view.rank}.
@@ -249,21 +258,6 @@ function Dashboard({ identity }: { identity: TeamMember }) {
         {view.bonus.status !== 'DISABLED' && <BonusTile bonus={view.bonus} playable={playable} />}
       </section>
 
-      <footer className={styles.footer}>
-        <details className={styles.settings}>
-          <summary>{sk.dashboard.settings}</summary>
-          <div className={styles.settingsBody}>
-            <ThemeSwitcher />
-            <Button
-              variant="ghost"
-              className={styles.leave}
-              onClick={() => confirm.ask(leaveRequest, leaveGame)}
-            >
-              {sk.dashboard.leave}
-            </Button>
-          </div>
-        </details>
-      </footer>
       {confirm.dialog}
     </Screen>
   );

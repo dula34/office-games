@@ -1,6 +1,6 @@
 .header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
@@ -178,31 +178,9 @@
   color: var(--muted);
 }
 
-.footer {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.settings summary {
-  cursor: pointer;
-  padding: 10px 4px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.settingsBody {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-}
-
 .leave {
-  width: auto;
   min-height: 44px;
-  padding: 0 8px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bonus {

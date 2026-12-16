@@ -53,6 +53,10 @@ function renderDashboard() {
   );
 }
 
+async function openTeamMenu() {
+  fireEvent.click(await screen.findByRole('button', { name: /Menu tímu/ }));
+}
+
 describe('TeamDashboardPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -71,9 +75,21 @@ describe('TeamDashboardPage', () => {
     expect(screen.getByText('Jana')).toBeInTheDocument();
   });
 
+  it('keeps the theme and leave options behind the team picture', async () => {
+    renderDashboard();
+
+    await screen.findByText('Marek (ty)');
+    expect(screen.queryByRole('button', { name: 'Odísť z hry' })).not.toBeInTheDocument();
+    await openTeamMenu();
+    expect(screen.getByRole('button', { name: 'Odísť z hry' })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('button', { name: 'Odísť z hry' })).not.toBeInTheDocument();
+  });
+
   it('tells the server when the player leaves, then returns to the join screen', async () => {
     renderDashboard();
 
+    await openTeamMenu();
     fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
     expect(playerApi.leave).not.toHaveBeenCalled();
     fireEvent.click(
@@ -88,6 +104,7 @@ describe('TeamDashboardPage', () => {
   it('stays in the game when the player cancels leaving', async () => {
     renderDashboard();
 
+    await openTeamMenu();
     fireEvent.click(await screen.findByRole('button', { name: 'Odísť z hry' }));
     fireEvent.click(
       within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Zrušiť' }),

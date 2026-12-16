@@ -118,7 +118,7 @@ export const sk = {
     finished: 'Hra skončila. Gratulujeme!',
     leave: 'Odísť z hry',
     teammates: 'V tíme',
-    settings: 'Nastavenia',
+    menu: 'Menu tímu: vzhľad a odchod z hry',
     you: 'ty',
     points: (n: number) => `${n} b`,
   },
