@@ -17,7 +17,7 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
   attempts per team (default 10, 0 = off); the best attempt adds 5 points per obstacle to the team score.
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
-- **Big screen** (`/display/:pin`): lobby with QR code, live ranking, activity feed, final results.
+- **Big screen** (`/display/:pin`): lobby with QR code, live ranking, highlights and awards, final results.
 - Player screens fit a phone without scrolling (checked down to 375x667): compact dashboard grid, a
   picture that shrinks to the free space, pinned answer and next buttons.
 - Dark, light and auto theme. Everything survives reloads, lost connections and server restarts.
@@ -125,7 +125,13 @@ When creating a game the host chooses:
   teammate contributed (the player who submitted an answer gets the credit).
 - **Ranking** (big screen and host panel): one animated list with the avatar, members, progress in percent,
   correct and wrong answers and the score of every team; rows slide when the order changes.
-- **Theme** follows the device by default; the switch and "leave game" sit in the collapsed "Nastavenia".
+- **Theme** follows the device by default; the switch and "leave game" open from the team picture.
+- **Team names**: players name the team they create (no generated names); teams placed automatically are
+  numbered ("Tím 1").
+- **Big screen highlights**: lead changes, streaks of correct answers, perfect games and bonus runs, plus live
+  awards (MVP, lightning, streak, accuracy). Everything is derived from the answers.
+- **Answer lock**: the first teammate to touch the open question is shown to the others ("Jana is answering"),
+  who wait; the claim expires after 20 s without a heartbeat and is released when the answer is sent.
 - **Sorting and pairing** questions can be answered by dragging (a handle for sorting, an item onto its
   partner for pairing); the buttons and taps keep working.
 
