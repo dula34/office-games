@@ -95,6 +95,17 @@ describe('HostPage', () => {
     });
   });
 
+  it('tells how many questions each team will play', async () => {
+    await signIn();
+    expect(screen.getByText('Otázok na tím: 12 (hier: 2).')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Počet otázok na každú hru'), {
+      target: { value: '10' },
+    });
+
+    expect(screen.getByText('Otázok na tím: 20 (hier: 2).')).toBeInTheDocument();
+  });
+
   it('recommends a duration but allows a shorter one with a warning', async () => {
     await signIn();
     expect(screen.getByText(/Odporúčané \d+ min/)).toBeInTheDocument();

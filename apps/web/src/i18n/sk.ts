@@ -212,6 +212,8 @@ export const sk = {
     duration: 'Dĺžka hry (minúty)',
     minimumMinutes: (minutes: number) =>
       `Odporúčané ${minutes} min: súčet časových limitov vybraných otázok plus rezerva 15 %.`,
+    questionTotal: (questions: number, games: number) =>
+      `Otázok na tím: ${questions} (hier: ${games}).`,
     shorterThanRecommended: (minutes: number) =>
       `Kratšie než odporúčaných ${minutes} min: tímy nemusia stihnúť všetky otázky.`,
     noTimer: 'Bez časomiery (hru ukončíš ručne)',

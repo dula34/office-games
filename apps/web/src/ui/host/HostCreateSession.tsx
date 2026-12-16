@@ -69,6 +69,12 @@ export function HostCreateSession({ token }: { token: string }) {
     if (validCount(own, available(game))) return Number(own);
     return allQuestions || !validCount(questions, largest) ? null : Number(questions);
   };
+  // Every team plays the same questions, so this is what one team gets in total.
+  const playedGames = games.filter((game) => isEnabled(game) && available(game) > 0);
+  const totalQuestions = playedGames.reduce(
+    (sum, game) => sum + Math.min(questionsWanted(game) ?? available(game), available(game)),
+    0,
+  );
   const neededMinutes = requiredMinutes(
     games
       .filter(isEnabled)
@@ -143,6 +149,11 @@ export function HostCreateSession({ token }: { token: string }) {
                 }}
               />
             </label>
+            {games.length > 0 && (
+              <span className={styles.muted}>
+                {sk.host.questionTotal(totalQuestions, playedGames.length)}
+              </span>
+            )}
             {!noTimer && (
               <span className={styles.muted}>
                 {shorterThanRecommended
