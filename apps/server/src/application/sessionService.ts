@@ -20,14 +20,12 @@ import {
   type Team,
 } from '../domain/session.js';
 import type { RankedTeam } from '../domain/leaderboard.js';
+import { computeHighlights, computeAwards } from './highlights.js';
 import { computeLeaderboard } from './standings.js';
 import { teamSummary as teamProgressSummary } from './teamStats.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
-import { isCompleted, progressPoints, type GameProgress } from '../domain/gameProgress.js';
-import type { BonusRun } from '../domain/bonus.js';
-import type { Game } from '../domain/question.js';
+import { isCompleted } from '../domain/gameProgress.js';
 import type {
-  ActivityItemView,
   GameInfoView,
   HostSessionView,
   PlayerStateView,
@@ -310,7 +308,8 @@ export class SessionService {
       return {
         ...overview,
         leaderboardHidden: true,
-        activity: [],
+        highlights: [],
+        awards: [],
         leaderboard: [...overview.leaderboard]
           .sort((a, b) => nameOf(session, a.teamId).localeCompare(nameOf(session, b.teamId)))
           .map((entry, index) => ({
@@ -440,7 +439,8 @@ export class SessionService {
         ...entry,
         stats: teamProgressSummary(session, entry.teamId, progress),
       })),
-      activity: recentActivity(session, progress, games, runs),
+      highlights: computeHighlights(session, progress, games, runs),
+      awards: computeAwards(session, progress),
     };
     return { overview, progress, games };
   }
@@ -462,52 +462,8 @@ function cleanName(raw: string): string {
   return name;
 }
 
-const ACTIVITY_LIMIT = 10;
-
 function nameOf(session: Session, teamId: string): string {
   return session.teams.find((team) => team.id === teamId)?.name ?? '';
-}
-
-function recentActivity(
-  session: Session,
-  progress: GameProgress[],
-  games: Game[],
-  runs: BonusRun[],
-): ActivityItemView[] {
-  const titleOf = (gameId: string) => games.find((game) => game.id === gameId)?.title ?? gameId;
-  const answers = progress.flatMap((entry): ActivityItemView[] =>
-    entry.records.map((record) => ({
-      teamId: entry.teamId,
-      teamName: nameOf(session, entry.teamId),
-      gameTitle: titleOf(entry.gameId),
-      outcome: record.outcome,
-      isCorrect: record.isCorrect,
-      points: record.points,
-      atActiveMs: record.resolvedAtActiveMs,
-    })),
-  );
-  const completions = progress.filter(isCompleted).map((entry): ActivityItemView => ({
-    teamId: entry.teamId,
-    teamName: nameOf(session, entry.teamId),
-    gameTitle: titleOf(entry.gameId),
-    outcome: 'GAME_COMPLETED',
-    isCorrect: true,
-    points: progressPoints(entry),
-    // Just after the last answer, so it is listed above it.
-    atActiveMs: Math.max(0, ...entry.records.map((record) => record.resolvedAtActiveMs)) + 1,
-  }));
-  const bonusRuns = runs.map((run): ActivityItemView => ({
-    teamId: run.teamId,
-    teamName: nameOf(session, run.teamId),
-    gameTitle: '',
-    outcome: 'BONUS_RUN',
-    isCorrect: run.score > 0,
-    points: run.score,
-    atActiveMs: run.playedAtActiveMs,
-  }));
-  return [...answers, ...completions, ...bonusRuns]
-    .sort((a, b) => b.atActiveMs - a.atActiveMs)
-    .slice(0, ACTIVITY_LIMIT);
 }
 
 function teamSummary(session: Session, team: Team): TeamSummaryView {

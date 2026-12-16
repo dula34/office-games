@@ -1,5 +1,4 @@
 export type {
-  ActivityItemView,
   BonusStartView,
   BonusView,
   GameInfoView,

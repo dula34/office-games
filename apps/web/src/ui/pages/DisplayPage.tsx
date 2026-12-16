@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import type { ActivityItemView, SessionOverviewView } from '@office-games/shared';
+import type { SessionOverviewView } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
 import { formatClock, useSessionClock } from '../../hooks/useCountdown';
@@ -9,7 +9,9 @@ import { sk } from '../../i18n/sk';
 import { useRealtime } from '../../realtime/useRealtime';
 import { THEME_STORAGE_KEY } from '../../theme/themeMode';
 import { applyTheme } from '../../theme/themeStore';
+import { AwardsBoard } from '../components/AwardsBoard';
 import { ConnectionBadge } from '../components/ConnectionBadge';
+import { HighlightFeed } from '../components/HighlightFeed';
 import { QrCode } from '../components/QrCode';
 import { Standings } from '../components/Standings';
 import { TeamAvatar } from '../components/TeamAvatar';
@@ -95,17 +97,6 @@ function Lobby({ view }: { view: SessionOverviewView }) {
   );
 }
 
-function eventText(item: ActivityItemView): string {
-  if (item.outcome === 'EXPIRED') return sk.display.event.expired;
-  if (item.outcome === 'GAME_COMPLETED') return sk.display.event.completed(item.points);
-  if (item.outcome === 'BONUS_RUN') return sk.display.event.bonus(item.points);
-  return item.isCorrect
-    ? sk.display.event.correct(item.points)
-    : item.points > 0
-      ? sk.display.event.correct(item.points)
-      : sk.display.event.wrong;
-}
-
 function Scoreboard({
   view,
   clock,
@@ -116,7 +107,6 @@ function Scoreboard({
   limited: boolean;
 }) {
   const finished = view.status === 'FINISHED';
-  const completed = view.leaderboard.reduce((sum, entry) => sum + entry.completedGames, 0);
 
   return (
     <>
@@ -168,35 +158,8 @@ function Scoreboard({
                 </div>
               </div>
             )}
-            <div className={styles.stats}>
-              <div className={styles.stat}>
-                <span className={styles.statLabel}>{sk.display.gamesDone}</span>
-                <span className={styles.statValue}>
-                  {completed} / {view.teams.length * view.gameCount}
-                </span>
-              </div>
-              <div className={styles.stat}>
-                <span className={styles.statLabel}>{sk.display.answers}</span>
-                <span className={styles.statValue}>{view.answeredTotal}</span>
-              </div>
-            </div>
-            <div className={styles.feed}>
-              <h2 className={styles.feedTitle}>{sk.display.activity}</h2>
-              {view.activity.length === 0 && (
-                <p className={styles.feedEmpty}>{sk.display.noActivity}</p>
-              )}
-              <ul className={styles.feedList}>
-                {view.activity.slice(0, 7).map((item, index) => (
-                  <li key={`${item.atActiveMs}-${index}`} className={styles.feedItem}>
-                    <span className={styles.feedTime}>{formatClock(item.atActiveMs)}</span>
-                    <span>
-                      <strong>{item.teamName}</strong> {eventText(item)}
-                      {item.gameTitle && ` · ${item.gameTitle}`}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <HighlightFeed items={view.highlights} />
+            <AwardsBoard awards={view.awards} />
           </aside>
         )}
       </div>

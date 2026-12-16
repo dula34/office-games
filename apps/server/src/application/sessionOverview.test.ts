@@ -31,10 +31,11 @@ describe('session overview', () => {
     expect(overview.joinUrl).toBe(`http://localhost:5173/?pin=${pin}`);
     expect(overview.gameCount).toBe(2);
     expect(overview.answeredTotal).toBe(0);
-    expect(overview.activity).toEqual([]);
+    expect(overview.highlights).toEqual([]);
+    expect(overview.awards).toEqual([]);
   });
 
-  it('lists recent activity, newest first', async () => {
+  it('lists highlights and awards from the answers', async () => {
     const ctx = await setup();
     await answerCorrectly(ctx.app, ctx);
     await ctx.app.playService.openQuestion(ctx.sessionId, ctx.foxes.id, 'quiz', 'qz2');
@@ -51,14 +52,15 @@ describe('session overview', () => {
       },
     );
 
-    const { activity, answeredTotal } = await ctx.app.sessionService.getOverview(ctx.sessionId);
+    const { highlights, awards, answeredTotal } = await ctx.app.sessionService.getOverview(
+      ctx.sessionId,
+    );
 
     expect(answeredTotal).toBe(2);
-    expect(activity.map((item) => [item.outcome, item.gameTitle, item.isCorrect])).toEqual([
-      ['GAME_COMPLETED', 'Quiz', true],
-      ['ANSWERED', 'Quiz', false],
-      ['ANSWERED', 'Quiz', true],
+    expect(highlights.map((item) => [item.kind, item.gameTitle])).toEqual([
+      ['GAME_COMPLETED', 'Quiz'],
     ]);
+    expect(awards).toContainEqual(expect.objectContaining({ kind: 'MVP', value: 1 }));
   });
 
   it('reviews a game with the teammate who answered each question', async () => {
@@ -110,7 +112,7 @@ describe('session overview', () => {
       expect(display.leaderboard.map((entry) => entry.teamId)).toEqual(
         [ctx.foxes, ctx.wolves].sort((a, b) => a.name.localeCompare(b.name)).map((team) => team.id),
       );
-      expect(display.activity).toEqual([]);
+      expect(display.highlights).toEqual([]);
       expect(host.leaderboard[0]).toMatchObject({ teamId: ctx.foxes.id, score: 145 });
     });
 

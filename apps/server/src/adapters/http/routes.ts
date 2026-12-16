@@ -2,6 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   answerRequestSchema,
+  answeringRequestSchema,
   bonusRunRequestSchema,
   chooseTeamRequestSchema,
   createTeamRequestSchema,
@@ -321,6 +322,27 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
       return timed(
         await playService.submitAnswer(sessionId, teamId, gameId, playerId, questionId, answer),
       );
+    },
+  );
+
+  app.post<{ Params: QuestionParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/games/:gameId/questions/:questionId/answering',
+    async (request, reply) => {
+      const { sessionId, teamId, gameId, questionId } = request.params;
+      const { playerId } = answeringRequestSchema.parse(request.body);
+      if (!(await requireTeamMember(sessionId, teamId, request, reply, playerId))) return;
+      return timed(await playService.claimAnswer(sessionId, teamId, gameId, playerId, questionId));
+    },
+  );
+
+  app.post<{ Params: GameParams }>(
+    '/api/sessions/:sessionId/teams/:teamId/games/:gameId/answering/release',
+    async (request, reply) => {
+      const { sessionId, teamId, gameId } = request.params;
+      const { playerId } = answeringRequestSchema.parse(request.body);
+      if (!(await requireTeamMember(sessionId, teamId, request, reply, playerId))) return;
+      await playService.releaseAnswer(sessionId, teamId, gameId, playerId);
+      return reply.code(204).send();
     },
   );
 

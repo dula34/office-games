@@ -31,7 +31,8 @@ const lobby: SessionOverviewView = {
     { id: 't2', name: 'Wolves', avatar: 'wolf', memberCount: 2, members: ['Ben', 'Eva'] },
   ],
   leaderboard: [],
-  activity: [],
+  highlights: [],
+  awards: [],
 };
 
 const session: SessionDto = {

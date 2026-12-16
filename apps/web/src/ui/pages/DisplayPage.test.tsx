@@ -57,24 +57,36 @@ const base: SessionOverviewView = {
       rank: 2,
     },
   ],
-  activity: [
+  highlights: [
     {
+      kind: 'STREAK',
       teamId: 't2',
       teamName: 'Wolves',
-      gameTitle: 'Emoji kvíz',
-      outcome: 'ANSWERED',
-      isCorrect: true,
-      points: 142,
+      teamAvatar: 'wolf',
+      gameTitle: '',
+      value: 5,
+      otherTeamName: null,
       atActiveMs: 65_000,
     },
     {
-      teamId: 't1',
-      teamName: 'Foxes',
-      gameTitle: 'Odhady',
-      outcome: 'EXPIRED',
-      isCorrect: false,
-      points: 0,
+      kind: 'LEAD_CHANGE',
+      teamId: 't2',
+      teamName: 'Wolves',
+      teamAvatar: 'wolf',
+      gameTitle: '',
+      value: 0,
+      otherTeamName: 'Foxes',
       atActiveMs: 60_000,
+    },
+  ],
+  awards: [
+    {
+      kind: 'MVP',
+      teamId: 't2',
+      playerName: 'Jana',
+      teamName: 'Wolves',
+      teamAvatar: 'wolf',
+      value: 7,
     },
   ],
 };
@@ -104,48 +116,45 @@ describe('DisplayPage', () => {
     expect(screen.getByText('Wolves')).toBeInTheDocument();
   });
 
-  it('ranks teams and lists recent activity while running', async () => {
+  it('ranks teams and shows highlights and awards while running', async () => {
     renderDisplay();
 
     expect(await screen.findByText('Poradie tímov')).toBeInTheDocument();
     expect(screen.getByText('300')).toBeInTheDocument();
-    expect(screen.getByText(/získali \+142 b/)).toBeInTheDocument();
-    expect(screen.getByText(/nestihli odpovedať/)).toBeInTheDocument();
-    expect(screen.getByText('13')).toBeInTheDocument();
+    expect(screen.getByText(/5 správnych odpovedí v rade/)).toBeInTheDocument();
+    expect(screen.getByText(/predbehli tím Foxes/)).toBeInTheDocument();
+    expect(screen.getByText('Jana')).toBeInTheDocument();
+    expect(screen.getByText('7 správnych odpovedí')).toBeInTheDocument();
   });
 
   it('announces finished games and bonus runs', async () => {
+    const moment = {
+      teamId: 't2',
+      teamName: 'Wolves',
+      teamAvatar: 'wolf',
+      otherTeamName: null,
+    };
     renderDisplay({
-      activity: [
+      highlights: [
+        { ...moment, kind: 'BONUS_RUN', gameTitle: '', value: 4, atActiveMs: 90_000 },
         {
-          teamId: 't2',
-          teamName: 'Wolves',
-          gameTitle: '',
-          outcome: 'BONUS_RUN',
-          isCorrect: true,
-          points: 4,
-          atActiveMs: 90_000,
-        },
-        {
-          teamId: 't2',
-          teamName: 'Wolves',
+          ...moment,
+          kind: 'PERFECT_GAME',
           gameTitle: 'Emoji kvíz',
-          outcome: 'GAME_COMPLETED',
-          isCorrect: true,
-          points: 800,
+          value: 800,
           atActiveMs: 80_000,
         },
       ],
     });
 
-    expect(await screen.findByText(/dokončili hru \(800 b\)/)).toBeInTheDocument();
+    expect(await screen.findByText(/Emoji kvíz bez chyby \(800 b\)/)).toBeInTheDocument();
     expect(screen.getByText(/preleteli 4 prekážok/)).toBeInTheDocument();
   });
 
   it('hides scores when the host hides the leaderboard', async () => {
     renderDisplay({
       leaderboardHidden: true,
-      activity: [],
+      highlights: [],
       leaderboard: base.leaderboard.map((entry) => ({ ...entry, score: 0 })),
     });
 
@@ -157,7 +166,7 @@ describe('DisplayPage', () => {
     renderDisplay({ status: 'FINISHED', remainingMs: 0 });
 
     expect(await screen.findByText('Konečné výsledky')).toBeInTheDocument();
-    expect(screen.queryByText('Čo sa deje')).not.toBeInTheDocument();
+    expect(screen.queryByText('Zlomové momenty')).not.toBeInTheDocument();
   });
 
   it('counts the elapsed time up when the game has no time limit', async () => {
@@ -184,7 +193,7 @@ describe('DisplayPage', () => {
   });
 
   it('explains how to join a game that was started without any player', async () => {
-    renderDisplay({ teams: [], leaderboard: [], activity: [], answeredTotal: 0 });
+    renderDisplay({ teams: [], leaderboard: [], highlights: [], awards: [], answeredTotal: 0 });
 
     expect(await screen.findByText('Zatiaľ nikto nehrá')).toBeInTheDocument();
     expect(screen.getByText(/Hra už beží/)).toHaveTextContent('123456');

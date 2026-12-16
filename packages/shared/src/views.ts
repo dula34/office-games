@@ -87,6 +87,13 @@ export interface GameStateView {
   points: number;
   question: PublicQuestionView | null;
   lastResult: RevealView | null;
+  /** The teammate who is composing an answer right now; others wait for them. */
+  answering: AnsweringView | null;
+}
+
+export interface AnsweringView {
+  playerId: string;
+  playerName: string;
 }
 
 export interface GameSummaryView {
@@ -161,16 +168,37 @@ export interface RankedTeamView {
   rank: number;
 }
 
-export interface ActivityItemView {
+/** A notable moment the big screen celebrates; ordered by `atActiveMs`, newest first. */
+export type HighlightKind =
+  'LEAD_CHANGE' | 'STREAK' | 'PERFECT_GAME' | 'GAME_COMPLETED' | 'BONUS_RUN';
+
+export interface HighlightView {
+  kind: HighlightKind;
   teamId: string;
   teamName: string;
+  teamAvatar: string;
+  /** Empty for events that belong to no game (lead change, bonus run). */
   gameTitle: string;
-  /** A question result, a finished game (points = game total) or a bonus run (points = its score). */
-  outcome: 'ANSWERED' | 'EXPIRED' | 'GAME_COMPLETED' | 'BONUS_RUN';
-  isCorrect: boolean;
-  points: number;
-  /** Session active time of the event; the feed is ordered by it, newest first. */
+  /** Streak length, game points or bonus score; 0 for a lead change. */
+  value: number;
+  /** The team that lost the lead (LEAD_CHANGE only). */
+  otherTeamName: string | null;
+  /** Session active time of the event. */
   atActiveMs: number;
+}
+
+export type AwardKind = 'MVP' | 'LIGHTNING' | 'STREAK' | 'ACCURACY';
+
+/** A live prize: the player (or team streak) that currently leads one category. */
+export interface AwardView {
+  kind: AwardKind;
+  /** The player; the best team streak names no player. */
+  playerName: string | null;
+  teamId: string;
+  teamName: string;
+  teamAvatar: string;
+  /** Correct answers, bonus points, streak length or accuracy in percent. */
+  value: number;
 }
 
 /** A team as players and screens see it while forming and playing. */
@@ -205,7 +233,8 @@ export interface SessionOverviewView {
   joinQrVisible: boolean;
   teams: TeamSummaryView[];
   leaderboard: RankedTeamView[];
-  activity: ActivityItemView[];
+  highlights: HighlightView[];
+  awards: AwardView[];
 }
 
 export interface HostTeamView {

@@ -11,12 +11,14 @@ interface AnswerPanelProps {
   question: PublicQuestionView;
   disabled: boolean;
   onSubmit: (answer: AnswerDto) => void;
+  /** Fired on the first touch of the panel, so teammates can be told someone is answering. */
+  onActivity?: () => void;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
 /** Collects an answer locally; nothing is sent until the player confirms. */
-export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) {
+export function AnswerPanel({ question, disabled, onSubmit, onActivity }: AnswerPanelProps) {
   const [choice, setChoice] = useState<number | null>(null);
   const [truth, setTruth] = useState<boolean | null>(null);
   const [estimate, setEstimate] = useState('');
@@ -66,7 +68,7 @@ export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) 
   const answer = collectAnswer(question, { choice, truth, estimate, order, matches, line });
 
   return (
-    <div className={styles.panel}>
+    <div className={styles.panel} onPointerDownCapture={onActivity} onKeyDownCapture={onActivity}>
       {question.answerType === 'choice' && (
         <div className={styles.options} role="radiogroup" aria-label="Možnosti odpovede">
           {question.options?.map((option, index) => (

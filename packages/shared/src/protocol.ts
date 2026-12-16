@@ -75,6 +75,8 @@ export const leaderboardVisibilityRequestSchema = z.object({ hidden: z.boolean()
 
 export const joinQrVisibilityRequestSchema = z.object({ visible: z.boolean() });
 
+export const answeringRequestSchema = z.object({ playerId: z.string().min(1) });
+
 export const answerRequestSchema = z.object({
   playerId: z.string().min(1),
   answer: answerSchema,

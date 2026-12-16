@@ -94,78 +94,8 @@
   min-width: 0;
 }
 
-.stats {
-  display: flex;
-  gap: 12px;
-}
-
-.stat,
-.feed {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  padding: 14px 18px;
-}
-
-.stat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 .statLabel {
   font-size: 14px;
-  color: var(--muted);
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 700;
-}
-
-.feed {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.feedTitle {
-  margin: 0 0 10px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.feedEmpty {
-  margin: 0;
-  color: var(--muted);
-}
-
-.feedList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.feedItem {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  font-size: 16px;
-}
-
-.feedTime {
-  width: 48px;
-  flex: none;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
   color: var(--muted);
 }
 

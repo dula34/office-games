@@ -20,6 +20,7 @@ import { elapsedActiveMs, remainingMs, type Session } from '../domain/session.js
 import { isGameActive, teamQuestionOrder } from '../domain/questionSelection.js';
 import { computeLeaderboard } from './standings.js';
 import { teamStats } from './teamStats.js';
+import { AnswerClaims } from './answerClaims.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
 import type {
   GameStateView,
@@ -40,7 +41,11 @@ interface ActiveBonusRun {
 export class PlayService {
   private readonly activeBonusRuns = new Map<string, ActiveBonusRun>();
 
-  constructor(private readonly lifecycle: SessionLifecycle) {}
+  private readonly claims: AnswerClaims;
+
+  constructor(private readonly lifecycle: SessionLifecycle) {
+    this.claims = new AnswerClaims(() => lifecycle.deps.clock.now());
+  }
 
   private get deps() {
     return this.lifecycle.deps;
@@ -223,10 +228,54 @@ export class PlayService {
       if (!progress)
         throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has not been started`);
 
+      this.requireNotLockedByTeammate(session, teamId, questionId, playerId);
       const activeMs = elapsedActiveMs(session, this.deps.clock.now());
       const resolution = submitAnswer(progress, question, answer, playerId, activeMs);
+      this.claims.clearTeam(session.id, teamId);
       await this.lifecycle.saveProgress(session.id, resolution.progress);
       return reveal(question, resolution.record);
+    });
+  }
+
+  /**
+   * Marks the player as the one composing the team's answer; teammates see it and wait.
+   * Calling it again is the heartbeat that keeps the claim alive.
+   */
+  claimAnswer(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    playerId: string,
+    questionId: string,
+  ): Promise<GameStateView> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      const { game, progress } = await this.requireOpenQuestionOf(
+        session,
+        teamId,
+        gameId,
+        playerId,
+        questionId,
+      );
+      this.requireNotLockedByTeammate(session, teamId, questionId, playerId);
+      if (this.claims.claim(session.id, teamId, questionId, playerId)) {
+        this.announceAnswering(session.id, teamId, gameId);
+      }
+      return this.buildGameState(session, game, progress, teamId);
+    });
+  }
+
+  /** Hands the answer back to the team, e.g. when the player leaves the question. */
+  releaseAnswer(
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    playerId: string,
+  ): Promise<void> {
+    return this.lifecycle.withSession(sessionId, async (session) => {
+      requireTeam(session, teamId);
+      if (this.claims.release(session.id, teamId, playerId)) {
+        this.announceAnswering(session.id, teamId, gameId);
+      }
     });
   }
 
@@ -317,6 +366,59 @@ export class PlayService {
     });
   }
 
+  private async requireOpenQuestionOf(
+    session: Session,
+    teamId: string,
+    gameId: string,
+    playerId: string,
+    questionId: string,
+  ): Promise<{ game: Game; progress: GameProgress }> {
+    requireTeam(session, teamId);
+    if (!session.players.some((p) => p.id === playerId && p.teamId === teamId)) {
+      throw new DomainError('PLAYER_NOT_IN_TEAM', `Player ${playerId} is not in team ${teamId}`);
+    }
+    requireRunning(session);
+    const game = await this.requireGame(session, gameId);
+    const progress = await this.deps.sessions.findProgress(session.id, teamId, gameId);
+    if (!progress || progress.openedAtActiveMs === null) {
+      throw new DomainError('QUESTION_NOT_OPEN', `Game ${gameId} has no open question`);
+    }
+    if (currentQuestionId(progress) !== questionId) {
+      throw new DomainError(
+        'QUESTION_MISMATCH',
+        `Question ${questionId} is not the current question`,
+      );
+    }
+    return { game, progress };
+  }
+
+  private requireNotLockedByTeammate(
+    session: Session,
+    teamId: string,
+    questionId: string,
+    playerId: string,
+  ): void {
+    const holder = this.claims.holder(session.id, teamId, questionId);
+    if (holder && holder.playerId !== playerId) {
+      const name = session.players.find((p) => p.id === holder.playerId)?.name ?? '';
+      throw new DomainError('ANSWER_LOCKED', `${name} is answering this question`);
+    }
+  }
+
+  private announceAnswering(sessionId: string, teamId: string, gameId: string): void {
+    this.deps.events.publish({
+      type: 'progress.changed',
+      sessionId,
+      payload: { teamId, gameId },
+    });
+  }
+
+  private answeringOf(session: Session, teamId: string, questionId: string | undefined) {
+    const holder = questionId ? this.claims.holder(session.id, teamId, questionId) : null;
+    const player = session.players.find((p) => p.id === holder?.playerId);
+    return holder && player ? { playerId: player.id, playerName: player.name } : null;
+  }
+
   private async requireGame(session: Session, gameId: string): Promise<Game> {
     const game = await this.deps.content.findGame(gameId);
     // A game without questions in the chosen topics is not part of this session.
@@ -353,6 +455,7 @@ export class PlayService {
           ? publicQuestion(current, index, progress, activeMs)
           : null,
       lastResult: lastRecord && lastQuestion ? reveal(lastQuestion, lastRecord) : null,
+      answering: this.answeringOf(session, teamId, current?.id),
     };
   }
 }

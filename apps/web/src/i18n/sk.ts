@@ -172,6 +172,8 @@ export const sk = {
       FINISHED: 'Hra skončila.',
     },
     alreadyAnswered: 'Tvoj tím už na túto otázku odpovedal.',
+    teammateAnswering: (name: string) => `${name} práve odpovedá…`,
+    answerLocked: (name: string) => `${name} práve odpovedá, počkaj chvíľu.`,
     error: 'Niečo sa pokazilo. Skús to znova.',
   },
   waiting: {
@@ -287,10 +289,10 @@ export const sk = {
     remaining: 'Zostáva',
     paused: 'Pozastavené',
     finished: 'Hra skončila',
-    gamesDone: 'Dokončené hry',
-    answers: 'Odpovedí spolu',
-    activity: 'Čo sa deje',
-    noActivity: 'Zatiaľ ticho. Hrajte!',
+    highlights: 'Zlomové momenty',
+    awards: 'Ocenenia',
+    noHighlights: 'Zatiaľ ticho. Prvý zlom príde s prvými správnymi odpoveďami.',
+    noAwards: 'Ocenenia sa rozdelia po prvých odpovediach.',
     joinTitle: 'Pripoj sa a hraj',
     joinLate: 'Pridaj sa aj teraz',
     noTeams: 'Zatiaľ nikto nehrá',
@@ -312,12 +314,19 @@ export const sk = {
           ? `${done} hry hotové`
           : `${done} hier hotových`,
     won: (points: number) => `${points} b`,
-    event: {
-      correct: (points: number) => `získali +${points} b`,
-      wrong: 'odpovedali nesprávne',
-      expired: 'nestihli odpovedať',
-      completed: (points: number) => `dokončili hru (${points} b)`,
+    highlight: {
+      leadChange: (other: string | null) =>
+        other ? `predbehli tím ${other} a vedú` : 'sa dostali na čelo',
+      streak: (length: number) => `majú ${length} správnych odpovedí v rade`,
+      perfectGame: (game: string, points: number) => `dokončili ${game} bez chyby (${points} b)`,
+      gameCompleted: (game: string, points: number) => `dokončili ${game} (${points} b)`,
       bonus: (obstacles: number) => `v bonusovej hre preleteli ${obstacles} prekážok`,
+    },
+    award: {
+      MVP: { title: 'MVP', detail: (n: number) => `${n} správnych odpovedí` },
+      LIGHTNING: { title: 'Bleskovka', detail: (n: number) => `+${n} b za rýchlosť` },
+      STREAK: { title: 'Séria', detail: (n: number) => `${n} správnych v rade` },
+      ACCURACY: { title: 'Presnosť', detail: (n: number) => `${n} % správnych` },
     },
     notFound: 'Hru s týmto PIN-om sme nenašli.',
   },

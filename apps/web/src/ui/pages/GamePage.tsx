@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import type { AnswerDto } from '@office-games/shared';
 import { ApiError } from '../../api/client';
 import { playerApi } from '../../api/playerApi';
+import { useAnswerClaim } from '../../hooks/useAnswerClaim';
 import { formatClock, useCountdown, useSessionClock } from '../../hooks/useCountdown';
 import { useResource } from '../../hooks/useResource';
 import { CATEGORY_LABELS, sk } from '../../i18n/sk';
@@ -92,6 +93,20 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
   const submit = (questionId: string, answer: AnswerDto) =>
     run(() => playerApi.answer(sessionId, teamId, gameId, questionId, playerId, answer));
 
+  const claimAnswer = useAnswerClaim(
+    {
+      sessionId,
+      teamId,
+      gameId,
+      playerId,
+      questionId: state?.question?.opened ? state.question.id : null,
+    },
+    (holderName) => {
+      setMessage(sk.game.answerLocked(holderName));
+      reloadAll();
+    },
+  );
+
   if (
     game.error instanceof ApiError &&
     (game.error.status === 404 || game.error.status === 403 || game.error.status === 401)
@@ -107,6 +122,8 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
   }
 
   const { question, lastResult } = state;
+  const teammateAnswering =
+    state.answering && state.answering.playerId !== playerId ? state.answering : null;
   const sessionStatus = dashboard.data.sessionStatus;
   const gameTitle = dashboard.data.games.find((g) => g.gameId === gameId)?.title;
 
@@ -142,6 +159,11 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
       {sessionStatus !== 'RUNNING' && (
         <p role="status" className={styles.notice}>
           {sk.game.sessionNotRunning[sessionStatus as 'LOBBY' | 'PAUSED' | 'FINISHED']}
+        </p>
+      )}
+      {teammateAnswering && question?.opened && (
+        <p role="status" className={styles.notice}>
+          {sk.game.teammateAnswering(teammateAnswering.playerName)}
         </p>
       )}
       {message && (
@@ -192,14 +214,15 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             <HintPanel
               hints={question.hints}
               total={question.hintsTotal}
-              disabled={busy || !running || expired}
+              disabled={busy || !running || expired || teammateAnswering !== null}
               onReveal={() => revealHint(question.id)}
             />
           )}
           <AnswerPanel
             question={question}
-            disabled={busy || !running || expired}
+            disabled={busy || !running || expired || teammateAnswering !== null}
             onSubmit={(answer) => submit(question.id, answer)}
+            onActivity={claimAnswer}
           />
         </div>
       ) : lastResult ? (

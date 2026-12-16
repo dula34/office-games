@@ -16,6 +16,7 @@ export type DomainErrorCode =
   | 'BONUS_NOT_AVAILABLE'
   | 'QUESTION_NOT_OPEN'
   | 'QUESTION_MISMATCH'
+  | 'ANSWER_LOCKED'
   | 'ANSWER_TYPE_MISMATCH';
 
 export class DomainError extends Error {

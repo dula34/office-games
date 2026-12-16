@@ -121,6 +121,24 @@ export const playerApi = {
       `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/answer`,
       { playerId, answer },
     ),
+
+  claimAnswer: (
+    sessionId: string,
+    teamId: string,
+    gameId: string,
+    questionId: string,
+    playerId: string,
+  ) =>
+    playerRequest<WithServerTime<GameStateView>>(
+      'POST',
+      `${gamePath(sessionId, teamId, gameId)}/questions/${questionId}/answering`,
+      { playerId },
+    ),
+
+  releaseAnswer: (sessionId: string, teamId: string, gameId: string, playerId: string) =>
+    playerRequest<void>('POST', `${gamePath(sessionId, teamId, gameId)}/answering/release`, {
+      playerId,
+    }),
 };
 
 export const mediaUrl = (media: string) => `/api/media/${media}`;
