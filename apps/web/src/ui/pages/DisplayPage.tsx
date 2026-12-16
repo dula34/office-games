@@ -11,6 +11,8 @@ import { THEME_STORAGE_KEY } from '../../theme/themeMode';
 import { applyTheme } from '../../theme/themeStore';
 import { ConnectionBadge } from '../components/ConnectionBadge';
 import { QrCode } from '../components/QrCode';
+import { Standings } from '../components/Standings';
+import { TeamAvatar } from '../components/TeamAvatar';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './DisplayPage.module.css';
 
@@ -78,7 +80,11 @@ function Lobby({ view }: { view: SessionOverviewView }) {
         <ul className={styles.teamChips}>
           {view.teams.map((team) => (
             <li key={team.id} className={styles.teamChip}>
-              <span>{team.name}</span>
+              <TeamAvatar avatar={team.avatar} size="sm" />
+              <span className={styles.chipText}>
+                <span>{team.name}</span>
+                <span className={styles.chipMembers}>{team.members.join(', ')}</span>
+              </span>
               <span className={styles.chipCount}>{team.memberCount}</span>
             </li>
           ))}
@@ -110,9 +116,7 @@ function Scoreboard({
   limited: boolean;
 }) {
   const finished = view.status === 'FINISHED';
-  const top = Math.max(1, ...view.leaderboard.map((entry) => entry.score));
   const completed = view.leaderboard.reduce((sum, entry) => sum + entry.completedGames, 0);
-  const nameOf = (teamId: string) => view.teams.find((team) => team.id === teamId)?.name ?? '';
 
   return (
     <>
@@ -144,25 +148,14 @@ function Scoreboard({
             {!view.joinQrVisible && !finished && <QrCode value={view.joinUrl} size={200} />}
           </div>
         )}
-        <ol className={styles.leaderboard}>
-          {view.leaderboard.map((entry) => (
-            <li
-              key={entry.teamId}
-              className={`${styles.row} ${finished && entry.rank === 1 ? styles.winner : ''}`}
-            >
-              <span className={styles.rank}>{view.leaderboardHidden ? '·' : entry.rank}</span>
-              <span className={styles.teamName}>{nameOf(entry.teamId)}</span>
-              <span className={styles.bar}>
-                <span
-                  className={styles.barFill}
-                  style={{ width: view.leaderboardHidden ? '0%' : `${(entry.score / top) * 100}%` }}
-                />
-              </span>
-              <span className={styles.games}>{sk.display.gamesLabel(entry.completedGames)}</span>
-              <span className={styles.score}>{view.leaderboardHidden ? '?' : entry.score}</span>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.leaderboard}>
+          <Standings
+            teams={view.teams}
+            leaderboard={view.leaderboard}
+            hidden={view.leaderboardHidden}
+            finished={finished}
+          />
+        </div>
 
         {!finished && (
           <aside className={styles.side}>

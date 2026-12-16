@@ -266,6 +266,9 @@ export const sk = {
     sessionLost: 'Hru sme nenašli. Vytvor novú.',
     logout: 'Odhlásiť',
   },
+  standings: {
+    progress: 'Postup tímu',
+  },
   display: {
     ranking: 'Poradie tímov',
     results: 'Konečné výsledky',

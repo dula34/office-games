@@ -11,6 +11,7 @@ import { Card } from '../components/Card';
 import { Chip } from '../components/Chip';
 import { useConfirm } from '../components/ConfirmDialog';
 import { ConnectionBadge } from '../components/ConnectionBadge';
+import { Standings } from '../components/Standings';
 import { QrCode } from '../components/QrCode';
 import styles from './Host.module.css';
 
@@ -57,7 +58,9 @@ export function HostControl({ token, sessionId }: HostControlProps) {
     }
   };
 
-  const ranking = [...view.teamProgress].sort((a, b) => b.score - a.score);
+  const playingNow = Object.fromEntries(
+    view.teamProgress.map((team) => [team.id, team.currentGameTitle ?? sk.host.idle]),
+  );
   const finished = view.status === 'FINISHED';
 
   return (
@@ -175,32 +178,14 @@ export function HostControl({ token, sessionId }: HostControlProps) {
       <div className={styles.columns}>
         <Card className={styles.main}>
           <h2 className={styles.sectionTitle}>{sk.host.progress}</h2>
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>{sk.host.team}</th>
-                  <th>{sk.host.members}</th>
-                  <th>{sk.host.doneGames}</th>
-                  <th>{sk.host.playingNow}</th>
-                  <th className={styles.right}>{sk.host.score}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ranking.map((team) => (
-                  <tr key={team.id}>
-                    <td className={styles.strong}>{team.name}</td>
-                    <td>{team.memberCount}</td>
-                    <td>
-                      {team.completedGames} z {view.gameCount}
-                    </td>
-                    <td className={styles.muted}>{team.currentGameTitle ?? sk.host.idle}</td>
-                    <td className={`${styles.right} ${styles.score}`}>{team.score}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Standings
+            teams={view.teams}
+            leaderboard={view.leaderboard}
+            hidden={false}
+            finished={view.status === 'FINISHED'}
+            size="compact"
+            status={playingNow}
+          />
         </Card>
 
         <aside className={styles.side}>

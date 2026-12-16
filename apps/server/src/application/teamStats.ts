@@ -11,12 +11,12 @@ function percent(part: number, whole: number): number {
   return whole === 0 ? 0 : Math.min(100, Math.round((part / whole) * 100));
 }
 
-/** Answer counts of one team across all games, plus what each current member contributed. */
-export function teamStats(
+/** Answer counts of one team across all games. */
+export function teamSummary(
   session: Session,
   teamId: string,
   allProgress: readonly GameProgress[],
-): TeamStatsView {
+): Omit<TeamStatsView, 'members'> {
   const records = allProgress
     .filter((progress) => progress.teamId === teamId)
     .flatMap((progress) => progress.records);
@@ -24,6 +24,26 @@ export function teamStats(
   const correct = answered.filter((record) => record.isCorrect).length;
   const total = totalQuestions(session);
 
+  return {
+    answered: answered.length,
+    correct,
+    wrong: answered.length - correct,
+    expired: records.length - answered.length,
+    totalQuestions: total,
+    progressPct: percent(records.length, total),
+  };
+}
+
+/** The summary plus what each current member of the team contributed. */
+export function teamStats(
+  session: Session,
+  teamId: string,
+  allProgress: readonly GameProgress[],
+): TeamStatsView {
+  const answered = allProgress
+    .filter((progress) => progress.teamId === teamId)
+    .flatMap((progress) => progress.records)
+    .filter((record) => record.outcome === 'ANSWERED');
   const members: MemberStatsView[] = session.players
     .filter((player) => player.teamId === teamId)
     .map((player) => {
@@ -38,13 +58,5 @@ export function teamStats(
       };
     });
 
-  return {
-    answered: answered.length,
-    correct,
-    wrong: answered.length - correct,
-    expired: records.length - answered.length,
-    totalQuestions: total,
-    progressPct: percent(records.length, total),
-    members,
-  };
+  return { ...teamSummary(session, teamId, allProgress), members };
 }
