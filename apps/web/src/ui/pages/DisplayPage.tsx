@@ -54,14 +54,14 @@ export function DisplayPage() {
   return (
     <main className={styles.screen}>
       <ConnectionBadge state={connection} />
+      <div className={styles.tools}>
+        <ThemeSwitcher />
+      </div>
       {view.status === 'LOBBY' ? (
         <Lobby view={view} />
       ) : (
         <Scoreboard view={view} clock={clock} limited={sessionClock.limited} />
       )}
-      <footer className={styles.theme}>
-        <ThemeSwitcher />
-      </footer>
     </main>
   );
 }

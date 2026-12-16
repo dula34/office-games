@@ -11,7 +11,7 @@ describe('SoundToggle', () => {
 
   it('is off by default and remembers a switch-on', () => {
     render(<SoundToggle />);
-    const button = screen.getByRole('button', { name: /Zvuk a vibrácie/ });
+    const button = screen.getByRole('button', { name: /Zvuk a vibrácie: Vypnuté/ });
     expect(button).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.click(button);

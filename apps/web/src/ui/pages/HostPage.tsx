@@ -11,6 +11,9 @@ export function HostPage() {
 
   return (
     <main className={styles.page}>
+      <div className={styles.tools}>
+        <ThemeSwitcher />
+      </div>
       {!token ? (
         <HostLogin />
       ) : sessionId ? (
@@ -18,9 +21,6 @@ export function HostPage() {
       ) : (
         <HostCreateSession token={token} />
       )}
-      <div className={styles.theme}>
-        <ThemeSwitcher />
-      </div>
     </main>
   );
 }

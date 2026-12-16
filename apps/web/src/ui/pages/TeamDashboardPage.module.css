@@ -192,7 +192,3 @@
   display: flex;
   gap: 8px;
 }
-
-.tools > :last-child {
-  flex: 1;
-}
