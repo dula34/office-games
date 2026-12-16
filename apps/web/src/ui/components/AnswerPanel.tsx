@@ -39,6 +39,15 @@ export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) 
     }
   };
 
+  const pairByDrag = (leftIndex: number, rightIndex: number) => {
+    setMatches(
+      matches.map((match, i) =>
+        i === leftIndex ? rightIndex : match === rightIndex ? null : match,
+      ),
+    );
+    setActiveLeft(null);
+  };
+
   const pickRight = (index: number) => {
     const owner = matches.indexOf(index);
     if (activeLeft === null) {
@@ -128,6 +137,7 @@ export function AnswerPanel({ question, disabled, onSubmit }: AnswerPanelProps) 
           disabled={disabled}
           onLeft={pickLeft}
           onRight={pickRight}
+          onPair={pairByDrag}
         />
       )}
 

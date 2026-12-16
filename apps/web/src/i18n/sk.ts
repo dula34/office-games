@@ -146,10 +146,11 @@ export const sk = {
     estimatePlaceholder: 'Napíš číslo',
     true: 'Pravda',
     false: 'Nepravda',
-    orderHint: 'Poradie zmeníš tlačidlami hore a dole.',
+    orderHint: 'Položky presúvaj ťahaním za ⠿ alebo tlačidlami hore a dole.',
     moveUp: (item: string) => `Posunúť „${item}“ vyššie`,
     moveDown: (item: string) => `Posunúť „${item}“ nižšie`,
-    pairsHint: 'Ťukni na položku vľavo a potom na jej pár vpravo. Ďalším ťuknutím spojenie zrušíš.',
+    pairsHint:
+      'Potiahni položku vľavo na jej pár vpravo, alebo ťukni na obe. Ďalším ťuknutím spojenie zrušíš.',
     pairsLeft: 'Vľavo',
     pairsRight: 'Vpravo',
     lineHint: 'Ťukni na riadok, v ktorom je chyba.',

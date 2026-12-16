@@ -36,7 +36,7 @@
 }
 
 .totals div {
-  padding: 8px;
+  padding: 4px 8px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   text-align: center;
@@ -50,7 +50,7 @@
 .totals dd {
   margin: 2px 0 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
 }
 
@@ -93,4 +93,11 @@
 
 .wrong {
   color: var(--bad);
+}
+
+.members summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
 }

@@ -27,7 +27,8 @@
 }
 
 .item,
-.active {
+.active,
+.target {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -39,9 +40,36 @@
   text-align: left;
 }
 
-.item {
+.item,
+.target {
   border: 1px solid var(--line);
   background: var(--surface);
+}
+
+.target {
+  border-style: dashed;
+  border-color: var(--primary);
+}
+
+/* Left items start a drag, so the browser must not scroll when they are touched. */
+.column:first-child .item,
+.column:first-child .active {
+  touch-action: none;
+  cursor: grab;
+}
+
+.ghost {
+  position: fixed;
+  z-index: 10;
+  transform: translate(-50%, -120%);
+  max-width: 60vw;
+  padding: 6px 12px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .active {

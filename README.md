@@ -101,11 +101,11 @@ Backups: copy the SQLite file (and its `-wal`/`-shm` siblings, or stop the serve
 
 When creating a game the host chooses:
 
-- **Duration** in minutes, or **no timer**: the game runs until the host ends it (the clocks then count
+- **Duration** in minutes (35 by default), or **no timer**: the game runs until the host ends it (the clocks then count
   elapsed time up, and the time cannot be extended).
-  The duration must cover the time limits of the chosen questions plus a 15% reserve; the form suggests
-  a fitting value and the server rejects a shorter one.
-- **Team size** (1–20) or **no limit**. Automatic team formation needs a limit.
+  The form shows the recommended duration (the time limits of the chosen questions plus a 15% reserve) and
+  warns when the chosen one is shorter, but a shorter game is allowed: teams then play as many questions as fit.
+- **Team size** (1–20, 4 by default) or **no limit**. Automatic team formation needs a limit.
 - **Join QR code during the game** (on by default): keep the QR code and PIN on the big screen while the game runs, so
   people can still join a game in progress (late joiners are placed into a team automatically). It can
   also be switched on or off at any time from the host dashboard.
@@ -113,8 +113,21 @@ When creating a game the host chooses:
   code on the big screen); everyone who joins afterwards is placed into a team on arrival.
 - **Games**: tick which games take part; unticked games do not appear for the players.
 - **Topics**: questions are drawn only from the ticked topics. A game with no question in them is left out.
-- **Questions per game**: 20 by default, or all. Each game can have its own number (a game can never get
+- **Questions per game**: 6 by default, or all. Each game can have its own number (a game can never get
   more than it offers in the chosen topics; the form shows the maximum).
+
+## Teams, rankings and play
+
+- **Team pictures**: a team picks one of 16 built-in avatars (animals) when it is created; pictures already
+  taken are disabled. Teams created by the host or formed automatically get a free one.
+- **Joining**: players see every team with its avatar, members and free places before choosing.
+- **Team statistics**: each team sees its progress, correct, wrong and unanswered questions and what every
+  teammate contributed (the player who submitted an answer gets the credit).
+- **Ranking** (big screen and host panel): one animated list with the avatar, members, progress in percent,
+  correct and wrong answers and the score of every team; rows slide when the order changes.
+- **Theme** follows the device by default; the switch and "leave game" sit in the collapsed "Nastavenia".
+- **Sorting and pairing** questions can be answered by dragging (a handle for sorting, an item onto its
+  partner for pairing); the buttons and taps keep working.
 
 When the game starts, the questions of every game are fixed: all teams play exactly the same questions,
 each team in its own random order.

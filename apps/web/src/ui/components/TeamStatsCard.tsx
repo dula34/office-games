@@ -32,29 +32,34 @@ export function TeamStatsCard({ stats, meId }: { stats: TeamStatsView; meId: str
         </div>
       </dl>
 
-      <table className={styles.table} aria-label={sk.dashboard.teammates}>
-        <thead>
-          <tr>
-            <th>{sk.dashboard.teammates}</th>
-            <th aria-label={sk.stats.correct}>✓</th>
-            <th aria-label={sk.stats.wrong}>✗</th>
-            <th>{sk.stats.points}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {stats.members.map((member) => (
-            <tr key={member.id} className={member.id === meId ? styles.me : undefined}>
-              <td>
-                {member.name}
-                {member.id === meId ? ` (${sk.dashboard.you})` : ''}
-              </td>
-              <td className={styles.right}>{member.correct}</td>
-              <td className={styles.wrong}>{member.wrong}</td>
-              <td>{member.points}</td>
+      <details className={styles.members}>
+        <summary>
+          {sk.dashboard.teammates} ({stats.members.length})
+        </summary>
+        <table className={styles.table} aria-label={sk.dashboard.teammates}>
+          <thead>
+            <tr>
+              <th>{sk.dashboard.teammates}</th>
+              <th aria-label={sk.stats.correct}>✓</th>
+              <th aria-label={sk.stats.wrong}>✗</th>
+              <th>{sk.stats.points}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {stats.members.map((member) => (
+              <tr key={member.id} className={member.id === meId ? styles.me : undefined}>
+                <td>
+                  {member.name}
+                  {member.id === meId ? ` (${sk.dashboard.you})` : ''}
+                </td>
+                <td className={styles.right}>{member.correct}</td>
+                <td className={styles.wrong}>{member.wrong}</td>
+                <td>{member.points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
     </Card>
   );
 }
