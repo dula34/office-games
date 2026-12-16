@@ -1,5 +1,4 @@
 import {
-  QUESTION_CATEGORIES,
   type QuestionCategory,
 } from '@office-games/shared';
 import { DomainError } from '../domain/errors.js';
