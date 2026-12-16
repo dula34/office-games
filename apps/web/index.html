@@ -14,7 +14,7 @@
     <script>
       (function () {
         try {
-          var mode = localStorage.getItem('office-games-theme') || 'auto';
+          var mode = localStorage.getItem('office-games-theme') || 'dark';
           var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.dataset.theme =
             mode === 'auto' ? (dark ? 'dark' : 'light') : mode;

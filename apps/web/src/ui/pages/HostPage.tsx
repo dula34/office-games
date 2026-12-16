@@ -2,7 +2,6 @@ import { useHostStore } from '../../host/hostStore';
 import { HostControl } from '../host/HostControl';
 import { HostCreateSession } from '../host/HostCreateSession';
 import { HostLogin } from '../host/HostLogin';
-import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import styles from './HostPage.module.css';
 
 export function HostPage() {
@@ -11,9 +10,6 @@ export function HostPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.tools}>
-        <ThemeSwitcher />
-      </div>
       {!token ? (
         <HostLogin />
       ) : sessionId ? (

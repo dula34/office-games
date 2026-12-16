@@ -1,14 +1,20 @@
 import { create } from 'zustand';
-import { THEME_STORAGE_KEY, isThemeMode, resolveTheme, type ThemeMode } from './themeMode';
+import {
+  DEFAULT_THEME_MODE,
+  THEME_STORAGE_KEY,
+  isThemeMode,
+  resolveTheme,
+  type ThemeMode,
+} from './themeMode';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 function readStoredMode(): ThemeMode {
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemeMode(stored) ? stored : 'auto';
+    return isThemeMode(stored) ? stored : DEFAULT_THEME_MODE;
   } catch {
-    return 'auto';
+    return DEFAULT_THEME_MODE;
   }
 }
 

@@ -1,5 +1,4 @@
 .page {
-  position: relative;
   max-width: 1280px;
   min-height: 100vh;
   margin: 0 auto;
@@ -7,18 +6,6 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.tools {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  opacity: 0.6;
-}
-
-.tools:hover,
-.tools:focus-within {
-  opacity: 1;
 }
 
 @media (max-width: 640px) {
