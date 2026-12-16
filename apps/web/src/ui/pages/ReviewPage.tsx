@@ -4,7 +4,7 @@ import { useResource } from '../../hooks/useResource';
 import { sk } from '../../i18n/sk';
 import { hasTeam, usePlayerStore, type TeamMember } from '../../player/playerStore';
 import { ButtonLink } from '../components/Button';
-import { RevealPanel } from '../components/RevealPanel';
+import { GameReviewList } from '../components/GameReviewList';
 import { Screen } from '../components/Screen';
 import styles from './ReviewPage.module.css';
 
@@ -33,26 +33,7 @@ function ReviewView({ identity, gameId }: { identity: TeamMember; gameId: string
         <h1 className={styles.title}>{data?.title ?? sk.review.title}</h1>
       </header>
       {!data && <p role="status">{review.error ? sk.game.error : sk.loading}</p>}
-      {data && (
-        <>
-          <p className={styles.summary}>
-            {sk.review.summary(data.items.length, data.total, data.points)}
-          </p>
-          {data.items.length === 0 && <p>{sk.review.empty}</p>}
-          <ol className={styles.list}>
-            {data.items.map((item) => (
-              <li key={item.questionId} className={styles.item}>
-                <span className={styles.number}>{item.index + 1}.</span>
-                <RevealPanel
-                  reveal={item}
-                  ownAnswer={item.submittedBy === playerId}
-                  answeredByName={item.submittedByName}
-                />
-              </li>
-            ))}
-          </ol>
-        </>
-      )}
+      {data && <GameReviewList review={data} playerId={playerId} />}
     </Screen>
   );
 }

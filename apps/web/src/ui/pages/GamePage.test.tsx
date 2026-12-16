@@ -14,6 +14,7 @@ vi.mock('../../api/playerApi', async (importOriginal) => {
       game: vi.fn(),
       dashboard: vi.fn(),
       claimAnswer: vi.fn(),
+      review: vi.fn(),
       releaseAnswer: vi.fn(),
     },
   };
@@ -186,5 +187,54 @@ describe('GamePage result feedback', () => {
 
     expect(await screen.findByText('Nesprávne')).toBeInTheDocument();
     expect(screen.queryByText(/v rade/)).not.toBeInTheDocument();
+  });
+});
+
+describe('GamePage finished game', () => {
+  it('goes straight to the answers with one way back and no hidden options', async () => {
+    usePlayerStore.setState({
+      identity: { sessionId: 's1', pin: '123456', playerId: 'p1', name: 'Marek', teamId: 't1' },
+    });
+    vi.mocked(playerApi.dashboard).mockResolvedValue(dashboard as never);
+    vi.mocked(playerApi.game).mockResolvedValue({
+      ...gameState,
+      status: 'COMPLETED',
+      answered: 1,
+      question: null,
+      points: 300,
+    } as never);
+    vi.mocked(playerApi.review).mockResolvedValue({
+      gameId: 'quiz',
+      title: 'Kvíz',
+      total: 3,
+      points: 300,
+      items: [
+        {
+          index: 0,
+          questionId: 'q1',
+          category: null,
+          prompt: 'Hlavné mesto Slovenska?',
+          answerType: 'choice',
+          options: ['Bratislava', 'Košice'],
+          outcome: 'ANSWERED',
+          isCorrect: true,
+          basePoints: 100,
+          bonusPoints: 0,
+          points: 100,
+          givenAnswer: { type: 'choice', index: 0 },
+          correctAnswer: { type: 'choice', index: 0 },
+          explanation: '',
+          submittedBy: 'p1',
+          submittedByName: 'Marek',
+        },
+      ],
+      serverTimeMs: 0,
+    } as never);
+    renderGame();
+
+    expect(await screen.findByText('Hlavné mesto Slovenska?')).toBeInTheDocument();
+    expect(screen.getByText('Späť na prehľad tímu')).toBeInTheDocument();
+    expect(screen.queryByText('Viac')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Prehľad odpovedí' })).not.toBeInTheDocument();
   });
 });

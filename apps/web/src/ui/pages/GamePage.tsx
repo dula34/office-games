@@ -19,6 +19,7 @@ import { HintPanel } from '../components/HintPanel';
 import { MediaView } from '../components/MediaView';
 import { PromptText } from '../components/PromptText';
 import { QuestionTimer } from '../components/QuestionTimer';
+import { GameReviewList } from '../components/GameReviewList';
 import { RevealPanel } from '../components/RevealPanel';
 import { Screen } from '../components/Screen';
 import styles from './GamePage.module.css';
@@ -195,23 +196,16 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
             )}
           </Card>
           {finishedLive && state.points > 0 && <Confetti />}
-          {lastResult && (
-            <RevealPanel
-              reveal={lastResult}
-              ownAnswer={lastResult.submittedBy === playerId}
-              celebrate
-              streak={state.streak}
-            />
-          )}
+          <CompletedReview
+            sessionId={sessionId}
+            teamId={teamId}
+            gameId={gameId}
+            playerId={playerId}
+            answered={state.answered}
+          />
           {/* Same spot as "next question", so the main button never jumps. */}
           <div className={styles.actions}>
             <ButtonLink to="/play">{sk.game.backToTeam}</ButtonLink>
-            <details className={styles.more}>
-              <summary>{sk.game.more}</summary>
-              <ButtonLink variant="secondary" to={`/play/${gameId}/review`}>
-                {sk.review.open}
-              </ButtonLink>
-            </details>
           </div>
         </div>
       ) : question.opened ? (
@@ -275,5 +269,30 @@ function GameView({ identity, gameId }: { identity: TeamMember; gameId: string }
         </div>
       )}
     </Screen>
+  );
+}
+
+/** A finished game goes straight to its answers, which scroll while the way back stays in place. */
+function CompletedReview(props: {
+  sessionId: string;
+  teamId: string;
+  gameId: string;
+  playerId: string;
+  answered: number;
+}) {
+  const { sessionId, teamId, gameId, playerId, answered } = props;
+  const review = useResource(
+    () => playerApi.review(sessionId, teamId, gameId),
+    [sessionId, teamId, gameId, answered],
+  );
+
+  return (
+    <div className={styles.review}>
+      {review.data ? (
+        <GameReviewList review={review.data} playerId={playerId} />
+      ) : (
+        <p role="status">{review.error ? sk.game.error : sk.loading}</p>
+      )}
+    </div>
   );
 }
