@@ -49,12 +49,15 @@ export const joinRequestSchema = z.object({
   playerId: z.string().min(1).optional(),
   teamId: z.string().min(1).optional(),
   /** Create a new team for this player; an empty name lets the server pick a fun one. */
-  createTeam: z.object({ name: z.string().max(30).optional() }).optional(),
+  createTeam: z
+    .object({ name: z.string().max(30).optional(), avatar: z.string().max(20).optional() })
+    .optional(),
 });
 
 export const createTeamRequestSchema = z.object({
   playerId: z.string().min(1),
   name: z.string().max(30).optional(),
+  avatar: z.string().max(20).optional(),
 });
 
 export const chooseTeamRequestSchema = z.object({

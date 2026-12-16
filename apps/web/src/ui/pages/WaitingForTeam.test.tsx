@@ -27,8 +27,8 @@ const waiting: PlayerStateView = {
   maxTeamSize: 2,
   teamSelection: 'PLAYERS',
   teams: [
-    { id: 't1', name: 'Foxes', memberCount: 1 },
-    { id: 't2', name: 'Wolves', memberCount: 2 },
+    { id: 't1', name: 'Foxes', avatar: 'fox', memberCount: 1, members: ['Anna'] },
+    { id: 't2', name: 'Wolves', avatar: 'wolf', memberCount: 2, members: ['Ben', 'Eva'] },
   ],
 };
 

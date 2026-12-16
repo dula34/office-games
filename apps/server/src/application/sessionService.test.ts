@@ -23,6 +23,29 @@ describe('SessionService', () => {
     ).resolves.toBeDefined();
   });
 
+  it('gives every team its own avatar and honours a free choice', async () => {
+    const app = createTestApp();
+    const session = await app.sessionService.createSession({
+      durationMinutes: 60,
+      teamNames: ['A', 'B'],
+    });
+    expect(session.teams.map((team) => team.avatar)).toEqual(['fox', 'wolf']);
+
+    const { session: joined } = await app.sessionService.joinSession({
+      pin: session.pin,
+      name: 'Marek',
+      createTeam: { name: 'C', avatar: 'owl' },
+    });
+    const taken = await app.sessionService.joinSession({
+      pin: session.pin,
+      name: 'Eva',
+      createTeam: { name: 'D', avatar: 'owl' },
+    });
+
+    expect(joined.teams.find((team) => team.name === 'C')?.avatar).toBe('owl');
+    expect(taken.session.teams.find((team) => team.name === 'D')?.avatar).toBe('bear');
+  });
+
   it('lets players join by PIN and rejoin with their device token', async () => {
     const app = createTestApp();
     const session = await app.sessionService.createSession({

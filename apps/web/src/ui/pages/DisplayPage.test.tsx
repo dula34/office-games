@@ -27,8 +27,8 @@ const base: SessionOverviewView = {
   answeredTotal: 13,
   leaderboardHidden: false,
   teams: [
-    { id: 't1', name: 'Foxes', memberCount: 2 },
-    { id: 't2', name: 'Wolves', memberCount: 3 },
+    { id: 't1', name: 'Foxes', avatar: 'fox', memberCount: 2, members: ['Anna', 'Ben'] },
+    { id: 't2', name: 'Wolves', avatar: 'wolf', memberCount: 3, members: ['Eva', 'Ivo', 'Jan'] },
   ],
   leaderboard: [
     { teamId: 't2', score: 300, lastScoredAtActiveMs: 5_000, completedGames: 1, rank: 1 },

@@ -148,6 +148,16 @@ export interface ActivityItemView {
   atActiveMs: number;
 }
 
+/** A team as players and screens see it while forming and playing. */
+export interface TeamSummaryView {
+  id: string;
+  name: string;
+  avatar: string;
+  memberCount: number;
+  /** Player names, in join order. */
+  members: string[];
+}
+
 export interface SessionOverviewView {
   sessionId: string;
   pin: string;
@@ -168,7 +178,7 @@ export interface SessionOverviewView {
   leaderboardHidden: boolean;
   /** True while the big screen should keep the join QR code visible during the game. */
   joinQrVisible: boolean;
-  teams: { id: string; name: string; memberCount: number }[];
+  teams: TeamSummaryView[];
   leaderboard: RankedTeamView[];
   activity: ActivityItemView[];
 }
@@ -176,6 +186,7 @@ export interface SessionOverviewView {
 export interface HostTeamView {
   id: string;
   name: string;
+  avatar: string;
   memberCount: number;
   score: number;
   completedGames: number;
@@ -223,7 +234,7 @@ export interface SessionDto {
   durationMs: number | null;
   maxTeamSize: number | null;
   teamSelection: TeamSelection;
-  teams: { id: string; name: string }[];
+  teams: { id: string; name: string; avatar: string }[];
   players: PlayerDto[];
 }
 
@@ -233,7 +244,7 @@ export interface PlayerStateView {
   status: SessionStatus;
   maxTeamSize: number | null;
   teamSelection: TeamSelection;
-  teams: { id: string; name: string; memberCount: number }[];
+  teams: TeamSummaryView[];
 }
 
 export interface BonusStartView {

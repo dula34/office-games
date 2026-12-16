@@ -1,4 +1,4 @@
-import { BONUS_ATTEMPTS_DEFAULT, BONUS_ATTEMPTS_MAX } from '@office-games/shared';
+import { BONUS_ATTEMPTS_DEFAULT, BONUS_ATTEMPTS_MAX, pickAvatar } from '@office-games/shared';
 import type { QuestionCategory, SessionStatus, TeamSelection } from '@office-games/shared';
 import { DomainError } from './errors.js';
 
@@ -10,7 +10,11 @@ export const DEFAULT_TEAM_SIZE = 4;
 export interface Team {
   id: string;
   name: string;
+  avatar: string;
 }
+
+/** A team before it gets its avatar; the avatar is optional and falls back to a free one. */
+export type NewTeam = Omit<Team, 'avatar'> & { avatar?: string };
 
 export interface Player {
   id: string;
@@ -60,7 +64,7 @@ export interface CreateSessionInput {
   id: string;
   pin: string;
   durationMs: number | null;
-  teams?: Team[];
+  teams?: NewTeam[];
   /** Undefined: the default size; null: no limit. */
   maxTeamSize?: number | null;
   teamSelection?: TeamSelection;
@@ -103,7 +107,19 @@ export function createSession(input: CreateSessionInput): Session {
     durationMs: input.durationMs,
     elapsedBeforeRunMs: 0,
     runningSince: null,
-    teams: input.teams ?? [],
+    teams: (input.teams ?? []).reduce<Team[]>(
+      (teams, team) => [
+        ...teams,
+        {
+          ...team,
+          avatar: pickAvatar(
+            teams.map((t) => t.avatar),
+            team.avatar,
+          ),
+        },
+      ],
+      [],
+    ),
     players: [],
     maxTeamSize,
     teamSelection: input.teamSelection ?? 'PLAYERS',

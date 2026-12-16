@@ -224,21 +224,18 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
   );
 
   app.post<{ Params: SessionParams }>('/api/sessions/:sessionId/teams', async (request, reply) => {
-    const { playerId, name } = createTeamRequestSchema.parse(request.body);
+    const { playerId, name, avatar } = createTeamRequestSchema.parse(request.body);
     if (!(await requirePlayer(request.params.sessionId, playerId, request, reply))) return;
-    return sessionDto(await sessionService.createTeam(request.params.sessionId, playerId, name));
+    return sessionDto(
+      await sessionService.createTeam(request.params.sessionId, playerId, name, avatar),
+    );
   });
 
   app.get<{ Params: SessionParams & { playerId: string } }>(
     '/api/sessions/:sessionId/players/:playerId',
     async (request, reply) => {
       if (
-        !(await requirePlayer(
-          request.params.sessionId,
-          request.params.playerId,
-          request,
-          reply,
-        ))
+        !(await requirePlayer(request.params.sessionId, request.params.playerId, request, reply))
       ) {
         return;
       }
@@ -260,16 +257,13 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     '/api/sessions/:sessionId/teams/:teamId/dashboard',
     async (request, reply) => {
       if (
-        !(await requireTeamMember(
-          request.params.sessionId,
-          request.params.teamId,
-          request,
-          reply,
-        ))
+        !(await requireTeamMember(request.params.sessionId, request.params.teamId, request, reply))
       ) {
         return;
       }
-      return timed(await playService.getTeamDashboard(request.params.sessionId, request.params.teamId));
+      return timed(
+        await playService.getTeamDashboard(request.params.sessionId, request.params.teamId),
+      );
     },
   );
 

@@ -1,11 +1,12 @@
 import { DomainError } from './errors.js';
 import type { IdGenerator, Randomizer } from './ports.js';
+import { pickAvatar } from '@office-games/shared';
 import {
   assignPlayerToTeam,
   teamHasRoom,
   teamMembers,
+  type NewTeam,
   type Session,
-  type Team,
 } from './session.js';
 
 export const MAX_TEAMS = 30;
@@ -20,7 +21,7 @@ function canChangeTeams(session: Session): boolean {
 }
 
 /** Adds a team; names must be unique (ignoring case) and the number of teams is capped. */
-export function addTeam(session: Session, team: Team): Session {
+export function addTeam(session: Session, newTeam: NewTeam): Session {
   if (!canChangeTeams(session)) {
     throw new DomainError(
       'INVALID_SESSION_STATE',
@@ -30,13 +31,20 @@ export function addTeam(session: Session, team: Team): Session {
   if (session.teams.length >= MAX_TEAMS) {
     throw new DomainError('TEAM_LIMIT_REACHED', `At most ${MAX_TEAMS} teams are allowed`);
   }
+  const team = {
+    ...newTeam,
+    avatar: pickAvatar(
+      session.teams.map((existing) => existing.avatar),
+      newTeam.avatar,
+    ),
+  };
   const taken = session.teams.some((existing) => same(existing.name, team.name));
   if (taken) throw new DomainError('TEAM_NAME_TAKEN', `Team name "${team.name}" is already used`);
   return { ...session, teams: [...session.teams, team] };
 }
 
 /** Creates a team and moves the player into it. */
-export function createTeamForPlayer(session: Session, playerId: string, team: Team): Session {
+export function createTeamForPlayer(session: Session, playerId: string, team: NewTeam): Session {
   return assignPlayerToTeam(addTeam(session, team), playerId, team.id);
 }
 
@@ -82,7 +90,7 @@ export function formTeams(
   return options.pruneEmpty ? removeEmptyTeams(current) : current;
 }
 
-function newTeam(session: Session, deps: TeamFormationDeps): Team {
+function newTeam(session: Session, deps: TeamFormationDeps): NewTeam {
   const name = deps.random.teamName(session.teams.map((team) => team.name));
   return { id: deps.ids.newId(), name };
 }

@@ -1,6 +1,4 @@
-import {
-  type QuestionCategory,
-} from '@office-games/shared';
+import { type QuestionCategory } from '@office-games/shared';
 import { DomainError } from '../domain/errors.js';
 import {
   assignPlayerToTeam,
@@ -19,6 +17,7 @@ import {
   teamMembers,
   type Player,
   type Session,
+  type Team,
 } from '../domain/session.js';
 import type { RankedTeam } from '../domain/leaderboard.js';
 import { computeLeaderboard } from './standings.js';
@@ -33,6 +32,7 @@ import type {
   PlayerStateView,
   SessionOverviewView,
   TeamSelection,
+  TeamSummaryView,
 } from './views.js';
 import { createTeamForPlayer, formTeams, removeEmptyTeams } from '../domain/teamFormation.js';
 import {
@@ -78,7 +78,7 @@ export interface JoinSessionCommand {
   playerId?: string;
   teamId?: string;
   /** Create a new team for this player (name optional: the server picks a fun one). */
-  createTeam?: { name?: string };
+  createTeam?: { name?: string; avatar?: string };
 }
 
 export class SessionService {
@@ -158,7 +158,12 @@ export class SessionService {
       };
       let updated = joinPlayer(session, player);
       if (command.createTeam) {
-        updated = this.withNewTeam(updated, player.id, command.createTeam.name);
+        updated = this.withNewTeam(
+          updated,
+          player.id,
+          command.createTeam.name,
+          command.createTeam.avatar,
+        );
       } else if (command.teamId) {
         requirePlayerChoice(updated);
         updated = assignPlayerToTeam(updated, player.id, command.teamId);
@@ -196,8 +201,13 @@ export class SessionService {
   }
 
   /** A player who has no team yet (or wants another) starts a new one. */
-  createTeam(sessionId: string, playerId: string, name?: string): Promise<Session> {
-    return this.update(sessionId, (session) => this.withNewTeam(session, playerId, name));
+  createTeam(
+    sessionId: string,
+    playerId: string,
+    name?: string,
+    avatar?: string,
+  ): Promise<Session> {
+    return this.update(sessionId, (session) => this.withNewTeam(session, playerId, name, avatar));
   }
 
   /** Forms the teams (balanced in AUTO mode), then starts the clock. Works without any player too. */
@@ -239,11 +249,7 @@ export class SessionService {
         status: session.status,
         maxTeamSize: session.maxTeamSize,
         teamSelection: session.teamSelection,
-        teams: session.teams.map((team) => ({
-          id: team.id,
-          name: team.name,
-          memberCount: teamMembers(session, team.id).length,
-        })),
+        teams: session.teams.map((team) => teamSummary(session, team)),
       };
     });
   }
@@ -345,6 +351,7 @@ export class SessionService {
           return {
             id: team.id,
             name: team.name,
+            avatar: team.avatar,
             memberCount: teamMembers(session, team.id).length,
             score: standing?.score ?? 0,
             completedGames: standing?.completedGames ?? 0,
@@ -384,7 +391,7 @@ export class SessionService {
     });
   }
 
-  private withNewTeam(session: Session, playerId: string, name?: string): Session {
+  private withNewTeam(session: Session, playerId: string, name?: string, avatar?: string): Session {
     requirePlayerChoice(session);
     if (session.status !== 'LOBBY') {
       throw new DomainError(
@@ -395,7 +402,11 @@ export class SessionService {
     const teamName = name?.trim()
       ? cleanName(name)
       : this.deps.random.teamName(session.teams.map((team) => team.name));
-    return createTeamForPlayer(session, playerId, { id: this.deps.ids.newId(), name: teamName });
+    return createTeamForPlayer(session, playerId, {
+      id: this.deps.ids.newId(),
+      name: teamName,
+      ...(avatar !== undefined && { avatar }),
+    });
   }
 
   private placeWaitingPlayers(session: Session, pruneEmpty: boolean): Session {
@@ -423,11 +434,7 @@ export class SessionService {
       answeredTotal: progress.reduce((sum, p) => sum + p.records.length, 0),
       leaderboardHidden: session.leaderboardHidden,
       joinQrVisible: session.joinQrVisible,
-      teams: session.teams.map((team) => ({
-        id: team.id,
-        name: team.name,
-        memberCount: teamMembers(session, team.id).length,
-      })),
+      teams: session.teams.map((team) => teamSummary(session, team)),
       leaderboard: computeLeaderboard(session, progress, runs),
       activity: recentActivity(session, progress, games, runs),
     };
@@ -497,6 +504,17 @@ function recentActivity(
   return [...answers, ...completions, ...bonusRuns]
     .sort((a, b) => b.atActiveMs - a.atActiveMs)
     .slice(0, ACTIVITY_LIMIT);
+}
+
+function teamSummary(session: Session, team: Team): TeamSummaryView {
+  const members = teamMembers(session, team.id);
+  return {
+    id: team.id,
+    name: team.name,
+    avatar: team.avatar,
+    memberCount: members.length,
+    members: members.map((member) => member.name),
+  };
 }
 
 function publicPlayer(player: Player): { id: string; name: string; teamId: string | null } {

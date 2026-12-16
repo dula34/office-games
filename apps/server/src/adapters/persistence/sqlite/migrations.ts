@@ -71,6 +71,7 @@ const MIGRATIONS: readonly string[] = [
   CREATE INDEX sessions_activity ON sessions (status, last_activity_at);
   `,
   `ALTER TABLE players ADD COLUMN token TEXT;`,
+  `ALTER TABLE teams ADD COLUMN avatar TEXT NOT NULL DEFAULT '';`,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

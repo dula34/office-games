@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
-import type { QuestionCategory, SessionStatus } from '@office-games/shared';
+import { pickAvatar, type QuestionCategory, type SessionStatus } from '@office-games/shared';
 import type { BonusRun } from '../../../domain/bonus.js';
 import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
 import type { SessionRepository } from '../../../domain/ports.js';
@@ -150,10 +150,10 @@ export class SqliteSessionRepository implements SessionRepository {
       this.db.prepare('DELETE FROM players WHERE session_id = ?').run(session.id);
 
       const insertTeam = this.db.prepare(
-        'INSERT INTO teams (session_id, id, name, position) VALUES (?, ?, ?, ?)',
+        'INSERT INTO teams (session_id, id, name, position, avatar) VALUES (?, ?, ?, ?, ?)',
       );
       session.teams.forEach((team, position) =>
-        insertTeam.run(session.id, team.id, team.name, position),
+        insertTeam.run(session.id, team.id, team.name, position, team.avatar),
       );
 
       const insertPlayer = this.db.prepare(
@@ -240,25 +240,25 @@ export class SqliteSessionRepository implements SessionRepository {
 
   private hydrate(row: SessionRow): Session {
     const teams = this.db
-      .prepare('SELECT id, name FROM teams WHERE session_id = ? ORDER BY position')
+      .prepare('SELECT id, name, avatar FROM teams WHERE session_id = ? ORDER BY position')
       .all(row.id) as unknown as Team[];
     const players = (
       this.db
-        .prepare('SELECT id, name, team_id, token FROM players WHERE session_id = ? ORDER BY position')
+        .prepare(
+          'SELECT id, name, team_id, token FROM players WHERE session_id = ? ORDER BY position',
+        )
         .all(row.id) as unknown as {
         id: string;
         name: string;
         team_id: string | null;
         token: string | null;
       }[]
-    ).map(
-      (player): Player => ({
-        id: player.id,
-        name: player.name,
-        teamId: player.team_id,
-        ...(player.token ? { token: player.token } : {}),
-      }),
-    );
+    ).map((player): Player => ({
+      id: player.id,
+      name: player.name,
+      teamId: player.team_id,
+      ...(player.token ? { token: player.token } : {}),
+    }));
 
     return {
       id: row.id,
@@ -278,7 +278,17 @@ export class SqliteSessionRepository implements SessionRepository {
       categories:
         row.categories === null ? null : (JSON.parse(row.categories) as QuestionCategory[]),
       enabledGames: row.enabled_games === null ? null : (JSON.parse(row.enabled_games) as string[]),
-      teams: teams.map((team) => ({ id: team.id, name: team.name })),
+      teams: teams.map((team, index) => ({
+        id: team.id,
+        name: team.name,
+        // Teams saved before avatars existed get a free picture by position.
+        avatar:
+          team.avatar ||
+          pickAvatar(
+            teams.slice(0, index).map((t) => t.avatar),
+            undefined,
+          ),
+      })),
       players,
     };
   }

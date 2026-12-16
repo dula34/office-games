@@ -13,4 +13,5 @@ export type {
   RevealView,
   SessionOverviewView,
   TeamDashboardView,
+  TeamSummaryView,
 } from '@office-games/shared';
