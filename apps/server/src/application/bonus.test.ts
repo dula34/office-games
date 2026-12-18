@@ -71,7 +71,7 @@ describe('bonus game', () => {
     expect(after.bonus.status).toBe('AVAILABLE');
   });
 
-  it('scores the best attempt and adds it to the team score', async () => {
+  it('adds the obstacles of all attempts to the team score', async () => {
     const ctx = await setup();
     await completeAllGames(ctx);
 
@@ -85,12 +85,12 @@ describe('bonus game', () => {
     );
     await ctx.app.playService.submitBonusRun(ctx.sessionId, ctx.foxes.id, ctx.marek.id, 1, 3000);
 
-    expect(view).toMatchObject({ attemptsUsed: 2, bestScore: 4, points: 20 });
+    expect(view).toMatchObject({ attemptsUsed: 2, bestScore: 4, points: 30 });
     const dashboard = await ctx.app.playService.getTeamDashboard(ctx.sessionId, ctx.foxes.id);
-    expect(dashboard.score).toBe(20);
-    expect(dashboard.bonus).toMatchObject({ attemptsUsed: 3, bestScore: 4 });
+    expect(dashboard.score).toBe(35);
+    expect(dashboard.bonus).toMatchObject({ attemptsUsed: 3, bestScore: 4, points: 35 });
     const leaderboard = await ctx.app.sessionService.getLeaderboard(ctx.sessionId);
-    expect(leaderboard[0]).toMatchObject({ teamId: ctx.foxes.id, score: 20 });
+    expect(leaderboard[0]).toMatchObject({ teamId: ctx.foxes.id, score: 35 });
   });
 
   it('shows finished games and bonus runs as highlights', async () => {

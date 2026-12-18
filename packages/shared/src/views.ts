@@ -116,7 +116,7 @@ export interface BonusView {
   attemptsMax: number;
   attemptsUsed: number;
   bestScore: number;
-  /** Points the best attempt is worth (already part of the team score). */
+  /** Points of all attempts together (already part of the team score). */
   points: number;
 }
 

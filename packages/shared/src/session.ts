@@ -7,7 +7,7 @@ export const BASE_POINTS = 100;
 /** Bonus game: attempts a team gets after completing every game (0 turns the bonus off). */
 export const BONUS_ATTEMPTS_DEFAULT = 10;
 export const BONUS_ATTEMPTS_MAX = 50;
-/** Points for every obstacle passed in the team's best attempt. */
+/** Points for every obstacle passed, over all attempts of the team. */
 export const BONUS_POINTS_PER_OBSTACLE = 5;
 
 export const TEAM_SELECTIONS = ['PLAYERS', 'AUTO'] as const;

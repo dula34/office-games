@@ -14,7 +14,7 @@ Design and scope: [SPEC.md](SPEC.md), [PLAN.md](PLAN.md). Design sources: `desig
   code quiz, proverbs, sorting, matching pairs, finding the buggy line of code, progressive-hint riddles and
   "more or less" duels), each with 20+ questions. A question timer, speed bonus, explanations, automatic progress saving and resuming.
 - **Bonus game**: once a team has completed every game, a hard Flappy-style game unlocks (tap to flap). The host sets the
-  attempts per team (default 10, 0 = off); the best attempt adds 5 points per obstacle to the team score.
+  attempts per team (default 10, 0 = off); every obstacle of every attempt adds 5 points to the team score (the best attempt is only the record).
 - **Host** (`/host`): create a session (duration, maximum team size, team mode), start, pause, resume, extend or end it, watch team progress,
   remove players, hide the scoreboard on the big screen until the end.
 - **Big screen** (`/display/:pin`): lobby with QR code, live ranking, highlights and awards, final results.

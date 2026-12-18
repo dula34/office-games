@@ -19,9 +19,13 @@ export function bestScore(runs: BonusRun[]): number {
   return runs.reduce((best, run) => Math.max(best, run.score), 0);
 }
 
-/** A team's bonus points come from its best attempt only. */
+export function totalScore(runs: BonusRun[]): number {
+  return runs.reduce((sum, run) => sum + run.score, 0);
+}
+
+/** Every obstacle of every attempt counts; the best attempt is only the team's record. */
 export function bonusPoints(runs: BonusRun[]): number {
-  return bestScore(runs) * BONUS_POINTS_PER_OBSTACLE;
+  return totalScore(runs) * BONUS_POINTS_PER_OBSTACLE;
 }
 
 /** The bonus unlocks once the team completed every game that is part of the session. */
