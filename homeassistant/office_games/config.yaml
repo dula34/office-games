@@ -5,6 +5,8 @@ description: Team quiz games for office events, with a projector screen and phon
 arch:
   - aarch64
   - amd64
+map:
+  - addon_config:rw
 startup: application
 boot: auto
 ports:

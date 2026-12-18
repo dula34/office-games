@@ -44,4 +44,6 @@ Bump `version` in the root `package.json`, run the build script again, copy the 
 | `office_games/DOCS.md`          | Documentation shown in the Home Assistant UI                         |
 | `build-addon.sh`                | Assembles the add-on folder                                          |
 
-The database is stored in the add-on `/data` folder and is part of Home Assistant backups.
+The database is stored in the add-on config folder (`/addon_configs/<id>_office_games`, mounted as `/config`
+in the add-on) and is part of Home Assistant backups. Versions before 0.5.0 kept it in `/data`; the first
+start moves it over (the old files stay next to `options.json` as `*.migrated`).

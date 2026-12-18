@@ -21,4 +21,6 @@ the host runs the game from `/host`.
 - Host: `<public_url>/host`
 - Projector: `<public_url>/display/<pin>`
 
-The game database lives in the add-on data folder, so Home Assistant backups include it.
+The game database lives in the add-on config folder (`/addon_configs/<id>_office_games`), so Home Assistant
+backups include it and you can see the file next to other add-ons' configs. Older installations are moved
+there automatically on the first start.
