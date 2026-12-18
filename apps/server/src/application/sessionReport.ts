@@ -1,5 +1,6 @@
 import type {
   BonusReportView,
+  FinalStatsView,
   GameReportView,
   HistoryItemView,
   PlayerReportView,
@@ -26,6 +27,7 @@ export interface ReportInput {
 
 const MIN_ANSWERS_FOR_ACCURACY = 3;
 const MIN_PLAYER_ANSWERS = 3;
+const FINALE_HIGHLIGHTS = 6;
 
 interface Resolved {
   teamId: string;
@@ -358,16 +360,43 @@ function highlights(
   return result;
 }
 
+function analyze(session: Session, progress: GameProgress[], runs: BonusRun[], games: Game[]) {
+  const resolved = resolvedRecords(progress);
+  return {
+    teams: teamReports(session, progress, runs, games),
+    players: playerReports(session, progress),
+    bonus: bonusReports(session, runs),
+    questions: questionStats(
+      resolved.map(({ record }) => ({ questionId: record.questionId, record })),
+      games,
+    ),
+    resolved,
+  };
+}
+
+/** The closing numbers for the big screen, computed from the same data as the report. */
+export function finalStats(
+  session: Session,
+  progress: GameProgress[],
+  runs: BonusRun[],
+  games: Game[],
+): FinalStatsView {
+  const { teams, players, bonus, questions, resolved } = analyze(session, progress, runs, games);
+  const answered = resolved.filter(({ record }) => record.outcome === 'ANSWERED');
+  return {
+    answered: answered.length,
+    accuracyPct: percent(answered.filter(({ record }) => record.isCorrect).length, answered.length),
+    highlights: highlights(teams, players, bonus, questions, progress, games).slice(
+      0,
+      FINALE_HIGHLIGHTS,
+    ),
+  };
+}
+
 export function buildReport(input: ReportInput): SessionReportView {
   const { archived, progress, runs, games } = input;
   const { session } = archived;
-  const teams = teamReports(session, progress, runs, games);
-  const players = playerReports(session, progress);
-  const bonus = bonusReports(session, runs);
-  const questions = questionStats(
-    resolvedRecords(progress).map(({ record }) => ({ questionId: record.questionId, record })),
-    games,
-  );
+  const { teams, players, bonus, questions } = analyze(session, progress, runs, games);
 
   return {
     summary: summarize(archived, progress, runs),

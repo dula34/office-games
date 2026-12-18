@@ -33,6 +33,7 @@ const lobby: SessionOverviewView = {
   leaderboard: [],
   highlights: [],
   awards: [],
+  finale: null,
 };
 
 const session: SessionDto = {

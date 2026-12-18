@@ -6,6 +6,7 @@ import type {
   TeamSelection,
 } from './session.js';
 import type { AnswerDto } from './protocol.js';
+import type { FinalStatsView } from './history.js';
 
 /** Read models returned by the REST API. They never contain a correct answer before reveal. */
 
@@ -237,6 +238,8 @@ export interface SessionOverviewView {
   leaderboard: RankedTeamView[];
   highlights: HighlightView[];
   awards: AwardView[];
+  /** Closing statistics; null until the game is finished. */
+  finale: FinalStatsView | null;
 }
 
 export interface HostTeamView {

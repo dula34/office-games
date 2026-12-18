@@ -11,6 +11,7 @@ import { THEME_STORAGE_KEY } from '../../theme/themeMode';
 import { applyTheme } from '../../theme/themeStore';
 import { AwardsBoard } from '../components/AwardsBoard';
 import { ConnectionBadge } from '../components/ConnectionBadge';
+import { FinalePanel } from '../components/FinalePanel';
 import { HighlightFeed } from '../components/HighlightFeed';
 import { QrCode } from '../components/QrCode';
 import { Standings } from '../components/Standings';
@@ -142,6 +143,12 @@ function Scoreboard({
             finished={finished}
           />
         </div>
+
+        {finished && view.finale && (
+          <aside className={styles.side}>
+            <FinalePanel finale={view.finale} />
+          </aside>
+        )}
 
         {!finished && (
           <aside className={styles.side}>

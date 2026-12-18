@@ -211,4 +211,16 @@ describe('join QR code on the big screen', () => {
     expect((await app.sessionService.getDisplayOverview(session.id)).joinQrVisible).toBe(true);
     expect(late.player.teamId).not.toBeNull();
   });
+
+  it('adds closing statistics only once the game is finished', async () => {
+    const ctx = await setup();
+    await answerCorrectly(ctx.app, ctx);
+
+    expect((await ctx.app.sessionService.getOverview(ctx.sessionId)).finale).toBeNull();
+
+    await ctx.app.sessionService.end(ctx.sessionId);
+    const finale = (await ctx.app.sessionService.getOverview(ctx.sessionId)).finale;
+
+    expect(finale).toMatchObject({ answered: 1, accuracyPct: 100 });
+  });
 });

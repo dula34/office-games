@@ -21,6 +21,7 @@ import {
 } from '../domain/session.js';
 import type { RankedTeam } from '../domain/leaderboard.js';
 import { computeHighlights, computeAwards } from './highlights.js';
+import { finalStats } from './sessionReport.js';
 import { computeLeaderboard } from './standings.js';
 import { teamSummary as teamProgressSummary } from './teamStats.js';
 import type { SessionLifecycle } from './sessionLifecycle.js';
@@ -310,6 +311,7 @@ export class SessionService {
         leaderboardHidden: true,
         highlights: [],
         awards: [],
+        finale: null,
         leaderboard: [...overview.leaderboard]
           .sort((a, b) => nameOf(session, a.teamId).localeCompare(nameOf(session, b.teamId)))
           .map((entry, index) => ({
@@ -441,6 +443,7 @@ export class SessionService {
       })),
       highlights: computeHighlights(session, progress, games, runs),
       awards: computeAwards(session, progress),
+      finale: session.status === 'FINISHED' ? finalStats(session, progress, runs, games) : null,
     };
     return { overview, progress, games };
   }

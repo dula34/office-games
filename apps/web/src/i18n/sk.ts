@@ -387,6 +387,7 @@ export const sk = {
     progress: 'Postup tímu',
   },
   display: {
+    finale: { title: 'Zaujímavosti z hry' },
     ranking: 'Poradie tímov',
     results: 'Konečné výsledky',
     remaining: 'Zostáva',

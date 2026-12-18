@@ -89,6 +89,7 @@ const base: SessionOverviewView = {
       value: 7,
     },
   ],
+  finale: null,
 };
 
 function renderDisplay(view: Partial<SessionOverviewView> = {}) {
@@ -167,6 +168,31 @@ describe('DisplayPage', () => {
 
     expect(await screen.findByText('Konečné výsledky')).toBeInTheDocument();
     expect(screen.queryByText('Zlomové momenty')).not.toBeInTheDocument();
+  });
+
+  it('shows the closing statistics next to the final results', async () => {
+    renderDisplay({
+      status: 'FINISHED',
+      remainingMs: 0,
+      finale: {
+        answered: 40,
+        accuracyPct: 65,
+        highlights: [
+          {
+            kind: 'LEAD_CHANGES',
+            teamName: null,
+            teamAvatar: null,
+            playerName: null,
+            detail: null,
+            value: 4,
+          },
+        ],
+      },
+    });
+
+    expect(await screen.findByText('Zaujímavosti z hry')).toBeInTheDocument();
+    expect(screen.getByText('Vedenie sa zmenilo 4×')).toBeInTheDocument();
+    expect(screen.getByText('40 odpovedí · 65 % správnych')).toBeInTheDocument();
   });
 
   it('counts the elapsed time up when the game has no time limit', async () => {

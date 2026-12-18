@@ -116,6 +116,19 @@ When creating a game the host chooses:
 - **Questions per game**: 6 by default, or all. Each game can have its own number (a game can never get
   more than it offers in the chosen topics; the form shows the maximum).
 
+## History and statistics (host)
+
+`/host/history` (sign in as host) lists every stored game with its winner, accuracy and time played.
+Opening a game shows its full report: highlights (close race, lead changes, longest streak, perfect games,
+biggest speed bonus, best bonus run, MVP, hardest and easiest question), teams, players, questions from the
+hardest, games and the bonus game. The "Otázky" tab ranks questions over all stored games, which shows what
+to rework in the content.
+
+- **Export**: "Exportovať PDF" opens the print dialog with a one-page A4 summary; choose "Save as PDF".
+- **Keep or delete**: a game can be protected from the automatic cleanup (finished games are deleted after
+  `FINISHED_RETENTION_DAYS`, 30 by default) or deleted by hand. A running game cannot be deleted.
+- **Big screen**: when the game finishes, the big screen shows the closing statistics next to the results.
+
 ## Teams, rankings and play
 
 - **Team pictures**: a team picks one of 16 built-in avatars (animals) when it is created; pictures already

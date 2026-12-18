@@ -119,6 +119,13 @@ export interface ReportHighlightView {
   value: number;
 }
 
+/** What the big screen shows once the game is over. */
+export interface FinalStatsView {
+  answered: number;
+  accuracyPct: number;
+  highlights: ReportHighlightView[];
+}
+
 export interface SessionReportView {
   summary: HistoryItemView;
   teams: TeamReportView[];

@@ -30,6 +30,7 @@ const view: HostSessionView & { serverTimeMs: number } = {
   leaderboard: [],
   highlights: [],
   awards: [],
+  finale: null,
   questionPlan: [],
   players: [],
   teamProgress: [],
