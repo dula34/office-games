@@ -5,7 +5,7 @@ import type { DatabaseSync as DatabaseSyncType } from 'node:sqlite';
 import { pickAvatar, type QuestionCategory, type SessionStatus } from '@office-games/shared';
 import type { BonusRun } from '../../../domain/bonus.js';
 import type { AnswerRecord, GameProgress } from '../../../domain/gameProgress.js';
-import type { SessionRepository } from '../../../domain/ports.js';
+import type { ArchivedSession, SessionRepository } from '../../../domain/ports.js';
 import type { Player, Session, Team, TeamSelection } from '../../../domain/session.js';
 import { runMigrations } from './migrations.js';
 
@@ -32,6 +32,9 @@ interface SessionRow {
   enabled_games: string | null;
   join_qr_visible: number;
   bonus_attempts: number;
+  created_at: number;
+  last_activity_at: number;
+  protected: number;
 }
 
 interface BonusRunRow {
@@ -99,9 +102,36 @@ export class SqliteSessionRepository implements SessionRepository {
   /** Teams, players, progress and bonus runs go with the session (ON DELETE CASCADE). */
   async deleteFinishedBefore(beforeMs: number): Promise<number> {
     const result = this.db
-      .prepare("DELETE FROM sessions WHERE status = 'FINISHED' AND last_activity_at < ?")
+      .prepare(
+        "DELETE FROM sessions WHERE status = 'FINISHED' AND protected = 0 AND last_activity_at < ?",
+      )
       .run(beforeMs);
     return Number(result.changes);
+  }
+
+  async listArchive(): Promise<ArchivedSession[]> {
+    const rows = this.db
+      .prepare('SELECT * FROM sessions ORDER BY created_at DESC, last_activity_at DESC')
+      .all() as unknown as SessionRow[];
+    return rows.map((row) => this.archived(row));
+  }
+
+  async findArchived(id: string): Promise<ArchivedSession | null> {
+    const row = this.db.prepare('SELECT * FROM sessions WHERE id = ?').get(id) as
+      SessionRow | undefined;
+    return row ? this.archived(row) : null;
+  }
+
+  async setProtected(id: string, value: boolean): Promise<boolean> {
+    const result = this.db
+      .prepare('UPDATE sessions SET protected = ? WHERE id = ?')
+      .run(value ? 1 : 0, id);
+    return Number(result.changes) > 0;
+  }
+
+  async deleteById(id: string): Promise<boolean> {
+    const result = this.db.prepare('DELETE FROM sessions WHERE id = ?').run(id);
+    return Number(result.changes) > 0;
   }
 
   async save(session: Session): Promise<void> {
@@ -110,8 +140,8 @@ export class SqliteSessionRepository implements SessionRepository {
         .prepare(
           `INSERT INTO sessions (id, pin, status, duration_ms, elapsed_before_run_ms, running_since, leaderboard_hidden,
              max_team_size, team_selection, question_limit, game_limits, decks, categories,
-             enabled_games, join_qr_visible, bonus_attempts)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             enabled_games, join_qr_visible, bonus_attempts, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CAST(strftime('%s', 'now') AS INTEGER) * 1000)
            ON CONFLICT(id) DO UPDATE SET
              pin = excluded.pin, status = excluded.status, duration_ms = excluded.duration_ms,
              elapsed_before_run_ms = excluded.elapsed_before_run_ms,
@@ -236,6 +266,15 @@ export class SqliteSessionRepository implements SessionRepository {
          VALUES (?, ?, ?, ?, ?, ?)`,
       )
       .run(sessionId, run.teamId, run.playerId, run.score, run.durationMs, run.playedAtActiveMs);
+  }
+
+  private archived(row: SessionRow): ArchivedSession {
+    return {
+      session: this.hydrate(row),
+      createdAtMs: row.created_at,
+      lastActivityMs: row.last_activity_at,
+      protected: row.protected === 1,
+    };
   }
 
   private hydrate(row: SessionRow): Session {

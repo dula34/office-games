@@ -6,3 +6,4 @@ export * from './rtttl.js';
 export * from './views.js';
 export * from './playTime.js';
 export * from './avatars.js';
+export * from './history.js';

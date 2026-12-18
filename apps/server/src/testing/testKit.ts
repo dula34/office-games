@@ -1,4 +1,5 @@
 import { InMemorySessionRepository } from '../adapters/persistence/inMemorySessionRepository.js';
+import { HistoryService } from '../application/historyService.js';
 import { PlayService } from '../application/playService.js';
 import { SessionLifecycle } from '../application/sessionLifecycle.js';
 import { SessionService } from '../application/sessionService.js';
@@ -122,9 +123,10 @@ export function createTestApp(games: Game[] = [quizGame, guessGame]) {
   const clock = new FakeClock(1_000_000);
   const events = new RecordingEventBus();
   const sessions = new InMemorySessionRepository();
+  const content = new StaticContentRepository(games);
   const lifecycle = new SessionLifecycle({
     sessions,
-    content: new StaticContentRepository(games),
+    content,
     clock,
     events,
     ids: new SequentialIds(),
@@ -135,6 +137,7 @@ export function createTestApp(games: Game[] = [quizGame, guessGame]) {
     events,
     sessions,
     sessionService: new SessionService(lifecycle),
+    historyService: new HistoryService(sessions, content),
     playService: new PlayService(lifecycle),
   };
 }

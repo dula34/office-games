@@ -72,6 +72,12 @@ const MIGRATIONS: readonly string[] = [
   `,
   `ALTER TABLE players ADD COLUMN token TEXT;`,
   `ALTER TABLE teams ADD COLUMN avatar TEXT NOT NULL DEFAULT '';`,
+  // History: when a game was created, and games the host keeps out of the automatic cleanup.
+  `
+  ALTER TABLE sessions ADD COLUMN created_at INTEGER NOT NULL DEFAULT 0;
+  UPDATE sessions SET created_at = last_activity_at;
+  ALTER TABLE sessions ADD COLUMN protected INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 export function runMigrations(db: DatabaseSync): void {

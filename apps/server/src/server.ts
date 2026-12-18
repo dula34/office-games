@@ -11,6 +11,7 @@ import { CleanupScheduler } from './adapters/scheduler/cleanupScheduler.js';
 import { SessionSweeper } from './adapters/scheduler/sessionSweeper.js';
 import { SystemClock } from './adapters/systemClock.js';
 import { WebSocketHub } from './adapters/ws/webSocketHub.js';
+import { HistoryService } from './application/historyService.js';
 import { PlayService } from './application/playService.js';
 import { SessionCleanup } from './application/sessionCleanup.js';
 import { SessionLifecycle } from './application/sessionLifecycle.js';
@@ -47,6 +48,7 @@ export async function createServer(config: ServerConfig): Promise<Server> {
   const app = buildApp(
     {
       sessionService,
+      historyService: new HistoryService(sessions, content),
       playService: new PlayService(lifecycle),
       sessions,
       hostAuth: new HostAuth(config.hostPassword),

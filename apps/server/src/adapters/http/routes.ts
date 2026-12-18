@@ -15,8 +15,10 @@ import {
   joinQrVisibilityRequestSchema,
   leaderboardVisibilityRequestSchema,
   moveTeamRequestSchema,
+  protectRequestSchema,
   type HealthResponse,
 } from '@office-games/shared';
+import type { HistoryService } from '../../application/historyService.js';
 import type { PlayService } from '../../application/playService.js';
 import type { SessionService } from '../../application/sessionService.js';
 import type { Clock, SessionRepository } from '../../domain/ports.js';
@@ -27,6 +29,7 @@ import type { LoginThrottle } from './loginThrottle.js';
 
 export interface RouteDeps {
   sessionService: SessionService;
+  historyService: HistoryService;
   playService: PlayService;
   sessions: SessionRepository;
   hostAuth: HostAuth;
@@ -139,6 +142,35 @@ export function registerRoutes(app: FastifyInstance, deps: RouteDeps): void {
     loginThrottle.reset(request.ip);
     return { token };
   });
+
+  app.get('/api/host/history', host, async () => ({
+    items: await deps.historyService.list(),
+  }));
+
+  app.get('/api/host/history/questions', host, async () => deps.historyService.questionInsights());
+
+  app.get<{ Params: SessionParams }>('/api/host/history/:sessionId', host, async (request) =>
+    deps.historyService.report(request.params.sessionId),
+  );
+
+  app.put<{ Params: SessionParams }>(
+    '/api/host/history/:sessionId/protected',
+    host,
+    async (request, reply) => {
+      const { protected: value } = protectRequestSchema.parse(request.body);
+      await deps.historyService.setProtected(request.params.sessionId, value);
+      return reply.status(204).send();
+    },
+  );
+
+  app.delete<{ Params: SessionParams }>(
+    '/api/host/history/:sessionId',
+    host,
+    async (request, reply) => {
+      await deps.historyService.remove(request.params.sessionId);
+      return reply.status(204).send();
+    },
+  );
 
   app.post('/api/sessions', host, async (request, reply) => {
     const session = await sessionService.createSession(

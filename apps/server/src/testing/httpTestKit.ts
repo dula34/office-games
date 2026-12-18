@@ -10,6 +10,7 @@ export function createHttpTestApp(options: { trustProxy?: boolean } = {}) {
   const app = buildApp(
     {
       sessionService: core.sessionService,
+        historyService: core.historyService,
       playService: core.playService,
       sessions: core.sessions,
       hostAuth,

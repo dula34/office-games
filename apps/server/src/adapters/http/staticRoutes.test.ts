@@ -24,6 +24,7 @@ describe('static web serving', () => {
     return buildApp(
       {
         sessionService: core.sessionService,
+        historyService: core.historyService,
         playService: core.playService,
         sessions: core.sessions,
         hostAuth: core.hostAuth,

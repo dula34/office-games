@@ -27,6 +27,7 @@ describe('media routes', () => {
     return buildApp(
       {
         sessionService: core.sessionService,
+        historyService: core.historyService,
         playService: core.playService,
         sessions: core.sessions,
         hostAuth: core.hostAuth,

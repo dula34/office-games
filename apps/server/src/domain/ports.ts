@@ -19,6 +19,15 @@ export interface Randomizer {
   teamName(taken: readonly string[]): string;
 }
 
+/** A stored game together with the bookkeeping the history screen needs. */
+export interface ArchivedSession {
+  session: Session;
+  createdAtMs: number;
+  lastActivityMs: number;
+  /** Protected games are skipped by the automatic cleanup. */
+  protected: boolean;
+}
+
 export interface SessionRepository {
   findById(id: string): Promise<Session | null>;
   findByPin(pin: string): Promise<Session | null>;
@@ -31,6 +40,12 @@ export interface SessionRepository {
   listIdleSince(beforeMs: number): Promise<Session[]>;
   /** Removes finished sessions with all their data when they were last active before `beforeMs`. */
   deleteFinishedBefore(beforeMs: number): Promise<number>;
+  /** Every stored game, newest first. */
+  listArchive(): Promise<ArchivedSession[]>;
+  findArchived(id: string): Promise<ArchivedSession | null>;
+  /** Returns false when there is no such game. */
+  setProtected(id: string, value: boolean): Promise<boolean>;
+  deleteById(id: string): Promise<boolean>;
   findProgress(sessionId: string, teamId: string, gameId: string): Promise<GameProgress | null>;
   listProgress(sessionId: string, teamId?: string): Promise<GameProgress[]>;
   saveProgress(sessionId: string, progress: GameProgress): Promise<void>;

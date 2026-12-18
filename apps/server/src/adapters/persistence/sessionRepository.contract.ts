@@ -192,6 +192,31 @@ export function sessionRepositoryContract(name: string, create: () => SessionRep
       expect(await repository.listBonusRuns('s1')).toEqual([]);
     });
 
+    it('keeps protected sessions out of the automatic cleanup', async () => {
+      await repository.save(endSession(sampleSession(), 2_000));
+      await repository.touch('s1', 1_000);
+
+      expect(await repository.setProtected('s1', true)).toBe(true);
+      expect(await repository.deleteFinishedBefore(1_000_000)).toBe(0);
+      expect((await repository.findArchived('s1'))?.protected).toBe(true);
+
+      await repository.setProtected('s1', false);
+      expect(await repository.deleteFinishedBefore(1_000_000)).toBe(1);
+    });
+
+    it('lists the archive and deletes a session by id with its data', async () => {
+      await repository.save(sampleSession());
+      await repository.saveProgress('s1', createProgress('t1', game));
+
+      expect((await repository.listArchive()).map((entry) => entry.session.id)).toEqual(['s1']);
+      expect(await repository.setProtected('missing', true)).toBe(false);
+
+      expect(await repository.deleteById('s1')).toBe(true);
+      expect(await repository.deleteById('s1')).toBe(false);
+      expect(await repository.findArchived('s1')).toBeNull();
+      expect(await repository.listProgress('s1')).toEqual([]);
+    });
+
     it('never deletes a session that is not finished', async () => {
       await repository.save(sampleSession());
       await repository.touch('s1', 1);
