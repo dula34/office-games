@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../../api/client';
 import { hostApi } from '../../api/hostApi';
@@ -18,7 +19,11 @@ describe('HostPage', () => {
   });
 
   it('lets the host show and hide the typed password', () => {
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
     const field = screen.getByLabelText('Heslo');
 
     expect(field).toHaveAttribute('type', 'password');
@@ -30,7 +35,11 @@ describe('HostPage', () => {
 
   it('asks for the password and rejects a wrong one', async () => {
     vi.mocked(hostApi.login).mockRejectedValue(new ApiError(401, 'UNAUTHORIZED', 'Wrong password'));
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
 
     fireEvent.change(screen.getByLabelText('Heslo'), { target: { value: 'nope' } });
     fireEvent.click(screen.getByRole('button', { name: 'Prihlásiť sa' }));
@@ -72,7 +81,11 @@ describe('HostPage', () => {
     ]);
     vi.mocked(hostApi.create).mockResolvedValue(sessionDto);
     vi.mocked(hostApi.view).mockReturnValue(new Promise(() => undefined));
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
     fireEvent.change(screen.getByLabelText('Heslo'), { target: { value: 'secret' } });
     fireEvent.click(screen.getByRole('button', { name: 'Prihlásiť sa' }));
     await screen.findByLabelText('Dĺžka hry (minúty)');

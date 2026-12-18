@@ -1,0 +1,68 @@
+/* Hidden on screen; the only thing a print (or "Save as PDF") shows. */
+.sheet {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  .sheet {
+    display: block;
+    color: #111;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  .sheet h1 {
+    margin: 0 0 2mm;
+    font-size: 16pt;
+  }
+
+  .sheet h2 {
+    margin: 4mm 0 1.5mm;
+    font-size: 11pt;
+    border-bottom: 0.3mm solid #999;
+  }
+
+  .sheet p {
+    margin: 0;
+  }
+
+  .sheet table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .sheet th,
+  .sheet td {
+    padding: 0.8mm 1.5mm;
+    text-align: left;
+    border-bottom: 0.2mm solid #ccc;
+  }
+
+  .sheet ul,
+  .sheet ol {
+    margin: 0;
+    padding-left: 5mm;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 6mm;
+  }
+
+  .dim {
+    color: #666;
+  }
+
+  .sheet {
+    break-inside: avoid;
+    max-height: 275mm;
+    overflow: hidden;
+  }
+}

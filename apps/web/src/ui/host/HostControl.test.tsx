@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HostSessionView } from '@office-games/shared';
 import { hostApi } from '../../api/hostApi';
@@ -45,7 +46,11 @@ describe('HostControl join QR switch', () => {
 
   it('switches the QR code on for the big screen while the game runs', async () => {
     vi.mocked(hostApi.view).mockResolvedValue(view);
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(
       await screen.findByRole('button', { name: 'Zobraziť QR kód na veľkej obrazovke' }),
@@ -56,14 +61,22 @@ describe('HostControl join QR switch', () => {
 
   it('offers to hide it again when it is on, and not at all after the game finished', async () => {
     vi.mocked(hostApi.view).mockResolvedValue({ ...view, joinQrVisible: true });
-    const { unmount } = render(<HostPage />);
+    const { unmount } = render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
     expect(
       await screen.findByRole('button', { name: 'Skryť QR kód na veľkej obrazovke' }),
     ).toBeInTheDocument();
     unmount();
 
     vi.mocked(hostApi.view).mockResolvedValue({ ...view, status: 'FINISHED', joinQrVisible: true });
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
     await screen.findByText('Skončila');
     expect(
       screen.queryByRole('button', { name: /QR kód na veľkej obrazovke/ }),
@@ -73,7 +86,11 @@ describe('HostControl join QR switch', () => {
   it('asks before ending the game and ends it only after confirming', async () => {
     vi.mocked(hostApi.view).mockResolvedValue(view);
     vi.mocked(hostApi.action).mockResolvedValue({} as never);
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Ukončiť hru' }));
     expect(hostApi.action).not.toHaveBeenCalled();
@@ -91,7 +108,11 @@ describe('HostControl join QR switch', () => {
 
   it('asks before logging out', async () => {
     vi.mocked(hostApi.view).mockResolvedValue(view);
-    render(<HostPage />);
+    render(
+      <MemoryRouter>
+        <HostPage />
+      </MemoryRouter>,
+    );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Odhlásiť' }));
     expect(useHostStore.getState().token).toBe('tok');

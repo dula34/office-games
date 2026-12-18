@@ -1,5 +1,8 @@
 import type {
   GameInfoView,
+  HistoryItemView,
+  QuestionInsightsView,
+  SessionReportView,
   QuestionCategory,
   HostSessionView,
   SessionDto,
@@ -56,6 +59,21 @@ export const hostApi = {
       { teamId },
       token,
     ),
+
+  history: (token: string) =>
+    request<{ items: HistoryItemView[] }>('GET', '/api/host/history', undefined, token),
+
+  historyReport: (token: string, sessionId: string) =>
+    request<SessionReportView>('GET', `/api/host/history/${sessionId}`, undefined, token),
+
+  questionInsights: (token: string) =>
+    request<QuestionInsightsView>('GET', '/api/host/history/questions', undefined, token),
+
+  setProtected: (token: string, sessionId: string, value: boolean) =>
+    request<null>('PUT', `/api/host/history/${sessionId}/protected`, { protected: value }, token),
+
+  deleteGame: (token: string, sessionId: string) =>
+    request<null>('DELETE', `/api/host/history/${sessionId}`, undefined, token),
 
   removePlayer: (token: string, sessionId: string, playerId: string) =>
     request<SessionDto>(

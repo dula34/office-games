@@ -8,6 +8,11 @@
   gap: 24px;
 }
 
+.history {
+  align-self: flex-end;
+  width: auto;
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 20px 16px;
