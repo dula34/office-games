@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build: install everything, run the tests' type checks implicitly via the build, bundle the web app
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/server/package.json apps/server/
@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # ---- runtime: production dependencies, server sources, built web app and content
-FROM node:24-alpine
+FROM node:25-alpine
 ENV NODE_ENV=production \
     PORT=3000 \
     DATABASE_FILE=/data/office-games.sqlite
