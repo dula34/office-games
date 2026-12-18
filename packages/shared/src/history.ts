@@ -29,6 +29,12 @@ export interface QuestionStatView {
   prompt: string;
   category: QuestionCategory | null;
   answerType: AnswerType;
+  /** Picture or melody file of the question, when it has one. */
+  media: string | null;
+  /** The offered options of a choice question (empty for other types). */
+  options: string[];
+  /** The right answer as text; for a boolean question 'true' or 'false'. */
+  correctAnswer: string;
   /** How many times the question was resolved (teams, or teams over all games). */
   attempts: number;
   correct: number;

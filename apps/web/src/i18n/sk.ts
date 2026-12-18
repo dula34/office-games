@@ -241,6 +241,10 @@ export const sk = {
       games: 'Hry',
       bonus: 'Bonusová hra',
     },
+    attemptsCount: (n: number) =>
+      n === 1 ? '1 pokus' : n >= 2 && n <= 4 ? `${n} pokusy` : `${n} pokusov`,
+    true: 'pravda',
+    false: 'nepravda',
     columns: {
       team: 'Tím',
       player: 'Hráč',
@@ -253,6 +257,7 @@ export const sk = {
       speed: 'Rýchlosť',
       members: 'Členov',
       question: 'Otázka',
+      correctAnswer: 'Správne',
       attempts: 'Pokusov',
       game: 'Hra',
       success: 'Úspešnosť',

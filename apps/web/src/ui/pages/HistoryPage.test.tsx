@@ -76,6 +76,9 @@ const report: SessionReportView = {
       prompt: 'Najťažšia otázka?',
       category: null,
       answerType: 'choice',
+      media: null,
+      options: ['Praha', 'Viedeň'],
+      correctAnswer: 'Viedeň',
       attempts: 4,
       correct: 0,
       wrong: 4,
@@ -142,6 +145,8 @@ describe('HistoryPage', () => {
 
     expect(await screen.findByText('Najťažšie otázky')).toBeInTheDocument();
     expect(screen.getAllByText('Najťažšia otázka?').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Viedeň').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/5 pokusov/).length).toBeGreaterThan(0);
   });
 
   it('shows the report of a game with its highlights', async () => {

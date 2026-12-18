@@ -1,6 +1,6 @@
 import type { SessionReportView } from '@office-games/shared';
 import { sk } from '../../i18n/sk';
-import { formatDate, highlightText, playedText } from './historyFormat';
+import { formatDate, highlightText, playedText, questionLabel } from './historyFormat';
 import styles from './ReportSheet.module.css';
 
 const MAX_HIGHLIGHTS = 8;
@@ -105,7 +105,8 @@ export function ReportSheet({ report }: { report: SessionReportView }) {
             <ol>
               {hardest.map((question) => (
                 <li key={question.questionId}>
-                  {question.prompt} <span className={styles.dim}>({question.correctPct} %)</span>
+                  {questionLabel(question)}{' '}
+                  <span className={styles.dim}>({question.correctPct} %)</span>
                 </li>
               ))}
             </ol>
@@ -115,7 +116,8 @@ export function ReportSheet({ report }: { report: SessionReportView }) {
             <ol>
               {easiest.map((question) => (
                 <li key={question.questionId}>
-                  {question.prompt} <span className={styles.dim}>({question.correctPct} %)</span>
+                  {questionLabel(question)}{' '}
+                  <span className={styles.dim}>({question.correctPct} %)</span>
                 </li>
               ))}
             </ol>

@@ -1,4 +1,4 @@
-import type { HistoryItemView, ReportHighlightView } from '@office-games/shared';
+import type { HistoryItemView, QuestionStatView, ReportHighlightView } from '@office-games/shared';
 import { sk } from '../../i18n/sk';
 import { formatClock } from '../../hooks/useCountdown';
 
@@ -50,4 +50,11 @@ export function highlightText(highlight: ReportHighlightView): string {
     case 'MOST_MISSED':
       return text.MOST_MISSED(team, highlight.value);
   }
+}
+
+/** The prompt plus the right answer, so questions that share a prompt can be told apart. */
+export function questionLabel(question: QuestionStatView): string {
+  return question.answerType === 'boolean'
+    ? `${question.prompt} (${question.correctAnswer === 'true' ? sk.history.true : sk.history.false})`
+    : `${question.prompt} → ${question.correctAnswer}`;
 }

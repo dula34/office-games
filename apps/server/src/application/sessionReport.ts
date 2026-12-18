@@ -1,3 +1,4 @@
+import { correctAnswerText, optionTexts } from './questionDescription.js';
 import type {
   BonusReportView,
   FinalStatsView,
@@ -94,6 +95,9 @@ export function questionStats(
       prompt: known.question.prompt,
       category: known.question.category ?? null,
       answerType: known.question.answerType,
+      media: known.question.media ?? null,
+      options: optionTexts(known.question),
+      correctAnswer: correctAnswerText(known.question),
       attempts,
       ...entry,
       correctPct: percent(entry.correct, attempts),
@@ -348,16 +352,21 @@ function highlights(
 
   const compared = questions.filter((question) => question.attempts >= 2);
   const hardest = compared[0];
-  if (hardest) add('HARDEST_QUESTION', hardest.correctPct, { detail: hardest.prompt });
+  if (hardest) add('HARDEST_QUESTION', hardest.correctPct, { detail: labelOf(hardest) });
   const easiest = compared[compared.length - 1];
   if (easiest && easiest !== hardest) {
-    add('EASIEST_QUESTION', easiest.correctPct, { detail: easiest.prompt });
+    add('EASIEST_QUESTION', easiest.correctPct, { detail: labelOf(easiest) });
   }
 
   const sleepy = [...teams].sort((a, b) => b.expired - a.expired)[0];
   if (sleepy && sleepy.expired > 0) add('MOST_MISSED', sleepy.expired, team(sleepy));
 
   return result;
+}
+
+/** The prompt, plus the right answer when the prompt alone does not identify the question. */
+function labelOf(stat: QuestionStatView): string {
+  return stat.answerType === 'boolean' ? stat.prompt : `${stat.prompt} → ${stat.correctAnswer}`;
 }
 
 function analyze(session: Session, progress: GameProgress[], runs: BonusRun[], games: Game[]) {
